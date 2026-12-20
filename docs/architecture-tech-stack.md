@@ -22,7 +22,7 @@ This is the preferred option because speech, accessibility, text segmentation, t
 | State | ViewModels, MVI for read-aloud | State held in `TamilPhonicsApp` (`remember` / `rememberSaveable`); no ViewModels yet |
 | Storage | Room + DataStore | SharedPreferences: one progress file per profile, plus one file for the profile list and device settings |
 | Profiles | Local profiles with a parent PIN | Local profiles (name + emoji avatar), no PIN by decision |
-| Content | Versioned, validated JSON | Curriculum defined in Kotlin (`CurriculumRepository`) |
+| Content | Bundled, versioned, validated JSON language packs; shared lesson/exercise behavior in Kotlin | Curriculum and exercise construction defined in Kotlin (`CurriculumRepository`) |
 | Audio | Recorded assets first, TTS fallback, provider interface | Reference sound bank and Android TTS (`ta-IN`); no provider interface yet |
 | Speech | `SpeechRecognizer` behind a provider interface | `SpeechRecognizerEngine` / `StreamingSpeechListener` plus on-device `AcousticSoundMatcher` and the "I said it" fallback; no provider interface yet |
 | Adaptive engine | Spaced repetition with attempt records | Not built; progress stores best stars, streak, completed letters and study time |
@@ -55,14 +55,29 @@ This is the preferred option because speech, accessibility, text segmentation, t
 - Use `WindowSizeClass` and adaptive grids, with separate one-handed phone and two-pane tablet layouts.
 - Keep lesson runtime state recoverable across process death.
 
+## Interface Localization
+
+- Keep the user's interface-language preference separate from the learner profile's learning-language selection.
+- Let the user select any of India's 22 Eighth Schedule languages from Settings; persist the choice and apply it throughout the app.
+- Put all app-authored interface text in Android `strings.xml` resources. Use the base English resources and Tamil resources as the initial fully translated sets; maintain matching keys in all other supported locale resource sets, using tracked English fallbacks until native translations are ready after UI stabilization.
+- Resolve app locale changes through Android's per-app language support with compatibility for the supported Android versions. A locale change affects interface text only, not curriculum, learner progress, or speech locale.
+- Track resource-key parity and test formatting/plurals, accessibility labels, restart persistence, and RTL layout.
+
+The supported-language list, translation rollout, implementation checklist, and required user-approval gate are in `task.multi-language.artifact.md`.
+
 ## Offline-First Data
 
 - **Everything must work 100% offline.** Any online feature is optional and used only if the user chooses it. The manifest stays free of the INTERNET permission unless such a feature is added.
 - Bundle the MVP curriculum and approved audio assets with the APK or split install delivery.
-- Store curriculum JSON in versioned, validated resources.
+- Store learning-language curriculum in bundled, versioned JSON assets, separate from Android string resources used to localize interface labels.
+- Load the selected language pack through a repository/registry. Pack data provides units, teaching order, words/meanings, reading prompts, stories, and references to supported exercise templates/assets.
+- Keep lesson sequencing, exercise types/renderers, answer evaluation, and progression rules in shared Kotlin code. Every language uses the same reading-based teaching method; only curriculum content and script-specific services vary.
+- Start by moving Tamil into the pack format and verify its current lesson order/content as a regression baseline before adding another language.
 - Import content into Room for local progress or keep the JSON as the source and Room as runtime cache.
 - Use repository APIs that can later accept remote content.
 - Cache optional cloud assets only after a successful download and integrity check.
+
+The staged language-pack plan, acceptance criteria, and next implementation task are tracked in `task.multi-language.artifact.md`. Its content contract is detailed in `curriculum-design.md`.
 
 ## Core Data Model
 

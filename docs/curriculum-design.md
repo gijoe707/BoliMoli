@@ -69,6 +69,18 @@ Each unit uses the same 8-12 minute structure:
 7. **Recall** - mini spaced-repetition check.
 8. **Reward** - stars only; no harsh failure state.
 
+### Language-independent teaching contract
+
+The sequence and teaching method are shared by every learning language. Selecting a language changes the curriculum content and language-specific services, not the lesson flow, exercise semantics, scoring, or progression rules. The current Tamil implementation's sequence is the regression baseline: precursor sound, listening recognition, reading/word association, guided tracing when a template is available, freehand practice, speech, and optional single-letter meaning.
+
+Keep three concerns distinct:
+
+- Android string resources localize app interface chrome and generic UI labels.
+- Bundled, versioned JSON language packs contain learning content: units, teaching order, words and meanings, reading prompts/options, stories, and references to supported exercise templates/assets.
+- Shared Kotlin code owns exercise types/renderers, answer evaluation, distractor selection rules, lesson sequencing, and progression behavior. JSON selects and supplies content for these behaviors; it must not encode executable behavior.
+
+For the first migration, encode all content currently needed by the Tamil sequence, load Tamil through the language-pack repository, and compare the produced lesson content/order with the current app before adding another language.
+
 ### Letter Formation
 
 - Use animated stroke order and a finger-trace validator.
@@ -154,7 +166,22 @@ Create 200-300 approved child-friendly words in equal progression rather than on
 
 Each bank item requires approved Tamil text, transliteration, segment split, meaning, image asset, audio asset, difficulty, and teacher-review status. Example strings must not be treated as validated curriculum content until native review.
 
-## Content Schema
+## Language-Pack Content Format
+
+Use bundled JSON assets, with one versioned pack per learning language. This is preferable to Android string resources for curriculum data because units, relationships, lesson order, meanings, and exercise content are structured and validated together; string resources remain responsible for interface localization. Keep the pack offline and load it through a repository/registry so a selected learning language determines the content source.
+
+The pack contract should include:
+
+- Stable language and content IDs, script/locale metadata, and a schema version.
+- Units and teaching groups with ordering and prerequisites.
+- Words, meanings, syllable/grapheme representations, stories, and reading prompts.
+- References to supported exercise template IDs, with target content, prompt text, and language-specific answer/distractor content.
+- Asset keys for audio, images, fonts, and tracing data where applicable.
+- Review status and explicit validation of required fields and cross-references.
+
+Keep exercise types, lesson order, and correctness/scoring rules in shared code. Do not store implementation class names or executable rules in JSON. Invalid schema versions, duplicate IDs, missing required content, and dangling references must be reported explicitly. See `task.multi-language.artifact.md` for the staged implementation checklist and next task.
+
+## Example Unit Content Shape
 
 ```json
 {

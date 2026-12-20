@@ -9,6 +9,99 @@
 - No PIN, no parental gate, no crash reporting, no analytics, no trackers, no ads.
 - Two ways to learn in every language: the locked learning path and free jumping.
 - No linguistic content ships without review by a native speaker or teacher of that language.
+- The language pack supplies learning content; the shared app supplies the lesson sequence, exercise behavior, scoring, and reading-based teaching method. A new language must not require a different teaching engine.
+
+## Requirement, Design Decision, and Implementation Roadmap
+
+### Requirement
+
+Selecting a learning language loads that language's lessons, units, words, meanings, prompts, answer content, stories, and language-specific metadata from bundled content files. The same application flow, reading-based lesson method, exercise types, progression rules, and tests are used for every supported language. Only the language-dependent content and script-specific services/data vary.
+
+Keep the following separate:
+
+- **Interface localization:** Android `strings.xml` resources for app chrome and general UI labels.
+- **Learning content:** structured, versioned JSON files for units, lesson order, reading material, exercise prompts/options, meanings, and content references. Do not model a curriculum as one Android string per lesson or exercise.
+- **Shared behavior:** Kotlin models, exercise renderers, scoring/unlock rules, and the fixed lesson sequence. Content files select/populate these behaviors; they do not define executable logic.
+
+The current Tamil sequence is the behavior baseline: precursor sound, listening recognition, reading/word association, guided tracing when supported, freehand practice, speech, and optional single-letter meaning. Preserve the existing reading-based approach and order for all languages unless the product owner explicitly changes it.
+
+### Design decision
+
+- Use **bundled JSON assets, one pack directory per learning language**, as the canonical curriculum source. This is structured learning data, not UI localization. The files are offline and independently reviewable; parsing/validation happens at the repository boundary.
+- Begin with Tamil (`ta`) and load it through the same pack interface intended for all languages. Keep a single installed-pack registry and a selected `languageId`; default existing profiles/users to Tamil until a language picker and profile preference are implemented.
+- Keep stable exercise type identifiers and exercise execution in shared Kotlin code. Pack data contains stable content IDs, text, meanings, locale/script metadata, lesson/group ordering, exercise-template references, and answer/distractor content. Never serialize Kotlin class names or callbacks into JSON.
+- Derive display choices from the active pack. Store language-qualified content IDs (or equivalent unambiguous IDs) so later language packs cannot collide with Tamil IDs.
+- Validate pack schema version, required fields and references, normalized text, unique IDs, lesson prerequisites, and required content/assets. Report invalid packs explicitly rather than silently substituting content.
+- Treat prompts/audio as language-dependent content, but keep the kinds of exercises and test semantics fixed. Existing option generation, answer evaluation, and exercise sequencing remain shared behavior.
+- Keep downloaded packs out of scope for the first implementation: bundle packs and preserve 100% offline operation. Revisit delivery only if app-size measurements require it.
+
+### Implementation plan and ordered checklist
+
+Work in this order; do not start a later item until its prerequisites are complete.
+
+1. `[ ]` **Define the pack contract and JSON schema.** Specify stable IDs, pack metadata, units/groups, words/meanings, lesson sequence, exercise-template references, asset keys, schema versioning, and validation rules. Align the contract with the current `PhonicsUnit`, `LessonExercise`, and repository behavior.
+2. `[ ]` **Build the language-neutral pack model, parser, registry, and validator.** Load bundled JSON through a repository API; produce clear errors for malformed or inconsistent content. Add focused parser/validation tests.
+3. `[ ]` **Move the existing Tamil curriculum into the pack format.** Extract all currently used units, reading/word-association material, and related curriculum data; preserve reviewed/current IDs or map them deliberately. Keep exercise generation and scoring in Kotlin.
+4. `[ ]` **Route existing screens through the active pack.** Replace direct `CurriculumRepository` content lookups with the pack-backed repository while retaining the current Tamil lesson flow and UI behavior. Do not introduce a new teaching method.
+5. `[ ]` **Add learning-language selection and persistence.** Select an installed pack per learner profile, default/migrate existing profiles to Tamil, and scope progress/content references by language without losing existing Tamil progress.
+6. `[ ]` **Externalize remaining language-specific content.** Move dictionary/quiz words, stories/read-aloud samples, and other learning-language copy into the appropriate pack while UI chrome continues to use Android localization resources.
+7. `[ ]` **Prove the shared behavior with regression and pack tests.** Verify Tamil output/ordering against the current app, run the same contract tests for every pack, and check offline operation.
+8. `[ ]` **Add another language only after Tamil passes.** Supply reviewed content and script-specific text/audio/tracing/speech services as needed; do not fork the common lesson or exercise engine.
+
+**Next task when work resumes:** item 1, define the versioned content-pack schema and contract against the current Kotlin curriculum. This is a bounded design/implementation task; no language picker or UI rewrite is needed before it.
+
+### Acceptance criteria
+
+- Switching the selected learning language changes the loaded curriculum content, without changing the app's lesson screens, exercise types, sequence, scoring, or reading-based method.
+- Tamil content loaded from JSON produces the same unit ordering, prompts, choices, and optional content as the current implementation.
+- Content files are bundled and usable offline; malformed references/schema versions surface actionable errors.
+- Language-specific IDs and per-profile progress cannot be confused across packs; existing Tamil progress is preserved by the migration.
+- New packs can be added as data plus required script-specific providers, without copying or forking shared exercise behavior.
+
+## User-Interface Localization
+
+### Requirement
+
+The app's **interface language** is a user setting, independent of the **learning language** selected for the learner. The user can change it from Settings, and the choice is remembered across app restarts. Changing interface language changes UI labels and messages only; it must not change the active learner's curriculum, progress, lesson content, or language-specific speech settings.
+
+The supported interface-language choices are all 22 languages in India's Eighth Schedule:
+
+Assamese (`as`), Bengali (`bn`), Bodo (`brx`), Dogri (`doi`), Gujarati (`gu`), Hindi (`hi`), Kannada (`kn`), Kashmiri (`ks`), Konkani (`kok`), Maithili (`mai`), Malayalam (`ml`), Manipuri/Meitei (`mni`), Marathi (`mr`), Nepali (`ne`), Odia (`or`), Punjabi (`pa`), Sanskrit (`sa`), Santali (`sat`), Sindhi (`sd`), Tamil (`ta`), Telugu (`te`), and Urdu (`ur`).
+
+All app-authored user-visible UI text belongs in Android string resources, including screen titles, buttons, settings, dialogs, validation/error/empty states, accessibility labels, plurals, and formatted messages. Do not put curriculum/lesson content into UI string resources; that remains in the separate JSON language packs above. Keep brand names and other intentionally language-neutral marks unchanged where appropriate.
+
+### Translation rollout and resource-file requirement
+
+- Provide the complete UI string key set in the base English resource file and Tamil resources. English and Tamil are the initially complete translations.
+- Create a UI `strings.xml` resource set for each of the other 20 supported language choices with **the same complete key coverage**. Until professional/native translations are ready, untranslated values may use clearly tracked English fallback text; do not claim those languages are translated.
+- Translation of the remaining 20 languages is deferred until the UI is stable. Maintain a translation status/checklist and validate key parity whenever UI strings change.
+- Language names in the selector should be shown in their own native writing systems, with a clear language-code or English-name fallback where necessary. Urdu and other right-to-left UI text must be checked for direction and layout.
+
+### Design and acceptance criteria
+
+- Add an **Interface language** setting with all 22 choices; selecting one applies it app-wide and persists after restart.
+- Use Android's per-app language/localization mechanism with compatibility for the app's supported Android versions. Keep this preference separate from the learner profile's learning-language setting.
+- Changing interface language must not reset or switch curriculum/progress. Changing learning language must not silently change interface language.
+- UI strings are externalized rather than left hard-coded in Compose/Kotlin. Dynamic values use formatted/plural resources rather than string concatenation.
+- Automated checks ensure every locale resource set has the same required keys as English; review includes RTL, long translated text, TalkBack descriptions, and plural/format placeholders.
+- Initially supported and fully translated UI locales are English and Tamil. Other 20 appear as available choices only with their untranslated status made clear until translation is complete.
+
+### Approval gate and implementation checklist
+
+**No UI-localization code changes are authorized by this plan alone.** When the user later asks to continue this UI-localization work and implementation is next, stop before the first code change and ask the user to approve this documented scope using an approval prompt. Proceed only after an explicit approval; if the user declines or defers, leave implementation untouched and keep this gate pending.
+
+Implementation checklist (approval is a prerequisite to item 1):
+
+- `[ ]` **Approval gate:** obtain explicit user approval for the scope above immediately before beginning implementation. Do not treat this documentation request or a general "continue" as approval.
+
+1. `[ ]` Audit user-visible hard-coded text and inventory current Android string resources; establish the base key set and string-format conventions.
+2. `[ ]` Externalize UI text and complete reviewed English and Tamil translations without moving curriculum content into `strings.xml`.
+3. `[ ]` Add key-complete resource sets for the other 20 scheduled languages, using tracked English fallbacks until translations are approved.
+4. `[ ]` Add a persistent interface-language preference and Settings selector for all 22 languages; apply it app-wide with supported-API compatibility.
+5. `[ ]` Add locale key-parity/placeholder validation and focused tests for persistence, immediate language change, independence from learning language, and RTL behavior.
+6. `[ ]` After UI stabilization, commission and review native translations for the remaining 20 languages and replace each fallback.
+
+**Current state:** approval is not granted; implementation remains blocked. Once approval is granted later, the first implementation task will be the string inventory and resource-key contract. No translations beyond English and Tamil are in the initial scope.
 
 ---
 
@@ -19,7 +112,7 @@ These shape everything else. Record the answers in `architecture-tech-stack.md`.
 - `[ ]` **One app or many?** Option A: one app with a language picker (single listing, shared updates, larger download). Option B: one Play listing per language built from product flavors (small downloads, separate reviews and store pages, more release work). Option C: one app plus per-language asset packs.
 - `[ ]` **Which languages, in what order?** Suggested order is in section 11; confirm it.
 - `[ ]` **Brand and name:** "Phonics-ta-IN" has the Tamil code in it. Decide a language-neutral app name and whether each language gets its own display name (e.g. "Phonics Hindi"). The developer name is already decided: "OpenPaper Labs", domain `openpaperlabs.app`. Proposed app name: **BoliMoli** (language-neutral; see `task.artifact.md`).
-- `[ ]` **Learning language vs interface language:** the learner may study Hindi while the app text is in English or Tamil. Decide which UI languages are supported and how helper text (meanings, instructions) is chosen.
+- `[x]` **Learning language vs interface language:** independent settings. The interface language is selectable from Settings across all 22 scheduled languages; English and Tamil are initially translated, with complete-key English fallback resources for the other 20 until the UI stabilizes. See "User-Interface Localization" above.
 - `[ ]` **Delivery of language packs under the offline rule:** bundled in the app, install-time asset packs, or on-demand packs the user downloads once (user's choice). Decide the app size budget per language.
 - `[ ]` **Streak, stars and XP:** shared across languages for a child, or separate per language?
 - `[ ]` **Urdu and other right-to-left scripts:** in scope or out? (They need a different text and tracing engine, see section 11.)
@@ -57,8 +150,9 @@ Today the Tamil assumptions live in names and code such as `TamilGrapheme`, `Tam
 
 ## 📦 4. Data-Driven Content
 
-- `[ ]` **Content format:** versioned JSON (or equivalent) per language for units, teaching groups, words, sentences and stories, with the validation rules from `curriculum-design.md`. This also serves the existing "move curriculum out of Kotlin" backlog item.
-- `[ ]` **Move Tamil into the same format first** and load it through the new path, so Tamil proves the design.
+- `[ ]` **Content format:** bundled, versioned JSON per language for units, teaching groups, words, sentences, stories, and exercise content/references, with the validation rules from `curriculum-design.md`. This is learning content, not Android UI string localization, and serves the existing "move curriculum out of Kotlin" backlog item.
+- `[ ]` **Keep behavior in Kotlin:** use fixed shared lesson/exercise templates, sequence, scoring, and test rules; JSON provides language-specific content and references to supported template IDs.
+- `[ ]` **Move Tamil into the same format first** and load it through the new path, so Tamil proves the design while retaining the current reading-based lesson behavior.
 - `[ ]` **Teaching groups per language** (the Tamil design has 16 groups); each language needs its own reviewed order, since sounds and difficulty differ.
 - `[ ]` **Dictionary per language** graded by grapheme length (the app's quiz levels 1 to 7+), with English meaning and, where useful, a meaning in the learner's helper language.
 - `[ ]` **Stories per language:** original or public-domain stories at Grade 1-3 level, with licence recorded. Check whether a translated fable can be reused across languages.
@@ -89,7 +183,7 @@ Today the Tamil assumptions live in names and code such as `TamilGrapheme`, `Tam
 - `[ ]` **Theme and icons:** keep one brand palette; optionally a small accent per language.
 - `[ ]` **Menu, home cards and titles** come from the language pack (native name + English).
 - `[x]` **BoliMoli world names per language:** done for 13 languages in `res/values*/strings_lands.xml` using each language's own words (e.g. Tamil Uyir Solai, Ethiroli Kaadu, Koodal Theevu, Ezhuthu Thinnai). The Sanskrit-rooted Swara / Dhwani / Akshara / Lipi names are used only in Hindi, Marathi, Bengali and Gujarati, each in its own spelling (never copied across languages that share a script). For a new language, add a `values-xx/strings_lands.xml` with the same ten keys and list it in `locales_config.xml` (see `task.artifact.md`, "BoliMoli Worlds").
-- `[ ]` **UI language independent of the learning language** (see section 1).
+- `[x]` **UI language independent of the learning language:** Settings controls interface language separately from the learner's curriculum choice (see "User-Interface Localization").
 
 ---
 

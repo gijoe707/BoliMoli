@@ -186,7 +186,8 @@ Proposed, to confirm. Each world is named after a real linguistic term and built
 - `[ ]` **Native-speaker review of every `strings_lands.xml`** (all are drafts; Odia and Assamese are lowest confidence)
 - `[ ]` Use the land strings on the home map and world screens with `stringResource(R.string.land_*)`
 - `[ ]` In-app language picker that sets the app language (`LocaleManager.applicationLocales` on Android 13+, AppCompat on older), so the choice is remembered and the land names follow it
-- `[ ]` Move the rest of the hard-coded UI text into `strings.xml` per language; only the land names are localised so far, so a language picker would still show mostly English/Tamil screens
+- `[ ]` Add an interface-language setting for all 22 Eighth Schedule languages, independent of the learner's learning language. English and Tamil are the initial complete translations; all locale resource files must have matching complete key coverage, with tracked English fallback values for the other 20 until native translations are prepared after UI stabilization. See "User-Interface Localization" in `task.multi-language.artifact.md`.
+- `[ ]` Move the rest of the hard-coded UI text into Android `strings.xml` resources (including accessibility labels, dialogs, errors, plurals, and formatted messages); only the land names are localised so far. Keep lesson/curriculum content in the language-pack JSON, not UI strings.
 - `[ ]` Urdu is right-to-left: check layouts mirror correctly before offering it
 
 ### 🛡️ Parent / Teacher Area & Live Analytics Dashboard
