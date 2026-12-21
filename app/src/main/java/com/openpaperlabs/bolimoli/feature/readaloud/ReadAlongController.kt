@@ -40,7 +40,9 @@ class ReadAlongController(
     private val audio: AppAudioEngine,
     private val sentences: List<ReadAloudSentence>,
     initialPosition: Int = 0,
-    private val onPositionChanged: ((Int) -> Unit)? = null
+    private val onPositionChanged: ((Int) -> Unit)? = null,
+    /** Reading drill (made-up letter combinations): words are judged without their pulli and the recognizer is biased. */
+    private val drillMode: Boolean = false
 ) : StreamingSpeechListener.Callbacks {
 
     /** Every word of every sentence, in reading order. */
@@ -51,7 +53,7 @@ class ReadAlongController(
         sentences.forEachIndexed { i, s -> out[i] = next; next += s.words.size }
     }
 
-    private val tracker = ReadAlongTracker(words, initialPosition)
+    private val tracker = ReadAlongTracker(words, initialPosition, ignorePulli = drillMode)
     private val handler = Handler(Looper.getMainLooper())
     private val listener = StreamingSpeechListener(context, this)
 
@@ -114,6 +116,14 @@ class ReadAlongController(
             pendingSpeech++
         }
         kili.onSpeakingEnd = { onSpeechEnded() }
+        updateBias()
+    }
+
+    /** Drill only: tell the recognizer which made-up words are coming, so it does not turn them into real words. */
+    private fun updateBias() {
+        if (!drillMode) return
+        val from = tracker.position.coerceAtMost(words.size)
+        listener.biasingStrings = words.subList(from, minOf(words.size, from + BIAS_WORDS)).distinct()
     }
 
     // ---- microphone ---------------------------------------------------------------------------
@@ -197,6 +207,7 @@ class ReadAlongController(
         currentSentence = sentenceOf(minOf(tracker.position, words.lastIndex))
         finished = tracker.isFinished
         onPositionChanged?.invoke(tracker.position)
+        updateBias()
     }
 
     private fun sentenceOf(word: Int): Int {
@@ -393,6 +404,9 @@ class ReadAlongController(
 
         /** No change in the transcript for this long = the child has finished the last word. */
         const val SETTLE_MS = 1300L
+
+        /** Drill: how many upcoming words are given to the recognizer as hints. */
+        private const val BIAS_WORDS = 8
 
         /** From this many misses of the same word on, the helper says it syllable by syllable first. */
         const val SYLLABLES_AFTER_MISSES = 2

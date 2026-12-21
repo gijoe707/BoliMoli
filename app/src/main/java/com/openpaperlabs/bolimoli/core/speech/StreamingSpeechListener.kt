@@ -54,6 +54,15 @@ class StreamingSpeechListener(
     private var sessionStartedAt = 0L
     private var restartTask: Runnable? = null
 
+    /**
+     * Phrases the recognizer should prefer in the NEXT session (Android 13+). The reading drill sets this to the words
+     * still to be read, so that a made-up word such as "டபடப" is not "corrected" into a real one.
+     */
+    @Volatile var biasingStrings: List<String> = emptyList()
+
+    /** Silence after which the recognizer treats an utterance as finished. Short for single letters. */
+    @Volatile var silenceMs: Long = 2500L
+
     private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
 
     private fun muteSystemBeeps() {
@@ -207,9 +216,11 @@ class StreamingSpeechListener(
         putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
         putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
         putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
-        putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2500L)
-        putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2000L)
+        putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, silenceMs)
+        putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, (silenceMs - 500L).coerceAtLeast(500L))
         if (USE_SEGMENTED_SESSION) putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, true)
+        val bias = biasingStrings
+        if (bias.isNotEmpty()) putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, ArrayList(bias))
     }
 
     private fun candidatesOf(bundle: Bundle?): List<String> =

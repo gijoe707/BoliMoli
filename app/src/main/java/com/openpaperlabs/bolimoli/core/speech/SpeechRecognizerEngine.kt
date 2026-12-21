@@ -8,6 +8,7 @@ import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.util.Log
 import com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit
+import com.openpaperlabs.bolimoli.core.audio.TamilSpeechText
 import java.text.Normalizer
 import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
 import com.openpaperlabs.bolimoli.core.text.TamilTransliteration
@@ -353,6 +354,8 @@ class SpeechRecognizerEngine(
             val forms = mutableSetOf(target)
             if (target.endsWith(TamilTextSegmenter.PULLI)) {
                 forms += target.removeSuffix(TamilTextSegmenter.PULLI)
+                // A lone mei is taught (and spoken by the TTS) with a vowel in front: "ல்" is said "இல்".
+                forms += TamilSpeechText.CARRIER_VOWEL
             } else if (target in TamilTextSegmenter.ALL_CONSONANT_STEMS) {
                 forms += target + TamilTextSegmenter.PULLI
             }
@@ -367,6 +370,11 @@ class SpeechRecognizerEngine(
             if (sound.isNotEmpty()) forms += sound
             LATIN_SOUND_SPELLINGS[translit]?.let { forms += it }
             LATIN_SOUND_SPELLINGS[sound]?.let { forms += it }
+            if (unit.kind == com.openpaperlabs.bolimoli.core.curriculum.UnitKind.MEI && translit.isNotEmpty()) {
+                // The carrier syllable a mei is said with (see TamilSpeechText): "l" -> "il", "ill"; "n" -> "in"
+                forms += "i$translit"
+                forms += "i$translit$translit"
+            }
             return forms
         }
 

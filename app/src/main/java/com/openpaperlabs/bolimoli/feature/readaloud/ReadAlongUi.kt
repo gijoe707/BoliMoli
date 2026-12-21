@@ -111,7 +111,9 @@ fun ReadAlongPlayer(
     wordFontSize: TextUnit = 18.sp,
     onOpenLesson: ((String) -> Unit)? = null,
     initialPosition: Int = 0,
-    onPositionChanged: ((Int) -> Unit)? = null
+    onPositionChanged: ((Int) -> Unit)? = null,
+    /** Reading drill: made-up words (see [ReadAlongController]). */
+    drillMode: Boolean = false
 ) {
     if (sentences.isEmpty()) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -123,7 +125,7 @@ fun ReadAlongPlayer(
     val context = LocalContext.current
     val audioEngine = remember { AppAudioEngine(context) }
     val controller = remember(sentences) {
-        ReadAlongController(context, audioEngine, sentences, initialPosition, onPositionChanged)
+        ReadAlongController(context, audioEngine, sentences, initialPosition, onPositionChanged, drillMode)
     }
 
     DisposableEffect(controller) {

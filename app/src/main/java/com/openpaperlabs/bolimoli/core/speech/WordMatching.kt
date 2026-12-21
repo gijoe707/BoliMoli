@@ -23,6 +23,14 @@ object WordMatching {
     fun key(word: String): String =
         NOT_LETTER.replace(Normalizer.normalize(word, Normalizer.Form.NFC), "").lowercase()
 
+    private const val PULLI = "\u0BCD"
+
+    /**
+     * [s] without the pulli (்). Used by the reading drill: a speech recognizer cannot hear the difference between
+     * "டட்" and "டட" (and writes either), so a drill word is judged on its consonants and vowels only.
+     */
+    fun withoutPulli(s: String): String = s.replace(PULLI, "")
+
     /** Splits recognizer output into words; punctuation separates words. */
     fun tokenize(text: String): List<String> {
         val spaced = NOT_LETTER.replace(Normalizer.normalize(text, Normalizer.Form.NFC), " ").lowercase().trim()

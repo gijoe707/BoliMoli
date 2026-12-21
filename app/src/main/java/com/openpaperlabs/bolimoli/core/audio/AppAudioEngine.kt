@@ -51,7 +51,7 @@ class AppAudioEngine(context: Context) : TextToSpeech.OnInitListener {
     fun speakTamilText(text: String) {
         val job = {
             if (!isReleased) {
-                tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "tamil_phonics_tts")
+                tts?.speak(TamilSpeechText.forSpeech(text), TextToSpeech.QUEUE_FLUSH, null, "tamil_phonics_tts")
             }
         }
         if (isTtsReady) {
@@ -101,7 +101,7 @@ class AppAudioEngine(context: Context) : TextToSpeech.OnInitListener {
                 lastId = id
                 speechCallbacks[id] = onFinished
             }
-            if (engine.speak(part, queueMode, null, id) != TextToSpeech.SUCCESS) allStarted = false
+            if (engine.speak(TamilSpeechText.forSpeech(part), queueMode, null, id) != TextToSpeech.SUCCESS) allStarted = false
             queueMode = TextToSpeech.QUEUE_ADD
             if (!isLast && pauseMs > 0L) {
                 engine.playSilentUtterance(pauseMs, TextToSpeech.QUEUE_ADD, "${id}_pause")
@@ -141,7 +141,7 @@ class AppAudioEngine(context: Context) : TextToSpeech.OnInitListener {
             }
             val id = "synth_${synthesisCounter.incrementAndGet()}"
             synthesisCallbacks[id] = onDone
-            val rc = engine.synthesizeToFile(text, Bundle(), file, id)
+            val rc = engine.synthesizeToFile(TamilSpeechText.forSpeech(text), Bundle(), file, id)
             if (rc != TextToSpeech.SUCCESS) {
                 synthesisCallbacks.remove(id)?.invoke(false)
             }

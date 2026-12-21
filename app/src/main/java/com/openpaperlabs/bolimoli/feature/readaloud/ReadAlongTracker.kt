@@ -46,7 +46,9 @@ sealed interface ReadAlongEvent {
 class ReadAlongTracker(
     words: List<String>,
     initialPosition: Int = 0,
-    private val tolerance: Float = WordMatching.DEFAULT_TOLERANCE
+    private val tolerance: Float = WordMatching.DEFAULT_TOLERANCE,
+    /** Reading drill: compare words without their pulli (the recognizer cannot hear it). */
+    private val ignorePulli: Boolean = false
 ) {
     private val keys: List<String> = words.map { WordMatching.key(it) }
     private val status = MutableList(words.size) { WordStatus.PENDING }
@@ -229,8 +231,12 @@ class ReadAlongTracker(
      * middle of the word ([wordDone] false) only identical letters fit; afterwards close is good enough.
      */
     private fun score(spoken: String, target: String, wordDone: Boolean): Float {
-        val s = WordMatching.key(spoken)
-        val t = WordMatching.key(target)
+        var s = WordMatching.key(spoken)
+        var t = WordMatching.key(target)
+        if (ignorePulli) {
+            s = WordMatching.withoutPulli(s)
+            t = WordMatching.withoutPulli(t)
+        }
         if (s.isEmpty() || t.isEmpty()) return -1f
         if (!wordDone) return if (s == t) 1f else -1f
         val similarity = WordMatching.similarity(s, t)
