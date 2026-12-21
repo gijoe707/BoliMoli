@@ -61,6 +61,7 @@ Nothing below is optional. The app cannot be published (or should not be) until 
 ### 📖 Curriculum & Phonics Core
 - `[x]` Vowels (`உயிர் எழுத்துகள்`) 12 letters + Aytham (`ஃ`) with flashcards & audio
 - `[x]` Consonants (`மெய் எழுத்துகள்`) 18 letters x 13 Uyirmei combinations
+- `[x]` Grouped Tamil reading practice: worksheet-based consonant/vowel sets, letter-first then word drills, and a handwritten vowel-sign reference (source content awaits teacher review)
 - `[x]` Interactive 5-Skill Lesson Sequence (Listen, Word Association, Guided Trace, Freehand Practice, Speech Match)
 - `[x]` Letter stroke order handwriting canvas (`TracingCanvas`) with vector glyph template outline, handwriting guidelines, freehand practice mode, and region/contour scribble validation
 - `[x]` On-device acoustic sound matcher (`AcousticSoundMatcher`)
@@ -82,6 +83,13 @@ The child's isolated sound is recorded and compared with how TTS says the same l
 - `[ ]` Tune consonants (unvoiced k, ch, t, p) separately; the voicing requirement is off for them
 - `[ ]` Known limit to decide on: a short vowel cannot be told from its long twin by sound quality. Option: add a duration cue, or accept both
 - `[ ]` Handle the case where speech recognition is unavailable on the device (the word fallback currently just waits)
+
+### Grouped Tamil Reading Practice
+- `[x]` Add six numbered consonant groups, independent-vowel practice, and the vowel-sign series from the supplied practice sheet in bundled JSON
+- `[x]` Add a shared tap-to-type drill that completes all letters in a group before its words
+- `[x]` Add the section to the learning path and Practice menu; include a crop of the original handwritten vowel-sign figure
+- `[ ]` Have a Tamil teacher verify imported spellings and group-to-word alignment before marking content approved
+- `[ ]` Check touch-key sizing, accessibility, and layout on representative Android devices
 
 ### 🎙️ Read-Aloud & Progressive Assistance Engine
 - `[x]` Always-on microphone streaming (`StreamingSpeechListener`)

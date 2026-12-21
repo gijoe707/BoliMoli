@@ -34,6 +34,7 @@ object AppMenu {
             id = "practice", icon = "🎯", titleTamil = "பயிற்சி", titleEnglish = "Practice",
             items = listOf(
                 MenuDestination(AppScreen.VOCABULARY_SPEECH, "வார்த்தை உச்சரிப்பு", "Vocabulary & speech"),
+                MenuDestination(AppScreen.TAMIL_READING_PRACTICE, "வாசிப்புப் பயிற்சி", "Grouped reading practice"),
                 MenuDestination(AppScreen.TEST_KNOWLEDGE, "அறிவு சோதனை", "Test your knowledge")
             )
         ),

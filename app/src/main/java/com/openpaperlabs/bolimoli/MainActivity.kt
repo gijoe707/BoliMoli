@@ -41,6 +41,7 @@ import com.openpaperlabs.bolimoli.feature.curriculum.ConsonantFamilyScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.ConsonantsScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.LearningPathScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.LessonScreen
+import com.openpaperlabs.bolimoli.feature.curriculum.TamilReadingPracticeScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.VocabularySpeechScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.VowelsScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.TestYourKnowledgeScreen
@@ -62,6 +63,7 @@ enum class AppScreen {
     CUSTOM_READER,      // paste your own text and read along
     VOCABULARY_SPEECH,
     TEST_KNOWLEDGE,     // test speech + meaning based on 1 to 7+ letter word levels
+    TAMIL_READING_PRACTICE,
     PARENT_DASHBOARD,   // parent/teacher analytics dashboard, profile management
     LICENSES            // third-party licenses & credits (music)
 }
@@ -223,7 +225,8 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                 screenForTimer == AppScreen.READ_ALOUD ||
                 screenForTimer == AppScreen.CUSTOM_READER ||
                 screenForTimer == AppScreen.VOCABULARY_SPEECH ||
-                screenForTimer == AppScreen.TEST_KNOWLEDGE
+                screenForTimer == AppScreen.TEST_KNOWLEDGE ||
+                screenForTimer == AppScreen.TAMIL_READING_PRACTICE
             ) {
                 val seconds = ((SystemClock.elapsedRealtime() - startedAt) / 1000).toInt()
                 commit(ProgressLogic.addStudySeconds(latestProgress, seconds, ProgressLogic.today()))
@@ -331,6 +334,9 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     },
                     onStartTestKnowledge = {
                         currentScreen = AppScreen.TEST_KNOWLEDGE
+                    },
+                    onStartTamilReadingPractice = {
+                        currentScreen = AppScreen.TAMIL_READING_PRACTICE
                     },
                     onOpenParentDashboard = {
                         currentScreen = AppScreen.PARENT_DASHBOARD
@@ -493,6 +499,10 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     },
                     modifier = Modifier.padding(innerPadding)
                 )
+            }
+
+            AppScreen.TAMIL_READING_PRACTICE -> {
+                TamilReadingPracticeScreen(modifier = Modifier.padding(innerPadding))
             }
 
             AppScreen.PARENT_DASHBOARD -> {

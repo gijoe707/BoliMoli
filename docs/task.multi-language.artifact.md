@@ -50,6 +50,8 @@ Work in this order; do not start a later item until its prerequisites are comple
 
 **Next task when work resumes:** item 1, define the versioned content-pack schema and contract against the current Kotlin curriculum. This is a bounded design/implementation task; no language picker or UI rewrite is needed before it.
 
+**Independent curriculum addition:** grouped Tamil reading practice is now bundled at `app/src/main/assets/curriculum/ta/reading-practice.json` and loaded by its own repository. It follows the original sheet's grouping and the reformatted sheet's letter-then-word progression, but does not complete or replace language-pack items 1-4. When the general pack contract is implemented, migrate this asset into that contract without changing the shared drill behavior. Its imported text remains draft pending native Tamil review.
+
 ### Acceptance criteria
 
 - Switching the selected learning language changes the loaded curriculum content, without changing the app's lesson screens, exercise types, sequence, scoring, or reading-based method.

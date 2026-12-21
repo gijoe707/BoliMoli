@@ -134,6 +134,50 @@ Lesson interactions:
 
 No modal is used for an ordinary retry. Use an inline message with a **Listen again** action.
 
+## Grouped Tamil Reading Practice
+
+```text
++--------------------------------+
+| Grouped reading practice       |
+|                                |
+| Consonant groups               |
+| [Group 1: ட்  ப்  ம்]           |
+| [Group 2: ச்  க்  த்]           |
+| ...                            |
+| Vowels and vowel-sign series   |
++--------------------------------+
+
++--------------------------------+
+| Group 1 · Letter practice      |
+| 1 / 3                          |
+|             ட்                 |
+|                                |
+| [ட்] [ப்] [ம்]                 |
+| [delete]                       |
+|                                |
+| [Continue]                     |
++--------------------------------+
+
++--------------------------------+
+| Group 1 · Word practice        |
+|             டம்பம்             |
+|                                |
+| [ட] [ம்] [ப] ...              |
+|                                |
+| [Continue]                     |
++--------------------------------+
+```
+
+Flow:
+
+1. Pick a grouped set from the consonant or vowel section.
+2. Read each target and tap its Tamil grapheme keys in order; delete a key to retry.
+3. After all letters in the set, continue to its worksheet word list.
+4. Finish the words and return to the group list.
+5. In vowel-sign groups, consult the cropped handwritten joining figure while practising letters.
+
+The supplied sheet is marked draft pending Tamil-teacher review. This activity is separate from the existing listen/trace/speech lesson and does not change that lesson's behavior.
+
 ## Trace Screen
 
 ```text
@@ -319,6 +363,7 @@ All settings should expose the same behavior in both phone and tablet layouts.
 | Profile picker, create / edit / delete / switch | Built |
 | Parent dashboard (no PIN) with profiles card | Built |
 | Free jumping: letter grids, quiz, stories, custom reader | Built |
+| Grouped Tamil reading practice (letters then words) | Built; source content review pending |
 | Locked learning path | Planned |
 | Onboarding (language, mic explanation, daily goal) | Not built |
 | Settings screen (incl. offline mode) | Not built |

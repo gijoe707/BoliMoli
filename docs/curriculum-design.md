@@ -181,6 +181,29 @@ The pack contract should include:
 
 Keep exercise types, lesson order, and correctness/scoring rules in shared code. Do not store implementation class names or executable rules in JSON. Invalid schema versions, duplicate IDs, missing required content, and dangling references must be reported explicitly. See `task.multi-language.artifact.md` for the staged implementation checklist and next task.
 
+## Grouped Tamil Reading Practice
+
+### Requirement
+
+Add a separate, optional reading-practice activity that follows the original `23colourGOOD.pdf` group order and the supplied reformatted practice sheet's staged content. Within each group, the learner first reads and taps out each displayed letter, then practises words from that group. The practice remains reading-led and does not change the existing lesson sequence, scoring, or exercise behavior.
+
+### Design and content
+
+- Keep the worksheet material in the bundled `curriculum/ta/reading-practice.json` asset, not Android UI strings. Its schema has sections, ordered groups, letter targets, word targets, and a flag for the handwritten reference.
+- Preserve the worksheet progression: six consonant groups, independent vowels, then the ten vowel-sign series supplied by the sheet.
+- Use one shared tap-to-type interaction for letter and word targets. The full Tamil grapheme is the touch key, so learners practise reading and reproducing a target without requiring a physical keyboard or splitting combining marks.
+- Show the selected handwritten vowel-sign figure from the original chart during vowel-series letter practice as a visual reference. It is an aid, not a tracing template or a claim that the worksheet's spelling has been validated.
+- Bundle the activity offline and expose it from both the learning path and Practice menu.
+- Imported worksheet words remain draft content until checked by a Tamil teacher. The re-formatted sheet may contain transcription or spelling errors.
+
+### Implementation checklist
+
+- `[x]` Extract the six numbered consonant groups, independent vowels, vowel series, and word lists into a versioned JSON asset.
+- `[x]` Add a validating Android repository and shared Tamil grapheme tap-to-type practice for letters followed by words.
+- `[x]` Add the activity to the learning path/menu and show a cropped handwritten vowel-sign figure in the vowel-series drill.
+- `[ ]` Native Tamil teacher review of every imported letter form and word; correct any transcription errors before treating the pack as approved.
+- `[ ]` Device review of keyboard sizing, text scaling, and the handwritten figure in portrait and landscape.
+
 ## Example Unit Content Shape
 
 ```json
@@ -289,7 +312,7 @@ Reject content when:
 | Word bank | 200-300 approved words with image and audio | Tamil dictionary repository grouped by grapheme length; count and assets to be checked |
 | Tricky words | Separate reviewed list | Not built |
 | Teacher review | Required for all units and words | Pending |
-| Content storage | Versioned, validated JSON | Defined in Kotlin |
+| Content storage | Versioned, validated JSON | Existing core curriculum remains Kotlin; grouped reading practice is bundled JSON |
 | Adaptive engine | Spaced repetition and ease-off rules | Not built |
 
 ## Open Questions

@@ -62,6 +62,7 @@ fun LearningPathScreen(
     onStartCustomReader: () -> Unit,
     onStartVocabularySpeech: () -> Unit,
     onStartTestKnowledge: () -> Unit,
+    onStartTamilReadingPractice: () -> Unit,
     onOpenParentDashboard: () -> Unit,
     onOpenLicenses: () -> Unit = {},
     modifier: Modifier = Modifier
@@ -209,6 +210,19 @@ fun LearningPathScreen(
                     playDescription = "Open consonants",
                     isCompleted = consonantsCompleted,
                     onClick = onOpenConsonants
+                )
+            }
+
+            item {
+                PathCard(
+                    title = "வாசிப்புப் பயிற்சி",
+                    subtitle = "Grouped letters, then words · எழுத்துகள் மற்றும் சொற்கள்",
+                    icon = "அ",
+                    cardColor = BoliUyirmeiContainer,
+                    iconBackground = BoliPurple,
+                    playTint = BoliPurple,
+                    playDescription = "Start grouped Tamil reading practice",
+                    onClick = onStartTamilReadingPractice
                 )
             }
 
