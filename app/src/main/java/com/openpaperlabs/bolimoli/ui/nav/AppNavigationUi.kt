@@ -39,6 +39,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.AppScreen
 
 /**
@@ -138,7 +140,7 @@ fun AppDrawerContent(
                 .padding(vertical = 12.dp)
         ) {
             Text(
-                text = "தமிழ் கற்போம்",
+                text = stringResource(R.string.ui_learn_title),
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
@@ -155,7 +157,7 @@ fun AppDrawerContent(
                 NavigationDrawerItem(
                     label = {
                         Column {
-                            Text("Learning language")
+                            Text(stringResource(R.string.ui_learning_language))
                             Text(learningLanguageName, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     },
@@ -166,7 +168,7 @@ fun AppDrawerContent(
                 NavigationDrawerItem(
                     label = {
                         Column {
-                            Text("Interface language")
+                            Text(stringResource(R.string.ui_interface_language))
                             Text(interfaceLanguageName, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     },
@@ -177,8 +179,13 @@ fun AppDrawerContent(
                 NavigationDrawerItem(
                     label = {
                         Column {
-                            Text("Preview languages")
-                            Text(if (previewLanguagesEnabled) "On - draft packs visible" else "Off - Tamil only", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(stringResource(R.string.ui_preview_languages))
+                            Text(
+                                if (previewLanguagesEnabled) stringResource(R.string.ui_preview_on_draft_visible)
+                                else stringResource(R.string.ui_preview_off_tamil_only),
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                     },
                     selected = previewLanguagesEnabled,
@@ -243,7 +250,10 @@ private fun SectionHeader(
         }
         Icon(
             imageVector = if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
-            contentDescription = if (expanded) "Collapse $titleEnglish" else "Expand $titleEnglish",
+            contentDescription = if (expanded)
+                "${stringResource(R.string.ui_collapse)} $titleEnglish"
+            else
+                "${stringResource(R.string.ui_expand)} $titleEnglish",
             tint = MaterialTheme.colorScheme.primary
         )
     }

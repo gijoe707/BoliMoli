@@ -11,4 +11,9 @@
     <string name="ui_listen">Listen</string>
     <string name="ui_practice">Practice</string>
     <string name="ui_retry">Try again</string>
+    <string name="ui_preview_on_draft_visible">On - draft packs visible</string>
+    <string name="ui_preview_off_tamil_only">Off - Tamil only</string>
+    <string name="ui_collapse">Collapse</string>
+    <string name="ui_expand">Expand</string>
+    <string name="ui_learn_title">Learn together</string>
 </resources>
