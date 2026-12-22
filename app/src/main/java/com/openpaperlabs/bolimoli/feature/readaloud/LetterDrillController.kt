@@ -394,7 +394,7 @@ class LetterDrillController(
         if (released || index !in letters.indices) return
         val spoken = WordMatching.key(letters[index]).ifEmpty { letters[index] }
         beginSpeech()
-        audio.speakTamilSequenceThen(listOf(spoken), 0L) { onSpeechEnded() }
+        audio.speakSequenceThen(listOf(spoken), 0L) { onSpeechEnded() }
     }
 
     /**

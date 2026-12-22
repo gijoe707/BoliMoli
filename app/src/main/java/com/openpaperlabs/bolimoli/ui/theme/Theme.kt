@@ -71,12 +71,3 @@ fun BoliMoliTheme(
     )
 }
 
-@Deprecated("Renamed to BoliMoliTheme", ReplaceWith("BoliMoliTheme(darkTheme, dynamicColor, content)"))
-@Composable
-fun PhonicstaINTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = false,
-    content: @Composable () -> Unit
-) {
-    BoliMoliTheme(darkTheme = darkTheme, dynamicColor = dynamicColor, content = content)
-}

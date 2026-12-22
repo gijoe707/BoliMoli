@@ -120,11 +120,11 @@ class KiliHelperState(private val audio: AppAudioEngine) {
         speech = KiliSpeech(step.caption, step.parts, index)
         val part = step.parts[index]
         val spoken = WordMatching.key(part).ifEmpty { part }
-        audio.speakTamilSequenceThen(listOf(spoken), 0L) { completed ->
-            if (released || mine != session) return@speakTamilSequenceThen
+        audio.speakSequenceThen(listOf(spoken), 0L) { completed ->
+            if (released || mine != session) return@speakSequenceThen
             if (!completed) {
                 finish(mine, step)
-                return@speakTamilSequenceThen
+                return@speakSequenceThen
             }
             if (step.parts.size > 1) {
                 handler.postDelayed({ sayPart(mine, step, index + 1) }, PART_PAUSE_MS)

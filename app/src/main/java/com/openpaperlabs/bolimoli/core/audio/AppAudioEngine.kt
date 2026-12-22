@@ -28,7 +28,7 @@ class AppAudioEngine(
     private val synthesisCallbacks = ConcurrentHashMap<String, (Boolean) -> Unit>()
     private val synthesisCounter = AtomicInteger()
 
-    /** "Tell me when the speech has ended" callbacks of [speakTamilSequenceThen], by utterance id. */
+    /** "Tell me when the speech has ended" callbacks of [speakSequenceThen], by utterance id. */
     private val speechCallbacks = ConcurrentHashMap<String, (Boolean) -> Unit>()
     private val speechCounter = AtomicInteger()
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -54,7 +54,7 @@ class AppAudioEngine(
         }
     }
 
-    fun speakTamilText(text: String) {
+    fun speakText(text: String) {
         val job = {
             if (!isReleased) {
                 tts?.speak(SpeechTextRules.forSpeech(text, loneConsonantCarrier, virama), TextToSpeech.QUEUE_FLUSH, null, "phonics_tts")
@@ -68,12 +68,12 @@ class AppAudioEngine(
     }
 
     /**
-     * Like [speakTamilText], but [onFinished] tells the caller when the speech is over, so that the microphone can be
+     * Like [speakText], but [onFinished] tells the caller when the speech is over, so that the microphone can be
      * opened again at exactly that moment.
      */
-    fun speakTamilTextThen(text: String, onFinished: (Boolean) -> Unit) {
+    fun speakTextThen(text: String, onFinished: (Boolean) -> Unit) {
         val job = {
-            speakTamilSequenceThen(listOf(text), 0L, onFinished)
+            speakSequenceThen(listOf(text), 0L, onFinished)
         }
         if (isTtsReady) {
             job()
@@ -90,7 +90,7 @@ class AppAudioEngine(
      * the speech was cut off, failed, could not start, or the engine never reported back (safety timeout), so a
      * caller waiting for it can never be stuck.
      */
-    fun speakTamilSequenceThen(parts: List<String>, pauseMs: Long, onFinished: (Boolean) -> Unit) {
+    fun speakSequenceThen(parts: List<String>, pauseMs: Long, onFinished: (Boolean) -> Unit) {
         val engine = tts
         val clean = parts.filter { it.isNotBlank() }
         if (isReleased || !isTtsReady || engine == null || clean.isEmpty()) {
@@ -127,11 +127,11 @@ class AppAudioEngine(
     }
 
     /**
-     * Renders [text] with the same voice and speaking rate as [speakTamilText] into a WAV [file] instead of the
+     * Renders [text] with the same voice and speaking rate as [speakText] into a WAV [file] instead of the
      * speaker. Used to build the reference sounds the child's microphone recording is compared against.
      *
      * [onDone] receives true when the file was written, false if synthesis failed or was interrupted
-     * (e.g. by [speakTamilText] flushing the queue). It may be called on any thread.
+     * (e.g. by [speakText] flushing the queue). It may be called on any thread.
      * Call from the main thread.
      */
     fun synthesizeToFile(text: String, file: File, onDone: (Boolean) -> Unit) {

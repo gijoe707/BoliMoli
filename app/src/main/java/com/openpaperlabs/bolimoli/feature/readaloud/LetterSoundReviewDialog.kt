@@ -137,7 +137,7 @@ fun LetterSoundReviewDialog(
                             passedLetters.add(currentLetter)
                         }
                         speechStatusText = "Correct! Recognized: '$currentLetter'"
-                        audioEngine.speakTamilText("சரியாக சொன்னாய்!")
+                        audioEngine.speakText("சரியாக சொன்னாய்!")
                     } else {
                         speechStatusText = "Heard '${speechState.topMatch}'. Try again!"
                     }
@@ -300,7 +300,7 @@ fun LetterSoundReviewDialog(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .weight(1f)
-                                .clickable { audioEngine.speakTamilText(currentLetter) },
+                                .clickable { audioEngine.speakText(currentLetter) },
                             shape = RoundedCornerShape(24.dp),
                             colors = CardDefaults.cardColors(
                                 containerColor = if (isCurrentPassed) Color(0xFFE8F5E9) else Color(0xFFEADDFF)
@@ -480,7 +480,7 @@ fun LetterSoundReviewDialog(
                                     passedLetters.add(currentLetter)
                                 }
                                 speechStatusText = "Marked as correct!"
-                                audioEngine.speakTamilText(currentLetter)
+                                audioEngine.speakText(currentLetter)
                             },
                             modifier = Modifier.align(Alignment.CenterHorizontally)
                         ) {
@@ -514,7 +514,7 @@ fun LetterSoundReviewDialog(
                                         modifier = Modifier
                                             .aspectRatio(1f)
                                             .clickable {
-                                                audioEngine.speakTamilText(letter)
+                                                audioEngine.speakText(letter)
                                                 currentIndex = idx
                                             },
                                         shape = RoundedCornerShape(16.dp),

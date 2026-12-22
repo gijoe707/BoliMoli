@@ -277,7 +277,7 @@ class ReadAlongController(
             message = LISTEN_MESSAGE
         }
         pendingSpeech++
-        audio.speakTamilSequenceThen(listOf(spoken), 0L) { onSpeechEnded() }
+        audio.speakSequenceThen(listOf(spoken), 0L) { onSpeechEnded() }
     }
 
     /** Speak syllables sequence when requested by user tap. */
@@ -291,7 +291,7 @@ class ReadAlongController(
             message = LISTEN_MESSAGE
         }
         pendingSpeech++
-        audio.speakTamilSequenceThen(parts, SYLLABLE_PAUSE_MS) { onSpeechEnded() }
+        audio.speakSequenceThen(parts, SYLLABLE_PAUSE_MS) { onSpeechEnded() }
     }
 
     /** The word at [index] was said wrongly: record miss count; keep mic listening continuously without prompting. */
@@ -356,7 +356,7 @@ class ReadAlongController(
                 return
             }
             demoWord = i
-            audio.speakTamilSequenceThen(listOf(spoken), 0L) { completed ->
+            audio.speakSequenceThen(listOf(spoken), 0L) { completed ->
                 if (completed) {
                     next(i + 1)
                 } else {
@@ -377,7 +377,7 @@ class ReadAlongController(
             message = status
         }
         pendingSpeech++
-        audio.speakTamilSequenceThen(parts, pauseMs) { onSpeechEnded() }
+        audio.speakSequenceThen(parts, pauseMs) { onSpeechEnded() }
     }
 
     private fun onSpeechEnded() {

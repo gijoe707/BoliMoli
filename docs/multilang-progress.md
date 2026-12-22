@@ -12,7 +12,7 @@ Continue native-review gates and remaining screen engine routing. Pack loading, 
 | B1 | Learning language in profile | [x] | ChildProfile/ProfileStore | ProfileLogicTest | Backward-compatible 3-field decode and 4-field persistence |
 | B2 | Per-language progress | [~] | ProgressStore | no | Namespaced files and legacy ID migration implemented; draft preview/picker is now visible |
 | C1-C6 | UI localization | [~] | res/values*, locales_config.xml, drawer | LocaleResourceParityTest | 22 locale config/fallback resources and live selector added; hard-coded Compose audit remains |
-| D1-D5 | Shared engines | [~] | LessonScreen, LetterGridScreens, MainActivity, AppAudioEngine, SpeechRecognizerEngine, StreamingSpeechListener, SpeechTextRules | SpeechTextRulesTest | Pack units reach grids/lessons; TTS/STT/streaming recognizer locale and carrier/virama rules are configurable |
+| D1-D5 | Shared engines | [~] | LessonScreen, LetterGridScreens, MainActivity, AppAudioEngine, SpeechRecognizerEngine, StreamingSpeechListener, SpeechTextRules | SpeechTextRulesTest | Pack units reach grids/lessons; TTS/STT/streaming locale and carrier/virama rules are configurable; shared audio API names are neutral |
 | E1-E4 | Additional packs | [~] | assets curriculum/hi | no | Hindi draft metadata and 49-unit asset added; native content unreviewed |
 | F1-F4 | Hardening/docs | [~] | ledger/docs | no | Build/lint/assembly green; runtime pack loading and full docs remain |
 ## Decisions log pointer

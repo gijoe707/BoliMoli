@@ -189,7 +189,7 @@ fun LessonScreen(
                     PrecursorSoundView(
                         exercise = currentExercise,
                         onPlaySound = {
-                            audioEngine.speakTamilText(currentExercise.targetUnit.text)
+                            audioEngine.speakText(currentExercise.targetUnit.text)
                             isCorrectFeedback = true
                         }
                     )
@@ -204,13 +204,13 @@ fun LessonScreen(
                         selectedOptionId = selectedOptionId,
                         isCorrectFeedback = isCorrectFeedback,
                         onPlaySound = {
-                            audioEngine.speakTamilText(currentExercise.targetUnit.text)
+                            audioEngine.speakText(currentExercise.targetUnit.text)
                         },
                         onSelectOption = { option ->
                             selectedOptionId = option.id
                             isCorrectFeedback = option.isCorrect
                             if (option.isCorrect) {
-                                audioEngine.speakTamilText(option.text)
+                                audioEngine.speakText(option.text)
                             } else {
                                 wrongAnswers++
                             }
@@ -224,7 +224,7 @@ fun LessonScreen(
                         templateStrokes = currentExercise.templateStrokes,
                         showTemplate = true,
                         onTraceCompleted = {
-                            audioEngine.speakTamilText(currentExercise.targetUnit.text)
+                            audioEngine.speakText(currentExercise.targetUnit.text)
                             isCorrectFeedback = true
                         }
                     )
@@ -236,7 +236,7 @@ fun LessonScreen(
                         templateStrokes = emptyList(),
                         showTemplate = false,
                         onTraceCompleted = {
-                            audioEngine.speakTamilText(currentExercise.targetUnit.text)
+                            audioEngine.speakText(currentExercise.targetUnit.text)
                             isCorrectFeedback = true
                         }
                     )
@@ -263,7 +263,7 @@ fun LessonScreen(
                         exercise = currentExercise,
                         onPlaySound = {
                             val letter = currentExercise.singleLetterWord?.letter ?: currentExercise.targetUnit.text
-                            audioEngine.speakTamilText(letter)
+                            audioEngine.speakText(letter)
                             isCorrectFeedback = true
                         }
                     )
@@ -750,7 +750,7 @@ fun VocabularyWordSpeechView(
                     if (isAccurate) {
                         isPassed = true
                         speechStatusText = "Great job! Recognized: '$targetWordText'"
-                        audioEngine.speakTamilText("சரியாக சொன்னாய்!")
+                        audioEngine.speakText("சரியாக சொன்னாய்!")
                         onSpeechPass(false)
                     } else {
                         speechStatusText = "Heard '${speechState.topMatch}'. Try again!"
@@ -828,7 +828,7 @@ fun VocabularyWordSpeechView(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
-                .clickable { audioEngine.speakTamilText(targetWordText) },
+                .clickable { audioEngine.speakText(targetWordText) },
             shape = RoundedCornerShape(28.dp),
             colors = CardDefaults.cardColors(
                 containerColor = if (isPassed) Color(0xFFE8F5E9) else Color(0xFFF3EDF7)
@@ -923,7 +923,7 @@ fun VocabularyWordSpeechView(
             onClick = {
                 isPassed = true
                 speechStatusText = "Marked as spoken correctly!"
-                audioEngine.speakTamilText(targetWordText)
+                audioEngine.speakText(targetWordText)
                 onSpeechPass(true)
             }
         ) {
@@ -1000,7 +1000,7 @@ fun SayLetterView(
                         } else {
                             "Good! Heard: $heard — a word with this sound.\nNow try saying just '${exercise.targetUnit.phonicsSound}'."
                         }
-                        audioEngine.speakTamilText("சரியாக சொன்னாய்!")
+                        audioEngine.speakText("சரியாக சொன்னாய்!")
                         onSpeechPass(false)
                     } else {
                         // Show top 3 candidates so we can diagnose what ASR returned
@@ -1041,7 +1041,7 @@ fun SayLetterView(
             AcousticSoundMatcher.Verdict.MATCH -> {
                 isPassed = true
                 speechStatusText = "Great job! Your sound matches ${unit.phonicsSound}"
-                audioEngine.speakTamilText("சரியாக சொன்னாய்!")
+                audioEngine.speakText("சரியாக சொன்னாய்!")
                 onSpeechPass(false)
             }
             AcousticSoundMatcher.Verdict.NO_MATCH ->
@@ -1160,7 +1160,7 @@ fun SayLetterView(
         Card(
             modifier = Modifier
                 .size(180.dp)
-                .clickable { audioEngine.speakTamilText(exercise.targetUnit.text) },
+                .clickable { audioEngine.speakText(exercise.targetUnit.text) },
             shape = RoundedCornerShape(32.dp),
             colors = CardDefaults.cardColors(
                 containerColor = if (isPassed) Color(0xFFE8F5E9) else Color(0xFFEADDFF)
@@ -1249,7 +1249,7 @@ fun SayLetterView(
             onClick = {
                 isPassed = true
                 speechStatusText = "Marked as spoken correctly!"
-                audioEngine.speakTamilText(exercise.targetUnit.text)
+                audioEngine.speakText(exercise.targetUnit.text)
                 onSpeechPass(true)
             }
         ) {
@@ -1275,7 +1275,7 @@ fun SayLetterView(
                 exercise.targetUnit.startingWords.forEach { word ->
                     WordPracticeCard(
                         word = word,
-                        onClick = { audioEngine.speakTamilText(word.wordTamil) }
+                        onClick = { audioEngine.speakText(word.wordTamil) }
                     )
                 }
             }

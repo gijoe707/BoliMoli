@@ -285,7 +285,7 @@ fun VocabularySpeechScreen(
                         if (matched) {
                             isPassed = true
                             speechStatusText = "Great job! Recognized: '${currentItem.tamil}'"
-                            audioEngine.speakTamilText("சரியாக சொன்னாய்!")
+                            audioEngine.speakText("சரியாக சொன்னாய்!")
                             onActivityCompleted(1)
                         } else {
                             speechStatusText = "Heard '${speechState.topMatch}'. Try again!"
@@ -391,7 +391,7 @@ fun VocabularySpeechScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
-                    .clickable { audioEngine.speakTamilText(currentItem.tamil) },
+                    .clickable { audioEngine.speakText(currentItem.tamil) },
                 shape = RoundedCornerShape(28.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = if (isPassed) Color(0xFFE8F5E9) else Color(0xFFEADDFF)
@@ -565,7 +565,7 @@ fun VocabularySpeechScreen(
                 onClick = {
                     isPassed = true
                     speechStatusText = "Marked as spoken correctly!"
-                    audioEngine.speakTamilText(currentItem.tamil)
+                    audioEngine.speakText(currentItem.tamil)
                 },
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             ) {

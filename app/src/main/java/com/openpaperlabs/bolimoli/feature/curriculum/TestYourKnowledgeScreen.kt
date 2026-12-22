@@ -143,7 +143,7 @@ fun TestYourKnowledgeScreen(
                                 speechPassed = true
                                 totalStars += 1
                             }
-                            audioEngine.speakTamilText("மிகச் சிறப்பு!")
+                            audioEngine.speakText("மிகச் சிறப்பு!")
                         }
                     }
                 }
@@ -184,7 +184,7 @@ fun TestYourKnowledgeScreen(
             currentWordIndex++
         } else {
             isTestComplete = true
-            audioEngine.speakTamilText("வாழ்த்துகள்! தொடர் சோதனையை வெற்றிகரமாக நிறைவு செய்தீர்கள்!")
+            audioEngine.speakText("வாழ்த்துகள்! தொடர் சோதனையை வெற்றிகரமாக நிறைவு செய்தீர்கள்!")
         }
     }
 
@@ -399,7 +399,7 @@ fun TestYourKnowledgeScreen(
                                 Spacer(modifier = Modifier.width(12.dp))
                                 IconButton(
                                     onClick = {
-                                        audioEngine.speakTamilText(currentWord.wordTamil)
+                                        audioEngine.speakText(currentWord.wordTamil)
                                     },
                                     modifier = Modifier
                                         .background(BoliPurpleContainer, CircleShape)
@@ -528,7 +528,7 @@ fun TestYourKnowledgeScreen(
                                     onClick = {
                                         speechPassed = true
                                         totalStars += 1
-                                        audioEngine.speakTamilText("சரியாக உச்சரித்ததாக ஏற்றுக்கொள்ளப்பட்டது!")
+                                        audioEngine.speakText("சரியாக உச்சரித்ததாக ஏற்றுக்கொள்ளப்பட்டது!")
                                     },
                                     modifier = Modifier.align(Alignment.CenterHorizontally),
                                     shape = RoundedCornerShape(16.dp)
@@ -609,9 +609,9 @@ fun TestYourKnowledgeScreen(
                                                         meaningPassed = true
                                                         totalStars += 1
                                                     }
-                                                    audioEngine.speakTamilText("சரியான பொருள்!")
+                                                    audioEngine.speakText("சரியான பொருள்!")
                                                 } else {
-                                                    audioEngine.speakTamilText("தவறு. மீண்டும் முயல்க.")
+                                                    audioEngine.speakText("தவறு. மீண்டும் முயல்க.")
                                                 }
                                             }
                                             .border(2.dp, borderStroke, RoundedCornerShape(16.dp)),

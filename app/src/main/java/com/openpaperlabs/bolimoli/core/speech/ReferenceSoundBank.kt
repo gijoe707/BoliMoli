@@ -17,7 +17,7 @@ import java.util.concurrent.Executors
  * TTS voice/rate that the lesson plays to the child, decoded, and reduced to MFCC frames ([AcousticSoundMatcher]).
  *
  * Requests are issued ONE AT A TIME (the next only after the previous finished): if the child taps a letter to hear
- * it while references are still being built, [AppAudioEngine.speakTamilText] flushes the TTS queue, which would
+ * it while references are still being built, [AppAudioEngine.speakText] flushes the TTS queue, which would
  * otherwise cancel every pending reference at once. A letter whose synthesis was interrupted is simply retried by the
  * next [ensure] call.
  */
