@@ -1,7 +1,7 @@
 # Multi-language progress ledger
-Last updated: 2026-12-22   Build: GREEN   Tests: 29 passing / 29 total
+Last updated: 2026-12-22   Build: GREEN   Tests: 30 passing / 30 total
 ## NEXT ACTION
-Finish pack-backed runtime loading and route the active learning language through all curriculum screens; verify first with Tamil, then add Hindi end-to-end content.
+Convert loaded pack units into shared PhonicsUnit models, route active pack values through the learning path and letter grids, verify Tamil parity, then add Hindi content.
 ## Task table
 | ID | title | status | files touched | tests added | notes |
 |---|---|---|---|---|---|
