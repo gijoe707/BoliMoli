@@ -20,6 +20,14 @@ data class LanguagePack(
     val unitCount: Int = 0
 )
 
+data class PackUnit(
+    val id: String,
+    val text: String,
+    val kind: String,
+    val transliteration: String,
+    val difficulty: Int
+)
+
 object LanguageIds {
     const val TAMIL = "ta"
     const val HINDI = "hi"

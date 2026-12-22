@@ -1,5 +1,5 @@
 # Multi-language progress ledger
-Last updated: 2026-12-22   Build: GREEN   Tests: 27 passing / 27 total
+Last updated: 2026-12-22   Build: GREEN   Tests: 29 passing / 29 total
 ## NEXT ACTION
 Finish pack-backed runtime loading and route the active learning language through all curriculum screens; verify first with Tamil, then add Hindi end-to-end content.
 ## Task table
@@ -8,7 +8,7 @@ Finish pack-backed runtime loading and route the active learning language throug
 | P0.1 | Golden baseline test | [x] | docs ledger, app test tree | TamilGoldenBaselineTest, ProfileLogicTest, PackValidatorTest, LocaleResourceParityTest | 247 units, exercise sequence and pools verified |
 | P0.2 | Existing tests | [x] | none | existing suites | 27/27 unit tests green |
 | A1 | Pack contract and schema | [~] | docs/language-pack-contract.md, assets ta/hi | no | Contract and generated Tamil/Hindi JSON assets added |
-| A2 | Pack model and registry | [~] | core/language | 3 tests | Validator/registry/draft metadata added |
+| A2 | Pack model and registry | [~] | core/language | 5 tests | Validator/registry/draft metadata and JSON parser added |
 | B1 | Learning language in profile | [x] | ChildProfile/ProfileStore | ProfileLogicTest | Backward-compatible 3-field decode and 4-field persistence |
 | B2 | Per-language progress | [~] | ProgressStore | no | Namespaced files and legacy ID migration implemented; broader integration pending |
 | C1-C6 | UI localization | [~] | res/values*, locales_config.xml, drawer | LocaleResourceParityTest | 22 locale config/fallback resources and live selector added; hard-coded Compose audit remains |

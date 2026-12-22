@@ -1,0 +1,26 @@
+package com.openpaperlabs.bolimoli.core.language
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class PackJsonParserTest {
+    @Test
+    fun parsesHindiDraftMetadataAndUnit() {
+        val pack = PackJsonParser.parsePackJson(
+            """{"schemaVersion":1,"id":"hi","nativeName":"हिन्दी","englishName":"Hindi","script":"Devanagari","direction":"ltr","ttsLocale":"hi-IN","sttLocale":"hi-IN","reviewStatus":"draft","speechRules":{"virama":"्"},"unitCount":49}"""
+        )
+        assertEquals("hi", pack.id)
+        assertEquals("hi-IN", pack.speech.ttsLocale)
+        assertEquals("्", pack.speech.virama)
+        assertEquals(49, pack.unitCount)
+    }
+
+    @Test
+    fun parsesNamespacedUnitsInOrder() {
+        val units = PackJsonParser.parseUnitsJson(
+            """{"schemaVersion":1,"units":[{"id":"hi:unit_v_1","text":"अ","kind":"VOWEL","transliteration":"","difficulty":1},{"id":"hi:unit_v_2","text":"आ","kind":"VOWEL","transliteration":"","difficulty":1}]}"""
+        )
+        assertEquals(listOf("hi:unit_v_1", "hi:unit_v_2"), units.map { it.id })
+        assertEquals(listOf("अ", "आ"), units.map { it.text })
+    }
+}

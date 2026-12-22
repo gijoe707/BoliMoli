@@ -41,6 +41,7 @@ dependencies {
     implementation(libs.material)
     
     implementation(platform(libs.androidx.compose.bom))
+    implementation("org.json:json:20240303")
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
