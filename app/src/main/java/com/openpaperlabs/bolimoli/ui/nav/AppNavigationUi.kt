@@ -124,8 +124,6 @@ fun AppDrawerContent(
     onLearningLanguageChange: () -> Unit = {},
     interfaceLanguageName: String = "English",
     onInterfaceLanguageChange: () -> Unit = {},
-    previewLanguagesEnabled: Boolean = false,
-    onPreviewLanguagesChange: () -> Unit = {},
     onNavigate: (AppScreen) -> Unit
 ) {
     val highlighted = AppMenu.highlightFor(currentScreen)
@@ -174,22 +172,6 @@ fun AppDrawerContent(
                     },
                     selected = false,
                     onClick = onInterfaceLanguageChange,
-                    modifier = Modifier.padding(horizontal = 12.dp)
-                )
-                NavigationDrawerItem(
-                    label = {
-                        Column {
-                            Text(stringResource(R.string.ui_preview_languages))
-                            Text(
-                                if (previewLanguagesEnabled) stringResource(R.string.ui_preview_on_draft_visible)
-                                else stringResource(R.string.ui_preview_off_tamil_only),
-                                fontSize = 12.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    },
-                    selected = previewLanguagesEnabled,
-                    onClick = onPreviewLanguagesChange,
                     modifier = Modifier.padding(horizontal = 12.dp)
                 )
             }

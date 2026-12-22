@@ -128,11 +128,16 @@ fun ReadAloudScreen(
     modifier: Modifier = Modifier,
     onOpenLesson: ((String) -> Unit)? = null,
     readingPosition: Int = 0,
-    onReadingPositionChange: (Int) -> Unit = {}
+    onReadingPositionChange: (Int) -> Unit = {},
+    stories: List<ReadAloudStory>? = null,
+    languageName: String = "Tamil",
+    reviewStatus: String = "approved",
+    speechLocale: String = "ta-IN"
 ) {
+    val storyLibrary = stories ?: STORIES_LIBRARY
     var selectedStory by rememberSaveable(stateSaver = androidx.compose.runtime.saveable.Saver(
         save = { it?.id },
-        restore = { id -> STORIES_LIBRARY.find { it.id == id } }
+        restore = { id -> storyLibrary.find { it.id == id } }
     )) { mutableStateOf<ReadAloudStory?>(null) }
 
     var gradeFilter by remember { mutableStateOf("All") }
@@ -159,13 +164,21 @@ fun ReadAloudScreen(
             Spacer(modifier = Modifier.width(8.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (selectedStory != null) selectedStory!!.titleTamil else "தமிழ் கதைகள் (Tamil Stories)",
+                    text = when {
+                        selectedStory != null -> selectedStory!!.titleTamil
+                        stories == null -> "தமிழ் கதைகள் (Tamil Stories)"
+                        else -> "$languageName stories"
+                    },
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF6750A4)
                 )
                 Text(
-                    text = if (selectedStory != null) selectedStory!!.titleEnglish else "Select a story for Grade 1 - 3 practice",
+                    text = when {
+                        selectedStory != null -> selectedStory!!.titleEnglish
+                        stories == null -> "Select a story for Grade 1 - 3 practice"
+                        else -> "Select a story to read aloud"
+                    },
                     fontSize = 13.sp,
                     color = Color(0xFF49454F)
                 )
@@ -175,6 +188,14 @@ fun ReadAloudScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         if (selectedStory == null) {
+            if (reviewStatus != "approved") {
+                Text(
+                    text = "Draft language content; native-speaker review is still needed.",
+                    fontSize = 12.sp,
+                    color = Color(0xFF79747E)
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+            }
             // Grade Filter Chips
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -201,20 +222,28 @@ fun ReadAloudScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            val filteredStories = remember(gradeFilter) {
-                if (gradeFilter == "All") STORIES_LIBRARY else STORIES_LIBRARY.filter { it.gradeLevel == gradeFilter }
+            val filteredStories = remember(gradeFilter, storyLibrary) {
+                if (gradeFilter == "All") storyLibrary else storyLibrary.filter { it.gradeLevel == gradeFilter }
             }
 
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(1),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-                modifier = Modifier.fillMaxSize()
-            ) {
-                items(filteredStories, key = { it.id }) { story ->
-                    StoryCard(
-                        story = story,
-                        onClick = { selectedStory = story }
-                    )
+            if (filteredStories.isEmpty()) {
+                Text(
+                    text = "Stories are not available in this language pack yet.",
+                    color = Color(0xFF49454F),
+                    modifier = Modifier.padding(vertical = 24.dp)
+                )
+            } else {
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(1),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    items(filteredStories, key = { it.id }) { story ->
+                        StoryCard(
+                            story = story,
+                            onClick = { selectedStory = story }
+                        )
+                    }
                 }
             }
         } else {
@@ -227,6 +256,7 @@ fun ReadAloudScreen(
                 onOpenLesson = onOpenLesson,
                 initialPosition = readingPosition,
                 onPositionChanged = onReadingPositionChange,
+                speechLocale = speechLocale,
                 modifier = Modifier.fillMaxWidth().weight(1f)
             )
         }

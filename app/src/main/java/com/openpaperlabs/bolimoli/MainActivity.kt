@@ -48,6 +48,7 @@ import com.openpaperlabs.bolimoli.feature.curriculum.LearningPathScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.LessonScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.TamilReadingPracticeScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.VocabularySpeechScreen
+import com.openpaperlabs.bolimoli.feature.curriculum.PackExerciseContent
 import com.openpaperlabs.bolimoli.feature.curriculum.VowelsScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.TestYourKnowledgeScreen
 import com.openpaperlabs.bolimoli.feature.licenses.LicensesScreen
@@ -144,7 +145,6 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
     // (The parent's on/off setting is saved separately in the ProfileStore and applies to every profile.)
     var sessionMuted by rememberSaveable { mutableStateOf(false) }
     var musicEnabled by remember { mutableStateOf(profileStore.loadMusicEnabled()) }
-    var previewLanguagesEnabled by remember { mutableStateOf(profileStore.loadPreviewLanguagesEnabled()) }
     var interfaceLanguageTag by remember { mutableStateOf(profileStore.loadInterfaceLanguage()) }
 
     val drawerState = rememberDrawerState(DrawerValue.Closed)
@@ -152,7 +152,8 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
 
     // Real progress of the ACTIVE profile, saved on the device. A new profile starts at zero
     // (no XP, no streak, no ticks). Switching profile loads that child's own file.
-    val activeLearningLanguageId = activeProfile?.learningLanguageId ?: "ta"
+    val activeLearningLanguageId = activeProfile?.learningLanguageId
+        ?.takeIf { it in LanguageIds.learningOrder } ?: "ta"
     val activeLoadedPack = remember(activeLearningLanguageId) {
         runCatching { LanguageRegistry.loadPack(context, activeLearningLanguageId) }.getOrNull()
     }
@@ -300,9 +301,9 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                 },
                 onLearningLanguageChange = {
                     if (activeProfile != null) {
-                        val choices = if (previewLanguagesEnabled) LanguageIds.learningOrder else listOf("ta")
-                        val nextIndex = (choices.indexOf(activeLearningLanguageId) + 1).takeIf { it in 1 until choices.size } ?: 0
-                        val nextLanguage = choices[nextIndex]
+                        val choices = LanguageIds.learningOrder
+                        val currentIndex = choices.indexOf(activeLearningLanguageId).coerceAtLeast(0)
+                        val nextLanguage = choices[(currentIndex + 1) % choices.size]
                         profileStore.updateLearningLanguage(activeProfile.id, nextLanguage)
                         profiles = profileStore.loadProfiles()
                         activeUnitId = null
@@ -321,11 +322,6 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                         interfaceLanguageTag = next
                     }
                     profileStore.saveInterfaceLanguage(interfaceLanguageTag)
-                },
-                previewLanguagesEnabled = previewLanguagesEnabled,
-                onPreviewLanguagesChange = {
-                    previewLanguagesEnabled = !previewLanguagesEnabled
-                    profileStore.savePreviewLanguagesEnabled(previewLanguagesEnabled)
                 },
                 onNavigate = { target ->
                     currentScreen = target
@@ -500,19 +496,33 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
             }
 
             AppScreen.READ_ALOUD -> {
-                ReadAloudScreen(
-                    onBack = {
-                        currentScreen = AppScreen.LEARNING_PATH
-                    },
-                    onOpenLesson = { unitId ->
-                        activeUnitId = unitId
-                        lessonReturnScreen = AppScreen.READ_ALOUD
-                        currentScreen = AppScreen.LESSON
-                    },
-                    readingPosition = storyReadingPosition,
-                    onReadingPositionChange = { storyReadingPosition = it },
-                    modifier = Modifier.padding(innerPadding)
-                )
+                key(activeLearningLanguageId) {
+                    ReadAloudScreen(
+                        onBack = {
+                            currentScreen = AppScreen.LEARNING_PATH
+                        },
+                        onOpenLesson = { unitId ->
+                            activeUnitId = unitId
+                            lessonReturnScreen = AppScreen.READ_ALOUD
+                            currentScreen = AppScreen.LESSON
+                        },
+                        readingPosition = storyReadingPosition,
+                        onReadingPositionChange = { storyReadingPosition = it },
+                        stories = if (activeLearningLanguageId == "ta") {
+                            null
+                        } else {
+                            activeLoadedPack?.let { PackExerciseContent.stories(it.stories) } ?: emptyList()
+                        },
+                        languageName = activeLoadedPack?.pack?.nativeName ?: "Tamil",
+                        reviewStatus = if (activeLearningLanguageId == "ta") {
+                            "approved"
+                        } else {
+                            activeLoadedPack?.pack?.reviewStatus ?: "draft"
+                        },
+                        speechLocale = activeLoadedPack?.pack?.speech?.sttLocale ?: "ta-IN",
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
             }
 
             AppScreen.CUSTOM_READER -> {
@@ -531,52 +541,66 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     onReadingTextChange = { customReadingText = it },
                     readingPosition = customReadingPosition,
                     onReadingPositionChange = { customReadingPosition = it },
+                    speechLocale = activeLoadedPack?.pack?.speech?.sttLocale ?: "ta-IN",
                     modifier = Modifier.padding(innerPadding)
                 )
             }
 
             AppScreen.VOCABULARY_SPEECH -> {
-                VocabularySpeechScreen(
-                    onBack = {
-                        currentScreen = AppScreen.LEARNING_PATH
-                    },
-                    onActivityCompleted = { stars ->
-                        commit(
-                            ProgressLogic.recordActivityCompleted(
-                                state = progress,
-                                activityKey = "vocab_speech",
-                                starsEarned = stars,
-                                today = ProgressLogic.today()
+                key(activeLearningLanguageId) {
+                    VocabularySpeechScreen(
+                        onBack = {
+                            currentScreen = AppScreen.LEARNING_PATH
+                        },
+                        onActivityCompleted = { stars ->
+                            commit(
+                                ProgressLogic.recordActivityCompleted(
+                                    state = progress,
+                                    activityKey = "vocab_speech",
+                                    starsEarned = stars,
+                                    today = ProgressLogic.today()
+                                )
                             )
-                        )
-                    },
-                    speechLocale = activeLoadedPack?.pack?.speech?.ttsLocale ?: "ta-IN",
-                    modifier = Modifier.padding(innerPadding)
-                )
+                        },
+                        speechLocale = activeLoadedPack?.pack?.speech?.ttsLocale ?: "ta-IN",
+                        packWords = if (activeLearningLanguageId == "ta") null else activeLoadedPack?.words.orEmpty(),
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
             }
 
             AppScreen.TEST_KNOWLEDGE -> {
-                TestYourKnowledgeScreen(
-                    onBack = {
-                        currentScreen = AppScreen.LEARNING_PATH
-                    },
-                    onActivityCompleted = { stars ->
-                        commit(
-                            ProgressLogic.recordActivityCompleted(
-                                state = progress,
-                                activityKey = "test_knowledge",
-                                starsEarned = stars,
-                                today = ProgressLogic.today()
+                key(activeLearningLanguageId) {
+                    TestYourKnowledgeScreen(
+                        onBack = {
+                            currentScreen = AppScreen.LEARNING_PATH
+                        },
+                        onActivityCompleted = { stars ->
+                            commit(
+                                ProgressLogic.recordActivityCompleted(
+                                    state = progress,
+                                    activityKey = "test_knowledge",
+                                    starsEarned = stars,
+                                    today = ProgressLogic.today()
+                                )
                             )
-                        )
-                    },
-                    speechLocale = activeLoadedPack?.pack?.speech?.ttsLocale ?: "ta-IN",
-                    modifier = Modifier.padding(innerPadding)
-                )
+                        },
+                        speechLocale = activeLoadedPack?.pack?.speech?.ttsLocale ?: "ta-IN",
+                        packWords = if (activeLearningLanguageId == "ta") null else activeLoadedPack?.words.orEmpty(),
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
             }
 
             AppScreen.TAMIL_READING_PRACTICE -> {
-                TamilReadingPracticeScreen(modifier = Modifier.padding(innerPadding))
+                key(activeLearningLanguageId) {
+                    TamilReadingPracticeScreen(
+                        languageId = activeLearningLanguageId,
+                        languagePack = activeLoadedPack,
+                        speechLocale = activeLoadedPack?.pack?.speech?.sttLocale ?: "ta-IN",
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
             }
 
             AppScreen.PARENT_DASHBOARD -> {
@@ -609,7 +633,6 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     onEditProfile = { id, name, avatar -> editProfile(id, name, avatar) },
                     onDeleteProfile = { id -> deleteProfile(id) },
                     onSwitchProfile = { currentScreen = AppScreen.PROFILE_SELECT },
-                    learningPreviewEnabled = previewLanguagesEnabled,
                     onLearningLanguageChange = { languageId ->
                         if (activeProfile != null) {
                             profileStore.updateLearningLanguage(activeProfile.id, languageId)

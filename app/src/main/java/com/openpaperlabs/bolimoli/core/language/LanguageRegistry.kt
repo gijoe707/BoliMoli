@@ -52,9 +52,9 @@ object LanguageRegistry {
             assets.open("curriculum/$safeId/$file").bufferedReader(Charsets.UTF_8).use { it.readText() }
         val pack = PackJsonParser.parsePackJson(read("pack.json"))
         val units = PackJsonParser.parseUnitsJson(read("units.json"))
-        val words = runCatching { PackJsonParser.parseWordsJson(read("words.json")) }.getOrDefault(emptyList())
-        val stories = runCatching { PackJsonParser.parseStoriesJson(read("stories.json")) }.getOrDefault(emptyList())
-        val activities = runCatching { PackJsonParser.parseActivitiesJson(read("exercises.json")) }.getOrDefault(emptyList())
+        val words = PackJsonParser.parseWordsJson(read("words.json"))
+        val stories = PackJsonParser.parseStoriesJson(read("stories.json"))
+        val activities = PackJsonParser.parseActivitiesJson(read("exercises.json"))
         val validationErrors = PackValidator.validate(pack)
         if (validationErrors.isNotEmpty()) {
             throw IllegalArgumentException("Invalid $safeId pack: ${validationErrors.joinToString()}")

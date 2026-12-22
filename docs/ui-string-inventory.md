@@ -12,6 +12,6 @@ User-visible keys use `screen_element_purpose`, for example `ui_learning_languag
 The Compose screens still contain substantial direct text, including titles, prompts, dialogs, and accessibility descriptions. It remains outside the current Tamil behavior baseline and must be migrated incrementally through `strings.xml` in later passes.
 
 ## High-priority audited surfaces
-- Drawer/settings: learning language, interface language, and draft preview controls now use stable UI keys or are ready for resource migration.
+- Drawer/settings: learning language and interface language use stable UI keys; bundled learning languages are available without a preview toggle.
 - Curriculum: learning path title and letter-grid headings consume active pack names where supported.
 - Audio: shared APIs are language-neutral; learning feedback copy remains pack-owned content and must not enter `strings.xml`.

@@ -56,7 +56,8 @@ fun CustomTextReaderScreen(
     readingText: String? = null,
     onReadingTextChange: (String?) -> Unit = {},
     readingPosition: Int = 0,
-    onReadingPositionChange: (Int) -> Unit = {}
+    onReadingPositionChange: (Int) -> Unit = {},
+    speechLocale: String = "ta-IN"
 ) {
     val context = LocalContext.current
     var showReviewDialog by remember { mutableStateOf(false) }
@@ -124,6 +125,7 @@ fun CustomTextReaderScreen(
                 onOpenLesson = onOpenLesson,
                 initialPosition = readingPosition,
                 onPositionChanged = onReadingPositionChange,
+                speechLocale = speechLocale,
                 modifier = Modifier.fillMaxWidth().weight(1f)
             )
         } else {

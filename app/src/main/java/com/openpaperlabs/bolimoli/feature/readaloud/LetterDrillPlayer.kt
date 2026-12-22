@@ -81,7 +81,8 @@ fun LetterDrillPlayer(
     letters: List<String>,
     onFinished: () -> Unit,
     modifier: Modifier = Modifier,
-    finishLabel: String = "Continue"
+    finishLabel: String = "Continue",
+    speechLocale: String = "ta-IN"
 ) {
     if (letters.isEmpty()) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -91,8 +92,10 @@ fun LetterDrillPlayer(
     }
 
     val context = LocalContext.current
-    val audioEngine = remember { AppAudioEngine(context) }
-    val controller = remember(letters) { LetterDrillController(context, audioEngine, letters) }
+    val audioEngine = remember(speechLocale) { AppAudioEngine(context, speechLocale) }
+    val controller = remember(letters, speechLocale) {
+        LetterDrillController(context, audioEngine, letters, speechLocale)
+    }
 
     DisposableEffect(controller) {
         onDispose { controller.release() }

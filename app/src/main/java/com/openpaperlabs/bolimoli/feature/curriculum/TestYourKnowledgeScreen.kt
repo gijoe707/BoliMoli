@@ -60,6 +60,7 @@ import androidx.core.content.ContextCompat
 import com.openpaperlabs.bolimoli.core.audio.AppAudioEngine
 import com.openpaperlabs.bolimoli.core.curriculum.DictionaryWord
 import com.openpaperlabs.bolimoli.core.curriculum.TamilDictionaryRepository
+import com.openpaperlabs.bolimoli.core.language.PackWord
 import com.openpaperlabs.bolimoli.core.speech.SpeechRecognizerEngine
 import com.openpaperlabs.bolimoli.core.speech.SpeechState
 import com.openpaperlabs.bolimoli.core.mascot.KiliCoach
@@ -77,9 +78,11 @@ fun TestYourKnowledgeScreen(
     onBack: () -> Unit,
     onActivityCompleted: (Int) -> Unit = {},
     speechLocale: String = "ta-IN",
+    packWords: List<PackWord>? = null,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val usesTamilContent = packWords == null
 
     // Audio Engine
     val audioEngine = remember(speechLocale) { AppAudioEngine(context, speechLocale) }
@@ -107,18 +110,38 @@ fun TestYourKnowledgeScreen(
     }
 
     // Dynamic Continuous Test Set (picking random words from each difficulty level 1 to 7)
-    var testWords by remember {
-        mutableStateOf(TamilDictionaryRepository.generateRandomTestSet(wordsPerLevel = 2))
+    var testWords by remember(packWords) {
+        mutableStateOf(
+            packWords?.let { PackExerciseContent.testWords(it) }
+                ?: TamilDictionaryRepository.generateRandomTestSet(wordsPerLevel = 2)
+        )
     }
 
     var currentWordIndex by remember { mutableIntStateOf(0) }
-    val currentWord = testWords.getOrNull(currentWordIndex) ?: testWords.first()
+    val currentWord = testWords.getOrNull(currentWordIndex)
+    if (currentWord == null) {
+        Surface(modifier = modifier.fillMaxSize(), color = Color(0xFFF7F5FA)) {
+            Column(
+                modifier = Modifier.fillMaxSize().padding(24.dp),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text("Test content is not available in this language pack yet.")
+                OutlinedButton(onClick = onBack, modifier = Modifier.padding(top = 16.dp)) {
+                    Text("Back")
+                }
+            }
+        }
+        return
+    }
 
     // Test status states for current word
     var speechState by remember(currentWord) { mutableStateOf<SpeechState>(SpeechState.Idle) }
     var speechPassed by remember(currentWord) { mutableStateOf(false) }
     val kiliPlan = remember(currentWord) { KiliCoach.planForWord(currentWord.wordTamil) }
-    LaunchedEffect(speechPassed) { if (speechPassed) kili.cheer("மிகச் சிறப்பு!") }
+    LaunchedEffect(speechPassed) {
+        if (speechPassed) kili.cheer(if (usesTamilContent) "மிகச் சிறப்பு!" else "Great job!")
+    }
 
     // Score & Progress State
     var totalStars by remember { mutableIntStateOf(0) }
@@ -145,7 +168,7 @@ fun TestYourKnowledgeScreen(
                                 speechPassed = true
                                 totalStars += 1
                             }
-                            audioEngine.speakText("மிகச் சிறப்பு!")
+                            audioEngine.speakText(if (usesTamilContent) "மிகச் சிறப்பு!" else "Great job!")
                         }
                     }
                 }
@@ -167,7 +190,14 @@ fun TestYourKnowledgeScreen(
 
     // Meaning Test Choices (1 correct + 3 distractors)
     val meaningChoices = remember(currentWord) {
-        val distractors = TamilDictionaryRepository.getDistractorsForWord(currentWord, 3)
+        val distractors = if (packWords == null) {
+            TamilDictionaryRepository.getDistractorsForWord(currentWord, 3)
+        } else {
+            PackExerciseContent.dictionaryWords(packWords)
+                .filter { it.wordTamil != currentWord.wordTamil }
+                .shuffled()
+                .take(3)
+        }
         (listOf(currentWord) + distractors).shuffled()
     }
     var selectedMeaningChoice by remember { mutableStateOf<DictionaryWord?>(null) }
@@ -186,12 +216,16 @@ fun TestYourKnowledgeScreen(
             currentWordIndex++
         } else {
             isTestComplete = true
-            audioEngine.speakText("வாழ்த்துகள்! தொடர் சோதனையை வெற்றிகரமாக நிறைவு செய்தீர்கள்!")
+            audioEngine.speakText(
+                if (usesTamilContent) "வாழ்த்துகள்! தொடர் சோதனையை வெற்றிகரமாக நிறைவு செய்தீர்கள்!"
+                else "Congratulations! You completed the test."
+            )
         }
     }
 
     fun restartTestWithNewRandomWords() {
-        testWords = TamilDictionaryRepository.generateRandomTestSet(wordsPerLevel = 2)
+        testWords = packWords?.let { PackExerciseContent.testWords(it) }
+            ?: TamilDictionaryRepository.generateRandomTestSet(wordsPerLevel = 2)
         currentWordIndex = 0
         speechState = SpeechState.Idle
         speechPassed = false
@@ -226,7 +260,7 @@ fun TestYourKnowledgeScreen(
                     Spacer(modifier = Modifier.width(4.dp))
                     Column {
                         Text(
-                            text = "அறிவு சோதனை",
+                            text = if (usesTamilContent) "அறிவு சோதனை" else "Test Your Knowledge",
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF6750A4)
@@ -280,7 +314,11 @@ fun TestYourKnowledgeScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "கேள்வி ${currentWordIndex + 1} / ${testWords.size}",
+                            text = if (usesTamilContent) {
+                                "கேள்வி ${currentWordIndex + 1} / ${testWords.size}"
+                            } else {
+                                "Question ${currentWordIndex + 1} / ${testWords.size}"
+                            },
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp,
                             color = Color(0xFF6750A4)
@@ -290,7 +328,11 @@ fun TestYourKnowledgeScreen(
                             color = Color(0xFFEADDFF)
                         ) {
                             Text(
-                                text = "Level ${currentWord.difficultyLevel} (${currentWord.graphemeCount} Letter Word)",
+                                text = if (usesTamilContent) {
+                                    "Level ${currentWord.difficultyLevel} (${currentWord.graphemeCount} Letter Word)"
+                                } else {
+                                    "Level ${currentWord.difficultyLevel}"
+                                },
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF21005D),
@@ -330,7 +372,7 @@ fun TestYourKnowledgeScreen(
                         KiliCheer(height = 110.dp)
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
-                            text = "சோதனை நிறைவு பெற்றது!",
+                            text = if (usesTamilContent) "சோதனை நிறைவு பெற்றது!" else "Test complete!",
                             fontSize = 22.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF21005D),
@@ -338,7 +380,11 @@ fun TestYourKnowledgeScreen(
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "அனைத்து நிலைகளின் (Level 1-7+) ரேண்டம் வார்த்தைகளையும் வெற்றிகரமாகப் பயிற்சி செய்தீர்கள்! ஈட்டிய நட்ச்சத்திரங்கள்: $totalStars ⭐️",
+                            text = if (usesTamilContent) {
+                                "அனைத்து நிலைகளின் (Level 1-7+) ரேண்டம் வார்த்தைகளையும் வெற்றிகரமாகப் பயிற்சி செய்தீர்கள்! ஈட்டிய நட்ச்சத்திரங்கள்: $totalStars ⭐️"
+                            } else {
+                                "You practised all available levels. Stars earned: $totalStars ⭐️"
+                            },
                             fontSize = 14.sp,
                             color = Color(0xFF49454F),
                             textAlign = TextAlign.Center
@@ -352,7 +398,7 @@ fun TestYourKnowledgeScreen(
                             Icon(Icons.Filled.Refresh, contentDescription = "Restart")
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "புதிய ரேண்டம் சோதனை (New Random Test)",
+                                text = if (usesTamilContent) "புதிய ரேண்டம் சோதனை (New Random Test)" else "New Random Test",
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White
                             )
@@ -415,12 +461,14 @@ fun TestYourKnowledgeScreen(
                                 }
                             }
 
-                            Text(
-                                text = "Transliteration: /${currentWord.transliteration}/",
-                                fontSize = 14.sp,
-                                color = BoliPurple,
-                                fontWeight = FontWeight.Medium
-                            )
+                            if (currentWord.transliteration.isNotBlank()) {
+                                Text(
+                                    text = "Transliteration: /${currentWord.transliteration}/",
+                                    fontSize = 14.sp,
+                                    color = BoliPurple,
+                                    fontWeight = FontWeight.Medium
+                                )
+                            }
                         }
                     }
 
@@ -440,7 +488,7 @@ fun TestYourKnowledgeScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "1. உச்சரிப்பு சோதனை (Speech Test)",
+                                    text = if (usesTamilContent) "1. உச்சரிப்பு சோதனை (Speech Test)" else "1. Pronunciation",
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = if (speechPassed) Color(0xFF2E7D32) else Color(0xFF1D1B20)
@@ -457,7 +505,11 @@ fun TestYourKnowledgeScreen(
                             Spacer(modifier = Modifier.height(10.dp))
 
                             Text(
-                                text = "மைக் அழுத்தி '${currentWord.wordTamil}' என்று பேசவும்:",
+                                text = if (usesTamilContent) {
+                                    "மைக் அழுத்தி '${currentWord.wordTamil}' என்று பேசவும்:"
+                                } else {
+                                    "Tap the mic and say '${currentWord.wordTamil}':"
+                                },
                                 fontSize = 14.sp,
                                 color = Color(0xFF49454F)
                             )
@@ -504,15 +556,25 @@ fun TestYourKnowledgeScreen(
                             Spacer(modifier = Modifier.height(10.dp))
 
                             val statusText = when (speechState) {
-                                is SpeechState.Listening -> "கேட்கிறது... பேசவும்!"
-                                is SpeechState.Processing -> "சரிபார்க்கிறது..."
+                                is SpeechState.Listening -> if (usesTamilContent) "கேட்கிறது... பேசவும்!" else "Listening..."
+                                is SpeechState.Processing -> if (usesTamilContent) "சரிபார்க்கிறது..." else "Checking..."
                                 is SpeechState.Recognized -> {
                                     val r = speechState as SpeechState.Recognized
-                                    if (speechPassed) "மிகச் சிறப்பு! (Recognized: ${r.topMatch})"
-                                    else "கேட்டது: ${r.topMatch}. மீண்டும் முயலவும்."
+                                    if (speechPassed) {
+                                        if (usesTamilContent) "மிகச் சிறப்பு! (Recognized: ${r.topMatch})"
+                                        else "Recognized: ${r.topMatch}"
+                                    } else if (usesTamilContent) {
+                                        "கேட்டது: ${r.topMatch}. மீண்டும் முயலவும்."
+                                    } else {
+                                        "Heard: ${r.topMatch}. Try again."
+                                    }
                                 }
                                 is SpeechState.Error -> (speechState as SpeechState.Error).message
-                                else -> if (speechPassed) "உச்சரிப்பு ஏற்றுக்கொள்ளப்பட்டது!" else "மைக் அழுத்திப் பேசவும்"
+                                else -> if (usesTamilContent) {
+                                    if (speechPassed) "உச்சரிப்பு ஏற்றுக்கொள்ளப்பட்டது!" else "மைக் அழுத்திப் பேசவும்"
+                                } else {
+                                    if (speechPassed) "Pronunciation accepted!" else "Tap the mic to speak"
+                                }
                             }
 
                             Text(
@@ -530,12 +592,18 @@ fun TestYourKnowledgeScreen(
                                     onClick = {
                                         speechPassed = true
                                         totalStars += 1
-                                        audioEngine.speakText("சரியாக உச்சரித்ததாக ஏற்றுக்கொள்ளப்பட்டது!")
+                                        audioEngine.speakText(
+                                            if (usesTamilContent) "சரியாக உச்சரித்ததாக ஏற்றுக்கொள்ளப்பட்டது!"
+                                            else "Pronunciation accepted!"
+                                        )
                                     },
                                     modifier = Modifier.align(Alignment.CenterHorizontally),
                                     shape = RoundedCornerShape(16.dp)
                                 ) {
-                                    Text("சரியாகப் பேசினேன் (Self Check)", fontSize = 12.sp)
+                                    Text(
+                                        if (usesTamilContent) "சரியாகப் பேசினேன் (Self Check)" else "I said it (Self Check)",
+                                        fontSize = 12.sp
+                                    )
                                 }
                             }
                         }
@@ -557,7 +625,7 @@ fun TestYourKnowledgeScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "2. பொருள் அறிதல் (Meaning Test)",
+                                    text = if (usesTamilContent) "2. பொருள் அறிதல் (Meaning Test)" else "2. Word meaning",
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = if (meaningPassed) Color(0xFF2E7D32) else Color(0xFF1D1B20)
@@ -574,7 +642,11 @@ fun TestYourKnowledgeScreen(
                             Spacer(modifier = Modifier.height(10.dp))
 
                             Text(
-                                text = "'${currentWord.wordTamil}' என்பதன் சரியான பொருள் எது?",
+                                text = if (usesTamilContent) {
+                                    "'${currentWord.wordTamil}' என்பதன் சரியான பொருள் எது?"
+                                } else {
+                                    "Choose the meaning of '${currentWord.wordTamil}':"
+                                },
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF1D1B20)
@@ -611,9 +683,13 @@ fun TestYourKnowledgeScreen(
                                                         meaningPassed = true
                                                         totalStars += 1
                                                     }
-                                                    audioEngine.speakText("சரியான பொருள்!")
+                                                    audioEngine.speakText(
+                                                        if (usesTamilContent) "சரியான பொருள்!" else "Correct!"
+                                                    )
                                                 } else {
-                                                    audioEngine.speakText("தவறு. மீண்டும் முயல்க.")
+                                                    audioEngine.speakText(
+                                                        if (usesTamilContent) "தவறு. மீண்டும் முயல்க." else "Try again."
+                                                    )
                                                 }
                                             }
                                             .border(2.dp, borderStroke, RoundedCornerShape(16.dp)),
@@ -628,12 +704,14 @@ fun TestYourKnowledgeScreen(
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
                                             Column(modifier = Modifier.weight(1f)) {
-                                                Text(
-                                                    text = option.meaningTamil,
-                                                    fontSize = 15.sp,
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = Color(0xFF1D1B20)
-                                                )
+                                                if (option.meaningTamil.isNotBlank()) {
+                                                    Text(
+                                                        text = option.meaningTamil,
+                                                        fontSize = 15.sp,
+                                                        fontWeight = FontWeight.Bold,
+                                                        color = Color(0xFF1D1B20)
+                                                    )
+                                                }
                                                 Text(
                                                     text = option.meaningEnglish,
                                                     fontSize = 13.sp,
@@ -664,7 +742,12 @@ fun TestYourKnowledgeScreen(
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6750A4))
                         ) {
                             Text(
-                                text = if (currentWordIndex < testWords.lastIndex) "அடுத்த வார்த்தை (Next Word ➔)" else "சோதனையை நிறைவு செய் (Finish Test)",
+                                text = if (usesTamilContent) {
+                                    if (currentWordIndex < testWords.lastIndex) "அடுத்த வார்த்தை (Next Word ➔)"
+                                    else "சோதனையை நிறைவு செய் (Finish Test)"
+                                } else {
+                                    if (currentWordIndex < testWords.lastIndex) "Next Word ➔" else "Finish Test"
+                                },
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 16.sp,
                                 color = Color.White,

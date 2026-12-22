@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.sp
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.curriculum.TamilReadingPracticeGroup
 import com.openpaperlabs.bolimoli.core.curriculum.TamilReadingPracticeRepository
+import com.openpaperlabs.bolimoli.core.language.LoadedPack
 import com.openpaperlabs.bolimoli.feature.readaloud.LetterDrillPlayer
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadAloudSentence
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadAlongPlayer
@@ -58,9 +59,25 @@ private const val WORDS_PER_ROW = 6
  *  2. the made-up words built from them ([ReadAlongPlayer] in drill mode).
  */
 @Composable
-fun TamilReadingPracticeScreen(modifier: Modifier = Modifier) {
+fun TamilReadingPracticeScreen(
+    languageId: String = "ta",
+    languagePack: LoadedPack? = null,
+    speechLocale: String = "ta-IN",
+    modifier: Modifier = Modifier
+) {
     val context = LocalContext.current
-    val pack = remember { TamilReadingPracticeRepository.load(context) }
+    val pack = remember(languageId, languagePack) {
+        if (languagePack == null) {
+            TamilReadingPracticeRepository.load(context, languageId)
+        } else {
+            TamilReadingPracticeRepository.load(
+                context = context,
+                languageId = languageId,
+                availableUnits = languagePack.units.map { it.text },
+                availableWords = languagePack.words.map { it.text }
+            )
+        }
+    }
     val groups = remember(pack) { pack.sections.flatMap { it.groups } }
     var selectedGroupId by rememberSaveable { mutableStateOf<String?>(null) }
     var isWordPhase by rememberSaveable(selectedGroupId) { mutableStateOf(false) }
@@ -74,23 +91,35 @@ fun TamilReadingPracticeScreen(modifier: Modifier = Modifier) {
     ) {
         if (selectedGroup == null) {
             Text(
-                text = "வாசிப்புப் பயிற்சி  ·  Reading practice",
+                text = if (languageId == "ta") "வாசிப்புப் பயிற்சி  ·  Reading practice" else "Reading practice",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = BoliPurple
             )
             Text(
-                text = "முதலில் எழுத்துகள், பிறகு அவற்றால் உருவாகும் சொற்கள்",
+                text = if (languageId == "ta") "முதலில் எழுத்துகள், பிறகு அவற்றால் உருவாகும் சொற்கள்"
+                else "Practise letters and words in the selected learning language.",
                 style = MaterialTheme.typography.bodyMedium
             )
             Spacer(Modifier.height(12.dp))
             if (pack.reviewStatus != "approved") {
                 Text(
-                    text = "Source-sheet words are draft material and need Tamil teacher review.",
+                    text = if (languageId == "ta") {
+                        "Source-sheet words are draft material and need Tamil teacher review."
+                    } else {
+                        "This language-pack content is draft material and needs native-speaker review."
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(Modifier.height(8.dp))
+            }
+            if (groups.isEmpty()) {
+                Text(
+                    text = "Reading practice content is not available in this language pack yet.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 pack.sections.forEach { section ->
@@ -127,10 +156,12 @@ fun TamilReadingPracticeScreen(modifier: Modifier = Modifier) {
 
             Spacer(Modifier.height(8.dp))
             Text(
-                text = if (isWordPhase) {
-                    "சொல் பயிற்சி  ·  Word practice"
+                text = if (languageId == "ta") {
+                    if (isWordPhase) "சொல் பயிற்சி  ·  Word practice" else "எழுத்துப் பயிற்சி  ·  Letter practice"
+                } else if (isWordPhase) {
+                    "Word practice"
                 } else {
-                    "எழுத்துப் பயிற்சி  ·  Letter practice"
+                    "Letter practice"
                 },
                 style = MaterialTheme.typography.titleSmall,
                 color = BoliPurple
@@ -141,6 +172,7 @@ fun TamilReadingPracticeScreen(modifier: Modifier = Modifier) {
                 val sentences = remember(selectedGroup.id) { wordRows(selectedGroup) }
                 ReadAlongPlayer(
                     sentences = sentences,
+                    speechLocale = speechLocale,
                     onFinished = { selectedGroupId = null },
                     wordFontSize = 24.sp,
                     drillMode = true,
@@ -170,8 +202,13 @@ fun TamilReadingPracticeScreen(modifier: Modifier = Modifier) {
                 }
                 LetterDrillPlayer(
                     letters = selectedGroup.letters,
+                    speechLocale = speechLocale,
                     onFinished = { isWordPhase = true },
-                    finishLabel = "சொல் பயிற்சிக்குச் செல்  ·  Practise words",
+                    finishLabel = if (languageId == "ta") {
+                        "சொல் பயிற்சிக்குச் செல்  ·  Practise words"
+                    } else {
+                        "Practise words"
+                    },
                     modifier = Modifier.weight(1f).fillMaxWidth()
                 )
             }

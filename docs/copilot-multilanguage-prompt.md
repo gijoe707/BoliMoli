@@ -53,7 +53,7 @@ The product owner has **explicitly approved** the scope of `task.multi-language.
 | D5 | Each profile has one active `learningLanguageId` (default `ta`), switchable at any time from the drawer/settings and the dashboard. |
 | D6 | Content IDs are namespaced `"<lang>:<localId>"` (e.g. `ta:unit_a`). Legacy un-namespaced IDs are migrated on read, never lost. |
 | D7 | Interface language uses Android per-app languages (`AppCompatDelegate.setApplicationLocales` / `LocaleManagerCompat`, with `android:localeConfig`). Default = system language if supported, else English. Persisted by the platform across restarts. Independent of the learning language in both directions. |
-| D8 | Draft packs are bundled but **hidden** from the learning-language picker unless Settings → "Preview languages (needs native review)" is on (default off). Tamil is always visible. |
+| D8 | Every bundled learning-language pack is available in the picker by default. Keep each pack's review status visible until native review is complete. |
 | D9 | Speech: per-language TTS and recognition locale tags in the pack; per-language capability check; fallback is always the "I said it!" button. |
 | D10 | Fonts: rely on system fonts where reliable; bundle OFL Noto fonts only for scripts that need it (e.g. Ol Chiki, Meetei Mayek) and where glyph rendering is wrong on test; record APK size impact. |
 | D11 | The 22 UI locales: English and Tamil are fully translated. The other 20 get complete key sets with **tracked English fallback values**; translations are deferred. |
@@ -131,7 +131,7 @@ For **every task**: (1) read the relevant code first (do not guess APIs); (2) ma
 ### Phase E — Prove it with a second language (checklist item 8)
 - E1 Create the **Hindi** pack (`hi`, Devanagari): units (vowels, consonants in the traditional varga order, matra combinations, nasal marks), teaching groups, graded word bank with English meanings, a few original short stories (no copied text), reading-practice groups built the same way as the Tamil sheet (letters → 2-3 letter combinations → 4-5 letter words), prompts. `reviewStatus: "draft"`. Add TTS/STT locale `hi-IN`, carrier/virama rules, fonts check.
 - E2 Pack contract tests run **parameterized over every pack** (`ta`, `hi`); golden checks for `hi` (letter counts, segmentation on a reviewed word list you create and mark draft).
-- E3 End-to-end walk-through test (instrumented/Compose where feasible): pick `hi` with preview on → path → lesson → drill → dashboard; progress is separate from `ta`.
+- E3 End-to-end walk-through test (instrumented/Compose where feasible): pick `hi` from the default language list → path → lesson → drill → dashboard; progress is separate from `ta`.
 - E4 Repeat for `mr` (reuses the Devanagari engine, only content differs), then `te`, `kn`, `ml`, `bn`, `gu`, `pa`, `or` in D2 order, one at a time, each with its own onboarding checklist from `task.multi-language.artifact.md` and a ledger entry. Anything needing a native reviewer, recordings or real-device speech testing goes to `docs/multilang-blockers.md`.
 
 ### Phase F — Hardening and docs (also run whenever other work is blocked)
@@ -152,4 +152,4 @@ For **every task**: (1) read the relevant code first (do not guess APIs); (2) ma
 
 ## 8. Definition of done
 
-All checklist items in `task.multi-language.artifact.md` are ticked or logged as blocked with a reason; Tamil is unchanged in behavior; the app offers a live interface-language switch across all 22 locales (English/Tamil complete, others tracked fallbacks); at least one additional learning language (Hindi) runs end-to-end from a draft pack behind the preview switch; the build, unit tests and lint are green; the ledger's NEXT ACTION says what to do next.
+All checklist items in `task.multi-language.artifact.md` are ticked or logged as blocked with a reason; Tamil is unchanged in behavior; the app offers a live interface-language switch across all 22 locales (English/Tamil complete, others tracked fallbacks); bundled learning languages are selectable by default, with draft review status retained until native review; the build, unit tests and lint are green; the ledger's NEXT ACTION says what to do next.

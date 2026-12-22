@@ -27,18 +27,59 @@ data class TamilReadingPracticeGroup(
 )
 
 object TamilReadingPracticeRepository {
-    private const val ASSET_PATH = "curriculum/ta/reading-practice.json"
     private const val SUPPORTED_SCHEMA_VERSION = 1
 
-    fun load(context: Context): TamilReadingPracticePack {
-        val source = context.assets.open(ASSET_PATH).bufferedReader(Charsets.UTF_8).use { it.readText() }
+    fun load(
+        context: Context,
+        languageId: String = "ta",
+        availableUnits: List<String> = emptyList(),
+        availableWords: List<String> = emptyList()
+    ): TamilReadingPracticePack {
+        val assetPath = "curriculum/$languageId/reading-practice.json"
+        val source = context.assets.open(assetPath).bufferedReader(Charsets.UTF_8).use { it.readText() }
         val root = JSONObject(source)
         val schemaVersion = root.getInt("schemaVersion")
         require(schemaVersion == SUPPORTED_SCHEMA_VERSION) {
-            "Unsupported Tamil reading practice schema version: $schemaVersion"
+            "Unsupported $languageId reading practice schema version: $schemaVersion"
         }
 
         val reviewStatus = root.requiredText("reviewStatus")
+        if (root.has("groups")) {
+            val units = availableUnits.take(6)
+            val groups = root.getJSONArray("groups").toObjects().mapNotNull { group ->
+                val items = group.tokens("items")
+                val id = group.requiredText("id")
+                val title = group.requiredText("title")
+                val isLetterGroup = id.contains("letter", ignoreCase = true) ||
+                    title.contains("letter", ignoreCase = true)
+                val letters = if (isLetterGroup) items else units
+                val words = if (isLetterGroup) availableWords else items
+                if (letters.isEmpty() || words.isEmpty()) {
+                    null
+                } else {
+                    TamilReadingPracticeGroup(
+                        id = id,
+                        titleTamil = title,
+                        titleEnglish = title,
+                        letters = letters,
+                        words = words,
+                        showHandwrittenReference = false
+                    )
+                }
+            }
+            return TamilReadingPracticePack(
+                reviewStatus,
+                listOf(
+                    TamilReadingPracticeSection(
+                        id = languageId,
+                        titleTamil = "Reading practice",
+                        titleEnglish = "Reading practice",
+                        groups = groups
+                    )
+                )
+            )
+        }
+
         val sections = root.getJSONArray("sections").toObjects().map { section ->
             TamilReadingPracticeSection(
                 id = section.requiredText("id"),
@@ -61,7 +102,7 @@ object TamilReadingPracticeRepository {
                 }
             )
         }
-        require(sections.isNotEmpty()) { "Tamil reading practice pack has no sections" }
+        require(sections.isNotEmpty()) { "$languageId reading practice pack has no sections" }
         val groupIds = sections.flatMap { it.groups }.map { it.id }
         require(groupIds.size == groupIds.distinct().size) { "Tamil reading practice group IDs must be unique" }
         return TamilReadingPracticePack(reviewStatus, sections)
@@ -72,6 +113,15 @@ object TamilReadingPracticeRepository {
 
     private fun JSONObject.requiredTokens(key: String): List<String> =
         requiredText(key).split(WHITESPACE).filter(String::isNotBlank)
+
+    private fun JSONObject.tokens(key: String): List<String> {
+        val array = optJSONArray(key)
+        return if (array != null) {
+            List(array.length()) { index -> array.getString(index).trim() }.filter(String::isNotBlank)
+        } else {
+            optString(key).trim().split(WHITESPACE).filter(String::isNotBlank)
+        }
+    }
 
     private fun JSONArray.toObjects(): List<JSONObject> =
         List(length()) { index -> getJSONObject(index) }

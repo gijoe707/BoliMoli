@@ -54,5 +54,5 @@ data class PackActivity(
 object LanguageIds {
     const val TAMIL = "ta"
     const val HINDI = "hi"
-    val learningOrder = listOf("ta", "hi", "mr", "te", "kn", "ml", "bn", "gu", "pa", "or")
+    val learningOrder = listOf("ta", "hi", "te", "kn", "ml")
 }

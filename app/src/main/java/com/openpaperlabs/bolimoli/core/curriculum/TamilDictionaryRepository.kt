@@ -11,7 +11,8 @@ data class DictionaryWord(
     val meaningEnglish: String,
     val transliteration: String,
     val illustration: String = "",
-    val audioKey: String = ""
+    val audioKey: String = "",
+    private val difficultyLevelOverride: Int? = null
 ) {
     /**
      * Exact visual Tamil grapheme count (e.g., "அம்மா" -> [அ, ம், மா] -> 3 graphemes)
@@ -23,7 +24,7 @@ data class DictionaryWord(
      * Maps grapheme count directly to difficulty level (1, 2, 3, 4, 5, 6, 7+)
      */
     val difficultyLevel: Int
-        get() = when (graphemeCount) {
+        get() = difficultyLevelOverride ?: when (graphemeCount) {
             1 -> 1
             2 -> 2
             3 -> 3

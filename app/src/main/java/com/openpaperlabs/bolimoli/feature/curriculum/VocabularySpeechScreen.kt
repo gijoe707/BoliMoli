@@ -61,6 +61,7 @@ import com.openpaperlabs.bolimoli.core.speech.SpeechState
 import com.openpaperlabs.bolimoli.core.mascot.KiliCoach
 import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperRow
 import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperState
+import com.openpaperlabs.bolimoli.core.language.PackWord
 
 data class VocabularyCategory(
     val id: String,
@@ -246,10 +247,14 @@ fun VocabularySpeechScreen(
     onBack: () -> Unit,
     onActivityCompleted: (Int) -> Unit = {},
     speechLocale: String = "ta-IN",
+    packWords: List<PackWord>? = null,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val audioEngine = remember(speechLocale) { AppAudioEngine(context, speechLocale) }
+    val categories = remember(packWords) {
+        packWords?.let(PackExerciseContent::vocabularyCategories) ?: VOCABULARY_CATEGORIES
+    }
     var selectedCategory by remember { mutableStateOf<VocabularyCategory?>(null) }
 
     var activeItemIndex by remember { mutableIntStateOf(0) }
@@ -264,7 +269,9 @@ fun VocabularySpeechScreen(
 
     // Kili the parrot: touch her for help with the word (spell it, then in parts, then whole); she cheers on a pass
     val kili = remember { KiliHelperState(audioEngine) }
-    LaunchedEffect(isPassed) { if (isPassed) kili.cheer("மிகச் சிறப்பு!") }
+    LaunchedEffect(isPassed) {
+        if (isPassed) kili.cheer(if (packWords == null) "மிகச் சிறப்பு!" else "Great job!")
+    }
 
     val speechEngine = remember(currentItem) {
         if (currentItem == null) null else {
@@ -286,7 +293,7 @@ fun VocabularySpeechScreen(
                         if (matched) {
                             isPassed = true
                             speechStatusText = "Great job! Recognized: '${currentItem.tamil}'"
-                            audioEngine.speakText("சரியாக சொன்னாய்!")
+                            audioEngine.speakText(if (packWords == null) "சரியாக சொன்னாய்!" else "Great job!")
                             onActivityCompleted(1)
                         } else {
                             speechStatusText = "Heard '${speechState.topMatch}'. Try again!"
@@ -351,13 +358,21 @@ fun VocabularySpeechScreen(
             Spacer(modifier = Modifier.width(8.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = currentCategory?.titleTamil ?: "சொற்களஞ்சியம் (Vocabulary Hub)",
+                    text = currentCategory?.titleTamil ?: if (packWords == null) {
+                        "சொற்களஞ்சியம் (Vocabulary Hub)"
+                    } else {
+                        "Vocabulary"
+                    },
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = BoliPurple
                 )
                 Text(
-                    text = currentCategory?.titleEnglish ?: "Explore everyday Tamil topics & practice speech",
+                    text = currentCategory?.titleEnglish ?: if (packWords == null) {
+                        "Explore everyday Tamil topics & practice speech"
+                    } else {
+                        "Practise words in the selected learning language"
+                    },
                     fontSize = 13.sp,
                     color = Color(0xFF49454F)
                 )
@@ -368,23 +383,31 @@ fun VocabularySpeechScreen(
 
         if (currentCategory == null) {
             // Category Grid Hub
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.fillMaxSize()
-            ) {
-                items(VOCABULARY_CATEGORIES, key = { it.id }) { cat ->
-                    CategoryCard(
-                        category = cat,
-                        onClick = {
-                            selectedCategory = cat
-                            activeItemIndex = 0
-                            isPassed = false
-                            speechStatusText = "Tap mic to speak '${cat.items.first().tamil}'"
-                        }
-                    )
+            if (categories.isNotEmpty()) {
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(2),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    items(categories, key = { it.id }) { cat ->
+                        CategoryCard(
+                            category = cat,
+                            onClick = {
+                                selectedCategory = cat
+                                activeItemIndex = 0
+                                isPassed = false
+                                speechStatusText = "Tap mic to speak '${cat.items.first().tamil}'"
+                            }
+                        )
+                    }
                 }
+            } else {
+                Text(
+                    text = "Vocabulary content is not available in this language pack yet.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         } else if (currentItem != null) {
             // Active Item Practice Card
@@ -438,12 +461,14 @@ fun VocabularySpeechScreen(
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    Text(
-                        text = currentItem.transliteration,
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = Color(0xFF6750A4)
-                    )
+                    if (currentItem.transliteration.isNotBlank()) {
+                        Text(
+                            text = currentItem.transliteration,
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = Color(0xFF6750A4)
+                        )
+                    }
 
                     Spacer(modifier = Modifier.height(4.dp))
 

@@ -1,9 +1,16 @@
 package com.openpaperlabs.bolimoli.core.language
 
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class PackValidatorTest {
+    @Test
+    fun allBundledLanguagePacksAreAvailableByDefault() {
+        assertEquals(LanguageRegistry.installed.keys.toList(), LanguageIds.learningOrder)
+        assertEquals(listOf("ta", "hi", "te", "kn", "ml"), LanguageIds.learningOrder)
+    }
+
     @Test
     fun validDraftPackPasses() {
         val pack = LanguageRegistry.get("hi")

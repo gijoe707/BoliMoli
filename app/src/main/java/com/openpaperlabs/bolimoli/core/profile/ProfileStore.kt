@@ -62,13 +62,6 @@ class ProfileStore(context: Context) {
         prefs.edit().putBoolean(KEY_MUSIC_ENABLED, enabled).apply()
     }
 
-    fun loadPreviewLanguagesEnabled(): Boolean =
-        prefs.getBoolean(KEY_PREVIEW_LANGUAGES, false)
-
-    fun savePreviewLanguagesEnabled(enabled: Boolean) {
-        prefs.edit().putBoolean(KEY_PREVIEW_LANGUAGES, enabled).apply()
-    }
-
     fun loadInterfaceLanguage(): String =
         prefs.getString(KEY_INTERFACE_LANGUAGE, "")?.ifBlank { "" } ?: ""
 
@@ -85,7 +78,6 @@ class ProfileStore(context: Context) {
         const val KEY_PROFILES = "profiles"
         const val KEY_LEGACY_ADOPTED = "legacy_progress_adopted"
         const val KEY_MUSIC_ENABLED = "music_enabled"
-        const val KEY_PREVIEW_LANGUAGES = "preview_languages"
         const val KEY_INTERFACE_LANGUAGE = "interface_language"
     }
 }
