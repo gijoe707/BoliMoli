@@ -26,6 +26,23 @@ class PackJsonParserTest {
     }
 
     @Test
+    fun allListedPacksContainFiveExerciseActivities() {
+        val projectRoot = File(System.getProperty("user.dir") ?: ".").let {
+            if (it.name == "app") it.parentFile else it
+        }
+        val assets = File(projectRoot, "app/src/main/assets/curriculum")
+        listOf("ta", "hi", "te", "kn", "ml").forEach { id ->
+            val exercises = File(assets, "$id/exercises.json").readText(Charsets.UTF_8)
+            val words = File(assets, "$id/words.json").readText(Charsets.UTF_8)
+            val stories = File(assets, "$id/stories.json").readText(Charsets.UTF_8)
+            val activities = PackJsonParser.parseActivitiesJson(exercises)
+            assertEquals(5, activities.size)
+            assertEquals(true, PackJsonParser.parseWordsJson(words).isNotEmpty())
+            assertEquals(true, PackJsonParser.parseStoriesJson(stories).isNotEmpty())
+        }
+    }
+
+    @Test
     fun bundledTamilAndHindiUnitsMatchPackMetadataCounts() {
         val projectRoot = File(System.getProperty("user.dir") ?: ".").let {
             if (it.name == "app") it.parentFile else it

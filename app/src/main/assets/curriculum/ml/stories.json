@@ -1,4 +1,12 @@
 {
   "schemaVersion": 1,
-  "stories": []
+  "reviewStatus": "draft",
+  "stories": [
+    {
+      "id": "ml:story_1",
+      "title": "രണ്ട് സുഹൃത്തുക്കൾ",
+      "grade": "1",
+      "text": "രവിയും മധുവും zajedno പഠിക്കുന്നു."
+    }
+  ]
 }

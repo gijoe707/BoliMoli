@@ -1,4 +1,12 @@
 {
   "schemaVersion": 1,
-  "stories": []
+  "reviewStatus": "draft",
+  "stories": [
+    {
+      "id": "te:story_1",
+      "title": "రెండు స్నేహితులు",
+      "grade": "1",
+      "text": "రవి మరియు రమ తోటలో కలిసి చదువుతారు."
+    }
+  ]
 }

@@ -1,4 +1,60 @@
 {
   "schemaVersion": 1,
-  "words": []
+  "reviewStatus": "draft",
+  "words": [
+    {
+      "id": "ta:word_1",
+      "text": "மரம்",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 1,
+      "imageKey": "",
+      "audioAssetKey": "ta_word_1"
+    },
+    {
+      "id": "ta:word_2",
+      "text": "ஏணி",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 2,
+      "imageKey": "",
+      "audioAssetKey": "ta_word_2"
+    },
+    {
+      "id": "ta:word_3",
+      "text": "பூ",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 3,
+      "imageKey": "",
+      "audioAssetKey": "ta_word_3"
+    },
+    {
+      "id": "ta:word_4",
+      "text": "கை",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 4,
+      "imageKey": "",
+      "audioAssetKey": "ta_word_4"
+    },
+    {
+      "id": "ta:word_5",
+      "text": "ஆறு",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 5,
+      "imageKey": "",
+      "audioAssetKey": "ta_word_5"
+    },
+    {
+      "id": "ta:word_6",
+      "text": "மரம்",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 6,
+      "imageKey": "",
+      "audioAssetKey": "ta_word_6"
+    }
+  ]
 }

@@ -1,5 +1,60 @@
 {
   "schemaVersion": 1,
   "reviewStatus": "draft",
-  "words": []
+  "words": [
+    {
+      "id": "ml:word_1",
+      "text": "പൂവ്",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 1,
+      "imageKey": "",
+      "audioAssetKey": "ml_word_1"
+    },
+    {
+      "id": "ml:word_2",
+      "text": "നദി",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 2,
+      "imageKey": "",
+      "audioAssetKey": "ml_word_2"
+    },
+    {
+      "id": "ml:word_3",
+      "text": "അമ്മ",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 3,
+      "imageKey": "",
+      "audioAssetKey": "ml_word_3"
+    },
+    {
+      "id": "ml:word_4",
+      "text": "പഴം",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 4,
+      "imageKey": "",
+      "audioAssetKey": "ml_word_4"
+    },
+    {
+      "id": "ml:word_5",
+      "text": "ഇല",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 5,
+      "imageKey": "",
+      "audioAssetKey": "ml_word_5"
+    },
+    {
+      "id": "ml:word_6",
+      "text": "പുസ്തകം",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 6,
+      "imageKey": "",
+      "audioAssetKey": "ml_word_6"
+    }
+  ]
 }

@@ -28,6 +28,29 @@ data class PackUnit(
     val difficulty: Int
 )
 
+data class PackWord(
+    val id: String,
+    val text: String,
+    val transliteration: String,
+    val englishMeaning: String,
+    val difficulty: Int,
+    val imageKey: String,
+    val audioAssetKey: String
+)
+
+data class PackStory(
+    val id: String,
+    val title: String,
+    val grade: String,
+    val text: String
+)
+
+data class PackActivity(
+    val id: String,
+    val title: String,
+    val template: String
+)
+
 object LanguageIds {
     const val TAMIL = "ta"
     const val HINDI = "hi"

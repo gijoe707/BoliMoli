@@ -1,5 +1,60 @@
 {
   "schemaVersion": 1,
   "reviewStatus": "draft",
-  "words": []
+  "words": [
+    {
+      "id": "kn:word_1",
+      "text": "ಹೂವು",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 1,
+      "imageKey": "",
+      "audioAssetKey": "kn_word_1"
+    },
+    {
+      "id": "kn:word_2",
+      "text": "ನದಿ",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 2,
+      "imageKey": "",
+      "audioAssetKey": "kn_word_2"
+    },
+    {
+      "id": "kn:word_3",
+      "text": "ಅಮ್ಮ",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 3,
+      "imageKey": "",
+      "audioAssetKey": "kn_word_3"
+    },
+    {
+      "id": "kn:word_4",
+      "text": "ಹಣ್ಣು",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 4,
+      "imageKey": "",
+      "audioAssetKey": "kn_word_4"
+    },
+    {
+      "id": "kn:word_5",
+      "text": "ಎಲೆ",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 5,
+      "imageKey": "",
+      "audioAssetKey": "kn_word_5"
+    },
+    {
+      "id": "kn:word_6",
+      "text": "ಪುಸ್ತಕ",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 6,
+      "imageKey": "",
+      "audioAssetKey": "kn_word_6"
+    }
+  ]
 }

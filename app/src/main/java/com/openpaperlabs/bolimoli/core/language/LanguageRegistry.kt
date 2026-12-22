@@ -52,6 +52,9 @@ object LanguageRegistry {
             assets.open("curriculum/$safeId/$file").bufferedReader(Charsets.UTF_8).use { it.readText() }
         val pack = PackJsonParser.parsePackJson(read("pack.json"))
         val units = PackJsonParser.parseUnitsJson(read("units.json"))
+        val words = runCatching { PackJsonParser.parseWordsJson(read("words.json")) }.getOrDefault(emptyList())
+        val stories = runCatching { PackJsonParser.parseStoriesJson(read("stories.json")) }.getOrDefault(emptyList())
+        val activities = runCatching { PackJsonParser.parseActivitiesJson(read("exercises.json")) }.getOrDefault(emptyList())
         val validationErrors = PackValidator.validate(pack)
         if (validationErrors.isNotEmpty()) {
             throw IllegalArgumentException("Invalid $safeId pack: ${validationErrors.joinToString()}")
@@ -59,11 +62,14 @@ object LanguageRegistry {
         if (pack.unitCount != units.size) {
             throw IllegalArgumentException("Invalid $safeId pack: unitCount ${pack.unitCount} != units ${units.size}")
         }
-        return LoadedPack(pack, units)
+        return LoadedPack(pack, units, words, stories, activities)
     }
 }
 
 data class LoadedPack(
     val pack: LanguagePack,
-    val units: List<PackUnit>
+    val units: List<PackUnit>,
+    val words: List<PackWord> = emptyList(),
+    val stories: List<PackStory> = emptyList(),
+    val activities: List<PackActivity> = emptyList()
 )

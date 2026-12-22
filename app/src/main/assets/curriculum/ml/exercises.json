@@ -1,10 +1,38 @@
 {
   "schemaVersion": 1,
+  "reviewStatus": "draft",
   "templates": [
-    "PRECURSOR_HEAR_SOUND",
-    "READING_SKILL_TEST",
-    "WRITING_SKILL_TEST",
-    "FREEHAND_WRITING_TEST",
-    "SAY_LETTER"
+    "VOCABULARY_SPEECH",
+    "READ_ALOUD",
+    "TEST_KNOWLEDGE",
+    "READING_PRACTICE",
+    "CUSTOM_TEXT_READER"
+  ],
+  "activities": [
+    {
+      "id": "vocabulary_speech",
+      "title": "Vocabulary & speech",
+      "template": "VOCABULARY_SPEECH"
+    },
+    {
+      "id": "read_aloud",
+      "title": "Stories read-aloud",
+      "template": "READ_ALOUD"
+    },
+    {
+      "id": "test_knowledge",
+      "title": "Test your knowledge",
+      "template": "TEST_KNOWLEDGE"
+    },
+    {
+      "id": "reading_practice",
+      "title": "Grouped reading practice",
+      "template": "READING_PRACTICE"
+    },
+    {
+      "id": "custom_text_reader",
+      "title": "Custom text reader",
+      "template": "CUSTOM_TEXT_READER"
+    }
   ]
 }

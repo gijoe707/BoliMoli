@@ -1,4 +1,12 @@
 {
   "schemaVersion": 1,
-  "stories": []
+  "reviewStatus": "draft",
+  "stories": [
+    {
+      "id": "kn:story_1",
+      "title": "ಎರಡು ಸ್ನೇಹಿತರು",
+      "grade": "1",
+      "text": "ರವಿ ಮತ್ತು ಮಧು ಜೊತೆಯಲ್ಲಿ ಓದುತ್ತಾರೆ."
+    }
+  ]
 }

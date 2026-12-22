@@ -1,5 +1,60 @@
 {
   "schemaVersion": 1,
   "reviewStatus": "draft",
-  "words": []
+  "words": [
+    {
+      "id": "te:word_1",
+      "text": "పువ్వు",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 1,
+      "imageKey": "",
+      "audioAssetKey": "te_word_1"
+    },
+    {
+      "id": "te:word_2",
+      "text": "నది",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 2,
+      "imageKey": "",
+      "audioAssetKey": "te_word_2"
+    },
+    {
+      "id": "te:word_3",
+      "text": "అమ్మ",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 3,
+      "imageKey": "",
+      "audioAssetKey": "te_word_3"
+    },
+    {
+      "id": "te:word_4",
+      "text": "పండు",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 4,
+      "imageKey": "",
+      "audioAssetKey": "te_word_4"
+    },
+    {
+      "id": "te:word_5",
+      "text": "ఆకు",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 5,
+      "imageKey": "",
+      "audioAssetKey": "te_word_5"
+    },
+    {
+      "id": "te:word_6",
+      "text": "పుస్తకం",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 6,
+      "imageKey": "",
+      "audioAssetKey": "te_word_6"
+    }
+  ]
 }

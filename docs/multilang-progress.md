@@ -1,5 +1,5 @@
 # Multi-language progress ledger
-Last updated: 2026-12-22   Build: GREEN   Tests: 35 passing / 35 total
+Last updated: 2026-12-22   Build: GREEN   Tests: 36 passing / 36 total
 ## NEXT ACTION
 Continue native-review gates and remaining vocabulary/reading/story content. Parent-dashboard language selection, Hindi generic exercise expansion, and Telugu/Kannada/Malayalam draft packs are implemented.
 ## Task table

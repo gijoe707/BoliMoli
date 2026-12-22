@@ -1,4 +1,12 @@
 {
   "schemaVersion": 1,
-  "stories": []
+  "reviewStatus": "draft",
+  "stories": [
+    {
+      "id": "ta:story_1",
+      "title": "மரம் வேரைத் தேடல்",
+      "grade": "1",
+      "text": "ஒரு பறவை மரத்தில் இருந்து நீண்ட வழியில் தண்ணீர் கண்டது."
+    }
+  ]
 }

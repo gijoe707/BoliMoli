@@ -5,38 +5,56 @@
     {
       "id": "hi:word_1",
       "text": "कमल",
-      "transliteration": "kamal",
-      "englishMeaning": "lotus",
-      "difficulty": 3,
-      "imageKey": "flower",
-      "audioAssetKey": "hi_word_kamal"
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 1,
+      "imageKey": "",
+      "audioAssetKey": "hi_word_1"
     },
     {
       "id": "hi:word_2",
       "text": "नदी",
-      "transliteration": "nadi",
-      "englishMeaning": "river",
-      "difficulty": 3,
-      "imageKey": "river",
-      "audioAssetKey": "hi_word_nadi"
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 2,
+      "imageKey": "",
+      "audioAssetKey": "hi_word_2"
     },
     {
       "id": "hi:word_3",
       "text": "माँ",
-      "transliteration": "maa",
-      "englishMeaning": "mother",
-      "difficulty": 2,
-      "imageKey": "mother_baby",
-      "audioAssetKey": "hi_word_ma"
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 3,
+      "imageKey": "",
+      "audioAssetKey": "hi_word_3"
     },
     {
       "id": "hi:word_4",
       "text": "फल",
-      "transliteration": "phal",
-      "englishMeaning": "fruit",
-      "difficulty": 2,
-      "imageKey": "apple",
-      "audioAssetKey": "hi_word_phal"
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 4,
+      "imageKey": "",
+      "audioAssetKey": "hi_word_4"
+    },
+    {
+      "id": "hi:word_5",
+      "text": "आम",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 5,
+      "imageKey": "",
+      "audioAssetKey": "hi_word_5"
+    },
+    {
+      "id": "hi:word_6",
+      "text": "किताब",
+      "transliteration": "",
+      "englishMeaning": "Draft meaning",
+      "difficulty": 6,
+      "imageKey": "",
+      "audioAssetKey": "hi_word_6"
     }
   ]
 }

@@ -40,4 +40,48 @@ object PackJsonParser {
             )
         }
     }
+
+    fun parseWordsJson(json: String): List<PackWord> {
+        val root = JSONObject(json)
+        val words = root.optJSONArray("words") ?: return emptyList()
+        return (0 until words.length()).map { index ->
+            val word = words.getJSONObject(index)
+            PackWord(
+                id = word.getString("id"),
+                text = word.getString("text"),
+                transliteration = word.optString("transliteration"),
+                englishMeaning = word.optString("englishMeaning"),
+                difficulty = word.optInt("difficulty", 1),
+                imageKey = word.optString("imageKey"),
+                audioAssetKey = word.optString("audioAssetKey")
+            )
+        }
+    }
+
+    fun parseStoriesJson(json: String): List<PackStory> {
+        val root = JSONObject(json)
+        val stories = root.optJSONArray("stories") ?: return emptyList()
+        return (0 until stories.length()).map { index ->
+            val story = stories.getJSONObject(index)
+            PackStory(
+                id = story.getString("id"),
+                title = story.optString("title"),
+                grade = story.optString("grade", "1"),
+                text = story.optString("text")
+            )
+        }
+    }
+
+    fun parseActivitiesJson(json: String): List<PackActivity> {
+        val root = JSONObject(json)
+        val activities = root.optJSONArray("activities") ?: return emptyList()
+        return (0 until activities.length()).map { index ->
+            val activity = activities.getJSONObject(index)
+            PackActivity(
+                id = activity.getString("id"),
+                title = activity.optString("title"),
+                template = activity.getString("template")
+            )
+        }
+    }
 }
