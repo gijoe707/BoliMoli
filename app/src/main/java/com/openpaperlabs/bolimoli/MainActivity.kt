@@ -471,6 +471,8 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                         unitId = unitId,
                         packUnit = activePackUnits?.firstOrNull { it.id == unitId },
                         speechLocale = activeLoadedPack?.pack?.speech?.ttsLocale ?: "ta-IN",
+                        speechCarrier = activeLoadedPack?.pack?.speech?.loneConsonantCarrier,
+                        speechVirama = activeLoadedPack?.pack?.speech?.virama,
                         onCloseLesson = {
                             currentScreen = lessonReturnScreen
                         },

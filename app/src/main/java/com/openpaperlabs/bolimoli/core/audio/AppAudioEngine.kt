@@ -12,7 +12,12 @@ import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 
-class AppAudioEngine(context: Context, private val localeTag: String = "ta-IN") : TextToSpeech.OnInitListener {
+class AppAudioEngine(
+    context: Context,
+    private val localeTag: String = "ta-IN",
+    private val loneConsonantCarrier: String? = "இ",
+    private val virama: String? = "\u0BCD"
+) : TextToSpeech.OnInitListener {
 
     private var tts: TextToSpeech? = TextToSpeech(context.applicationContext, this)
     private var isTtsReady = false
@@ -52,7 +57,7 @@ class AppAudioEngine(context: Context, private val localeTag: String = "ta-IN") 
     fun speakTamilText(text: String) {
         val job = {
             if (!isReleased) {
-                tts?.speak(TamilSpeechText.forSpeech(text), TextToSpeech.QUEUE_FLUSH, null, "tamil_phonics_tts")
+                tts?.speak(SpeechTextRules.forSpeech(text, loneConsonantCarrier, virama), TextToSpeech.QUEUE_FLUSH, null, "phonics_tts")
             }
         }
         if (isTtsReady) {
@@ -102,7 +107,7 @@ class AppAudioEngine(context: Context, private val localeTag: String = "ta-IN") 
                 lastId = id
                 speechCallbacks[id] = onFinished
             }
-            if (engine.speak(TamilSpeechText.forSpeech(part), queueMode, null, id) != TextToSpeech.SUCCESS) allStarted = false
+            if (engine.speak(SpeechTextRules.forSpeech(part, loneConsonantCarrier, virama), queueMode, null, id) != TextToSpeech.SUCCESS) allStarted = false
             queueMode = TextToSpeech.QUEUE_ADD
             if (!isLast && pauseMs > 0L) {
                 engine.playSilentUtterance(pauseMs, TextToSpeech.QUEUE_ADD, "${id}_pause")
@@ -142,7 +147,7 @@ class AppAudioEngine(context: Context, private val localeTag: String = "ta-IN") 
             }
             val id = "synth_${synthesisCounter.incrementAndGet()}"
             synthesisCallbacks[id] = onDone
-            val rc = engine.synthesizeToFile(TamilSpeechText.forSpeech(text), Bundle(), file, id)
+            val rc = engine.synthesizeToFile(SpeechTextRules.forSpeech(text, loneConsonantCarrier, virama), Bundle(), file, id)
             if (rc != TextToSpeech.SUCCESS) {
                 synthesisCallbacks.remove(id)?.invoke(false)
             }

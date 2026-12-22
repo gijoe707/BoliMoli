@@ -86,6 +86,8 @@ fun LessonScreen(
     unitId: String,
     packUnit: PhonicsUnit? = null,
     speechLocale: String = "ta-IN",
+    speechCarrier: String? = "இ",
+    speechVirama: String? = "\u0BCD",
     onCloseLesson: () -> Unit,
     /** Called once, as soon as the last exercise is finished, so the result is saved even if the child leaves from the menu. */
     onLessonCompleted: (starsEarned: Int, usedSelfCheck: Boolean) -> Unit,
@@ -96,7 +98,9 @@ fun LessonScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val audioEngine = remember(speechLocale) { AppAudioEngine(context, speechLocale) }
+    val audioEngine = remember(speechLocale, speechCarrier, speechVirama) {
+        AppAudioEngine(context, speechLocale, speechCarrier, speechVirama)
+    }
 
     DisposableEffect(Unit) {
         onDispose {
