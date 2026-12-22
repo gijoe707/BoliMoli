@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
@@ -27,7 +28,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -42,6 +46,22 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.AppScreen
+import java.util.Locale
+
+data class InterfaceLanguageOption(val tag: String, val name: String)
+
+private val interfaceLanguageTags = listOf(
+    "en", "as", "bn", "brx", "doi", "gu", "hi", "kn", "ks", "kok", "mai",
+    "ml", "mni", "mr", "ne", "or", "pa", "sa", "sat", "sd", "ta", "te", "ur"
+)
+
+val interfaceLanguageOptions = interfaceLanguageTags.map { tag ->
+    val locale = Locale.forLanguageTag(tag)
+    InterfaceLanguageOption(tag, locale.getDisplayLanguage(locale))
+}
+
+fun interfaceLanguageName(languageTag: String): String =
+    interfaceLanguageOptions.firstOrNull { it.tag == languageTag }?.name ?: "English"
 
 /**
  * Slim bar shown on every screen: the hamburger button on the left and, on the main page,
@@ -122,12 +142,13 @@ fun AppDrawerContent(
     profileAvatar: String? = null,
     learningLanguageName: String = "Tamil",
     onLearningLanguageChange: () -> Unit = {},
-    interfaceLanguageName: String = "English",
-    onInterfaceLanguageChange: () -> Unit = {},
+    interfaceLanguageTag: String = "",
+    onInterfaceLanguageChange: (String) -> Unit = {},
     onNavigate: (AppScreen) -> Unit
 ) {
     val highlighted = AppMenu.highlightFor(currentScreen)
     var expandedId by remember { mutableStateOf(AppMenu.sectionIdFor(currentScreen)) }
+    var showInterfaceLanguageDialog by remember { mutableStateOf(false) }
     // Open the section that holds the page the child is on
     LaunchedEffect(currentScreen) { expandedId = AppMenu.sectionIdFor(currentScreen) }
 
@@ -167,11 +188,15 @@ fun AppDrawerContent(
                     label = {
                         Column {
                             Text(stringResource(R.string.ui_interface_language))
-                            Text(interfaceLanguageName, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(
+                                interfaceLanguageName(interfaceLanguageTag),
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                     },
                     selected = false,
-                    onClick = onInterfaceLanguageChange,
+                    onClick = { showInterfaceLanguageDialog = true },
                     modifier = Modifier.padding(horizontal = 12.dp)
                 )
             }
@@ -207,6 +232,58 @@ fun AppDrawerContent(
             }
         }
     }
+
+    if (showInterfaceLanguageDialog) {
+        InterfaceLanguageDialog(
+            selectedTag = interfaceLanguageTag,
+            onDismiss = { showInterfaceLanguageDialog = false },
+            onSelect = {
+                showInterfaceLanguageDialog = false
+                onInterfaceLanguageChange(it)
+            }
+        )
+    }
+}
+
+@Composable
+fun InterfaceLanguageDialog(
+    selectedTag: String,
+    onDismiss: () -> Unit,
+    onSelect: (String) -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.ui_interface_language)) },
+        text = {
+            Column {
+                Column(
+                    modifier = Modifier
+                        .heightIn(max = 420.dp)
+                        .verticalScroll(rememberScrollState())
+                ) {
+                    interfaceLanguageOptions.forEach { option ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            RadioButton(
+                                selected = selectedTag == option.tag,
+                                onClick = { onSelect(option.tag) }
+                            )
+                            Text(
+                                text = option.name,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .clickable { onSelect(option.tag) }
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(android.R.string.cancel))
+            }
+        }
+    )
 }
 
 @Composable

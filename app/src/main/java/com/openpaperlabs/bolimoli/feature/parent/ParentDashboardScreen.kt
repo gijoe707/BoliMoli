@@ -23,6 +23,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
@@ -30,11 +31,14 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -51,10 +55,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
 import com.openpaperlabs.bolimoli.core.profile.ChildProfile
 import com.openpaperlabs.bolimoli.core.language.LanguageRegistry
 import com.openpaperlabs.bolimoli.core.language.LanguageIds
+import com.openpaperlabs.bolimoli.ui.nav.InterfaceLanguageOption
+import com.openpaperlabs.bolimoli.ui.nav.interfaceLanguageOptions
 
 @Composable
 fun ParentDashboardScreen(
@@ -76,6 +84,8 @@ fun ParentDashboardScreen(
     onDeleteProfile: (id: String) -> Unit = {},
     onSwitchProfile: () -> Unit = {},
     onLearningLanguageChange: (String) -> Unit = {},
+    interfaceLanguageTag: String = "",
+    onInterfaceLanguageChange: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -223,23 +233,35 @@ fun ParentDashboardScreen(
                     elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
                 ) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text("Learning language", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                        val choices = LanguageIds.learningOrder
-                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            items(choices) { languageId ->
-                                val pack = LanguageRegistry.get(languageId)
-                                FilterChip(
-                                    selected = (activeProfile?.learningLanguageId
-                                        ?.takeIf { it in choices } ?: "ta") == languageId,
-                                    onClick = { onLearningLanguageChange(languageId) },
-                                    label = { Text("${pack.nativeName} / ${pack.englishName}") }
-                                )
-                            }
+                        val learningChoices = LanguageIds.learningOrder.map { languageId ->
+                            val pack = LanguageRegistry.get(languageId)
+                            InterfaceLanguageOption(languageId, "${pack.nativeName} / ${pack.englishName}")
                         }
-                        Text(
-                            "Available packs: Tamil, Hindi, Telugu, Kannada, and Malayalam.",
-                            fontSize = 12.sp,
-                            color = Color(0xFF79747E)
+                        ParentLanguageDropdown(
+                            title = stringResource(R.string.ui_learning_language),
+                            selectedTag = activeProfile?.learningLanguageId
+                                ?.takeIf { id -> learningChoices.any { it.tag == id } } ?: "ta",
+                            options = learningChoices,
+                            onSelect = onLearningLanguageChange
+                        )
+                    }
+                }
+
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        ParentLanguageDropdown(
+                            title = stringResource(R.string.ui_interface_language),
+                            selectedTag = interfaceLanguageTag,
+                            options = interfaceLanguageOptions,
+                            onSelect = onInterfaceLanguageChange
                         )
                     }
                 }
@@ -777,5 +799,43 @@ fun ParentDashboardScreen(
                 }
             }
         )
+    }
+}
+
+@Composable
+private fun ParentLanguageDropdown(
+    title: String,
+    selectedTag: String,
+    options: List<InterfaceLanguageOption>,
+    onSelect: (String) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val selectedName = options.firstOrNull { it.tag == selectedTag }?.name ?: options.first().name
+
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(title, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        Box {
+            OutlinedButton(
+                modifier = Modifier.fillMaxWidth(),
+                onClick = { expanded = true }
+            ) {
+                Text(selectedName, modifier = Modifier.weight(1f))
+                Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null)
+            }
+            DropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { expanded = false }
+            ) {
+                options.forEach { option ->
+                    DropdownMenuItem(
+                        text = { Text(option.name) },
+                        onClick = {
+                            expanded = false
+                            onSelect(option.tag)
+                        }
+                    )
+                }
+            }
+        }
     }
 }

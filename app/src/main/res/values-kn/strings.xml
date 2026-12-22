@@ -1,16 +1,16 @@
 <resources>
     <string name="app_name" translatable="false">BoliMoli</string>
-    <string name="ui_learning_language">Learning language</string>
-    <string name="ui_interface_language">Interface language</string>
-    <string name="ui_switch_profile">Switch profile</string>
-    <string name="ui_parent_dashboard">Parent dashboard</string>
-    <string name="ui_home">Home</string>
-    <string name="ui_english_fallback_tag">English text for now</string>
-    <string name="ui_said_it">I said it!</string>
-    <string name="ui_listen">Listen</string>
-    <string name="ui_practice">Practice</string>
-    <string name="ui_retry">Try again</string>
-    <string name="ui_collapse">Collapse</string>
-    <string name="ui_expand">Expand</string>
-    <string name="ui_learn_title">Learn together</string>
+    <string name="ui_learning_language">ಕಲಿಕೆಯ ಭಾಷೆ</string>
+    <string name="ui_interface_language">ಇಂಟರ್ಫೇಸ್ ಭಾಷೆ</string>
+    <string name="ui_switch_profile">ಪ್ರೊಫೈಲ್ ಬದಲಿಸಿ</string>
+    <string name="ui_parent_dashboard">ಪೋಷಕರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</string>
+    <string name="ui_home">ಮನೆ</string>
+    <string name="ui_english_fallback_tag">ಸದ್ಯಕ್ಕೆ ಇಂಗ್ಲಿಷ್ ಪಠ್ಯ</string>
+    <string name="ui_said_it">ನಾನು ಹೇಳಿದೆ!</string>
+    <string name="ui_listen">ಕೇಳಿ</string>
+    <string name="ui_practice">ಅಭ್ಯಾಸ</string>
+    <string name="ui_retry">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="ui_collapse">ಕುಗ್ಗಿಸಿ</string>
+    <string name="ui_expand">ವಿಸ್ತರಿಸಿ</string>
+    <string name="ui_learn_title">ಒಟ್ಟಿಗೆ ಕಲಿಯೋಣ</string>
 </resources>

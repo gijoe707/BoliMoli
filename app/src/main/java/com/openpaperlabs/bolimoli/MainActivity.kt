@@ -309,19 +309,10 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                         activeUnitId = null
                     }
                 },
-                interfaceLanguageName = if (interfaceLanguageTag.isBlank()) "English" else interfaceLanguageTag,
-                onInterfaceLanguageChange = {
-                    val choices = listOf(
-                        "", "as", "bn", "brx", "doi", "gu", "hi", "kn", "ks", "kok",
-                        "mai", "ml", "mni", "mr", "ne", "or", "pa", "sa", "sat", "sd", "ta", "te", "ur"
-                    )
-                    val next = choices[(choices.indexOf(interfaceLanguageTag) + 1).coerceAtMost(choices.lastIndex)]
-                    if (choices.indexOf(interfaceLanguageTag) == choices.lastIndex) {
-                        interfaceLanguageTag = choices[0]
-                    } else {
-                        interfaceLanguageTag = next
-                    }
-                    profileStore.saveInterfaceLanguage(interfaceLanguageTag)
+                interfaceLanguageTag = interfaceLanguageTag,
+                onInterfaceLanguageChange = { languageTag ->
+                    interfaceLanguageTag = languageTag
+                    profileStore.saveInterfaceLanguage(languageTag)
                 },
                 onNavigate = { target ->
                     currentScreen = target
@@ -629,6 +620,11 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     },
                     profiles = profiles,
                     activeProfileId = activeProfileId,
+                    interfaceLanguageTag = interfaceLanguageTag,
+                    onInterfaceLanguageChange = { languageTag ->
+                        interfaceLanguageTag = languageTag
+                        profileStore.saveInterfaceLanguage(languageTag)
+                    },
                     onCreateProfile = { name, avatar -> createProfile(name, avatar, openIt = false) },
                     onEditProfile = { id, name, avatar -> editProfile(id, name, avatar) },
                     onDeleteProfile = { id -> deleteProfile(id) },

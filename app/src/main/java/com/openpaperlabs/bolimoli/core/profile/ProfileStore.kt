@@ -62,14 +62,15 @@ class ProfileStore(context: Context) {
         prefs.edit().putBoolean(KEY_MUSIC_ENABLED, enabled).apply()
     }
 
-    fun loadInterfaceLanguage(): String =
-        prefs.getString(KEY_INTERFACE_LANGUAGE, "")?.ifBlank { "" } ?: ""
+    fun loadInterfaceLanguage(): String {
+        return prefs.getString(KEY_INTERFACE_LANGUAGE, "en")?.ifBlank { "en" } ?: "en"
+    }
 
     fun saveInterfaceLanguage(languageTag: String) {
-        prefs.edit().putString(KEY_INTERFACE_LANGUAGE, languageTag).apply()
+        val selectedLanguageTag = languageTag.ifBlank { "en" }
+        prefs.edit().putString(KEY_INTERFACE_LANGUAGE, selectedLanguageTag).apply()
         AppCompatDelegate.setApplicationLocales(
-            if (languageTag.isBlank()) LocaleListCompat.getEmptyLocaleList()
-            else LocaleListCompat.forLanguageTags(languageTag)
+            LocaleListCompat.forLanguageTags(selectedLanguageTag)
         )
     }
 
