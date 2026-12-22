@@ -4,41 +4,41 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import com.openpaperlabs.bolimoli.ui.theme.*
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import com.openpaperlabs.bolimoli.ui.theme.BoliDangerDark
+import com.openpaperlabs.bolimoli.ui.theme.BoliError
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleDark
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleLip
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
+import com.openpaperlabs.bolimoli.ui.theme.KidsButton
+import com.openpaperlabs.bolimoli.ui.theme.KidsIconButton
+import com.openpaperlabs.bolimoli.ui.theme.KidsLatin
+import com.openpaperlabs.bolimoli.ui.theme.KidsStage
+import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
+import com.openpaperlabs.bolimoli.ui.theme.StageLip
+import com.openpaperlabs.bolimoli.ui.theme.SuccessLip
+import com.openpaperlabs.bolimoli.ui.theme.kidsSky
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -337,7 +337,7 @@ fun VocabularySpeechScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .kidsSky()
             .padding(16.dp)
     ) {
         // Top Header
@@ -345,16 +345,18 @@ fun VocabularySpeechScreen(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = {
-                if (selectedCategory != null) {
-                    selectedCategory = null
-                    speechEngine?.destroy()
-                } else {
-                    onBack()
+            KidsIconButton(
+                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = "Back",
+                onClick = {
+                    if (selectedCategory != null) {
+                        selectedCategory = null
+                        speechEngine?.destroy()
+                    } else {
+                        onBack()
+                    }
                 }
-            }) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-            }
+            )
             Spacer(modifier = Modifier.width(8.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -363,8 +365,9 @@ fun VocabularySpeechScreen(
                     } else {
                         "Vocabulary"
                     },
-                    style = MaterialTheme.typography.titleLarge,
+                    fontFamily = KidsTamil,
                     fontWeight = FontWeight.Bold,
+                    fontSize = 22.sp,
                     color = BoliPurple
                 )
                 Text(
@@ -373,8 +376,9 @@ fun VocabularySpeechScreen(
                     } else {
                         "Practise words in the selected learning language"
                     },
+                    fontFamily = KidsLatin,
                     fontSize = 13.sp,
-                    color = Color(0xFF49454F)
+                    color = BoliTextSecondaryLight
                 )
             }
         }
@@ -405,46 +409,35 @@ fun VocabularySpeechScreen(
             } else {
                 Text(
                     text = "Vocabulary content is not available in this language pack yet.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    fontFamily = KidsLatin,
+                    fontSize = 16.sp,
+                    color = BoliTextSecondaryLight
                 )
             }
         } else if (currentItem != null) {
-            // Active Item Practice Card
-            Card(
+            KidsStage(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
                     .clickable { audioEngine.speakText(currentItem.tamil) },
-                shape = RoundedCornerShape(28.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = if (isPassed) Color(0xFFE8F5E9) else Color(0xFFEADDFF)
-                ),
-                elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+                expand = true
             ) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(24.dp),
+                    modifier = Modifier.fillMaxSize(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = Color(0xFF6750A4)
-                        ) {
-                            Text(
-                                text = "${currentItem.emoji} Item ${activeItemIndex + 1} of ${currentCategory.items.size}",
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color.White,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                            )
-                        }
+                        Text(
+                            text = "${currentItem.emoji} Item ${activeItemIndex + 1} of ${currentCategory.items.size}",
+                            fontFamily = KidsLatin,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = BoliPurple
+                        )
                         if (isPassed) {
                             Spacer(modifier = Modifier.width(8.dp))
-                            Icon(Icons.Default.CheckCircle, contentDescription = null, tint = Color(0xFF2E7D32))
+                            Icon(Icons.Default.CheckCircle, contentDescription = null, tint = BoliSuccess)
                         }
                     }
 
@@ -455,8 +448,9 @@ fun VocabularySpeechScreen(
                         text = currentItem.tamil,
                         fontSize = tamilFontSize,
                         fontWeight = FontWeight.Bold,
+                        fontFamily = KidsTamil,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                        color = if (isPassed) Color(0xFF2E7D32) else Color(0xFF21005D)
+                        color = if (isPassed) BoliSuccess else BoliPurpleDark
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -464,9 +458,10 @@ fun VocabularySpeechScreen(
                     if (currentItem.transliteration.isNotBlank()) {
                         Text(
                             text = currentItem.transliteration,
+                            fontFamily = KidsLatin,
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Medium,
-                            color = Color(0xFF6750A4)
+                            color = BoliPurple
                         )
                     }
 
@@ -474,16 +469,22 @@ fun VocabularySpeechScreen(
 
                     Text(
                         text = currentItem.english,
+                        fontFamily = KidsLatin,
                         fontSize = 18.sp,
-                        color = Color(0xFF49454F)
+                        color = BoliTextSecondaryLight
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, tint = Color(0xFF6750A4))
+                        Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, tint = BoliPurple)
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Tap to hear pronunciation", fontSize = 15.sp, color = Color(0xFF6750A4))
+                        Text(
+                            "Tap to hear pronunciation",
+                            fontFamily = KidsLatin,
+                            fontSize = 15.sp,
+                            color = BoliPurple
+                        )
                     }
                 }
             }
@@ -505,21 +506,22 @@ fun VocabularySpeechScreen(
 
             Text(
                 text = speechStatusText.ifBlank { "Tap mic to speak '${currentItem.tamil}'" },
+                fontFamily = KidsLatin,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Medium,
-                color = Color(0xFF49454F),
+                color = BoliTextSecondaryLight,
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Controls Row: Prev, Mic, Next
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                OutlinedButton(
+                KidsButton(
+                    label = "Previous",
                     onClick = {
                         if (activeItemIndex > 0) {
                             speechEngine?.stopListening()
@@ -528,47 +530,45 @@ fun VocabularySpeechScreen(
                             speechStatusText = "Tap mic to speak '${currentCategory.items[activeItemIndex].tamil}'"
                         }
                     },
-                    enabled = activeItemIndex > 0
-                ) {
-                    Text("Previous")
-                }
+                    enabled = activeItemIndex > 0,
+                    container = Color.White,
+                    lip = StageLip,
+                    contentColor = BoliPurple,
+                    modifier = Modifier.weight(1f)
+                )
 
-                Surface(
-                    modifier = Modifier
-                        .size(80.dp)
-                        .clickable {
-                            val hasPermission = ContextCompat.checkSelfPermission(
-                                context,
-                                Manifest.permission.RECORD_AUDIO
-                            ) == PackageManager.PERMISSION_GRANTED
+                KidsIconButton(
+                    icon = Icons.Default.Mic,
+                    contentDescription = "Microphone",
+                    onClick = {
+                        val hasPermission = ContextCompat.checkSelfPermission(
+                            context,
+                            Manifest.permission.RECORD_AUDIO
+                        ) == PackageManager.PERMISSION_GRANTED
 
-                            if (isListening) {
-                                speechEngine?.stopListening()
-                            } else if (hasPermission) {
-                                speechEngine?.startListening()
-                            } else {
-                                permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                            }
-                        },
-                    shape = CircleShape,
-                    color = when {
-                        isPassed -> Color(0xFF2E7D32)
-                        isListening -> Color(0xFFC62828)
-                        else -> Color(0xFF6750A4)
+                        if (isListening) {
+                            speechEngine?.stopListening()
+                        } else if (hasPermission) {
+                            speechEngine?.startListening()
+                        } else {
+                            permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                        }
                     },
-                    shadowElevation = 6.dp
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            Icons.Default.Mic,
-                            contentDescription = "Microphone",
-                            tint = Color.White,
-                            modifier = Modifier.size(40.dp)
-                        )
-                    }
-                }
+                    container = when {
+                        isPassed -> BoliSuccess
+                        isListening -> BoliError
+                        else -> BoliPurple
+                    },
+                    lip = when {
+                        isPassed -> SuccessLip
+                        isListening -> BoliDangerDark
+                        else -> BoliPurpleLip
+                    },
+                    iconTint = Color.White
+                )
 
-                Button(
+                KidsButton(
+                    label = if (activeItemIndex < currentCategory.items.size - 1) "Next ➔" else "Finish",
                     onClick = {
                         if (activeItemIndex < currentCategory.items.size - 1) {
                             speechEngine?.stopListening()
@@ -579,24 +579,26 @@ fun VocabularySpeechScreen(
                             selectedCategory = null
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6750A4))
-                ) {
-                    Text(if (activeItemIndex < currentCategory.items.size - 1) "Next ➔" else "Finish")
-                }
+                    container = if (isPassed) BoliSuccess else BoliPurple,
+                    lip = if (isPassed) SuccessLip else BoliPurpleLip,
+                    modifier = Modifier.weight(1f)
+                )
             }
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            OutlinedButton(
+            KidsButton(
+                label = "I said it! (Self Check)",
                 onClick = {
                     isPassed = true
                     speechStatusText = "Marked as spoken correctly!"
                     audioEngine.speakText(currentItem.tamil)
                 },
-                modifier = Modifier.align(Alignment.CenterHorizontally)
-            ) {
-                Text("I said it! (Self Check)")
-            }
+                container = Color.White,
+                lip = StageLip,
+                contentColor = BoliPurple,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }
@@ -606,19 +608,13 @@ private fun CategoryCard(
     category: VocabularyCategory,
     onClick: () -> Unit
 ) {
-    Card(
+    KidsStage(
         modifier = Modifier
             .fillMaxWidth()
-            .aspectRatio(1f)
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+            .clickable(onClick = onClick)
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
+            modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
@@ -626,16 +622,18 @@ private fun CategoryCard(
             Spacer(modifier = Modifier.height(12.dp))
             Text(
                 text = category.titleTamil,
+                fontFamily = KidsTamil,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF21005D),
+                color = BoliPurpleDark,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = "${category.items.size} words",
+                fontFamily = KidsLatin,
                 fontSize = 12.sp,
-                color = Color(0xFF79747E)
+                color = BoliTextSecondaryLight
             )
         }
     }

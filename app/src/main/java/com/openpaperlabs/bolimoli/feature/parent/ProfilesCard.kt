@@ -1,5 +1,13 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
+import com.openpaperlabs.bolimoli.ui.theme.BoliError
+import com.openpaperlabs.bolimoli.ui.theme.BoliNeutralTile
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -71,12 +79,12 @@ fun ProfilesCard(
                 text = "சுயவிவரங்கள் (Profiles)",
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF1D1B20)
+                color = BoliTextPrimaryLight
             )
             Text(
                 text = "Each child has their own stars, streak and progress.",
                 fontSize = 12.sp,
-                color = Color(0xFF49454F)
+                color = BoliTextSecondaryLight
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -87,7 +95,7 @@ fun ProfilesCard(
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(16.dp),
-                        color = if (isActive) Color(0xFFF3EDF7) else Color(0xFFFAFAFA)
+                        color = if (isActive) BoliChipIdle else BoliNeutralTile
                     ) {
                         Row(
                             modifier = Modifier
@@ -98,7 +106,7 @@ fun ProfilesCard(
                             Surface(
                                 modifier = Modifier.size(40.dp),
                                 shape = CircleShape,
-                                color = Color(0xFFEADDFF)
+                                color = BoliPurpleContainer
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Text(profile.avatar, fontSize = 22.sp)
@@ -110,7 +118,7 @@ fun ProfilesCard(
                                     text = profile.name,
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF1D1B20),
+                                    color = BoliTextPrimaryLight,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -118,7 +126,7 @@ fun ProfilesCard(
                                     Text(
                                         text = "Active now",
                                         fontSize = 12.sp,
-                                        color = Color(0xFF2E7D32),
+                                        color = BoliSuccess,
                                         fontWeight = FontWeight.Medium
                                     )
                                 }
@@ -127,14 +135,14 @@ fun ProfilesCard(
                                 Icon(
                                     Icons.Filled.Edit,
                                     contentDescription = "Edit ${profile.name}",
-                                    tint = Color(0xFF6750A4)
+                                    tint = BoliPurple
                                 )
                             }
                             IconButton(onClick = { deleting = profile }) {
                                 Icon(
                                     Icons.Filled.Delete,
                                     contentDescription = "Delete ${profile.name}",
-                                    tint = Color(0xFFC62828)
+                                    tint = BoliError
                                 )
                             }
                         }
@@ -152,7 +160,7 @@ fun ProfilesCard(
                     onClick = { showCreate = true },
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6750A4))
+                    colors = ButtonDefaults.buttonColors(containerColor = BoliPurple)
                 ) {
                     Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
@@ -213,7 +221,7 @@ fun ProfilesCard(
                         deleting = null
                         onDelete(profile.id)
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFC62828))
+                    colors = ButtonDefaults.buttonColors(containerColor = BoliError)
                 ) {
                     Text("நீக்கு (Delete)")
                 }

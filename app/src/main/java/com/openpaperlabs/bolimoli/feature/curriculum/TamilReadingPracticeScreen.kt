@@ -1,7 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,14 +12,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,7 +23,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -46,6 +38,13 @@ import com.openpaperlabs.bolimoli.feature.readaloud.LetterDrillPlayer
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadAloudSentence
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadAlongPlayer
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
+import com.openpaperlabs.bolimoli.ui.theme.KidsIconButton
+import com.openpaperlabs.bolimoli.ui.theme.KidsLatin
+import com.openpaperlabs.bolimoli.ui.theme.KidsStage
+import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
+import com.openpaperlabs.bolimoli.ui.theme.kidsSky
 
 /** The made-up words of a group are shown this many to a row (a row is one "sentence" of the read-along reader). */
 private const val WORDS_PER_ROW = 6
@@ -86,20 +85,23 @@ fun TamilReadingPracticeScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .kidsSky()
             .padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
         if (selectedGroup == null) {
             Text(
                 text = if (languageId == "ta") "வாசிப்புப் பயிற்சி  ·  Reading practice" else "Reading practice",
-                style = MaterialTheme.typography.titleLarge,
+                fontFamily = if (languageId == "ta") KidsTamil else KidsLatin,
                 fontWeight = FontWeight.Bold,
+                fontSize = 26.sp,
                 color = BoliPurple
             )
             Text(
                 text = if (languageId == "ta") "முதலில் எழுத்துகள், பிறகு அவற்றால் உருவாகும் சொற்கள்"
                 else "Practise letters and words in the selected learning language.",
-                style = MaterialTheme.typography.bodyMedium
+                fontFamily = KidsLatin,
+                fontSize = 16.sp,
+                color = BoliTextSecondaryLight
             )
             Spacer(Modifier.height(12.dp))
             if (pack.reviewStatus != "approved") {
@@ -109,16 +111,18 @@ fun TamilReadingPracticeScreen(
                     } else {
                         "This language-pack content is draft material and needs native-speaker review."
                     },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    fontFamily = KidsLatin,
+                    fontSize = 13.sp,
+                    color = BoliTextSecondaryLight
                 )
                 Spacer(Modifier.height(8.dp))
             }
             if (groups.isEmpty()) {
                 Text(
                     text = "Reading practice content is not available in this language pack yet.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    fontFamily = KidsLatin,
+                    fontSize = 16.sp,
+                    color = BoliTextSecondaryLight
                 )
             }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -126,8 +130,10 @@ fun TamilReadingPracticeScreen(
                     item(key = "section-${section.id}") {
                         Text(
                             text = "${section.titleTamil}  ·  ${section.titleEnglish}",
-                            style = MaterialTheme.typography.titleMedium,
+                            fontFamily = KidsTamil,
                             fontWeight = FontWeight.Bold,
+                            fontSize = 20.sp,
+                            color = BoliTextPrimaryLight,
                             modifier = Modifier.padding(top = 8.dp, bottom = 2.dp)
                         )
                     }
@@ -141,16 +147,25 @@ fun TamilReadingPracticeScreen(
             }
         } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { selectedGroupId = null }) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back to groups")
-                }
+                KidsIconButton(
+                    icon = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = "Back to groups",
+                    onClick = { selectedGroupId = null }
+                )
                 Column {
                     Text(
                         text = selectedGroup.titleTamil,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
+                        fontFamily = KidsTamil,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 20.sp,
+                        color = BoliTextPrimaryLight
                     )
-                    Text(selectedGroup.titleEnglish, style = MaterialTheme.typography.bodySmall)
+                    Text(
+                        selectedGroup.titleEnglish,
+                        fontFamily = KidsLatin,
+                        fontSize = 14.sp,
+                        color = BoliTextSecondaryLight
+                    )
                 }
             }
 
@@ -163,7 +178,9 @@ fun TamilReadingPracticeScreen(
                 } else {
                     "Letter practice"
                 },
-                style = MaterialTheme.typography.titleSmall,
+                fontFamily = if (languageId == "ta") KidsTamil else KidsLatin,
+                fontWeight = FontWeight.Bold,
+                fontSize = 16.sp,
                 color = BoliPurple
             )
             Spacer(Modifier.height(8.dp))
@@ -180,11 +197,8 @@ fun TamilReadingPracticeScreen(
                 )
             } else {
                 if (selectedGroup.showHandwrittenReference) {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = Color.White)
-                    ) {
-                        Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    KidsStage(modifier = Modifier.fillMaxWidth()) {
+                        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                             Image(
                                 painter = painterResource(R.drawable.tamil_handwritten_vowel_reference),
                                 contentDescription = "Handwritten Tamil vowel-sign joining example from the original practice chart",
@@ -193,8 +207,10 @@ fun TamilReadingPracticeScreen(
                             )
                             Text(
                                 text = "கையெழுத்து வரிசை எடுத்துக்காட்டு  ·  Handwritten joining example",
-                                style = MaterialTheme.typography.labelSmall,
-                                textAlign = TextAlign.Center
+                                fontFamily = KidsTamil,
+                                fontSize = 12.sp,
+                                textAlign = TextAlign.Center,
+                                color = BoliTextSecondaryLight
                             )
                         }
                     }
@@ -229,20 +245,37 @@ private fun wordRows(group: TamilReadingPracticeGroup): List<ReadAloudSentence> 
 
 @Composable
 private fun GroupCard(group: TamilReadingPracticeGroup, onClick: () -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+    KidsStage(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
     ) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
-            Text(group.titleTamil, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-            Text(group.titleEnglish, style = MaterialTheme.typography.bodySmall)
+        Column(Modifier.fillMaxWidth()) {
+            Text(
+                group.titleTamil,
+                fontFamily = KidsTamil,
+                fontWeight = FontWeight.Bold,
+                fontSize = 18.sp,
+                color = BoliTextPrimaryLight
+            )
+            Text(
+                group.titleEnglish,
+                fontFamily = KidsLatin,
+                fontSize = 14.sp,
+                color = BoliTextSecondaryLight
+            )
             Spacer(Modifier.height(6.dp))
-            Text(group.letters.joinToString("  "), fontSize = 21.sp, color = BoliPurple)
+            Text(
+                group.letters.joinToString("  "),
+                fontFamily = KidsTamil,
+                fontSize = 21.sp,
+                color = BoliPurple
+            )
             Text(
                 text = "${group.letters.size} letters  ·  ${group.words.size} words",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                fontFamily = KidsLatin,
+                fontSize = 12.sp,
+                color = BoliTextSecondaryLight
             )
         }
     }

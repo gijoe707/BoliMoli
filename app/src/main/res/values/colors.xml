@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="boli_primary">#6750A4</color>
-    <color name="boli_primary_dark">#21005D</color>
-    <color name="boli_purple_container">#EADDFF</color>
-    <color name="boli_success">#2E7D32</color>
+    <color name="boli_primary">#5B3DF5</color>
+    <color name="boli_primary_dark">#241B4A</color>
+    <color name="boli_purple_container">#E4DBFF</color>
+    <color name="boli_success">#2F9E44</color>
     <color name="boli_error">#C62828</color>
-    <color name="boli_streak_orange">#E65100</color>
-    <color name="boli_star_gold">#FFB703</color>
+    <color name="boli_streak_orange">#FF7A45</color>
+    <color name="boli_star_gold">#FFC83D</color>
     <color name="black">#000000</color>
     <color name="white">#FFFFFF</color>
 </resources>

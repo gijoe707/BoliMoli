@@ -1,5 +1,18 @@
 package com.openpaperlabs.bolimoli.feature.tracing
 
+import com.openpaperlabs.bolimoli.ui.theme.Art
+import com.openpaperlabs.bolimoli.ui.theme.BoliError
+import com.openpaperlabs.bolimoli.ui.theme.BoliGuideBase
+import com.openpaperlabs.bolimoli.ui.theme.BoliGuideLine
+import com.openpaperlabs.bolimoli.ui.theme.BoliGuideMid
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
+import com.openpaperlabs.bolimoli.ui.theme.KidsButton
+import com.openpaperlabs.bolimoli.ui.theme.KidsLatin
+import com.openpaperlabs.bolimoli.ui.theme.KidsStage
+import com.openpaperlabs.bolimoli.ui.theme.StageLip
 import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.Path as AndroidPath
@@ -17,14 +30,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -187,41 +196,48 @@ fun TracingCanvas(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (showTemplate) "Trace Letter: $letterText" else "Freehand Practice: $letterText",
-                    style = MaterialTheme.typography.titleLarge,
+                    text = "Trace me",
+                    fontFamily = KidsLatin,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF1D1B20)
+                    fontSize = 20.sp,
+                    color = BoliTextPrimaryLight
                 )
                 Text(
                     text = if (showTemplate) "Trace over the dashed guide outline" else "Write on your own without a template guide",
                     fontSize = 14.sp,
-                    color = Color(0xFF49454F)
+                    color = BoliTextSecondaryLight
                 )
             }
 
             if (!showTemplate) {
-                TextButton(
-                    onClick = { hintVisible = !hintVisible }
-                ) {
-                    Text(if (hintVisible) "Hide Hint" else "Show Hint", fontSize = 14.sp)
-                }
+                KidsButton(
+                    label = if (hintVisible) "Hide Hint" else "Show Hint",
+                    onClick = { hintVisible = !hintVisible },
+                    modifier = Modifier
+                        .padding(start = 8.dp)
+                        .widthIn(max = 180.dp),
+                    container = Color.White,
+                    lip = StageLip,
+                    contentColor = BoliPurple
+                )
             }
         }
 
         Spacer(modifier = Modifier.height(12.dp))
 
         // Canvas container box
-        Surface(
+        KidsStage(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
-            color = Color(0xFFF7F2FA),
-            shadowElevation = 4.dp
+            expand = true
         ) {
-            Box(contentAlignment = Alignment.Center) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
                 Canvas(
                     modifier = Modifier
                         .fillMaxSize()
@@ -256,9 +272,9 @@ fun TracingCanvas(
                         width = 2f,
                         pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 10f), 0f)
                     )
-                    drawLine(Color(0xFFE0E0E0), Offset(0f, topGuideY), Offset(width, topGuideY), strokeWidth = 2f, pathEffect = lineStyle.pathEffect)
-                    drawLine(Color(0xFFBDBDBD), Offset(0f, midLineY), Offset(width, midLineY), strokeWidth = 2f, pathEffect = lineStyle.pathEffect)
-                    drawLine(Color(0xFF90CAF9), Offset(0f, baselineY), Offset(width, baselineY), strokeWidth = 4f)
+                    drawLine(BoliGuideLine, Offset(0f, topGuideY), Offset(width, topGuideY), strokeWidth = 2f, pathEffect = lineStyle.pathEffect)
+                    drawLine(BoliGuideMid, Offset(0f, midLineY), Offset(width, midLineY), strokeWidth = 2f, pathEffect = lineStyle.pathEffect)
+                    drawLine(BoliGuideBase, Offset(0f, baselineY), Offset(width, baselineY), strokeWidth = 4f)
 
                     // 2. Draw Template Guide Outline (Native Canvas Text Glyph Outline)
                     if (activeTemplate) {
@@ -295,7 +311,7 @@ fun TracingCanvas(
                             }
                             drawPath(
                                 path = path,
-                                color = if (isVerified) Color(0xFF2E7D32) else Color(0xFF6750A4),
+                                color = if (isVerified) BoliSuccess else BoliPurple,
                                 style = Stroke(
                                     width = 28f,
                                     cap = StrokeCap.Round,
@@ -313,15 +329,15 @@ fun TracingCanvas(
                             .align(Alignment.TopEnd)
                             .padding(12.dp),
                         shape = RoundedCornerShape(12.dp),
-                        color = Color(0xFFE8DEF8),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF6750A4))
+                        color = Art.cFFE8DEF8,
+                        border = androidx.compose.foundation.BorderStroke(1.dp, BoliPurple)
                     ) {
                         Text(
                             text = letterText,
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                             fontSize = 22.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF6750A4)
+                            color = BoliPurple
                         )
                     }
                 }
@@ -332,7 +348,7 @@ fun TracingCanvas(
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = validationError!!,
-                color = Color(0xFFC62828),
+                color = BoliError,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium
             )
@@ -343,21 +359,24 @@ fun TracingCanvas(
         // Action Buttons
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            OutlinedButton(
+            KidsButton(
+                label = "Clear",
                 onClick = {
                     userPaths.clear()
                     currentPath = emptyList()
                     isVerified = false
                     validationError = null
                 },
-                modifier = Modifier.height(48.dp)
-            ) {
-                Text("Clear", fontSize = 18.sp)
-            }
+                modifier = Modifier.weight(1f),
+                container = Color.White,
+                lip = StageLip,
+                contentColor = BoliPurple
+            )
 
-            Button(
+            KidsButton(
+                label = "Check",
                 onClick = {
                     val allStrokes = userPaths + listOfNotNull(currentPath.takeIf { it.isNotEmpty() })
                     val result = evaluateTracing(
@@ -384,13 +403,8 @@ fun TracingCanvas(
                         }
                     }
                 },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF6750A4)
-                ),
-                modifier = Modifier.height(48.dp)
-            ) {
-                Text("Check", fontSize = 18.sp)
-            }
+                modifier = Modifier.weight(1f)
+            )
         }
     }
 }

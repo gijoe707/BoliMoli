@@ -1,5 +1,9 @@
 package com.openpaperlabs.bolimoli.feature.licenses
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliBackgroundLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -66,7 +70,7 @@ fun LicensesScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFFFBF8FD))
+            .background(BoliBackgroundLight)
             .padding(16.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -79,12 +83,12 @@ fun LicensesScreen(
                     text = "உரிமங்கள்",
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF6750A4)
+                    color = BoliPurple
                 )
                 Text(
                     text = "Licenses - tap an item to read it",
                     fontSize = 13.sp,
-                    color = Color(0xFF49454F)
+                    color = BoliTextSecondaryLight
                 )
             }
         }
@@ -136,19 +140,19 @@ private fun LicenseCard(license: LicenseItem) {
                         text = license.title,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF1D1B20)
+                        color = BoliTextPrimaryLight
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = license.subtitle,
                         fontSize = 13.sp,
-                        color = Color(0xFF49454F)
+                        color = BoliTextSecondaryLight
                     )
                 }
                 Icon(
                     imageVector = if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
                     contentDescription = if (expanded) "Hide license" else "Show license",
-                    tint = Color(0xFF6750A4)
+                    tint = BoliPurple
                 )
             }
 
@@ -159,7 +163,7 @@ private fun LicenseCard(license: LicenseItem) {
                         text = text,
                         fontSize = 14.sp,
                         lineHeight = 20.sp,
-                        color = Color(0xFF1D1B20)
+                        color = BoliTextPrimaryLight
                     )
                 }
             }

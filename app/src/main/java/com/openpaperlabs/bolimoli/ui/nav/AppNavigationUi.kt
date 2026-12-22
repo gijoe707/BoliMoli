@@ -1,14 +1,12 @@
 package com.openpaperlabs.bolimoli.ui.nav
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
@@ -24,7 +22,6 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.NavigationDrawerItem
@@ -40,12 +37,25 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.AppScreen
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
+import com.openpaperlabs.bolimoli.ui.theme.BoliStarGold
+import com.openpaperlabs.bolimoli.ui.theme.BoliStarInk
+import com.openpaperlabs.bolimoli.ui.theme.BoliStreakOrange
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
+import com.openpaperlabs.bolimoli.ui.theme.KidsChip
+import com.openpaperlabs.bolimoli.ui.theme.KidsIconButton
+import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
+import com.openpaperlabs.bolimoli.ui.theme.StageLip
+import com.openpaperlabs.bolimoli.ui.theme.StarLip
+import com.openpaperlabs.bolimoli.ui.theme.StreakLip
 import java.util.Locale
 
 data class InterfaceLanguageOption(val tag: String, val name: String)
@@ -76,57 +86,77 @@ fun AppTopBar(
     showMute: Boolean,
     isMuted: Boolean,
     onToggleMute: () -> Unit,
+    stars: Int? = null,
+    streakDays: Int? = null,
     modifier: Modifier = Modifier
 ) {
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.background)
             .windowInsetsPadding(WindowInsets.statusBars)
-            .height(52.dp)
-            .padding(horizontal = 4.dp),
+            .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (onBackClick != null) {
-            IconButton(onClick = onBackClick) {
-                Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
-                    tint = MaterialTheme.colorScheme.primary
-                )
-            }
+            KidsIconButton(
+                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = "Back",
+                onClick = onBackClick
+            )
         } else if (showMenu) {
-            IconButton(onClick = onMenuClick) {
-                Icon(Icons.Filled.Menu, contentDescription = "Open menu", tint = MaterialTheme.colorScheme.primary)
-            }
-        } else {
-            // Keep the bar's height and the mute button on the right
-            Spacer(modifier = Modifier.width(48.dp))
+            KidsIconButton(
+                icon = Icons.Filled.Menu,
+                contentDescription = "Open menu",
+                onClick = onMenuClick
+            )
         }
 
         if (title != null) {
-            Spacer(modifier = Modifier.width(4.dp))
+            Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = title,
-                fontSize = 17.sp,
+                fontSize = 20.sp,
+                fontFamily = KidsTamil,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
+                color = BoliTextPrimaryLight,
                 maxLines = 1,
                 modifier = Modifier.weight(1f)
             )
         } else {
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.width(8.dp))
         }
 
+        if (stars != null) {
+            KidsChip(
+                emoji = "★",
+                label = "$stars",
+                container = BoliStarGold,
+                lip = StarLip,
+                contentColor = BoliStarInk
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+        }
+        if (streakDays != null) {
+            KidsChip(
+                emoji = "\uD83D\uDD25",
+                label = "$streakDays",
+                container = BoliStreakOrange,
+                lip = StreakLip,
+                contentColor = Color.White
+            )
+        }
+
+        Spacer(modifier = Modifier.weight(1f))
+
         if (showMute) {
-            IconButton(onClick = onToggleMute) {
-                Icon(
-                    imageVector = if (isMuted) Icons.AutoMirrored.Filled.VolumeOff
-                    else Icons.AutoMirrored.Filled.VolumeUp,
-                    contentDescription = if (isMuted) "Unmute music" else "Mute music",
-                    tint = MaterialTheme.colorScheme.primary
-                )
-            }
+            KidsIconButton(
+                icon = if (isMuted) Icons.AutoMirrored.Filled.VolumeOff else Icons.AutoMirrored.Filled.VolumeUp,
+                contentDescription = if (isMuted) "Unmute music" else "Mute music",
+                onClick = onToggleMute,
+                container = if (isMuted) BoliPurpleContainer else Color.White,
+                lip = StageLip,
+                iconTint = BoliPurple
+            )
         }
     }
 }
@@ -205,7 +235,7 @@ fun AppDrawerContent(
                 label = { DestinationLabel(AppMenu.home.titleTamil, AppMenu.home.titleEnglish) },
                 selected = highlighted == AppMenu.home.screen,
                 onClick = { onNavigate(AppMenu.home.screen) },
-                modifier = Modifier.padding(horizontal = 12.dp)
+                modifier = Modifier.padding(horizontal = 12.dp).heightIn(min = 56.dp)
             )
 
             AppMenu.sections.forEach { section ->
@@ -224,7 +254,9 @@ fun AppDrawerContent(
                                 label = { DestinationLabel(item.titleTamil, item.titleEnglish) },
                                 selected = highlighted == item.screen,
                                 onClick = { onNavigate(item.screen) },
-                                modifier = Modifier.padding(start = 32.dp, end = 12.dp)
+                                modifier = Modifier
+                                    .padding(start = 32.dp, end = 12.dp)
+                                    .heightIn(min = 56.dp)
                             )
                         }
                     }

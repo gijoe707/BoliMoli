@@ -1,6 +1,17 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
-import androidx.compose.foundation.background
+import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
+import com.openpaperlabs.bolimoli.ui.theme.BoliOutlineLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleDark
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
+import com.openpaperlabs.bolimoli.ui.theme.Art
+import com.openpaperlabs.bolimoli.ui.theme.KidsIconButton
+import com.openpaperlabs.bolimoli.ui.theme.KidsStage
+import com.openpaperlabs.bolimoli.ui.theme.kidsSky
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,10 +31,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -145,22 +152,24 @@ fun ReadAloudScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFFFBF8FD))
+            .kidsSky()
             .padding(16.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = {
-                if (selectedStory != null) {
-                    selectedStory = null
-                } else {
-                    onBack()
+            KidsIconButton(
+                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = "Back",
+                onClick = {
+                    if (selectedStory != null) {
+                        selectedStory = null
+                    } else {
+                        onBack()
+                    }
                 }
-            }) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-            }
+            )
             Spacer(modifier = Modifier.width(8.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -171,7 +180,7 @@ fun ReadAloudScreen(
                     },
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF6750A4)
+                    color = BoliPurple
                 )
                 Text(
                     text = when {
@@ -180,7 +189,7 @@ fun ReadAloudScreen(
                         else -> "Select a story to read aloud"
                     },
                     fontSize = 13.sp,
-                    color = Color(0xFF49454F)
+                    color = BoliTextSecondaryLight
                 )
             }
         }
@@ -192,7 +201,7 @@ fun ReadAloudScreen(
                 Text(
                     text = "Draft language content; native-speaker review is still needed.",
                     fontSize = 12.sp,
-                    color = Color(0xFF79747E)
+                    color = BoliOutlineLight
                 )
                 Spacer(modifier = Modifier.height(8.dp))
             }
@@ -206,14 +215,14 @@ fun ReadAloudScreen(
                     val isSelected = gradeFilter == grade
                     Surface(
                         shape = RoundedCornerShape(16.dp),
-                        color = if (isSelected) Color(0xFF6750A4) else Color(0xFFEADDFF),
+                        color = if (isSelected) BoliPurple else BoliPurpleContainer,
                         modifier = Modifier.clickable { gradeFilter = grade }
                     ) {
                         Text(
                             text = grade,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold,
-                            color = if (isSelected) Color.White else Color(0xFF21005D),
+                            color = if (isSelected) Color.White else BoliPurpleDark,
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
                         )
                     }
@@ -229,7 +238,7 @@ fun ReadAloudScreen(
             if (filteredStories.isEmpty()) {
                 Text(
                     text = "Stories are not available in this language pack yet.",
-                    color = Color(0xFF49454F),
+                    color = BoliTextSecondaryLight,
                     modifier = Modifier.padding(vertical = 24.dp)
                 )
             } else {
@@ -269,29 +278,24 @@ private fun StoryCard(
     onClick: () -> Unit
 ) {
     val gradeColor = when (story.gradeLevel) {
-        "Grade 1" -> Color(0xFF2E7D32)
-        "Grade 2" -> Color(0xFF1565C0)
-        else -> Color(0xFF6750A4)
+        "Grade 1" -> BoliSuccess
+        "Grade 2" -> Art.cFF1565C0
+        else -> BoliPurple
     }
 
-    Card(
+    KidsStage(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+            .clickable(onClick = onClick)
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(20.dp),
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Surface(
                 modifier = Modifier.size(64.dp),
                 shape = CircleShape,
-                color = Color(0xFFF3EDF7)
+                color = BoliChipIdle
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Text(story.iconEmoji, fontSize = 32.sp)
@@ -321,7 +325,7 @@ private fun StoryCard(
                     Text(
                         text = "${story.sentences.size} sentences",
                         fontSize = 12.sp,
-                        color = Color(0xFF79747E)
+                        color = BoliOutlineLight
                     )
                 }
 
@@ -331,13 +335,13 @@ private fun StoryCard(
                     text = story.titleTamil,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF1D1B20)
+                    color = BoliTextPrimaryLight
                 )
 
                 Text(
                     text = story.titleEnglish,
                     fontSize = 14.sp,
-                    color = Color(0xFF6750A4),
+                    color = BoliPurple,
                     fontWeight = FontWeight.Medium
                 )
 
@@ -346,7 +350,7 @@ private fun StoryCard(
                 Text(
                     text = story.description,
                     fontSize = 13.sp,
-                    color = Color(0xFF49454F)
+                    color = BoliTextSecondaryLight
                 )
             }
         }

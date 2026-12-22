@@ -1,5 +1,21 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
+import com.openpaperlabs.bolimoli.ui.theme.BoliError
+import com.openpaperlabs.bolimoli.ui.theme.BoliOutlineLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleDark
+import com.openpaperlabs.bolimoli.ui.theme.BoliStarInk
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTrack
+import com.openpaperlabs.bolimoli.ui.theme.Art
+import com.openpaperlabs.bolimoli.ui.theme.KidsButton
+import com.openpaperlabs.bolimoli.ui.theme.KidsIconButton
+import com.openpaperlabs.bolimoli.ui.theme.KidsStage
+import com.openpaperlabs.bolimoli.ui.theme.StageLip
 import android.Manifest
 import android.content.Context
 import android.content.ContextWrapper
@@ -19,7 +35,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -27,14 +42,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -63,10 +72,10 @@ import kotlinx.coroutines.delay
 
 private const val DRILL_COMPLETION_DELAY_MS = 1000L
 
-private val DRILL_GREEN_TEXT = Color(0xFF2E7D32)
-private val DRILL_GREEN_BACKGROUND = Color(0xFFE3F5E5)
-private val DRILL_YELLOW_BACKGROUND = Color(0xFFFFEE58)
-private val DRILL_YELLOW_TEXT = Color(0xFF3E2723)
+private val DRILL_GREEN_TEXT = BoliSuccess
+private val DRILL_GREEN_BACKGROUND = Art.cFFE3F5E5
+private val DRILL_YELLOW_BACKGROUND = Art.cFFFFEE58
+private val DRILL_YELLOW_TEXT = BoliStarInk
 
 /**
  * The letter drill screen (see [LetterDrillController]): the letter to read, the whole row of letters of the group
@@ -86,7 +95,7 @@ fun LetterDrillPlayer(
 ) {
     if (letters.isEmpty()) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text("Nothing to read yet.", color = Color(0xFF49454F))
+            Text("Nothing to read yet.", color = BoliTextSecondaryLight)
         }
         return
     }
@@ -151,21 +160,16 @@ fun LetterDrillPlayer(
 
     Box(modifier = modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState())
-            ) {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(24.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+            KidsStage(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    expand = true
                 ) {
                     Column(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(20.dp),
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState()),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Row(
@@ -175,17 +179,15 @@ fun LetterDrillPlayer(
                         ) {
                             Text(
                                 text = "${current + 1} / ${letters.size}",
-                                color = Color(0xFF79747E),
+                                color = BoliOutlineLight,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold
                             )
-                            IconButton(onClick = { controller.speakLetter(current) }) {
-                                Icon(
-                                    Icons.AutoMirrored.Filled.VolumeUp,
-                                    contentDescription = "Hear this letter",
-                                    tint = Color(0xFF6750A4)
-                                )
-                            }
+                            KidsIconButton(
+                                icon = Icons.AutoMirrored.Filled.VolumeUp,
+                                contentDescription = "Hear this letter",
+                                onClick = { controller.speakLetter(current) }
+                            )
                         }
 
                         Spacer(modifier = Modifier.height(8.dp))
@@ -195,7 +197,7 @@ fun LetterDrillPlayer(
                             color = when (currentStatus) {
                                 WordStatus.CORRECT -> DRILL_GREEN_BACKGROUND
                                 WordStatus.WRONG -> DRILL_YELLOW_BACKGROUND
-                                else -> Color(0xFFEADDFF)
+                                else -> BoliPurpleContainer
                             },
                             modifier = Modifier.clickable { controller.speakLetter(current) }
                         ) {
@@ -206,7 +208,7 @@ fun LetterDrillPlayer(
                                 color = when (currentStatus) {
                                     WordStatus.CORRECT -> DRILL_GREEN_TEXT
                                     WordStatus.WRONG -> DRILL_YELLOW_TEXT
-                                    else -> Color(0xFF21005D)
+                                    else -> BoliPurpleDark
                                 },
                                 modifier = Modifier.padding(horizontal = 40.dp, vertical = 16.dp)
                             )
@@ -217,7 +219,7 @@ fun LetterDrillPlayer(
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
                                 text = "Say it like  $hint",
-                                color = Color(0xFF6750A4),
+                                color = BoliPurple,
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Medium
                             )
@@ -237,14 +239,14 @@ fun LetterDrillPlayer(
                                     status == WordStatus.WRONG -> DRILL_YELLOW_BACKGROUND
                                     status == WordStatus.CORRECT -> DRILL_GREEN_BACKGROUND
                                     status == WordStatus.SKIPPED -> Color.Transparent
-                                    isNext -> Color(0xFFEADDFF)
-                                    else -> Color(0xFFF3EDF7)
+                                    isNext -> BoliPurpleContainer
+                                    else -> BoliChipIdle
                                 }
                                 val foreground = when (status) {
                                     WordStatus.WRONG -> DRILL_YELLOW_TEXT
                                     WordStatus.CORRECT -> DRILL_GREEN_TEXT
-                                    WordStatus.SKIPPED -> Color(0xFF79747E)
-                                    else -> if (isNext) Color(0xFF21005D) else Color(0xFF1D1B20)
+                                    WordStatus.SKIPPED -> BoliOutlineLight
+                                    else -> if (isNext) BoliPurpleDark else BoliTextPrimaryLight
                                 }
                                 Surface(
                                     modifier = Modifier.clickable { controller.speakLetter(index) },
@@ -267,7 +269,6 @@ fun LetterDrillPlayer(
                         }
                     }
                 }
-            }
 
             Column(
                 modifier = Modifier
@@ -280,15 +281,15 @@ fun LetterDrillPlayer(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(6.dp),
-                    color = Color(0xFF6750A4),
-                    trackColor = Color(0xFFE7E0EC)
+                    color = BoliPurple,
+                    trackColor = BoliTrack
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
                     text = controller.message,
-                    color = Color(0xFF49454F),
+                    color = BoliTextSecondaryLight,
                     fontSize = 16.sp,
                     textAlign = TextAlign.Center
                 )
@@ -296,9 +297,9 @@ fun LetterDrillPlayer(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 val micColor = when (controller.micState) {
-                    MicState.OFF -> Color(0xFF6750A4)
-                    MicState.LISTENING -> Color(0xFFC62828)
-                    MicState.HELPING -> Color(0xFFF9A825)
+                    MicState.OFF -> BoliPurple
+                    MicState.LISTENING -> BoliError
+                    MicState.HELPING -> Art.cFFF9A825
                 }
                 Surface(
                     modifier = Modifier
@@ -331,9 +332,13 @@ fun LetterDrillPlayer(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                OutlinedButton(onClick = { controller.markCurrentLetterRead() }) {
-                    Text("I said it!")
-                }
+                KidsButton(
+                    label = "I said it!",
+                    onClick = { controller.markCurrentLetterRead() },
+                    container = Color.White,
+                    lip = StageLip,
+                    contentColor = BoliPurple
+                )
             }
         }
 
@@ -356,16 +361,9 @@ private fun DrillCompletionCard(
     modifier: Modifier = Modifier
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = Color.White),
-            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-        ) {
+        KidsStage(modifier = Modifier.fillMaxWidth()) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(28.dp),
+                modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 KiliCheer(height = 130.dp)
@@ -377,13 +375,23 @@ private fun DrillCompletionCard(
                     color = DRILL_GREEN_TEXT
                 )
                 Spacer(modifier = Modifier.height(24.dp))
-                Row {
-                    OutlinedButton(onClick = onAgain) { Text("Again") }
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Button(
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    KidsButton(
+                        label = "Again",
+                        onClick = onAgain,
+                        modifier = Modifier.weight(1f),
+                        container = Color.White,
+                        lip = StageLip,
+                        contentColor = BoliPurple
+                    )
+                    KidsButton(
+                        label = finishLabel,
                         onClick = onFinished,
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6750A4))
-                    ) { Text(finishLabel) }
+                        modifier = Modifier.weight(1f)
+                    )
                 }
             }
         }

@@ -4,9 +4,6 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,8 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -27,17 +22,7 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import com.openpaperlabs.bolimoli.ui.theme.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -120,17 +105,30 @@ fun TestYourKnowledgeScreen(
     var currentWordIndex by remember { mutableIntStateOf(0) }
     val currentWord = testWords.getOrNull(currentWordIndex)
     if (currentWord == null) {
-        Surface(modifier = modifier.fillMaxSize(), color = Color(0xFFF7F5FA)) {
-            Column(
-                modifier = Modifier.fillMaxSize().padding(24.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text("Test content is not available in this language pack yet.")
-                OutlinedButton(onClick = onBack, modifier = Modifier.padding(top = 16.dp)) {
-                    Text("Back")
-                }
-            }
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .kidsSky()
+                .padding(24.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "Test content is not available in this language pack yet.",
+                fontFamily = KidsLatin,
+                fontSize = 16.sp,
+                color = BoliTextSecondaryLight,
+                textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            KidsButton(
+                label = "Back",
+                onClick = onBack,
+                container = Color.White,
+                lip = StageLip,
+                contentColor = BoliPurple,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
         return
     }
@@ -234,84 +232,60 @@ fun TestYourKnowledgeScreen(
         isTestComplete = false
     }
 
-    Surface(
-        modifier = modifier.fillMaxSize(),
-        color = Color(0xFFF7F5FA)
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .kidsSky()
+            .padding(16.dp)
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp)
-        ) {
             // Header: Back Button, Title & Stars Counter
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
-                            tint = Color(0xFF1D1B20)
-                        )
-                    }
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                    KidsIconButton(
+                        icon = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Back",
+                        onClick = onBack
+                    )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Column {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = if (usesTamilContent) "அறிவு சோதனை" else "Test Your Knowledge",
-                            style = MaterialTheme.typography.titleLarge,
+                            fontFamily = if (usesTamilContent) KidsTamil else KidsLatin,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF6750A4)
+                            fontSize = 22.sp,
+                            color = BoliPurple
                         )
                         Text(
                             text = "Continuous Random Word Challenge",
+                            fontFamily = KidsLatin,
                             fontSize = 12.sp,
-                            color = Color(0xFF79747E)
+                            color = BoliTextSecondaryLight
                         )
                     }
                 }
 
-                // Star Counter
-                Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    color = Color(0xFFFFF8E1),
-                    shadowElevation = 2.dp
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            Icons.Filled.Star,
-                            contentDescription = "Stars",
-                            tint = Color(0xFFFFB300),
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = "$totalStars Stars",
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFFE65100)
-                        )
-                    }
-                }
+                KidsChip(
+                    emoji = "★",
+                    label = "$totalStars",
+                    container = BoliStarGold,
+                    lip = StarLip,
+                    contentColor = BoliStarInk
+                )
             }
 
             Spacer(modifier = Modifier.height(16.dp))
 
             // Overall Progress Indicator Bar
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = Color.White),
-                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-            ) {
-                Column(modifier = Modifier.padding(14.dp)) {
+            KidsStage(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.fillMaxWidth()) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
                             text = if (usesTamilContent) {
@@ -319,35 +293,28 @@ fun TestYourKnowledgeScreen(
                             } else {
                                 "Question ${currentWordIndex + 1} / ${testWords.size}"
                             },
+                            fontFamily = KidsLatin,
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp,
-                            color = Color(0xFF6750A4)
+                            color = BoliPurple
                         )
-                        Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = Color(0xFFEADDFF)
-                        ) {
-                            Text(
-                                text = if (usesTamilContent) {
-                                    "Level ${currentWord.difficultyLevel} (${currentWord.graphemeCount} Letter Word)"
-                                } else {
-                                    "Level ${currentWord.difficultyLevel}"
-                                },
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color(0xFF21005D),
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                            )
-                        }
+                        Text(
+                            text = if (usesTamilContent) {
+                                "Level ${currentWord.difficultyLevel} (${currentWord.graphemeCount} Letter Word)"
+                            } else {
+                                "Level ${currentWord.difficultyLevel}"
+                            },
+                            fontFamily = KidsLatin,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = BoliPurpleDark
+                        )
                     }
                     Spacer(modifier = Modifier.height(8.dp))
-                    LinearProgressIndicator(
-                        progress = { (currentWordIndex + 1).toFloat() / testWords.size.toFloat() },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(8.dp),
-                        color = Color(0xFF6750A4),
-                        trackColor = Color(0xFFE7E0EC)
+                    KidsProgressTrack(
+                        progress = (currentWordIndex + 1).toFloat() / testWords.size.toFloat(),
+                        fill = BoliPurple,
+                        track = BoliChipIdle
                     )
                 }
             }
@@ -357,25 +324,19 @@ fun TestYourKnowledgeScreen(
             // Main Test Activity Container (Scrollable)
             if (isTestComplete) {
                 // Test Session Completion View
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(24.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFFEADDFF)),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-                ) {
+                KidsStage(modifier = Modifier.fillMaxWidth()) {
                     Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(24.dp),
+                        modifier = Modifier.fillMaxWidth(),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         KiliCheer(height = 110.dp)
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
                             text = if (usesTamilContent) "சோதனை நிறைவு பெற்றது!" else "Test complete!",
+                            fontFamily = if (usesTamilContent) KidsTamil else KidsLatin,
                             fontSize = 22.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF21005D),
+                            color = BoliPurpleDark,
                             textAlign = TextAlign.Center
                         )
                         Spacer(modifier = Modifier.height(8.dp))
@@ -385,24 +346,20 @@ fun TestYourKnowledgeScreen(
                             } else {
                                 "You practised all available levels. Stars earned: $totalStars ⭐️"
                             },
+                            fontFamily = KidsLatin,
                             fontSize = 14.sp,
-                            color = Color(0xFF49454F),
+                            color = BoliTextSecondaryLight,
                             textAlign = TextAlign.Center
                         )
                         Spacer(modifier = Modifier.height(20.dp))
-                        Button(
+                        KidsButton(
+                            label = if (usesTamilContent) "புதிய ரேண்டம் சோதனை (New Random Test)" else "New Random Test",
                             onClick = { restartTestWithNewRandomWords() },
-                            shape = RoundedCornerShape(20.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6750A4))
-                        ) {
-                            Icon(Icons.Filled.Refresh, contentDescription = "Restart")
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = if (usesTamilContent) "புதிய ரேண்டம் சோதனை (New Random Test)" else "New Random Test",
-                                fontWeight = FontWeight.Bold,
-                                color = Color.White
-                            )
-                        }
+                            modifier = Modifier.fillMaxWidth(),
+                            leading = {
+                                Icon(Icons.Filled.Refresh, contentDescription = "Restart", tint = Color.White)
+                            }
+                        )
                     }
                 }
             } else {
@@ -414,16 +371,9 @@ fun TestYourKnowledgeScreen(
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     // Target Word Display Card
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(24.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color.White),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-                    ) {
+                    KidsStage(modifier = Modifier.fillMaxWidth()) {
                         Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(20.dp),
+                            modifier = Modifier.fillMaxWidth(),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             if (currentWord.illustration.isNotBlank()) {
@@ -440,30 +390,25 @@ fun TestYourKnowledgeScreen(
                             ) {
                                 Text(
                                     text = currentWord.wordTamil,
+                                    fontFamily = KidsTamil,
                                     fontSize = 36.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF1D1B20)
+                                    color = BoliTextPrimaryLight
                                 )
                                 Spacer(modifier = Modifier.width(12.dp))
-                                IconButton(
+                                KidsIconButton(
+                                    icon = Icons.AutoMirrored.Filled.VolumeUp,
+                                    contentDescription = "Listen to pronunciation",
                                     onClick = {
                                         audioEngine.speakText(currentWord.wordTamil)
-                                    },
-                                    modifier = Modifier
-                                        .background(BoliPurpleContainer, CircleShape)
-                                        .size(40.dp)
-                                ) {
-                                    Icon(
-                                        Icons.AutoMirrored.Filled.VolumeUp,
-                                        contentDescription = "Listen to pronunciation",
-                                        tint = BoliPurple
-                                    )
-                                }
+                                    }
+                                )
                             }
 
                             if (currentWord.transliteration.isNotBlank()) {
                                 Text(
                                     text = "Transliteration: /${currentWord.transliteration}/",
+                                    fontFamily = KidsLatin,
                                     fontSize = 14.sp,
                                     color = BoliPurple,
                                     fontWeight = FontWeight.Medium
@@ -473,15 +418,8 @@ fun TestYourKnowledgeScreen(
                     }
 
                     // 1. SPEECH TEST SECTION (Always visible)
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(24.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = if (speechPassed) Color(0xFFE8F5E9) else Color.White
-                        ),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
-                    ) {
-                        Column(modifier = Modifier.padding(20.dp)) {
+                    KidsStage(modifier = Modifier.fillMaxWidth()) {
+                        Column(modifier = Modifier.fillMaxWidth()) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -489,15 +427,16 @@ fun TestYourKnowledgeScreen(
                             ) {
                                 Text(
                                     text = if (usesTamilContent) "1. உச்சரிப்பு சோதனை (Speech Test)" else "1. Pronunciation",
+                                    fontFamily = if (usesTamilContent) KidsTamil else KidsLatin,
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (speechPassed) Color(0xFF2E7D32) else Color(0xFF1D1B20)
+                                    color = if (speechPassed) BoliSuccess else BoliTextPrimaryLight
                                 )
                                 if (speechPassed) {
                                     Icon(
                                         Icons.Filled.CheckCircle,
                                         contentDescription = "Passed",
-                                        tint = Color(0xFF2E7D32)
+                                        tint = BoliSuccess
                                     )
                                 }
                             }
@@ -510,8 +449,9 @@ fun TestYourKnowledgeScreen(
                                 } else {
                                     "Tap the mic and say '${currentWord.wordTamil}':"
                                 },
+                                fontFamily = if (usesTamilContent) KidsTamil else KidsLatin,
                                 fontSize = 14.sp,
-                                color = Color(0xFF49454F)
+                                color = BoliTextSecondaryLight
                             )
 
                             Spacer(modifier = Modifier.height(14.dp))
@@ -525,7 +465,9 @@ fun TestYourKnowledgeScreen(
                                 horizontalArrangement = Arrangement.Center,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                IconButton(
+                                KidsIconButton(
+                                    icon = Icons.Filled.Mic,
+                                    contentDescription = "Pronounce Word",
                                     onClick = {
                                         if (!hasMicPermission) {
                                             permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
@@ -535,22 +477,14 @@ fun TestYourKnowledgeScreen(
                                             speechEngine?.startListening()
                                         }
                                     },
-                                    modifier = Modifier
-                                        .size(60.dp)
-                                        .background(
-                                            if (speechState is SpeechState.Listening) Color(0xFFE53935)
-                                            else if (speechPassed) Color(0xFF2E7D32)
-                                            else Color(0xFF6750A4),
-                                            CircleShape
-                                        )
-                                ) {
-                                    Icon(
-                                        Icons.Filled.Mic,
-                                        contentDescription = "Pronounce Word",
-                                        tint = Color.White,
-                                        modifier = Modifier.size(30.dp)
-                                    )
-                                }
+                                    container = if (speechState is SpeechState.Listening) BoliListening
+                                    else if (speechPassed) BoliSuccess
+                                    else BoliPurple,
+                                    lip = if (speechState is SpeechState.Listening) BoliError
+                                    else if (speechPassed) SuccessLip
+                                    else BoliPurpleLip,
+                                    iconTint = Color.White
+                                )
                             }
 
                             Spacer(modifier = Modifier.height(10.dp))
@@ -579,16 +513,18 @@ fun TestYourKnowledgeScreen(
 
                             Text(
                                 text = statusText,
+                                fontFamily = KidsLatin,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Medium,
-                                color = if (speechPassed) Color(0xFF2E7D32) else Color(0xFF6750A4),
+                                color = if (speechPassed) BoliSuccess else BoliPurple,
                                 textAlign = TextAlign.Center,
                                 modifier = Modifier.fillMaxWidth()
                             )
 
                             if (!speechPassed) {
                                 Spacer(modifier = Modifier.height(8.dp))
-                                OutlinedButton(
+                                KidsButton(
+                                    label = if (usesTamilContent) "சரியாகப் பேசினேன் (Self Check)" else "I said it (Self Check)",
                                     onClick = {
                                         speechPassed = true
                                         totalStars += 1
@@ -597,28 +533,18 @@ fun TestYourKnowledgeScreen(
                                             else "Pronunciation accepted!"
                                         )
                                     },
-                                    modifier = Modifier.align(Alignment.CenterHorizontally),
-                                    shape = RoundedCornerShape(16.dp)
-                                ) {
-                                    Text(
-                                        if (usesTamilContent) "சரியாகப் பேசினேன் (Self Check)" else "I said it (Self Check)",
-                                        fontSize = 12.sp
-                                    )
-                                }
+                                    container = Color.White,
+                                    lip = StageLip,
+                                    contentColor = BoliPurple,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
                             }
                         }
                     }
 
                     // 2. MEANING TEST SECTION (Always visible!)
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(24.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = if (meaningPassed) Color(0xFFE8F5E9) else Color.White
-                        ),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
-                    ) {
-                        Column(modifier = Modifier.padding(20.dp)) {
+                    KidsStage(modifier = Modifier.fillMaxWidth()) {
+                        Column(modifier = Modifier.fillMaxWidth()) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -626,15 +552,16 @@ fun TestYourKnowledgeScreen(
                             ) {
                                 Text(
                                     text = if (usesTamilContent) "2. பொருள் அறிதல் (Meaning Test)" else "2. Word meaning",
+                                    fontFamily = if (usesTamilContent) KidsTamil else KidsLatin,
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (meaningPassed) Color(0xFF2E7D32) else Color(0xFF1D1B20)
+                                    color = if (meaningPassed) BoliSuccess else BoliTextPrimaryLight
                                 )
                                 if (meaningPassed) {
                                     Icon(
                                         Icons.Filled.CheckCircle,
                                         contentDescription = "Passed",
-                                        tint = Color(0xFF2E7D32)
+                                        tint = BoliSuccess
                                     )
                                 }
                             }
@@ -647,118 +574,74 @@ fun TestYourKnowledgeScreen(
                                 } else {
                                     "Choose the meaning of '${currentWord.wordTamil}':"
                                 },
+                                fontFamily = if (usesTamilContent) KidsTamil else KidsLatin,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF1D1B20)
+                                color = BoliTextPrimaryLight
                             )
-
-                            Spacer(modifier = Modifier.height(14.dp))
-
-                            // Multiple Choice Options
-                            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                meaningChoices.forEach { option ->
-                                    val isSelected = (selectedMeaningChoice == option)
-                                    val isCorrect = (option.wordTamil == currentWord.wordTamil)
-
-                                    val containerBg = when {
-                                        meaningPassed && isCorrect -> Color(0xFFC8E6C9)
-                                        isSelected && !isCorrect -> Color(0xFFFFCDD2)
-                                        isSelected -> Color(0xFFEADDFF)
-                                        else -> Color(0xFFF5F5F5)
-                                    }
-
-                                    val borderStroke = when {
-                                        meaningPassed && isCorrect -> Color(0xFF2E7D32)
-                                        isSelected && !isCorrect -> Color(0xFFD32F2F)
-                                        else -> Color.Transparent
-                                    }
-
-                                    Surface(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .clickable(enabled = !meaningPassed) {
-                                                selectedMeaningChoice = option
-                                                if (isCorrect) {
-                                                    if (!meaningPassed) {
-                                                        meaningPassed = true
-                                                        totalStars += 1
-                                                    }
-                                                    audioEngine.speakText(
-                                                        if (usesTamilContent) "சரியான பொருள்!" else "Correct!"
-                                                    )
-                                                } else {
-                                                    audioEngine.speakText(
-                                                        if (usesTamilContent) "தவறு. மீண்டும் முயல்க." else "Try again."
-                                                    )
-                                                }
-                                            }
-                                            .border(2.dp, borderStroke, RoundedCornerShape(16.dp)),
-                                        shape = RoundedCornerShape(16.dp),
-                                        color = containerBg
-                                    ) {
-                                        Row(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .padding(14.dp),
-                                            horizontalArrangement = Arrangement.SpaceBetween,
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Column(modifier = Modifier.weight(1f)) {
-                                                if (option.meaningTamil.isNotBlank()) {
-                                                    Text(
-                                                        text = option.meaningTamil,
-                                                        fontSize = 15.sp,
-                                                        fontWeight = FontWeight.Bold,
-                                                        color = Color(0xFF1D1B20)
-                                                    )
-                                                }
-                                                Text(
-                                                    text = option.meaningEnglish,
-                                                    fontSize = 13.sp,
-                                                    color = Color(0xFF49454F)
-                                                )
-                                            }
-                                            if (meaningPassed && isCorrect) {
-                                                Icon(
-                                                    Icons.Filled.CheckCircle,
-                                                    contentDescription = "Correct",
-                                                    tint = Color(0xFF2E7D32)
-                                                )
-                                            }
-                                        }
-                                    }
-                                }
-                            }
                         }
                     }
 
-                    // NEXT WORD BUTTON (Enabled when speech & meaning are both completed)
-                    val canAdvance = speechPassed && meaningPassed
-                    if (canAdvance) {
-                        Button(
-                            onClick = { advanceToNextWord() },
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(20.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6750A4))
-                        ) {
-                            Text(
-                                text = if (usesTamilContent) {
-                                    if (currentWordIndex < testWords.lastIndex) "அடுத்த வார்த்தை (Next Word ➔)"
-                                    else "சோதனையை நிறைவு செய் (Finish Test)"
-                                } else {
-                                    if (currentWordIndex < testWords.lastIndex) "Next Word ➔" else "Finish Test"
-                                },
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 16.sp,
-                                color = Color.White,
-                                modifier = Modifier.padding(vertical = 4.dp)
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        meaningChoices.forEach { option ->
+                            val isSelected = (selectedMeaningChoice == option)
+                            val isCorrect = (option.wordTamil == currentWord.wordTamil)
+                            val state = when {
+                                meaningPassed && isCorrect -> KidsAnswer.Correct
+                                isSelected && !isCorrect -> KidsAnswer.Wrong
+                                else -> KidsAnswer.Idle
+                            }
+                            val label = option.meaningTamil.ifBlank { option.meaningEnglish }
+                            val subtext = if (option.meaningTamil.isNotBlank()) {
+                                option.meaningEnglish.takeIf { it.isNotBlank() }
+                            } else {
+                                null
+                            }
+                            KidsChoiceTile(
+                                label = label,
+                                subtext = subtext,
+                                state = state,
+                                letterFace = false,
+                                onClick = {
+                                    if (!meaningPassed) {
+                                        selectedMeaningChoice = option
+                                        if (isCorrect) {
+                                            if (!meaningPassed) {
+                                                meaningPassed = true
+                                                totalStars += 1
+                                            }
+                                            audioEngine.speakText(
+                                                if (usesTamilContent) "சரியான பொருள்!" else "Correct!"
+                                            )
+                                        } else {
+                                            audioEngine.speakText(
+                                                if (usesTamilContent) "தவறு. மீண்டும் முயல்க." else "Try again."
+                                            )
+                                        }
+                                    }
+                                }
                             )
                         }
+                    }
+
+                    val canAdvance = speechPassed && meaningPassed
+                    if (canAdvance) {
+                        KidsButton(
+                            label = if (usesTamilContent) {
+                                if (currentWordIndex < testWords.lastIndex) "அடுத்த வார்த்தை (Next Word ➔)"
+                                else "சோதனையை நிறைவு செய் (Finish Test)"
+                            } else {
+                                if (currentWordIndex < testWords.lastIndex) "Next Word ➔" else "Finish Test"
+                            },
+                            onClick = { advanceToNextWord() },
+                            modifier = Modifier.fillMaxWidth(),
+                            container = BoliSuccess,
+                            lip = SuccessLip
+                        )
                     }
 
                     Spacer(modifier = Modifier.height(24.dp))
                 }
             }
-        }
     }
 }

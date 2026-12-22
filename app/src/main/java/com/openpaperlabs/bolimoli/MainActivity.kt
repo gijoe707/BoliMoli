@@ -332,9 +332,12 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                 showMute = (currentScreen == AppScreen.LEARNING_PATH || currentScreen == AppScreen.PROFILE_SELECT) &&
                     musicEnabled,
                 isMuted = sessionMuted,
-                onToggleMute = { sessionMuted = !sessionMuted }
+                onToggleMute = { sessionMuted = !sessionMuted },
+                stars = if (currentScreen == AppScreen.LEARNING_PATH) totalStars else null,
+                streakDays = if (currentScreen == AppScreen.LEARNING_PATH) streakDays else null
             )
-        }
+        },
+        containerColor = com.openpaperlabs.bolimoli.ui.theme.SkyBottom
     ) { innerPadding ->
         when (currentScreen) {
             AppScreen.PROFILE_SELECT -> {

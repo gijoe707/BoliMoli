@@ -1,9 +1,15 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliOutlineLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
+import com.openpaperlabs.bolimoli.ui.theme.KidsButton
+import com.openpaperlabs.bolimoli.ui.theme.KidsIconButton
+import com.openpaperlabs.bolimoli.ui.theme.StageLip
+import com.openpaperlabs.bolimoli.ui.theme.kidsSky
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,12 +27,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -77,38 +78,42 @@ fun CustomTextReaderScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFFFBF8FD))
+            .kidsSky()
             .padding(16.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = {
-                if (isReading) {
-                    onReadingTextChange(null)
-                    onReadingPositionChange(0)
-                } else {
-                    onBack()
+            KidsIconButton(
+                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = "Back",
+                onClick = {
+                    if (isReading) {
+                        onReadingTextChange(null)
+                        onReadingPositionChange(0)
+                    } else {
+                        onBack()
+                    }
                 }
-            }) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-            }
+            )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = "Read Your Own Text",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF6750A4),
+                color = BoliPurple,
                 modifier = Modifier.weight(1f)
             )
             if (isReading) {
-                IconButton(onClick = {
-                    onReadingTextChange(null)
-                    onReadingPositionChange(0)
-                }) {
-                    Icon(Icons.Default.Edit, contentDescription = "Edit text", tint = Color(0xFF6750A4))
-                }
+                KidsIconButton(
+                    icon = Icons.Default.Edit,
+                    contentDescription = "Edit text",
+                    onClick = {
+                        onReadingTextChange(null)
+                        onReadingPositionChange(0)
+                    }
+                )
             }
         }
 
@@ -138,7 +143,7 @@ fun CustomTextReaderScreen(
             ) {
                 Text(
                     text = "Paste or type the text you want to practise. The app listens while you read it aloud.",
-                    color = Color(0xFF49454F),
+                    color = BoliTextSecondaryLight,
                     fontSize = 15.sp
                 )
 
@@ -161,15 +166,23 @@ fun CustomTextReaderScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    OutlinedButton(
+                    KidsButton(
+                        label = "Paste",
                         onClick = { clipboardText(context)?.let { onDraftTextChange(it) } },
-                        modifier = Modifier.weight(1f)
-                    ) { Text("Paste") }
-                    OutlinedButton(
+                        modifier = Modifier.weight(1f),
+                        container = Color.White,
+                        lip = StageLip,
+                        contentColor = BoliPurple
+                    )
+                    KidsButton(
+                        label = "Clear",
                         onClick = { onDraftTextChange("") },
                         enabled = draftText.isNotEmpty(),
-                        modifier = Modifier.weight(1f)
-                    ) { Text("Clear") }
+                        modifier = Modifier.weight(1f),
+                        container = Color.White,
+                        lip = StageLip,
+                        contentColor = BoliPurple
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -182,13 +195,14 @@ fun CustomTextReaderScreen(
                         "$wordCount words in ${draftSentences.size} " +
                             if (draftSentences.size == 1) "part" else "parts"
                     },
-                    color = Color(0xFF79747E),
+                    color = BoliOutlineLight,
                     fontSize = 14.sp
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                Button(
+                KidsButton(
+                    label = "Start reading",
                     onClick = {
                         val distinct = extractDistinctLetters(draftText)
                         if (distinct.isNotEmpty()) {
@@ -199,9 +213,8 @@ fun CustomTextReaderScreen(
                         }
                     },
                     enabled = draftSentences.isNotEmpty(),
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6750A4))
-                ) { Text("Start reading") }
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
     }

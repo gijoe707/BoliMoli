@@ -1,6 +1,5 @@
 package com.openpaperlabs.bolimoli.feature.profile
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -13,21 +12,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,26 +27,39 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
 import com.openpaperlabs.bolimoli.core.profile.ChildProfile
 import com.openpaperlabs.bolimoli.core.profile.ProfileLogic
 import com.openpaperlabs.bolimoli.core.progress.ProgressLogic
 import com.openpaperlabs.bolimoli.core.progress.ProgressStore
+import com.openpaperlabs.bolimoli.feature.mascot.KiliMascot
+import com.openpaperlabs.bolimoli.feature.mascot.KiliMood
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleLip
+import com.openpaperlabs.bolimoli.ui.theme.BoliStarGold
+import com.openpaperlabs.bolimoli.ui.theme.BoliStarInk
+import com.openpaperlabs.bolimoli.ui.theme.BoliStreakOrange
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
+import com.openpaperlabs.bolimoli.ui.theme.KidsButton
+import com.openpaperlabs.bolimoli.ui.theme.KidsCard
+import com.openpaperlabs.bolimoli.ui.theme.KidsChip
+import com.openpaperlabs.bolimoli.ui.theme.KidsDepth
+import com.openpaperlabs.bolimoli.ui.theme.KidsEnter
+import com.openpaperlabs.bolimoli.ui.theme.KidsLatin
+import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
+import com.openpaperlabs.bolimoli.ui.theme.StageLip
+import com.openpaperlabs.bolimoli.ui.theme.StarLip
+import com.openpaperlabs.bolimoli.ui.theme.StreakLip
+import com.openpaperlabs.bolimoli.ui.theme.kidsSky
 
-private val PURPLE = Color(0xFF6750A4)
-
-/**
- * "Who is learning?" page. Shown at launch when there are two or more profiles (or none yet,
- * in which case it invites the parent to create the first one).
- *
- * [onCancel] is only given when a profile is already active (the parent chose "Switch profile"),
- * so there is somewhere to go back to.
- */
 @Composable
 fun ProfileSelectScreen(
     profiles: List<ChildProfile>,
@@ -65,88 +70,97 @@ fun ProfileSelectScreen(
 ) {
     val context = LocalContext.current
     val today = ProgressLogic.today()
-    // Each card shows that child's own stars and streak
     val progressById = remember(profiles) {
         profiles.associate { it.id to ProgressStore(context, it.id, it.learningLanguageId).load() }
     }
     var showCreate by remember { mutableStateOf(false) }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(Color(0xFFFBF8FD))
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = "யார் கற்கிறார்கள்?",
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
-            color = PURPLE
-        )
-        Text(
-            text = "Who is learning today?",
-            fontSize = 14.sp,
-            color = Color(0xFF49454F)
-        )
-        Spacer(modifier = Modifier.height(20.dp))
-
-        if (profiles.isEmpty()) {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFFEADDFF))
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text("👋", fontSize = 48.sp)
-                    Spacer(modifier = Modifier.height(8.dp))
+    KidsEnter {
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .kidsSky()
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            KiliMascot(mood = KiliMood.IDLE, modifier = Modifier.height(140.dp))
+            KidsCard {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text = "வரவேற்கிறோம்!",
-                        fontSize = 20.sp,
+                        text = "யார் கற்கிறார்கள்?",
+                        fontFamily = KidsTamil,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF21005D)
+                        fontSize = 28.sp,
+                        color = BoliTextPrimaryLight,
+                        textAlign = TextAlign.Center
                     )
-                    Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Create a profile so each child's stars, streak and progress are saved separately.",
-                        fontSize = 14.sp,
-                        color = Color(0xFF49454F)
+                        text = "Who is learning today?",
+                        fontFamily = KidsLatin,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp,
+                        color = BoliTextSecondaryLight,
+                        textAlign = TextAlign.Center
                     )
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Button(onClick = { showCreate = true }) {
-                        Text("சுயவிவரத்தை உருவாக்கு (Create profile)")
+                }
+            }
+            Spacer(modifier = Modifier.height(16.dp))
+
+            if (profiles.isEmpty()) {
+                KidsCard(modifier = Modifier.fillMaxWidth()) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = "வரவேற்கிறோம்!",
+                            fontFamily = KidsTamil,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 22.sp,
+                            color = BoliPurple
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = "Create a profile so each child's stars, streak and progress are saved separately.",
+                            fontFamily = KidsLatin,
+                            fontSize = 16.sp,
+                            color = BoliTextSecondaryLight,
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        KidsButton(
+                            label = "Create profile",
+                            onClick = { showCreate = true },
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
+            } else {
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(2),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    items(profiles, key = { it.id }) { profile ->
+                        val state = progressById[profile.id]
+                        ProfileCard(
+                            profile = profile,
+                            stars = state?.totalStars ?: 0,
+                            streak = state?.let { ProgressLogic.displayStreak(it, today) } ?: 0,
+                            onClick = { onSelect(profile.id) }
+                        )
                     }
                 }
             }
-        } else {
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.weight(1f)
-            ) {
-                items(profiles, key = { it.id }) { profile ->
-                    val state = progressById[profile.id]
-                    ProfileCard(
-                        profile = profile,
-                        stars = state?.totalStars ?: 0,
-                        streak = state?.let { ProgressLogic.displayStreak(it, today) } ?: 0,
-                        onClick = { onSelect(profile.id) }
-                    )
-                }
-            }
-        }
 
-        if (onCancel != null) {
-            Spacer(modifier = Modifier.height(8.dp))
-            TextButton(onClick = onCancel) {
-                Text("திரும்பு (Back)")
+            if (onCancel != null) {
+                Spacer(modifier = Modifier.height(8.dp))
+                KidsButton(
+                    label = "Back",
+                    onClick = onCancel,
+                    container = androidx.compose.ui.graphics.Color.White,
+                    lip = StageLip,
+                    contentColor = BoliPurple,
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
     }
@@ -171,68 +185,60 @@ private fun ProfileCard(
     streak: Int,
     onClick: () -> Unit
 ) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onClick() },
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-    ) {
+    KidsCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
+                .clickable(onClick = onClick),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Surface(
-                modifier = Modifier.size(80.dp),
-                shape = CircleShape,
-                color = Color(0xFFEADDFF)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
+            Box(contentAlignment = Alignment.Center) {
+                Box(
+                    Modifier
+                        .size(96.dp)
+                        .background(StarLip, CircleShape)
+                )
+                Box(
+                    Modifier
+                        .size(88.dp)
+                        .clip(CircleShape)
+                        .background(BoliStarGold),
+                    contentAlignment = Alignment.Center
+                ) {
                     Text(profile.avatar, fontSize = 44.sp)
                 }
             }
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = profile.name,
-                fontSize = 18.sp,
+                fontFamily = KidsLatin,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF1D1B20),
+                fontSize = 20.sp,
+                color = BoliTextPrimaryLight,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             Spacer(modifier = Modifier.height(8.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Surface(shape = RoundedCornerShape(14.dp), color = Color(0xFFFFE0B2)) {
-                    Text(
-                        text = "🔥 $streak",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFFE65100),
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                    )
-                }
-                Spacer(modifier = Modifier.width(8.dp))
-                Surface(shape = RoundedCornerShape(14.dp), color = Color(0xFFEADDFF)) {
-                    Text(
-                        text = "⭐ $stars",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFF21005D),
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                    )
-                }
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                KidsChip(
+                    emoji = "\uD83D\uDD25",
+                    label = "$streak",
+                    container = BoliStreakOrange,
+                    lip = StreakLip,
+                    contentColor = androidx.compose.ui.graphics.Color.White
+                )
+                KidsChip(
+                    emoji = "★",
+                    label = "$stars",
+                    container = BoliStarGold,
+                    lip = StarLip,
+                    contentColor = BoliStarInk
+                )
             }
         }
     }
 }
 
-/**
- * Create a profile ([initial] = null) or edit one. Names must be unique; Save stays disabled
- * until the name is valid.
- */
 @Composable
 fun ProfileEditorDialog(
     initial: ChildProfile?,
@@ -248,8 +254,10 @@ fun ProfileEditorDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
-                if (initial == null) "புதிய சுயவிவரம் (New profile)" else "சுயவிவரத்தைத் திருத்து (Edit profile)",
-                fontWeight = FontWeight.Bold
+                if (initial == null) "New profile" else "Edit profile",
+                fontFamily = KidsLatin,
+                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.titleLarge
             )
         },
         text = {
@@ -258,32 +266,30 @@ fun ProfileEditorDialog(
                     value = name,
                     onValueChange = { name = it.take(ProfileLogic.MAX_NAME_LENGTH) },
                     singleLine = true,
-                    label = { Text("பெயர் (Child's name)") },
+                    label = { Text("Child's name", fontFamily = KidsLatin) },
                     isError = error == ProfileLogic.NameError.DUPLICATE,
                     supportingText = {
                         if (error == ProfileLogic.NameError.DUPLICATE) {
-                            Text("This name is already used by another profile")
+                            Text("This name is already used by another profile", fontFamily = KidsLatin)
                         }
                     },
                     modifier = Modifier.fillMaxWidth()
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("படம் (Picture)", fontSize = 13.sp, color = Color(0xFF49454F))
+                    Text("Picture", fontFamily = KidsLatin, fontSize = 16.sp, color = BoliTextSecondaryLight)
                     ProfileLogic.AVATARS.chunked(4).forEach { rowAvatars ->
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             rowAvatars.forEach { emoji ->
                                 val selected = emoji == avatar
-                                Surface(
-                                    modifier = Modifier
-                                        .size(52.dp)
-                                        .clickable { avatar = emoji },
-                                    shape = CircleShape,
-                                    color = if (selected) Color(0xFFEADDFF) else Color(0xFFF3EDF7),
-                                    border = if (selected) BorderStroke(2.dp, PURPLE) else null
+                                KidsDepth(
+                                    container = if (selected) BoliPurpleContainer else StageLip,
+                                    lip = if (selected) BoliPurpleLip else StageLip,
+                                    circleSize = 56.dp,
+                                    lipThickness = 5.dp,
+                                    onClick = { avatar = emoji },
+                                    contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
                                 ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        Text(emoji, fontSize = 28.sp)
-                                    }
+                                    Text(emoji, fontSize = 28.sp)
                                 }
                             }
                         }
@@ -292,17 +298,20 @@ fun ProfileEditorDialog(
             }
         },
         confirmButton = {
-            Button(
+            KidsButton(
+                label = "Save",
                 onClick = { onSave(name.trim(), avatar) },
                 enabled = error == null
-            ) {
-                Text("சேமி (Save)")
-            }
+            )
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("ரத்து (Cancel)")
-            }
+            KidsButton(
+                label = "Cancel",
+                onClick = onDismiss,
+                container = androidx.compose.ui.graphics.Color.White,
+                lip = StageLip,
+                contentColor = BoliPurple
+            )
         }
     )
 }

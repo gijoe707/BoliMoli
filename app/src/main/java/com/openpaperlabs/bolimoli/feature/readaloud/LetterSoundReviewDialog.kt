@@ -1,5 +1,16 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
+import com.openpaperlabs.bolimoli.ui.theme.BoliError
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleDark
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessContainer
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
+import com.openpaperlabs.bolimoli.ui.theme.KidsButton
+import com.openpaperlabs.bolimoli.ui.theme.StageLip
+import com.openpaperlabs.bolimoli.ui.theme.kidsSky
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -30,12 +41,9 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.RecordVoiceOver
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -48,6 +56,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -174,43 +183,36 @@ fun LetterSoundReviewDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
-        Surface(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp),
-            shape = RoundedCornerShape(24.dp),
-            color = Color(0xFFFBF8FD)
+                .padding(16.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .kidsSky()
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(20.dp)
             ) {
-                // Top Header Row
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "Letter Sound Review 🎯",
-                            fontSize = 22.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFF6750A4)
-                        )
-                        Text(
-                            text = "${distinctLetters.size} distinct letters in your text",
-                            fontSize = 13.sp,
-                            color = Color(0xFF49454F)
-                        )
-                    }
-                    Button(
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        text = "Letter Sound Review 🎯",
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = BoliPurple
+                    )
+                    Text(
+                        text = "${distinctLetters.size} distinct letters in your text",
+                        fontSize = 13.sp,
+                        color = BoliTextSecondaryLight
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    KidsButton(
+                        label = "Skip & Read ➔",
                         onClick = onStartReading,
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6750A4))
-                    ) {
-                        Text("Skip & Read ➔")
-                    }
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -219,14 +221,14 @@ fun LetterSoundReviewDialog(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(Color(0xFFF3EDF7), RoundedCornerShape(12.dp))
+                        .background(BoliChipIdle, RoundedCornerShape(12.dp))
                         .padding(4.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
                     val is1by1 = reviewMode == ReviewMode.SPEECH_TEST_1BY1
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = if (is1by1) Color(0xFF6750A4) else Color.Transparent,
+                        color = if (is1by1) BoliPurple else Color.Transparent,
                         modifier = Modifier
                             .weight(1f)
                             .clickable {
@@ -242,7 +244,7 @@ fun LetterSoundReviewDialog(
                             Icon(
                                 Icons.Default.RecordVoiceOver,
                                 contentDescription = null,
-                                tint = if (is1by1) Color.White else Color(0xFF49454F),
+                                tint = if (is1by1) Color.White else BoliTextSecondaryLight,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
@@ -250,7 +252,7 @@ fun LetterSoundReviewDialog(
                                 text = "Speech Test 1-by-1",
                                 fontSize = 13.sp,
                                 fontWeight = if (is1by1) FontWeight.Bold else FontWeight.Medium,
-                                color = if (is1by1) Color.White else Color(0xFF49454F)
+                                color = if (is1by1) Color.White else BoliTextSecondaryLight
                             )
                         }
                     }
@@ -258,7 +260,7 @@ fun LetterSoundReviewDialog(
                     val isGrid = reviewMode == ReviewMode.LETTERS_GRID
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = if (isGrid) Color(0xFF6750A4) else Color.Transparent,
+                        color = if (isGrid) BoliPurple else Color.Transparent,
                         modifier = Modifier
                             .weight(1f)
                             .clickable {
@@ -274,7 +276,7 @@ fun LetterSoundReviewDialog(
                             Icon(
                                 Icons.Default.GridView,
                                 contentDescription = null,
-                                tint = if (isGrid) Color.White else Color(0xFF49454F),
+                                tint = if (isGrid) Color.White else BoliTextSecondaryLight,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
@@ -282,7 +284,7 @@ fun LetterSoundReviewDialog(
                                 text = "Letters Grid",
                                 fontSize = 13.sp,
                                 fontWeight = if (isGrid) FontWeight.Bold else FontWeight.Medium,
-                                color = if (isGrid) Color.White else Color(0xFF49454F)
+                                color = if (isGrid) Color.White else BoliTextSecondaryLight
                             )
                         }
                     }
@@ -303,7 +305,7 @@ fun LetterSoundReviewDialog(
                                 .clickable { audioEngine.speakText(currentLetter) },
                             shape = RoundedCornerShape(24.dp),
                             colors = CardDefaults.cardColors(
-                                containerColor = if (isCurrentPassed) Color(0xFFE8F5E9) else Color(0xFFEADDFF)
+                                containerColor = if (isCurrentPassed) BoliSuccessContainer else BoliPurpleContainer
                             ),
                             elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
                         ) {
@@ -317,7 +319,7 @@ fun LetterSoundReviewDialog(
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Surface(
                                         shape = RoundedCornerShape(12.dp),
-                                        color = Color(0xFF6750A4)
+                                        color = BoliPurple
                                     ) {
                                         Text(
                                             text = "Letter ${currentIndex + 1} of ${distinctLetters.size}",
@@ -332,7 +334,7 @@ fun LetterSoundReviewDialog(
                                         Icon(
                                             Icons.Default.CheckCircle,
                                             contentDescription = "Passed",
-                                            tint = Color(0xFF2E7D32)
+                                            tint = BoliSuccess
                                         )
                                     }
                                 }
@@ -343,7 +345,7 @@ fun LetterSoundReviewDialog(
                                     text = currentLetter,
                                     fontSize = 72.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (isCurrentPassed) Color(0xFF2E7D32) else Color(0xFF21005D)
+                                    color = if (isCurrentPassed) BoliSuccess else BoliPurpleDark
                                 )
 
                                 if (currentTransliteration.isNotBlank()) {
@@ -351,7 +353,7 @@ fun LetterSoundReviewDialog(
                                     Text(
                                         text = currentTransliteration,
                                         fontSize = 20.sp,
-                                        color = Color(0xFF6750A4),
+                                        color = BoliPurple,
                                         fontWeight = FontWeight.Medium
                                     )
                                 }
@@ -362,13 +364,13 @@ fun LetterSoundReviewDialog(
                                     Icon(
                                         Icons.AutoMirrored.Filled.VolumeUp,
                                         contentDescription = "Hear sound",
-                                        tint = Color(0xFF6750A4)
+                                        tint = BoliPurple
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
                                         text = "Tap to hear sound",
                                         fontSize = 14.sp,
-                                        color = Color(0xFF6750A4)
+                                        color = BoliPurple
                                     )
                                 }
 
@@ -377,13 +379,17 @@ fun LetterSoundReviewDialog(
                                 }
                                 if (unitId != null && onOpenLesson != null) {
                                     Spacer(modifier = Modifier.height(12.dp))
-                                    OutlinedButton(onClick = {
-                                        speechEngine.stopListening()
-                                        onDismiss()
-                                        onOpenLesson(unitId)
-                                    }) {
-                                        Text("Full Practice Lesson 🎯")
-                                    }
+                                    KidsButton(
+                                        label = "Full Practice Lesson 🎯",
+                                        onClick = {
+                                            speechEngine.stopListening()
+                                            onDismiss()
+                                            onOpenLesson(unitId)
+                                        },
+                                        container = Color.White,
+                                        lip = StageLip,
+                                        contentColor = BoliPurple
+                                    )
                                 }
                             }
                         }
@@ -394,7 +400,7 @@ fun LetterSoundReviewDialog(
                             text = speechStatusText,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Medium,
-                            color = Color(0xFF49454F),
+                            color = BoliTextSecondaryLight,
                             textAlign = TextAlign.Center,
                             modifier = Modifier.align(Alignment.CenterHorizontally)
                         )
@@ -404,10 +410,11 @@ fun LetterSoundReviewDialog(
                         // Mic & Next/Prev Controls
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceEvenly,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            OutlinedButton(
+                            KidsButton(
+                                label = "Previous",
                                 onClick = {
                                     if (currentIndex > 0) {
                                         speechEngine.stopListening()
@@ -415,10 +422,12 @@ fun LetterSoundReviewDialog(
                                         speechStatusText = "Tap mic to speak '${distinctLetters[currentIndex]}'"
                                     }
                                 },
-                                enabled = currentIndex > 0
-                            ) {
-                                Text("Previous")
-                            }
+                                enabled = currentIndex > 0,
+                                modifier = Modifier.weight(1f),
+                                container = Color.White,
+                                lip = StageLip,
+                                contentColor = BoliPurple
+                            )
 
                             // Mic Button
                             Surface(
@@ -440,9 +449,9 @@ fun LetterSoundReviewDialog(
                                     },
                                 shape = CircleShape,
                                 color = when {
-                                    isCurrentPassed -> Color(0xFF2E7D32)
-                                    isListening -> Color(0xFFC62828)
-                                    else -> Color(0xFF6750A4)
+                                    isCurrentPassed -> BoliSuccess
+                                    isListening -> BoliError
+                                    else -> BoliPurple
                                 },
                                 shadowElevation = 6.dp
                             ) {
@@ -456,7 +465,8 @@ fun LetterSoundReviewDialog(
                                 }
                             }
 
-                            Button(
+                            KidsButton(
+                                label = if (currentIndex < distinctLetters.size - 1) "Next ➔" else "Start Reading",
                                 onClick = {
                                     if (currentIndex < distinctLetters.size - 1) {
                                         speechEngine.stopListening()
@@ -466,15 +476,14 @@ fun LetterSoundReviewDialog(
                                         onStartReading()
                                     }
                                 },
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6750A4))
-                            ) {
-                                Text(if (currentIndex < distinctLetters.size - 1) "Next ➔" else "Start Reading")
-                            }
+                                modifier = Modifier.weight(1f)
+                            )
                         }
 
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        OutlinedButton(
+                        KidsButton(
+                            label = "I said it! (Pass)",
                             onClick = {
                                 if (!passedLetters.contains(currentLetter)) {
                                     passedLetters.add(currentLetter)
@@ -482,10 +491,11 @@ fun LetterSoundReviewDialog(
                                 speechStatusText = "Marked as correct!"
                                 audioEngine.speakText(currentLetter)
                             },
-                            modifier = Modifier.align(Alignment.CenterHorizontally)
-                        ) {
-                            Text("I said it! (Pass)")
-                        }
+                            modifier = Modifier.align(Alignment.CenterHorizontally),
+                            container = Color.White,
+                            lip = StageLip,
+                            contentColor = BoliPurple
+                        )
                     }
 
                     ReviewMode.LETTERS_GRID -> {
@@ -493,7 +503,7 @@ fun LetterSoundReviewDialog(
                             Text(
                                 text = "Touch any letter to hear its sound or practise it:",
                                 fontSize = 14.sp,
-                                color = Color(0xFF49454F),
+                                color = BoliTextSecondaryLight,
                                 modifier = Modifier.fillMaxWidth()
                             )
                             Spacer(modifier = Modifier.height(12.dp))
@@ -519,7 +529,7 @@ fun LetterSoundReviewDialog(
                                             },
                                         shape = RoundedCornerShape(16.dp),
                                         colors = CardDefaults.cardColors(
-                                            containerColor = if (isPassed) Color(0xFFE8F5E9) else Color(0xFFEADDFF)
+                                            containerColor = if (isPassed) BoliSuccessContainer else BoliPurpleContainer
                                         ),
                                         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                                     ) {
@@ -534,13 +544,13 @@ fun LetterSoundReviewDialog(
                                                 text = letter,
                                                 fontSize = 26.sp,
                                                 fontWeight = FontWeight.Bold,
-                                                color = if (isPassed) Color(0xFF2E7D32) else Color(0xFF21005D)
+                                                color = if (isPassed) BoliSuccess else BoliPurpleDark
                                             )
                                             if (translit.isNotBlank()) {
                                                 Text(
                                                     text = translit,
                                                     fontSize = 11.sp,
-                                                    color = Color(0xFF6750A4)
+                                                    color = BoliPurple
                                                 )
                                             }
                                         }
@@ -550,13 +560,11 @@ fun LetterSoundReviewDialog(
 
                             Spacer(modifier = Modifier.height(12.dp))
 
-                            Button(
+                            KidsButton(
+                                label = "Start Reading Now ➔",
                                 onClick = onStartReading,
-                                modifier = Modifier.fillMaxWidth(),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6750A4))
-                            ) {
-                                Text("Start Reading Now ➔")
-                            }
+                                modifier = Modifier.fillMaxWidth()
+                            )
                         }
                     }
                 }

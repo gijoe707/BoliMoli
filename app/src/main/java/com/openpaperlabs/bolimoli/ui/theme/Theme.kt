@@ -1,7 +1,6 @@
 package com.openpaperlabs.bolimoli.ui.theme
 
 import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -15,14 +14,21 @@ private val LightColorScheme = lightColorScheme(
     onPrimary = BoliSurfaceLight,
     primaryContainer = BoliPurpleContainer,
     onPrimaryContainer = BoliPurpleDark,
-    secondary = BoliConsonantText,
+    secondary = WorldBlue,
+    onSecondary = BoliSurfaceLight,
     secondaryContainer = BoliConsonantContainer,
-    background = BoliBackgroundLight,
+    onSecondaryContainer = BoliConsonantText,
+    tertiary = BoliStreakOrange,
+    onTertiary = BoliSurfaceLight,
+    tertiaryContainer = BoliStreakContainer,
+    onTertiaryContainer = StreakLip,
+    background = SkyBottom,
     onBackground = BoliTextPrimaryLight,
     surface = BoliSurfaceLight,
     onSurface = BoliTextPrimaryLight,
-    surfaceVariant = BoliBackgroundLight,
+    surfaceVariant = BoliChipIdle,
     onSurfaceVariant = BoliTextSecondaryLight,
+    outline = StageLip,
     error = BoliError,
     errorContainer = BoliErrorContainer,
     onError = BoliSurfaceLight,
@@ -50,8 +56,8 @@ private val DarkColorScheme = darkColorScheme(
 
 @Composable
 fun BoliMoliTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Default false to ensure consistent BoliMoli child brand colors across all devices
+    // Child screens stay light even if the phone is in dark mode.
+    darkTheme: Boolean = false,
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
@@ -70,4 +76,3 @@ fun BoliMoliTheme(
         content = content
     )
 }
-

@@ -4,7 +4,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -14,6 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -51,6 +51,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
+import com.openpaperlabs.bolimoli.ui.theme.BoliOutlineLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleDark
+import com.openpaperlabs.bolimoli.ui.theme.BoliStarGold
+import com.openpaperlabs.bolimoli.ui.theme.BoliStarInk
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
+import com.openpaperlabs.bolimoli.ui.theme.KidsCard
+import com.openpaperlabs.bolimoli.ui.theme.StageLip
 import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.abs
@@ -313,15 +321,14 @@ private fun DrawScope.drawBook() {
 @Composable
 fun KiliBubble(speech: KiliSpeech?, note: String?, modifier: Modifier = Modifier) {
     if (speech == null && note == null) return
-    Surface(
+    KidsCard(
         modifier = modifier.widthIn(max = 260.dp),
-        shape = RoundedCornerShape(18.dp),
-        color = Color.White,
-        shadowElevation = 4.dp,
-        border = BorderStroke(2.dp, Color(0xFFD0BCFF))
+        container = Color.White,
+        lip = StageLip,
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             if (speech != null) {
@@ -329,7 +336,7 @@ fun KiliBubble(speech: KiliSpeech?, note: String?, modifier: Modifier = Modifier
                     text = speech.caption,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF79747E)
+                    color = BoliOutlineLight
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 FlowRow(
@@ -340,13 +347,13 @@ fun KiliBubble(speech: KiliSpeech?, note: String?, modifier: Modifier = Modifier
                         val active = index == speech.activePart
                         Surface(
                             shape = RoundedCornerShape(10.dp),
-                            color = if (active) Color(0xFFFFB020) else Color(0xFFF3EDF7)
+                            color = if (active) BoliStarGold else BoliChipIdle
                         ) {
                             Text(
                                 text = part,
                                 fontSize = if (active) 26.sp else 22.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = if (active) Color(0xFF3E2723) else Color(0xFF21005D),
+                                color = if (active) BoliStarInk else BoliPurpleDark,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                             )
                         }
@@ -357,7 +364,7 @@ fun KiliBubble(speech: KiliSpeech?, note: String?, modifier: Modifier = Modifier
                     text = note,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF2E7D32)
+                    color = BoliSuccess
                 )
             }
         }

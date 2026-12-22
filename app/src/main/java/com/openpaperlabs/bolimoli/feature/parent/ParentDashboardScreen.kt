@@ -1,5 +1,28 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliDanger
+import com.openpaperlabs.bolimoli.ui.theme.BoliDangerDark
+import com.openpaperlabs.bolimoli.ui.theme.BoliError
+import com.openpaperlabs.bolimoli.ui.theme.BoliErrorContainer
+import com.openpaperlabs.bolimoli.ui.theme.BoliInkSoft
+import com.openpaperlabs.bolimoli.ui.theme.BoliMastered
+import com.openpaperlabs.bolimoli.ui.theme.BoliMutedBar
+import com.openpaperlabs.bolimoli.ui.theme.BoliNeedsPractice
+import com.openpaperlabs.bolimoli.ui.theme.BoliNotStarted
+import com.openpaperlabs.bolimoli.ui.theme.BoliOutlineLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliParentCanvas
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleDark
+import com.openpaperlabs.bolimoli.ui.theme.BoliStreakContainer
+import com.openpaperlabs.bolimoli.ui.theme.BoliStreakOrange
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessContainer
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessTrack
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTrack
+import com.openpaperlabs.bolimoli.ui.theme.BoliUyirmeiText
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -8,6 +31,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -61,6 +85,9 @@ import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
 import com.openpaperlabs.bolimoli.core.profile.ChildProfile
 import com.openpaperlabs.bolimoli.core.language.LanguageRegistry
 import com.openpaperlabs.bolimoli.core.language.LanguageIds
+import com.openpaperlabs.bolimoli.feature.mascot.KILI_ASPECT
+import com.openpaperlabs.bolimoli.feature.mascot.KiliMascot
+import com.openpaperlabs.bolimoli.feature.mascot.KiliMood
 import com.openpaperlabs.bolimoli.ui.nav.InterfaceLanguageOption
 import com.openpaperlabs.bolimoli.ui.nav.interfaceLanguageOptions
 
@@ -109,7 +136,7 @@ fun ParentDashboardScreen(
 
     Surface(
         modifier = modifier.fillMaxSize(),
-        color = Color(0xFFF7F5FA)
+        color = BoliParentCanvas
     ) {
         Column(
             modifier = Modifier
@@ -122,35 +149,45 @@ fun ParentDashboardScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     IconButton(onClick = onBack) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back",
-                            tint = Color(0xFF1D1B20)
+                            tint = BoliTextPrimaryLight
                         )
                     }
                     Spacer(modifier = Modifier.width(4.dp))
-                    Column {
+                    Column(modifier = Modifier.weight(1f, fill = false)) {
                         Text(
                             text = "பெற்றோர் பகுப்பாய்வு",
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF6750A4)
+                            color = BoliPurple
                         )
                         Text(
                             text = "Live Analytics Dashboard",
                             fontSize = 12.sp,
-                            color = Color(0xFF79747E)
+                            color = BoliOutlineLight
                         )
                     }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    KiliMascot(
+                        mood = KiliMood.IDLE,
+                        modifier = Modifier
+                            .height(72.dp)
+                            .aspectRatio(KILI_ASPECT)
+                    )
                 }
 
                 IconButton(onClick = { showReportExportDialog = true }) {
                     Icon(
                         Icons.Filled.Share,
                         contentDescription = "Export Report",
-                        tint = Color(0xFF6750A4)
+                        tint = BoliPurple
                     )
                 }
             }
@@ -182,7 +219,7 @@ fun ParentDashboardScreen(
                             Surface(
                                 modifier = Modifier.size(52.dp),
                                 shape = CircleShape,
-                                color = Color(0xFFEADDFF)
+                                color = BoliPurpleContainer
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Text(activeProfile?.avatar ?: "👶", fontSize = 28.sp)
@@ -194,12 +231,12 @@ fun ParentDashboardScreen(
                                     text = profileName,
                                     fontSize = 18.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF1D1B20)
+                                    color = BoliTextPrimaryLight
                                 )
                                 Text(
                                     text = "Active Student Profile",
                                     fontSize = 13.sp,
-                                    color = Color(0xFF49454F)
+                                    color = BoliTextSecondaryLight
                                 )
                             }
                         }
@@ -207,7 +244,7 @@ fun ParentDashboardScreen(
                         // Streak Badge
                         Surface(
                             shape = RoundedCornerShape(16.dp),
-                            color = Color(0xFFFFE0B2)
+                            color = BoliStreakContainer
                         ) {
                             Row(
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -218,7 +255,7 @@ fun ParentDashboardScreen(
                                 Text(
                                     text = if (currentStreak == 1) "1 Day" else "$currentStreak Days",
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFFE65100),
+                                    color = BoliStreakOrange,
                                     fontSize = 13.sp
                                 )
                             }
@@ -285,7 +322,7 @@ fun ParentDashboardScreen(
                     Card(
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(20.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color(0xFFE8F5E9)),
+                        colors = CardDefaults.cardColors(containerColor = BoliSuccessContainer),
                         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
@@ -298,12 +335,12 @@ fun ParentDashboardScreen(
                                     text = "கற்ற எழுத்துகள்",
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF2E7D32)
+                                    color = BoliSuccess
                                 )
                                 Icon(
                                     Icons.Filled.CheckCircle,
                                     contentDescription = "Mastered",
-                                    tint = Color(0xFF2E7D32),
+                                    tint = BoliSuccess,
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
@@ -312,7 +349,7 @@ fun ParentDashboardScreen(
                                 text = "$totalMastered / $totalUnits",
                                 fontSize = 22.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF1B5E20)
+                                color = BoliUyirmeiText
                             )
                             Spacer(modifier = Modifier.height(6.dp))
                             LinearProgressIndicator(
@@ -320,8 +357,8 @@ fun ParentDashboardScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(6.dp),
-                                color = Color(0xFF2E7D32),
-                                trackColor = Color(0xFFA5D6A7)
+                                color = BoliSuccess,
+                                trackColor = BoliSuccessTrack
                             )
                         }
                     }
@@ -330,7 +367,7 @@ fun ParentDashboardScreen(
                     Card(
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(20.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color(0xFFFFEBEE)),
+                        colors = CardDefaults.cardColors(containerColor = BoliErrorContainer),
                         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
@@ -343,12 +380,12 @@ fun ParentDashboardScreen(
                                     text = "கவனிக்க வேண்டும்",
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFFC62828)
+                                    color = BoliError
                                 )
                                 Icon(
                                     Icons.Filled.Warning,
                                     contentDescription = "Needs Practice",
-                                    tint = Color(0xFFC62828),
+                                    tint = BoliError,
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
@@ -357,13 +394,13 @@ fun ParentDashboardScreen(
                                 text = "${weakSounds.size} Sounds",
                                 fontSize = 22.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFFB71C1C)
+                                color = BoliDangerDark
                             )
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
                                 text = "Needs Focus",
                                 fontSize = 12.sp,
-                                color = Color(0xFFC62828),
+                                color = BoliError,
                                 fontWeight = FontWeight.Medium
                             )
                         }
@@ -388,24 +425,24 @@ fun ParentDashboardScreen(
                                     text = "இன்றைய பயிற்சி நேரம் (Daily Practice)",
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF1D1B20)
+                                    color = BoliTextPrimaryLight
                                 )
                                 Text(
                                     text = "$minutesLearnedToday / $dailyGoalMinutes Minutes Today",
                                     fontSize = 13.sp,
-                                    color = Color(0xFF6750A4),
+                                    color = BoliPurple,
                                     fontWeight = FontWeight.Medium
                                 )
                             }
                             Surface(
                                 shape = RoundedCornerShape(12.dp),
-                                color = Color(0xFFEADDFF)
+                                color = BoliPurpleContainer
                             ) {
                                 Text(
                                     text = "$completionPercent% Complete",
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF21005D),
+                                    color = BoliPurpleDark,
                                     modifier = Modifier.padding(
                                         horizontal = 10.dp,
                                         vertical = 6.dp
@@ -443,7 +480,7 @@ fun ParentDashboardScreen(
                                             text = "${mins}m",
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold,
-                                            color = Color(0xFF49454F)
+                                            color = BoliTextSecondaryLight
                                         )
                                         Spacer(modifier = Modifier.height(4.dp))
                                     }
@@ -452,9 +489,9 @@ fun ParentDashboardScreen(
                                             .width(20.dp)
                                             .height((70 * barHeightFraction).dp.coerceAtLeast(6.dp))
                                             .background(
-                                                if (isToday) Color(0xFF6750A4)
-                                                else if (mins > 0) Color(0xFFD0BCFF)
-                                                else Color(0xFFE7E0EC),
+                                                if (isToday) BoliPurple
+                                                else if (mins > 0) BoliMutedBar
+                                                else BoliTrack,
                                                 RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp)
                                             )
                                     )
@@ -463,7 +500,7 @@ fun ParentDashboardScreen(
                                         text = day,
                                         fontSize = 12.sp,
                                         fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
-                                        color = if (isToday) Color(0xFF6750A4) else Color(
+                                        color = if (isToday) BoliPurple else Color(
                                             0xFF79747E
                                         )
                                     )
@@ -485,12 +522,12 @@ fun ParentDashboardScreen(
                             text = "கவனிக்க வேண்டிய ஒலிகள் (Weak Sounds Priority)",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF1D1B20)
+                            color = BoliTextPrimaryLight
                         )
                         Text(
                             text = "Tap 'Practice 🎯' to start targeted lesson for weak sound:",
                             fontSize = 12.sp,
-                            color = Color(0xFF49454F)
+                            color = BoliTextSecondaryLight
                         )
 
                         Spacer(modifier = Modifier.height(12.dp))
@@ -499,7 +536,7 @@ fun ParentDashboardScreen(
                             Text(
                                 "All unlocked sounds are mastered! Great job!",
                                 fontSize = 14.sp,
-                                color = Color(0xFF2E7D32),
+                                color = BoliSuccess,
                                 fontWeight = FontWeight.Bold
                             )
                         } else {
@@ -508,10 +545,10 @@ fun ParentDashboardScreen(
                                     Surface(
                                         modifier = Modifier.fillMaxWidth(),
                                         shape = RoundedCornerShape(16.dp),
-                                        color = Color(0xFFFFF0F0),
+                                        color = BoliErrorContainer,
                                         border = androidx.compose.foundation.BorderStroke(
                                             1.dp,
-                                            Color(0xFFFFCDD2)
+                                            BoliNeedsPractice
                                         )
                                     ) {
                                         Row(
@@ -525,7 +562,7 @@ fun ParentDashboardScreen(
                                                 Surface(
                                                     modifier = Modifier.size(44.dp),
                                                     shape = CircleShape,
-                                                    color = Color(0xFFD32F2F)
+                                                    color = BoliDanger
                                                 ) {
                                                     Box(contentAlignment = Alignment.Center) {
                                                         Text(
@@ -542,12 +579,12 @@ fun ParentDashboardScreen(
                                                         text = "Sound: /${item.transliteration}/",
                                                         fontSize = 15.sp,
                                                         fontWeight = FontWeight.Bold,
-                                                        color = Color(0xFF1D1B20)
+                                                        color = BoliTextPrimaryLight
                                                     )
                                                     Text(
                                                         text = "Status: Needs Practice",
                                                         fontSize = 12.sp,
-                                                        color = Color(0xFFD32F2F),
+                                                        color = BoliDanger,
                                                         fontWeight = FontWeight.Medium
                                                     )
                                                 }
@@ -556,7 +593,7 @@ fun ParentDashboardScreen(
                                             Button(
                                                 onClick = { onOpenLesson(item.unitId) },
                                                 shape = RoundedCornerShape(12.dp),
-                                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6750A4)),
+                                                colors = ButtonDefaults.buttonColors(containerColor = BoliPurple),
                                                 modifier = Modifier.height(36.dp)
                                             ) {
                                                 Text(
@@ -585,7 +622,7 @@ fun ParentDashboardScreen(
                             text = "எழுத்துகளின் தேர்ச்சி வரைபடம் (Letter Mastery Heat Map)",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF1D1B20)
+                            color = BoliTextPrimaryLight
                         )
                         Spacer(modifier = Modifier.height(8.dp))
 
@@ -625,14 +662,14 @@ fun ParentDashboardScreen(
                                 ) {
                                     row.forEach { item ->
                                         val bg = when (item.status) {
-                                            MasteryStatus.MASTERED -> Color(0xFFC8E6C9)
-                                            MasteryStatus.NEEDS_PRACTICE -> Color(0xFFFFCDD2)
-                                            MasteryStatus.NOT_STARTED -> Color(0xFFF0F0F0)
+                                            MasteryStatus.MASTERED -> BoliMastered
+                                            MasteryStatus.NEEDS_PRACTICE -> BoliNeedsPractice
+                                            MasteryStatus.NOT_STARTED -> BoliNotStarted
                                         }
                                         val textClr = when (item.status) {
-                                            MasteryStatus.MASTERED -> Color(0xFF1B5E20)
-                                            MasteryStatus.NEEDS_PRACTICE -> Color(0xFFB71C1C)
-                                            MasteryStatus.NOT_STARTED -> Color(0xFF616161)
+                                            MasteryStatus.MASTERED -> BoliUyirmeiText
+                                            MasteryStatus.NEEDS_PRACTICE -> BoliDangerDark
+                                            MasteryStatus.NOT_STARTED -> BoliInkSoft
                                         }
 
                                         Surface(
@@ -677,12 +714,12 @@ fun ParentDashboardScreen(
                             text = "தினசரி இலக்கு அமைப்புகள் (Daily Goal Settings)",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF1D1B20)
+                            color = BoliTextPrimaryLight
                         )
                         Text(
                             text = "Set daily learning time goal (updates main screen timer):",
                             fontSize = 12.sp,
-                            color = Color(0xFF49454F)
+                            color = BoliTextSecondaryLight
                         )
                         Spacer(modifier = Modifier.height(12.dp))
 
@@ -697,7 +734,7 @@ fun ParentDashboardScreen(
                                     modifier = Modifier.weight(1f),
                                     shape = RoundedCornerShape(12.dp),
                                     colors = ButtonDefaults.buttonColors(
-                                        containerColor = if (isSelected) Color(0xFF6750A4) else Color(
+                                        containerColor = if (isSelected) BoliPurple else Color(
                                             0xFFF3EDF7
                                         ),
                                         contentColor = if (isSelected) Color.White else Color(
@@ -735,12 +772,12 @@ fun ParentDashboardScreen(
                                 text = "பின்னணி இசை (Background Music)",
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF1D1B20)
+                                color = BoliTextPrimaryLight
                             )
                             Text(
                                 text = "Plays softly on the main page. Your choice is remembered.",
                                 fontSize = 12.sp,
-                                color = Color(0xFF49454F)
+                                color = BoliTextSecondaryLight
                             )
                         }
                         Spacer(modifier = Modifier.width(12.dp))

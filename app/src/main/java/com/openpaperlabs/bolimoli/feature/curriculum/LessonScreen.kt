@@ -1,5 +1,37 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliBackgroundLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
+import com.openpaperlabs.bolimoli.ui.theme.BoliError
+import com.openpaperlabs.bolimoli.ui.theme.BoliErrorContainer
+import com.openpaperlabs.bolimoli.ui.theme.BoliOutlineLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleDark
+import com.openpaperlabs.bolimoli.ui.theme.BoliStreakContainer
+import com.openpaperlabs.bolimoli.ui.theme.BoliStreakOrange
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessContainer
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTrack
+import com.openpaperlabs.bolimoli.ui.theme.Art
+import com.openpaperlabs.bolimoli.ui.theme.KidsAnswer
+import com.openpaperlabs.bolimoli.ui.theme.KidsButton
+import com.openpaperlabs.bolimoli.ui.theme.KidsChip
+import com.openpaperlabs.bolimoli.ui.theme.KidsChoiceTile
+import com.openpaperlabs.bolimoli.ui.theme.KidsConfetti
+import com.openpaperlabs.bolimoli.ui.theme.KidsIconButton
+import com.openpaperlabs.bolimoli.ui.theme.KidsLatin
+import com.openpaperlabs.bolimoli.ui.theme.KidsProgressTrack
+import com.openpaperlabs.bolimoli.ui.theme.KidsStage
+import com.openpaperlabs.bolimoli.ui.theme.KidsStarCoin
+import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
+import com.openpaperlabs.bolimoli.ui.theme.StageLip
+import com.openpaperlabs.bolimoli.ui.theme.StarLip
+import com.openpaperlabs.bolimoli.ui.theme.BoliStarGold
+import com.openpaperlabs.bolimoli.ui.theme.BoliStarInk
+import com.openpaperlabs.bolimoli.ui.theme.kidsSky
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Handler
@@ -74,7 +106,6 @@ import com.openpaperlabs.bolimoli.core.speech.ReferenceSoundBank
 import com.openpaperlabs.bolimoli.core.speech.SoundMatch
 import com.openpaperlabs.bolimoli.core.speech.SoundSiblings
 import com.openpaperlabs.bolimoli.core.speech.SpeechState
-import com.openpaperlabs.bolimoli.ui.theme.*
 import com.openpaperlabs.bolimoli.feature.tracing.TracingCanvas
 import com.openpaperlabs.bolimoli.core.mascot.KiliCoach
 import com.openpaperlabs.bolimoli.feature.mascot.KiliCheer
@@ -151,7 +182,7 @@ fun LessonScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFFFBF8FD))
+            .kidsSky()
             .padding(16.dp)
     ) {
         // Top Bar: Exit button, Progress Bar, Stars
@@ -159,29 +190,27 @@ fun LessonScreen(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = onCloseLesson) {
-                Icon(Icons.Default.Close, contentDescription = "Close Lesson", tint = Color.Gray)
-            }
-
-            LinearProgressIndicator(
-                progress = { progress },
-                modifier = Modifier
-                    .weight(1f)
-                    .height(12.dp)
-                    .padding(horizontal = 8.dp),
-                color = BoliPurple,
-                trackColor = Color(0xFFE7E0EC)
+            KidsIconButton(
+                icon = Icons.Default.Close,
+                contentDescription = "Close Lesson",
+                onClick = onCloseLesson
             )
 
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.Star, contentDescription = "Stars", tint = BoliStarGold)
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(
-                    "${ProgressLogic.starsFor(wrongAnswers, usedSelfCheckInLesson)}",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp
-                )
-            }
+            KidsProgressTrack(
+                progress = progress,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 8.dp),
+                fill = BoliPurple
+            )
+
+            KidsChip(
+                emoji = "★",
+                label = "${ProgressLogic.starsFor(wrongAnswers, usedSelfCheckInLesson)}",
+                container = BoliStarGold,
+                lip = StarLip,
+                contentColor = BoliStarInk
+            )
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -302,22 +331,16 @@ fun LessonScreen(
         val isContinueEnabled = isInfoCard || isCorrectFeedback == true
 
         // Bottom Continue Button
-        Button(
+        KidsButton(
+            label = "Continue",
             onClick = {
                 selectedOptionId = null
                 isCorrectFeedback = null
                 currentIndex++
             },
             enabled = isContinueEnabled,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = BoliPurple
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp)
-        ) {
-            Text("Continue", fontSize = 18.sp, fontWeight = FontWeight.Bold)
-        }
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
 
@@ -334,36 +357,33 @@ fun HearAndSeeView(
         Text(
             text = exercise.promptText,
             style = MaterialTheme.typography.titleLarge,
-            color = Color(0xFF1D1B20)
+            fontFamily = KidsTamil,
+            color = BoliTextPrimaryLight
         )
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Big Letter Display Card
-        Card(
-            modifier = Modifier
-                .size(200.dp)
-                .clickable { onPlaySound() },
-            shape = RoundedCornerShape(32.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFEADDFF)),
-            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
-        ) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
+        KidsStage(modifier = Modifier.size(220.dp)) {
+            Column(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .clickable { onPlaySound() },
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(
-                        text = exercise.targetUnit.text,
-                        fontSize = 80.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFF21005D)
-                    )
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.PlayArrow, contentDescription = "Play sound", tint = Color(0xFF6750A4))
-                        Text("Tap to hear", fontSize = 14.sp, color = Color(0xFF49454F))
-                    }
-                }
+                Text(
+                    text = exercise.targetUnit.text,
+                    fontSize = 96.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = KidsTamil,
+                    color = BoliPurpleDark
+                )
+                Text(
+                    text = "Tap to hear",
+                    fontFamily = KidsLatin,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp,
+                    color = BoliTextSecondaryLight
+                )
             }
         }
 
@@ -373,7 +393,7 @@ fun HearAndSeeView(
             text = "Keyword: ${exercise.targetUnit.keywordTamil} (${exercise.targetUnit.keywordEnglish})",
             fontSize = 20.sp,
             fontWeight = FontWeight.Medium,
-            color = Color(0xFF49454F)
+            color = BoliTextSecondaryLight
         )
     }
 }
@@ -397,80 +417,41 @@ fun ListenAndTapView(
             text = exercise.promptText,
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF1D1B20)
+            color = BoliTextPrimaryLight
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
         // Audio Prompt Play Button
-        Surface(
-            modifier = Modifier
-                .size(72.dp)
-                .clickable { onPlaySound() },
-            shape = CircleShape,
-            color = Color(0xFF6750A4),
-            shadowElevation = 4.dp
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    Icons.Default.PlayArrow,
-                    contentDescription = "Play sound prompt",
-                    tint = Color.White,
-                    modifier = Modifier.size(40.dp)
-                )
-            }
-        }
+        KidsIconButton(
+            icon = Icons.Default.PlayArrow,
+            contentDescription = "Play sound prompt",
+            onClick = onPlaySound,
+            container = BoliPurple,
+            lip = com.openpaperlabs.bolimoli.ui.theme.BoliPurpleLip,
+            iconTint = Color.White
+        )
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        // Options Grid / List
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
             exercise.options.forEach { option ->
                 val isSelected = selectedOptionId == option.id
-                val cardColor = when {
-                    isSelected && isCorrectFeedback == true -> Color(0xFFE8F5E9)
-                    isSelected && isCorrectFeedback == false -> Color(0xFFFFEBEE)
-                    else -> Color.White
+                val state = when {
+                    isSelected && isCorrectFeedback == true -> KidsAnswer.Correct
+                    isSelected && isCorrectFeedback == false -> KidsAnswer.Wrong
+                    else -> KidsAnswer.Idle
                 }
-                val borderColor = when {
-                    isSelected && isCorrectFeedback == true -> Color(0xFF2E7D32)
-                    isSelected && isCorrectFeedback == false -> Color(0xFFC62828)
-                    else -> Color(0xFFE7E0EC)
-                }
-
-                OutlinedCard(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(72.dp)
-                        .clickable { onSelectOption(option) },
-                    shape = RoundedCornerShape(16.dp),
-                    border = BorderStroke(2.dp, borderColor),
-                    colors = CardDefaults.outlinedCardColors(containerColor = cardColor),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(horizontal = 24.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(
-                            text = option.text,
-                            fontSize = 28.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFF1D1B20)
-                        )
-                        Text(
-                            text = option.subtext,
-                            fontSize = 16.sp,
-                            color = Color(0xFF49454F)
-                        )
-                    }
-                }
+                KidsChoiceTile(
+                    label = option.text,
+                    subtext = option.subtext,
+                    state = state,
+                    shakeTrigger = if (state == KidsAnswer.Wrong) 1 else 0,
+                    onClick = { onSelectOption(option) }
+                )
             }
         }
     }
@@ -486,80 +467,73 @@ fun LessonCompletionView(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFFBF8FD))
+            .kidsSky()
             .padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        KiliCheer(height = 120.dp)
+        Box(modifier = Modifier.fillMaxWidth().height(160.dp)) {
+            KidsConfetti(Modifier.fillMaxSize())
+            KiliCheer(modifier = Modifier.align(Alignment.Center), height = 180.dp)
+        }
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "🎉 Lesson Complete! 🎉",
-            fontSize = 32.sp,
+            text = "Lesson complete",
+            fontFamily = KidsLatin,
+            fontSize = 34.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF6750A4)
+            color = BoliPurple
         )
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFEADDFF)),
-            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    text = "⭐".repeat(starsGained) + "☆".repeat((3 - starsGained).coerceAtLeast(0)),
-                    fontSize = 40.sp
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = "$starsGained ${if (starsGained == 1) "Star" else "Stars"} Earned!",
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.Bold
-                )
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            repeat(3) { index ->
+                KidsStarCoin(filled = index < starsGained)
             }
         }
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = "$starsGained ${if (starsGained == 1) "Star" else "Stars"} earned",
+            fontFamily = KidsLatin,
+            fontWeight = FontWeight.Bold,
+            fontSize = 22.sp,
+            color = BoliTextPrimaryLight
+        )
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        // Next / Random stay inside the same category (the page the lesson was opened from)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            OutlinedButton(
+            KidsButton(
+                label = "Random",
                 onClick = { onRandom?.invoke() },
                 enabled = onRandom != null,
-                modifier = Modifier
-                    .weight(1f)
-                    .height(52.dp)
-            ) {
-                Text("🎲 Random", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-            }
-            Button(
+                container = Color.White,
+                lip = StageLip,
+                contentColor = BoliPurple,
+                modifier = Modifier.weight(1f)
+            )
+            KidsButton(
+                label = "Next",
                 onClick = { onNext?.invoke() },
                 enabled = onNext != null,
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6750A4)),
-                modifier = Modifier
-                    .weight(1f)
-                    .height(52.dp)
-            ) {
-                Text("Next ▶", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-            }
+                modifier = Modifier.weight(1f)
+            )
         }
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        TextButton(onClick = onBackToPath) {
-            Text("Back to Path", fontSize = 16.sp)
-        }
+        KidsButton(
+            label = "Back to path",
+            onClick = onBackToPath,
+            container = Color.White,
+            lip = StageLip,
+            contentColor = BoliPurple,
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
 
@@ -575,13 +549,13 @@ fun PrecursorSoundView(
     ) {
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = Color(0xFFFFE0B2)
+            color = BoliStreakContainer
         ) {
             Text(
                 text = "Precursor Phonics Sound",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFFE65100),
+                color = BoliStreakOrange,
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
             )
         }
@@ -592,7 +566,7 @@ fun PrecursorSoundView(
             text = exercise.promptText,
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF1D1B20)
+            color = BoliTextPrimaryLight
         )
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -602,7 +576,7 @@ fun PrecursorSoundView(
                 .size(200.dp)
                 .clickable { onPlaySound() },
             shape = RoundedCornerShape(32.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFEADDFF)),
+            colors = CardDefaults.cardColors(containerColor = BoliPurpleContainer),
             elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
         ) {
             Box(
@@ -614,18 +588,18 @@ fun PrecursorSoundView(
                         text = exercise.targetUnit.text,
                         fontSize = 80.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF21005D)
+                        color = BoliPurpleDark
                     )
                     Text(
                         text = exercise.targetUnit.phonicsSound,
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Medium,
-                        color = Color(0xFF6750A4)
+                        color = BoliPurple
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.PlayArrow, contentDescription = "Play isolated sound", tint = Color(0xFF6750A4))
-                        Text("Tap to hear sound", fontSize = 14.sp, color = Color(0xFF49454F))
+                        Icon(Icons.Default.PlayArrow, contentDescription = "Play isolated sound", tint = BoliPurple)
+                        Text("Tap to hear sound", fontSize = 14.sp, color = BoliTextSecondaryLight)
                     }
                 }
             }
@@ -647,13 +621,13 @@ fun SingleLetterMeaningView(
     ) {
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = Color(0xFFE8F5E9)
+            color = BoliSuccessContainer
         ) {
             Text(
                 text = "ஓரெழுத்து ஒருமொழி (Single-Letter Word)",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF2E7D32),
+                color = BoliSuccess,
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
             )
         }
@@ -664,7 +638,7 @@ fun SingleLetterMeaningView(
             text = exercise.promptText,
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF1D1B20)
+            color = BoliTextPrimaryLight
         )
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -675,7 +649,7 @@ fun SingleLetterMeaningView(
                 .padding(horizontal = 16.dp)
                 .clickable { onPlaySound() },
             shape = RoundedCornerShape(28.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFEADDFF)),
+            colors = CardDefaults.cardColors(containerColor = BoliPurpleContainer),
             elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
         ) {
             Column(
@@ -688,7 +662,7 @@ fun SingleLetterMeaningView(
                     text = singleWord?.letter ?: exercise.targetUnit.text,
                     fontSize = 90.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF21005D)
+                    color = BoliPurpleDark
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -697,7 +671,7 @@ fun SingleLetterMeaningView(
                     text = "பொருள் (Meaning): ${singleWord?.meaningTamil ?: ""}",
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF1D1B20)
+                    color = BoliTextPrimaryLight
                 )
 
                 Spacer(modifier = Modifier.height(4.dp))
@@ -705,14 +679,14 @@ fun SingleLetterMeaningView(
                 Text(
                     text = singleWord?.meaningEnglish ?: "",
                     fontSize = 20.sp,
-                    color = Color(0xFF49454F)
+                    color = BoliTextSecondaryLight
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.PlayArrow, contentDescription = "Play sound", tint = Color(0xFF6750A4))
-                    Text("Tap to hear word", fontSize = 16.sp, color = Color(0xFF6750A4))
+                    Icon(Icons.Default.PlayArrow, contentDescription = "Play sound", tint = BoliPurple)
+                    Text("Tap to hear word", fontSize = 16.sp, color = BoliPurple)
                 }
             }
         }
@@ -810,13 +784,13 @@ fun VocabularyWordSpeechView(
     ) {
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = Color(0xFFE3F2FD)
+            color = Art.cFFE3F2FD
         ) {
             Text(
                 text = "Vocabulary Speech Practice",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF1565C0),
+                color = Art.cFF1565C0,
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
             )
         }
@@ -827,7 +801,7 @@ fun VocabularyWordSpeechView(
             text = exercise.promptText,
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF1D1B20)
+            color = BoliTextPrimaryLight
         )
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -839,7 +813,7 @@ fun VocabularyWordSpeechView(
                 .clickable { audioEngine.speakText(targetWordText) },
             shape = RoundedCornerShape(28.dp),
             colors = CardDefaults.cardColors(
-                containerColor = if (isPassed) Color(0xFFE8F5E9) else Color(0xFFF3EDF7)
+                containerColor = if (isPassed) BoliSuccessContainer else BoliChipIdle
             ),
             elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
         ) {
@@ -853,7 +827,7 @@ fun VocabularyWordSpeechView(
                     text = targetWordText,
                     fontSize = 54.sp,
                     fontWeight = FontWeight.Bold,
-                    color = if (isPassed) Color(0xFF2E7D32) else Color(0xFF1D1B20)
+                    color = if (isPassed) BoliSuccess else BoliTextPrimaryLight
                 )
 
                 if (word != null && word.syllables.isNotEmpty()) {
@@ -861,7 +835,7 @@ fun VocabularyWordSpeechView(
                     Text(
                         text = "Syllables: ${word.syllables.joinToString(" - ")}",
                         fontSize = 18.sp,
-                        color = Color(0xFF6750A4)
+                        color = BoliPurple
                     )
                 }
 
@@ -869,7 +843,7 @@ fun VocabularyWordSpeechView(
                 Text(
                     text = word?.wordEnglish ?: exercise.targetUnit.keywordEnglish,
                     fontSize = 18.sp,
-                    color = Color(0xFF49454F)
+                    color = BoliTextSecondaryLight
                 )
             }
         }
@@ -880,7 +854,7 @@ fun VocabularyWordSpeechView(
             text = speechStatusText,
             fontSize = 16.sp,
             fontWeight = FontWeight.Medium,
-            color = Color(0xFF49454F)
+            color = BoliTextSecondaryLight
         )
 
         Spacer(modifier = Modifier.height(20.dp))
@@ -909,9 +883,9 @@ fun VocabularyWordSpeechView(
                 },
             shape = CircleShape,
             color = when {
-                isPassed -> Color(0xFF2E7D32)
-                isListening -> Color(0xFFC62828)
-                else -> Color(0xFF6750A4)
+                isPassed -> BoliSuccess
+                isListening -> BoliError
+                else -> BoliPurple
             },
             shadowElevation = 6.dp
         ) {
@@ -927,16 +901,18 @@ fun VocabularyWordSpeechView(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        OutlinedButton(
+        KidsButton(
+            label = "I said it",
             onClick = {
                 isPassed = true
                 speechStatusText = "Marked as spoken correctly!"
                 audioEngine.speakText(targetWordText)
                 onSpeechPass(true)
-            }
-        ) {
-            Text("I said it! (Self Check)", fontSize = 16.sp)
-        }
+            },
+            container = Color.White,
+            lip = StageLip,
+            contentColor = BoliPurple
+        )
     }
 }
 
@@ -1159,7 +1135,7 @@ fun SayLetterView(
             text = exercise.promptText,
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF1D1B20)
+            color = BoliTextPrimaryLight
         )
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -1171,7 +1147,7 @@ fun SayLetterView(
                 .clickable { audioEngine.speakText(exercise.targetUnit.text) },
             shape = RoundedCornerShape(32.dp),
             colors = CardDefaults.cardColors(
-                containerColor = if (isPassed) Color(0xFFE8F5E9) else Color(0xFFEADDFF)
+                containerColor = if (isPassed) BoliSuccessContainer else BoliPurpleContainer
             ),
             elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
         ) {
@@ -1182,17 +1158,17 @@ fun SayLetterView(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
                         text = exercise.targetUnit.text,
-                        fontSize = 72.sp,
+                        fontSize = 96.sp,
                         fontWeight = FontWeight.Bold,
-                        color = if (isPassed) Color(0xFF2E7D32) else Color(0xFF21005D)
+                        color = if (isPassed) BoliSuccess else BoliPurpleDark
                     )
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             Icons.Default.PlayArrow,
                             contentDescription = "Listen prompt sound",
-                            tint = Color(0xFF6750A4)
+                            tint = BoliPurple
                         )
-                        Text("Tap to hear", fontSize = 14.sp, color = Color(0xFF49454F))
+                        Text("Tap to hear", fontSize = 14.sp, color = BoliTextSecondaryLight)
                     }
                 }
             }
@@ -1204,7 +1180,7 @@ fun SayLetterView(
             text = speechStatusText,
             fontSize = 16.sp,
             fontWeight = FontWeight.Medium,
-            color = Color(0xFF49454F)
+            color = BoliTextSecondaryLight
         )
 
         // referenceTick is read so this caption refreshes as the TTS reference sounds finish building
@@ -1218,7 +1194,7 @@ fun SayLetterView(
                 "Getting the sound check ready (saying a word works too)"
             },
             fontSize = 12.sp,
-            color = Color(0xFF79747E)
+            color = BoliOutlineLight
         )
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -1234,9 +1210,9 @@ fun SayLetterView(
                 .clickable { onMicTap() },
             shape = CircleShape,
             color = when {
-                isPassed -> Color(0xFF2E7D32)
-                isListening -> Color(0xFFC62828)
-                else -> Color(0xFF6750A4)
+                isPassed -> BoliSuccess
+                isListening -> BoliError
+                else -> BoliPurple
             },
             shadowElevation = 6.dp
         ) {
@@ -1253,16 +1229,18 @@ fun SayLetterView(
         Spacer(modifier = Modifier.height(24.dp))
 
         // Self-Check Fallback Button
-        OutlinedButton(
+        KidsButton(
+            label = "I said it",
             onClick = {
                 isPassed = true
                 speechStatusText = "Marked as spoken correctly!"
                 audioEngine.speakText(exercise.targetUnit.text)
                 onSpeechPass(true)
-            }
-        ) {
-            Text("I said it! (Self Check)", fontSize = 16.sp)
-        }
+            },
+            container = Color.White,
+            lip = StageLip,
+            contentColor = BoliPurple
+        )
 
         // Example words that contain this sound, with drawn pictures. Tap a card to hear the word.
         if (exercise.targetUnit.startingWords.isNotEmpty()) {
@@ -1271,7 +1249,7 @@ fun SayLetterView(
                 text = "Words with this sound (tap to hear)",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
-                color = Color(0xFF49454F)
+                color = BoliTextSecondaryLight
             )
             Spacer(modifier = Modifier.height(8.dp))
             Row(
