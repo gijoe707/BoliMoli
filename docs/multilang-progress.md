@@ -1,5 +1,5 @@
 # Multi-language progress ledger
-Last updated: 2026-12-22   Build: GREEN   Tests: 34 passing / 34 total
+Last updated: 2026-12-22   Build: GREEN   Tests: 35 passing / 35 total
 ## NEXT ACTION
 Continue native-review gates and remaining screen engine routing. Pack loading, Tamil golden parity, Hindi draft content, 22-locale fallbacks, active-pack grids/lessons, and TTS/STT locale routing are implemented.
 ## Task table
