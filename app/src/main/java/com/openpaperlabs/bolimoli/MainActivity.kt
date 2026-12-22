@@ -152,6 +152,9 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
     // Real progress of the ACTIVE profile, saved on the device. A new profile starts at zero
     // (no XP, no streak, no ticks). Switching profile loads that child's own file.
     val activeLearningLanguageId = activeProfile?.learningLanguageId ?: "ta"
+    val activeLoadedPack = remember(activeLearningLanguageId) {
+        runCatching { LanguageRegistry.loadPack(context, activeLearningLanguageId) }.getOrNull()
+    }
     val progressStore = remember(activeProfileId, activeLearningLanguageId) {
         activeProfileId?.let { ProgressStore(context, it, activeLearningLanguageId) }
     }
