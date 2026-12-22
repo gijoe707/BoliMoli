@@ -2,6 +2,7 @@ package com.openpaperlabs.bolimoli.core.language
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import java.io.File
 
 class PackJsonParserTest {
     @Test
@@ -22,5 +23,22 @@ class PackJsonParserTest {
         )
         assertEquals(listOf("hi:unit_v_1", "hi:unit_v_2"), units.map { it.id })
         assertEquals(listOf("अ", "आ"), units.map { it.text })
+    }
+
+    @Test
+    fun bundledTamilAndHindiUnitsMatchPackMetadataCounts() {
+        val projectRoot = File(System.getProperty("user.dir") ?: ".").let {
+            if (it.name == "app") it.parentFile else it
+        }
+        val assets = File(projectRoot, "app/src/main/assets/curriculum")
+        listOf("ta" to 247, "hi" to 49).forEach { (id, expectedCount) ->
+            val packJson = File(assets, "$id/pack.json").readText(Charsets.UTF_8)
+            val unitsJson = File(assets, "$id/units.json").readText(Charsets.UTF_8)
+            val pack = PackJsonParser.parsePackJson(packJson)
+            val units = PackJsonParser.parseUnitsJson(unitsJson)
+            assertEquals(expectedCount, pack.unitCount)
+            assertEquals(expectedCount, units.size)
+            assertEquals(true, units.all { it.id.startsWith("$id:") })
+        }
     }
 }

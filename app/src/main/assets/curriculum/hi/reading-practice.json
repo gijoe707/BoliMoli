@@ -1,4 +1,27 @@
 {
   "schemaVersion": 1,
-  "groups": []
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "hi:letters",
+      "title": "अक्षर",
+      "items": [
+        "अ",
+        "आ",
+        "इ",
+        "ई",
+        "उ",
+        "ऊ"
+      ]
+    },
+    {
+      "id": "hi:combinations",
+      "title": "दो अक्षर",
+      "items": [
+        "कम",
+        "नदी",
+        "फल"
+      ]
+    }
+  ]
 }

@@ -1,4 +1,13 @@
 {
   "schemaVersion": 1,
-  "stories": []
+  "stories": [
+    {
+      "id": "hi:story_1",
+      "title": "दो मित्र",
+      "grade": "1",
+      "reviewStatus": "draft",
+      "sentiments": "friendship",
+      "text": "आमिर और मीरा दोनों स्कूल जाते हैं। वे रास्ते में एक धूप वाला पेड़ देखते हैं। दोनों पेड़ के नीचे बैठकर कहानी सुनते हैं।"
+    }
+  ]
 }

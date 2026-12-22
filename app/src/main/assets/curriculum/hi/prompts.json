@@ -1,4 +1,11 @@
 {
   "schemaVersion": 1,
-  "prompts": {}
+  "reviewStatus": "draft",
+  "prompts": {
+    "precursor": "इस अक्षर को सुनें",
+    "listening": "सही अक्षर चुनें",
+    "reading": "यह अक्षर किस शब्द से शुरू होता है?",
+    "speech": "अक्षर को बोलें",
+    "fallback": "मैंने कहा!"
+  }
 }

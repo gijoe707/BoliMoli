@@ -1,4 +1,42 @@
 {
   "schemaVersion": 1,
-  "words": []
+  "reviewStatus": "draft",
+  "words": [
+    {
+      "id": "hi:word_1",
+      "text": "कमल",
+      "transliteration": "kamal",
+      "englishMeaning": "lotus",
+      "difficulty": 3,
+      "imageKey": "flower",
+      "audioAssetKey": "hi_word_kamal"
+    },
+    {
+      "id": "hi:word_2",
+      "text": "नदी",
+      "transliteration": "nadi",
+      "englishMeaning": "river",
+      "difficulty": 3,
+      "imageKey": "river",
+      "audioAssetKey": "hi_word_nadi"
+    },
+    {
+      "id": "hi:word_3",
+      "text": "माँ",
+      "transliteration": "maa",
+      "englishMeaning": "mother",
+      "difficulty": 2,
+      "imageKey": "mother_baby",
+      "audioAssetKey": "hi_word_ma"
+    },
+    {
+      "id": "hi:word_4",
+      "text": "फल",
+      "transliteration": "phal",
+      "englishMeaning": "fruit",
+      "difficulty": 2,
+      "imageKey": "apple",
+      "audioAssetKey": "hi_word_phal"
+    }
+  ]
 }
