@@ -181,34 +181,45 @@ object ProgressLogic {
  * Saves and loads one profile's [ProgressState] on the device so progress survives closing the app.
  * Every profile has its own file, so stars, streak and ticks never mix between children.
  */
-class ProgressStore(context: Context, profileId: String) {
-    private val prefs = prefsFor(context, profileId)
+class ProgressStore(context: Context, profileId: String, private val languageId: String = "ta") {
+    private val appContext = context.applicationContext
+    private val prefs = prefsFor(appContext, profileId, languageId)
+    private val sharedPrefs = sharedPrefsFor(appContext, profileId)
 
     fun load(): ProgressState {
         val activityMap = ProgressLogic.decodeStars(prefs.getString(KEY_ACTIVITY_STARS, "") ?: "")
+        val languagePrefix = "$languageId:"
+        val stars = ProgressLogic.decodeStars(prefs.getString(KEY_STARS, "") ?: "")
+            .mapKeys { (id, _) -> namespaceId(id, languagePrefix) }
+        val completed = (prefs.getStringSet(KEY_COMPLETED, null)?.map { namespaceId(it, languagePrefix) }?.toSet() ?: emptySet())
+        val genuine = (prefs.getStringSet(KEY_GENUINE, null)?.map { namespaceId(it, languagePrefix) }?.toSet() ?: emptySet())
+        val activity = activityMap.mapKeys { (id, _) -> namespaceId(id, languagePrefix) }
         return ProgressState(
-            starsByUnit = ProgressLogic.decodeStars(prefs.getString(KEY_STARS, "") ?: ""),
-            starsByActivity = activityMap,
-            activityStars = activityMap.values.sum(),
-            streakDays = prefs.getInt(KEY_STREAK, 0),
-            lastActiveEpochDay = prefs.getLong(KEY_LAST_ACTIVE, ProgressState.NEVER),
-            completedUnitIds = prefs.getStringSet(KEY_COMPLETED, null)?.toSet() ?: emptySet(),
-            genuineCompletedUnitIds = prefs.getStringSet(KEY_GENUINE, null)?.toSet() ?: emptySet(),
+            starsByUnit = stars,
+            starsByActivity = activity,
+            activityStars = activity.values.sum(),
+            streakDays = sharedPrefs.getInt(KEY_STREAK, 0),
+            lastActiveEpochDay = sharedPrefs.getLong(KEY_LAST_ACTIVE, ProgressState.NEVER),
+            completedUnitIds = completed,
+            genuineCompletedUnitIds = genuine,
             secondsByEpochDay = ProgressLogic.decodeSeconds(prefs.getString(KEY_SECONDS, "") ?: ""),
             dailyGoalMinutes = prefs.getInt(KEY_GOAL, 15)
         )
     }
 
     fun save(state: ProgressState) {
+        val languagePrefix = "$languageId:"
         prefs.edit()
-            .putString(KEY_STARS, ProgressLogic.encodeStars(state.starsByUnit))
-            .putString(KEY_ACTIVITY_STARS, ProgressLogic.encodeStars(state.starsByActivity))
-            .putInt(KEY_STREAK, state.streakDays)
-            .putLong(KEY_LAST_ACTIVE, state.lastActiveEpochDay)
-            .putStringSet(KEY_COMPLETED, state.completedUnitIds.toMutableSet())
-            .putStringSet(KEY_GENUINE, state.genuineCompletedUnitIds.toMutableSet())
+            .putString(KEY_STARS, ProgressLogic.encodeStars(state.starsByUnit.mapKeys { (id, _) -> stripLanguagePrefix(id, languagePrefix) }))
+            .putString(KEY_ACTIVITY_STARS, ProgressLogic.encodeStars(state.starsByActivity.mapKeys { (id, _) -> stripLanguagePrefix(id, languagePrefix) }))
+            .putStringSet(KEY_COMPLETED, state.completedUnitIds.map { stripLanguagePrefix(it, languagePrefix) }.toMutableSet())
+            .putStringSet(KEY_GENUINE, state.genuineCompletedUnitIds.map { stripLanguagePrefix(it, languagePrefix) }.toMutableSet())
             .putString(KEY_SECONDS, ProgressLogic.encodeSeconds(state.secondsByEpochDay))
             .putInt(KEY_GOAL, state.dailyGoalMinutes)
+            .apply()
+        sharedPrefs.edit()
+            .putInt(KEY_STREAK, state.streakDays)
+            .putLong(KEY_LAST_ACTIVE, state.lastActiveEpochDay)
             .apply()
     }
 
@@ -226,15 +237,30 @@ class ProgressStore(context: Context, profileId: String) {
         private const val KEY_SECONDS = "seconds_by_day"
         private const val KEY_GOAL = "daily_goal_minutes"
 
-        private fun prefsFor(context: Context, profileId: String): SharedPreferences =
+        private fun prefsFor(context: Context, profileId: String, languageId: String = "ta"): SharedPreferences =
             context.applicationContext.getSharedPreferences(
-                "${LEGACY_PREFS_NAME}_$profileId",
+                "${LEGACY_PREFS_NAME}_${profileId}_$languageId",
                 Context.MODE_PRIVATE
             )
 
+        private fun sharedPrefsFor(context: Context, profileId: String): SharedPreferences =
+            context.applicationContext.getSharedPreferences(
+                "${LEGACY_PREFS_NAME}_${profileId}_shared",
+                Context.MODE_PRIVATE
+            )
+
+        private fun namespaceId(id: String, prefix: String): String =
+            if (id.contains(':')) id else prefix + id
+
+        private fun stripLanguagePrefix(id: String, prefix: String): String =
+            if (id.startsWith(prefix)) id.removePrefix(prefix) else id
+
         /** Erases everything saved for a deleted profile. */
         fun delete(context: Context, profileId: String) {
-            prefsFor(context, profileId).edit().clear().apply()
+            for (languageId in com.openpaperlabs.bolimoli.core.language.LanguageIds.learningOrder) {
+                prefsFor(context, profileId, languageId).edit().clear().apply()
+            }
+            sharedPrefsFor(context, profileId).edit().clear().apply()
         }
 
         /** The parent's music switch as it was saved before it became a device-wide setting. */

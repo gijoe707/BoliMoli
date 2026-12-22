@@ -67,7 +67,7 @@ fun ProfileSelectScreen(
     val today = ProgressLogic.today()
     // Each card shows that child's own stars and streak
     val progressById = remember(profiles) {
-        profiles.associate { it.id to ProgressStore(context, it.id).load() }
+        profiles.associate { it.id to ProgressStore(context, it.id, it.learningLanguageId).load() }
     }
     var showCreate by remember { mutableStateOf(false) }
 

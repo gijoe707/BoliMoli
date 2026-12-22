@@ -118,6 +118,10 @@ fun AppDrawerContent(
     currentScreen: AppScreen,
     profileName: String? = null,
     profileAvatar: String? = null,
+    learningLanguageName: String = "Tamil",
+    onLearningLanguageChange: () -> Unit = {},
+    interfaceLanguageName: String = "English",
+    onInterfaceLanguageChange: () -> Unit = {},
     onNavigate: (AppScreen) -> Unit
 ) {
     val highlighted = AppMenu.highlightFor(currentScreen)
@@ -145,6 +149,28 @@ fun AppDrawerContent(
                     fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 8.dp)
+                )
+                NavigationDrawerItem(
+                    label = {
+                        Column {
+                            Text("Learning language")
+                            Text(learningLanguageName, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    },
+                    selected = false,
+                    onClick = onLearningLanguageChange,
+                    modifier = Modifier.padding(horizontal = 12.dp)
+                )
+                NavigationDrawerItem(
+                    label = {
+                        Column {
+                            Text("Interface language")
+                            Text(interfaceLanguageName, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    },
+                    selected = false,
+                    onClick = onInterfaceLanguageChange,
+                    modifier = Modifier.padding(horizontal = 12.dp)
                 )
             }
 

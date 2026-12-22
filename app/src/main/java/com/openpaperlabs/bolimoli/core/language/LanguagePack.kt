@@ -1,0 +1,27 @@
+package com.openpaperlabs.bolimoli.core.language
+
+data class SpeechMetadata(
+    val ttsLocale: String,
+    val sttLocale: String,
+    val loneConsonantCarrier: String? = null,
+    val virama: String? = null,
+    val direction: String = "ltr"
+)
+
+data class LanguagePack(
+    val id: String,
+    val schemaVersion: Int,
+    val nativeName: String,
+    val englishName: String,
+    val script: String,
+    val direction: String,
+    val reviewStatus: String,
+    val speech: SpeechMetadata,
+    val unitCount: Int = 0
+)
+
+object LanguageIds {
+    const val TAMIL = "ta"
+    const val HINDI = "hi"
+    val learningOrder = listOf("ta", "hi", "mr", "te", "kn", "ml", "bn", "gu", "pa", "or")
+}

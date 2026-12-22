@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "hi:unit_v_1",
+      "text": "अ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:unit_v_2",
+      "text": "आ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:unit_v_3",
+      "text": "इ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:unit_v_4",
+      "text": "ई",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:unit_v_5",
+      "text": "उ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:unit_v_6",
+      "text": "ऊ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:unit_v_7",
+      "text": "ऋ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:unit_v_8",
+      "text": "ए",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:unit_v_9",
+      "text": "ऐ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:unit_v_10",
+      "text": "ओ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:unit_v_11",
+      "text": "औ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:unit_v_12",
+      "text": "अं",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:unit_v_13",
+      "text": "अः",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:unit_c_1",
+      "text": "क",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_2",
+      "text": "ख",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_3",
+      "text": "ग",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_4",
+      "text": "घ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_5",
+      "text": "ङ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_6",
+      "text": "च",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_7",
+      "text": "छ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_8",
+      "text": "ज",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_9",
+      "text": "झ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_10",
+      "text": "ञ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_11",
+      "text": "ट",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_12",
+      "text": "ठ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_13",
+      "text": "ड",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_14",
+      "text": "ढ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_15",
+      "text": "ण",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_16",
+      "text": "त",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_17",
+      "text": "थ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_18",
+      "text": "द",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_19",
+      "text": "ध",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_20",
+      "text": "न",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_21",
+      "text": "प",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_22",
+      "text": "फ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_23",
+      "text": "ब",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_24",
+      "text": "भ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_25",
+      "text": "म",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_26",
+      "text": "य",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_27",
+      "text": "र",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_28",
+      "text": "ल",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_29",
+      "text": "व",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_30",
+      "text": "श",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_31",
+      "text": "ष",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_32",
+      "text": "स",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_33",
+      "text": "ह",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_34",
+      "text": "क्ष",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_35",
+      "text": "त्र",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "hi:unit_c_36",
+      "text": "ज्ञ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    }
+  ]
+}

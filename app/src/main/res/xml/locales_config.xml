@@ -18,4 +18,14 @@
     <locale android:name="or" />
     <locale android:name="as" />
     <locale android:name="ur" />
+    <locale android:name="b+brx" />
+    <locale android:name="b+doi" />
+    <locale android:name="b+kok" />
+    <locale android:name="b+mai" />
+    <locale android:name="b+mni" />
+    <locale android:name="b+sat" />
+    <locale android:name="ks" />
+    <locale android:name="ne" />
+    <locale android:name="sa" />
+    <locale android:name="sd" />
 </locale-config>

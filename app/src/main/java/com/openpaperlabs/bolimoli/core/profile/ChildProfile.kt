@@ -8,7 +8,8 @@ import java.util.UUID
 data class ChildProfile(
     val id: String,
     val name: String,
-    val avatar: String
+    val avatar: String,
+    val learningLanguageId: String = "ta"
 )
 
 /** Pure rules for profiles, so they can be unit tested without Android. */
@@ -33,7 +34,7 @@ object ProfileLogic {
     }
 
     fun newProfile(name: String, avatar: String): ChildProfile =
-        ChildProfile(id = UUID.randomUUID().toString(), name = name.trim(), avatar = avatar)
+        ChildProfile(id = UUID.randomUUID().toString(), name = name.trim(), avatar = avatar, learningLanguageId = "ta")
 
     /** At launch the app skips the picker only when there is exactly one profile to pick. */
     fun autoSelectId(profiles: List<ChildProfile>): String? = profiles.singleOrNull()?.id
@@ -42,18 +43,19 @@ object ProfileLogic {
 
     fun encode(profiles: List<ChildProfile>): String =
         profiles.joinToString(",") { profile ->
-            listOf(profile.id, profile.name, profile.avatar).joinToString(":") { encodeField(it) }
+            listOf(profile.id, profile.name, profile.avatar, profile.learningLanguageId).joinToString(":") { encodeField(it) }
         }
 
     fun decode(text: String): List<ChildProfile> =
         text.split(",").mapNotNull { record ->
             runCatching {
                 val fields = record.split(":")
-                if (fields.size != 3) return@runCatching null
+                if (fields.size !in 3..4) return@runCatching null
                 val id = decodeField(fields[0])
                 val name = decodeField(fields[1])
                 val avatar = decodeField(fields[2])
-                if (id.isBlank() || name.isBlank()) null else ChildProfile(id, name, avatar)
+                val learningLanguageId = if (fields.size == 4) decodeField(fields[3]).ifBlank { "ta" } else "ta"
+                if (id.isBlank() || name.isBlank()) null else ChildProfile(id, name, avatar, learningLanguageId)
             }.getOrNull()
         }
 

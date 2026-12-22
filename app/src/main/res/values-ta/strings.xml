@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name" translatable="false">BoliMoli</string>
+    <string name="ui_learning_language">கற்றல் மொழி</string>
+    <string name="ui_interface_language">இடைமுக மொழி</string>
+    <string name="ui_preview_languages">மொழிகளை முன்பார்வை செய் (பூரண ஆய்வு தேவை)</string>
+    <string name="ui_switch_profile">சுயவிவரத்தை மாற்று</string>
+    <string name="ui_parent_dashboard">பெற்றோர் பகுதி</string>
+    <string name="ui_home">முகப்பு</string>
+    <string name="ui_english_fallback_tag">இப்போது ஆங்கில உரை</string>
+    <string name="ui_said_it">நானே சொன்னேன்!</string>
+    <string name="ui_listen">கேளுங்கள்</string>
+    <string name="ui_practice">பயிற்சி</string>
+    <string name="ui_retry">மீண்டும் முயலுங்கள்</string>
+</resources>

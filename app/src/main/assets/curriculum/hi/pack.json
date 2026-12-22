@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "hi",
+  "nativeName": "हिन्दी",
+  "englishName": "Hindi",
+  "script": "Devanagari",
+  "direction": "ltr",
+  "ttsLocale": "hi-IN",
+  "sttLocale": "hi-IN",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "virama": "्",
+    "loneConsonantCarrier": null,
+    "shortLongTwins": []
+  },
+  "unitCount": 49
+}

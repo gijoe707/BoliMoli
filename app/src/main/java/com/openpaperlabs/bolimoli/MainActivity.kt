@@ -2,10 +2,12 @@ package com.openpaperlabs.bolimoli
 
 import android.os.Bundle
 import android.os.SystemClock
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DrawerValue
@@ -36,6 +38,8 @@ import com.openpaperlabs.bolimoli.ui.nav.AppTopBar
 import kotlinx.coroutines.launch
 import com.openpaperlabs.bolimoli.core.progress.ProgressLogic
 import com.openpaperlabs.bolimoli.core.progress.ProgressState
+import com.openpaperlabs.bolimoli.core.language.LanguageIds
+import com.openpaperlabs.bolimoli.core.language.LanguageRegistry
 import com.openpaperlabs.bolimoli.core.progress.ProgressStore
 import com.openpaperlabs.bolimoli.feature.curriculum.ConsonantFamilyScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.ConsonantsScreen
@@ -68,12 +72,18 @@ enum class AppScreen {
     LICENSES            // third-party licenses & credits (music)
 }
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
     private lateinit var backgroundMusic: BackgroundMusicPlayer
     private lateinit var audioEngine: AppAudioEngine
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ProfileStore(this).loadInterfaceLanguage().let { tag ->
+            AppCompatDelegate.setApplicationLocales(
+                if (tag.isBlank()) LocaleListCompat.getEmptyLocaleList()
+                else LocaleListCompat.forLanguageTags(tag)
+            )
+        }
         enableEdgeToEdge()
         backgroundMusic = BackgroundMusicPlayer(this)
         audioEngine = AppAudioEngine(this)
@@ -133,14 +143,19 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
     // (The parent's on/off setting is saved separately in the ProfileStore and applies to every profile.)
     var sessionMuted by rememberSaveable { mutableStateOf(false) }
     var musicEnabled by remember { mutableStateOf(profileStore.loadMusicEnabled()) }
+    var previewLanguagesEnabled by remember { mutableStateOf(profileStore.loadPreviewLanguagesEnabled()) }
+    var interfaceLanguageTag by remember { mutableStateOf(profileStore.loadInterfaceLanguage()) }
 
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
     // Real progress of the ACTIVE profile, saved on the device. A new profile starts at zero
     // (no XP, no streak, no ticks). Switching profile loads that child's own file.
-    val progressStore = remember(activeProfileId) { activeProfileId?.let { ProgressStore(context, it) } }
-    var progress by remember(activeProfileId) { mutableStateOf(progressStore?.load() ?: ProgressState()) }
+    val activeLearningLanguageId = activeProfile?.learningLanguageId ?: "ta"
+    val progressStore = remember(activeProfileId, activeLearningLanguageId) {
+        activeProfileId?.let { ProgressStore(context, it, activeLearningLanguageId) }
+    }
+    var progress by remember(activeProfileId, activeLearningLanguageId) { mutableStateOf(progressStore?.load() ?: ProgressState()) }
     fun commit(updated: ProgressState) {
         progress = updated
         progressStore?.save(updated)
@@ -273,6 +288,33 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                 currentScreen = currentScreen,
                 profileName = activeProfile?.name,
                 profileAvatar = activeProfile?.avatar,
+                learningLanguageName = LanguageRegistry.get(activeLearningLanguageId).let {
+                    "${it.nativeName} / ${it.englishName}"
+                },
+                onLearningLanguageChange = {
+                    if (activeProfile != null) {
+                        val choices = if (previewLanguagesEnabled) LanguageIds.learningOrder else listOf("ta")
+                        val nextIndex = (choices.indexOf(activeLearningLanguageId) + 1).takeIf { it in 1 until choices.size } ?: 0
+                        val nextLanguage = choices[nextIndex]
+                        profileStore.updateLearningLanguage(activeProfile.id, nextLanguage)
+                        profiles = profileStore.loadProfiles()
+                        activeUnitId = null
+                    }
+                },
+                interfaceLanguageName = if (interfaceLanguageTag.isBlank()) "English" else interfaceLanguageTag,
+                onInterfaceLanguageChange = {
+                    val choices = listOf(
+                        "", "as", "bn", "brx", "doi", "gu", "hi", "kn", "ks", "kok",
+                        "mai", "ml", "mni", "mr", "ne", "or", "pa", "sa", "sat", "sd", "ta", "te", "ur"
+                    )
+                    val next = choices[(choices.indexOf(interfaceLanguageTag) + 1).coerceAtMost(choices.lastIndex)]
+                    if (choices.indexOf(interfaceLanguageTag) == choices.lastIndex) {
+                        interfaceLanguageTag = choices[0]
+                    } else {
+                        interfaceLanguageTag = next
+                    }
+                    profileStore.saveInterfaceLanguage(interfaceLanguageTag)
+                },
                 onNavigate = { target ->
                     currentScreen = target
                     scope.launch { drawerState.close() }

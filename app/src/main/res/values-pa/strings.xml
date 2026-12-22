@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name" translatable="false">BoliMoli</string>
+    <string name="ui_learning_language">Learning language</string>
+    <string name="ui_interface_language">Interface language</string>
+    <string name="ui_preview_languages">Preview languages (needs native review)</string>
+    <string name="ui_switch_profile">Switch profile</string>
+    <string name="ui_parent_dashboard">Parent dashboard</string>
+    <string name="ui_home">Home</string>
+    <string name="ui_english_fallback_tag">English text for now</string>
+    <string name="ui_said_it">I said it!</string>
+    <string name="ui_listen">Listen</string>
+    <string name="ui_practice">Practice</string>
+    <string name="ui_retry">Try again</string>
+</resources>

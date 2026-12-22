@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "ta",
+  "nativeName": "தமிழ்",
+  "englishName": "Tamil",
+  "script": "Tamil",
+  "direction": "ltr",
+  "ttsLocale": "ta-IN",
+  "sttLocale": "ta-IN",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "loneConsonantCarrier": "இ",
+    "virama": "்",
+    "shortLongTwins": []
+  },
+  "unitCount": 247
+}

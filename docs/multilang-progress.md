@@ -1,0 +1,21 @@
+# Multi-language progress ledger
+Last updated: 2026-12-22   Build: GREEN   Tests: 27 passing / 27 total
+## NEXT ACTION
+Finish pack-backed runtime loading and route the active learning language through all curriculum screens; verify first with Tamil, then add Hindi end-to-end content.
+## Task table
+| ID | title | status | files touched | tests added | notes |
+|---|---|---|---|---|---|
+| P0.1 | Golden baseline test | [x] | docs ledger, app test tree | TamilGoldenBaselineTest, ProfileLogicTest, PackValidatorTest, LocaleResourceParityTest | 247 units, exercise sequence and pools verified |
+| P0.2 | Existing tests | [x] | none | existing suites | 27/27 unit tests green |
+| A1 | Pack contract and schema | [~] | docs/language-pack-contract.md, assets ta/hi | no | Contract and generated Tamil/Hindi JSON assets added |
+| A2 | Pack model and registry | [~] | core/language | 3 tests | Validator/registry/draft metadata added |
+| B1 | Learning language in profile | [x] | ChildProfile/ProfileStore | ProfileLogicTest | Backward-compatible 3-field decode and 4-field persistence |
+| B2 | Per-language progress | [~] | ProgressStore | no | Namespaced files and legacy ID migration implemented; broader integration pending |
+| C1-C6 | UI localization | [~] | res/values*, locales_config.xml, drawer | LocaleResourceParityTest | 22 locale config/fallback resources and live selector added; hard-coded Compose audit remains |
+| D1-D5 | Shared engines | [ ] | none | no | Tamil-only engines not yet routed through pack metadata |
+| E1-E4 | Additional packs | [~] | assets curriculum/hi | no | Hindi draft metadata and 49-unit asset added; native content unreviewed |
+| F1-F4 | Hardening/docs | [~] | ledger/docs | no | Build/lint/assembly green; runtime pack loading and full docs remain |
+## Decisions log pointer
+docs/multilang-decisions.md
+## Blockers pointer
+docs/multilang-blockers.md
