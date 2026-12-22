@@ -85,6 +85,7 @@ import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperState
 fun LessonScreen(
     unitId: String,
     packUnit: PhonicsUnit? = null,
+    speechLocale: String = "ta-IN",
     onCloseLesson: () -> Unit,
     /** Called once, as soon as the last exercise is finished, so the result is saved even if the child leaves from the menu. */
     onLessonCompleted: (starsEarned: Int, usedSelfCheck: Boolean) -> Unit,
@@ -95,7 +96,7 @@ fun LessonScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val audioEngine = remember { AppAudioEngine(context) }
+    val audioEngine = remember(speechLocale) { AppAudioEngine(context, speechLocale) }
 
     DisposableEffect(Unit) {
         onDispose {
@@ -244,6 +245,7 @@ fun LessonScreen(
                         SayLetterView(
                             exercise = currentExercise,
                             audioEngine = audioEngine,
+                            speechLocale = speechLocale,
                             onSpeechPass = { isSelfCheck ->
                                 if (isSelfCheck) usedSelfCheckInLesson = true
                                 isCorrectFeedback = true
@@ -268,6 +270,7 @@ fun LessonScreen(
                         VocabularyWordSpeechView(
                             exercise = currentExercise,
                             audioEngine = audioEngine,
+                            speechLocale = speechLocale,
                             onSpeechPass = { isSelfCheck ->
                                 if (isSelfCheck) usedSelfCheckInLesson = true
                                 isCorrectFeedback = true
@@ -708,6 +711,7 @@ fun SingleLetterMeaningView(
 fun VocabularyWordSpeechView(
     exercise: LessonExercise,
     audioEngine: AppAudioEngine,
+    speechLocale: String,
     onSpeechPass: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
@@ -726,7 +730,7 @@ fun VocabularyWordSpeechView(
     LaunchedEffect(isPassed) { if (isPassed) kili.cheer("மிகச் சிறப்பு!") }
 
     val speechEngine = remember(exercise.id, targetWordText) {
-        SpeechRecognizerEngine(context) { speechState ->
+        SpeechRecognizerEngine(context = context, localeTag = speechLocale) { speechState ->
             when (speechState) {
                 is SpeechState.Listening -> {
                     isListening = true
@@ -928,6 +932,7 @@ fun VocabularyWordSpeechView(
 fun SayLetterView(
     exercise: LessonExercise,
     audioEngine: AppAudioEngine,
+    speechLocale: String,
     onSpeechPass: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
@@ -963,6 +968,7 @@ fun SayLetterView(
         SpeechRecognizerEngine(
             context = context,
             isolatedSound = true,
+            localeTag = speechLocale,
             // Bias the recognizer towards the bare letter so it doesn't turn it into a word (அ -> அம்மா)
             biasingStrings = listOf(exercise.targetUnit.text)
         ) { speechState ->

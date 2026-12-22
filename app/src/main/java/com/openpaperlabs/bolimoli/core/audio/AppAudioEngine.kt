@@ -12,7 +12,7 @@ import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 
-class AppAudioEngine(context: Context) : TextToSpeech.OnInitListener {
+class AppAudioEngine(context: Context, private val localeTag: String = "ta-IN") : TextToSpeech.OnInitListener {
 
     private var tts: TextToSpeech? = TextToSpeech(context.applicationContext, this)
     private var isTtsReady = false
@@ -30,7 +30,8 @@ class AppAudioEngine(context: Context) : TextToSpeech.OnInitListener {
 
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
-            val result = tts?.setLanguage(Locale("ta", "IN"))
+            val language = Locale.forLanguageTag(localeTag)
+            val result = tts?.setLanguage(language)
             if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
                 tts?.language = Locale.getDefault()
             }

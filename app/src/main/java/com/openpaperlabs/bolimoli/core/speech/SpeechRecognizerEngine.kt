@@ -37,6 +37,7 @@ sealed interface SpeechState {
 class SpeechRecognizerEngine(
     private val context: Context,
     private val isolatedSound: Boolean = false,
+    private val localeTag: String = "ta-IN",
     private val biasingStrings: List<String> = emptyList(),
     private val onStateChanged: (SpeechState) -> Unit
 ) : RecognitionListener {
@@ -57,8 +58,8 @@ class SpeechRecognizerEngine(
     fun startListening() {
         if (isListening) return
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ta-IN")
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "ta-IN")
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, localeTag)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, localeTag)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 10)
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
 
