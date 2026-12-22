@@ -55,30 +55,37 @@ fun VowelsScreen(
     onBack: () -> Unit,
     onOpenUnit: (unitId: String) -> Unit,
     genuineCompletedUnitIds: Set<String> = emptySet(),
+    packUnits: List<PhonicsUnit>? = null,
+    titleTamil: String = "உயிர் எழுத்துகள்",
+    subtitle: String = "Vowels - tap a sound to practise it",
     modifier: Modifier = Modifier
 ) {
+    val vowels = packUnits?.filter { it.kind == UnitKind.UYIR || it.kind == UnitKind.AYTHAM }
+        ?: CurriculumRepository.VOWEL_UNITS
     GridPage(
-        titleTamil = "உயிர் எழுத்துகள்",
-        subtitle = "Vowels - tap a sound to practise it",
+        titleTamil = titleTamil,
+        subtitle = subtitle,
         onBack = onBack,
         modifier = modifier
     ) {
-        items(CurriculumRepository.VOWEL_UNITS, key = { it.id }) { unit ->
+        items(vowels, key = { it.id }) { unit ->
             UnitTile(
                 unit = unit,
                 onClick = { onOpenUnit(unit.id) },
                 isGenuinelyCompleted = genuineCompletedUnitIds.contains(unit.id)
             )
         }
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            SectionLabel(titleTamil = "ஆய்த எழுத்து", subtitle = "Aytham - special letter")
-        }
-        item(key = CurriculumRepository.UNIT_AYTHAM.id) {
-            UnitTile(
-                unit = CurriculumRepository.UNIT_AYTHAM,
-                onClick = { onOpenUnit(CurriculumRepository.UNIT_AYTHAM.id) },
-                isGenuinelyCompleted = genuineCompletedUnitIds.contains(CurriculumRepository.UNIT_AYTHAM.id)
-            )
+        if (packUnits == null) {
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                SectionLabel(titleTamil = "ஆய்த எழுத்து", subtitle = "Aytham - special letter")
+            }
+            item(key = CurriculumRepository.UNIT_AYTHAM.id) {
+                UnitTile(
+                    unit = CurriculumRepository.UNIT_AYTHAM,
+                    onClick = { onOpenUnit(CurriculumRepository.UNIT_AYTHAM.id) },
+                    isGenuinelyCompleted = genuineCompletedUnitIds.contains(CurriculumRepository.UNIT_AYTHAM.id)
+                )
+            }
         }
     }
 }
@@ -92,20 +99,35 @@ fun ConsonantsScreen(
     onBack: () -> Unit,
     onOpenFamily: (familyIndex: Int) -> Unit,
     completedFamilyIndexes: Set<Int> = emptySet(),
+    packUnits: List<PhonicsUnit>? = null,
+    genuineCompletedUnitIds: Set<String> = emptySet(),
+    onOpenPackUnit: (unitId: String) -> Unit = {},
+    titleTamil: String = "மெய் எழுத்துகள்",
     modifier: Modifier = Modifier
 ) {
+    val consonants = packUnits?.filter { it.kind == UnitKind.MEI }
     GridPage(
-        titleTamil = "மெய் எழுத்துகள்",
-        subtitle = "Consonants - tap one to see all its sounds",
+        titleTamil = titleTamil,
+        subtitle = "Consonants - tap one to see its lesson",
         onBack = onBack,
         modifier = modifier
     ) {
-        items(CurriculumRepository.CONSONANT_FAMILIES, key = { it.index }) { family ->
-            FamilyTile(
-                family = family,
-                onClick = { onOpenFamily(family.index) },
-                isCompleted = family.index in completedFamilyIndexes
-            )
+        if (consonants != null) {
+            items(consonants, key = { it.id }) { unit ->
+                UnitTile(
+                    unit = unit,
+                    onClick = { onOpenPackUnit(unit.id) },
+                    isGenuinelyCompleted = unit.id in genuineCompletedUnitIds
+                )
+            }
+        } else {
+            items(CurriculumRepository.CONSONANT_FAMILIES, key = { it.index }) { family ->
+                FamilyTile(
+                    family = family,
+                    onClick = { onOpenFamily(family.index) },
+                    isCompleted = family.index in completedFamilyIndexes
+                )
+            }
         }
     }
 }

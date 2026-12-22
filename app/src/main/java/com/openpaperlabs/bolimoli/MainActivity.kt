@@ -40,6 +40,7 @@ import com.openpaperlabs.bolimoli.core.progress.ProgressLogic
 import com.openpaperlabs.bolimoli.core.progress.ProgressState
 import com.openpaperlabs.bolimoli.core.language.LanguageIds
 import com.openpaperlabs.bolimoli.core.language.LanguageRegistry
+import com.openpaperlabs.bolimoli.core.curriculum.PackCurriculumSource
 import com.openpaperlabs.bolimoli.core.progress.ProgressStore
 import com.openpaperlabs.bolimoli.feature.curriculum.ConsonantFamilyScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.ConsonantsScreen
@@ -154,6 +155,9 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
     val activeLearningLanguageId = activeProfile?.learningLanguageId ?: "ta"
     val activeLoadedPack = remember(activeLearningLanguageId) {
         runCatching { LanguageRegistry.loadPack(context, activeLearningLanguageId) }.getOrNull()
+    }
+    val activePackUnits = remember(activeLoadedPack) {
+        activeLoadedPack?.let(PackCurriculumSource::toPhonicsUnits)
     }
     val progressStore = remember(activeProfileId, activeLearningLanguageId) {
         activeProfileId?.let { ProgressStore(context, it, activeLearningLanguageId) }
@@ -362,6 +366,9 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     dailyGoalMinutes = dailyGoalMinutes,
                     vowelsCompleted = vowelsCompleted,
                     consonantsCompleted = consonantsCompleted,
+                    learningLanguageTitle = activeLoadedPack?.pack?.let {
+                        "${it.nativeName} — ${it.englishName}"
+                    } ?: "தமிழ் கற்போம்",
                     onOpenVowels = {
                         currentScreen = AppScreen.VOWELS
                     },
@@ -404,6 +411,9 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                         currentScreen = AppScreen.LESSON
                     },
                     genuineCompletedUnitIds = genuineCompletedUnitIds,
+                    packUnits = if (activeLearningLanguageId == "ta") null else activePackUnits,
+                    titleTamil = activeLoadedPack?.pack?.nativeName ?: "உயிர் எழுத்துகள்",
+                    subtitle = "Letters - tap a sound to practise it",
                     modifier = Modifier.padding(innerPadding)
                 )
             }
@@ -418,6 +428,14 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                         currentScreen = AppScreen.CONSONANT_FAMILY
                     },
                     completedFamilyIndexes = completedFamilyIndexes,
+                    packUnits = if (activeLearningLanguageId == "ta") null else activePackUnits,
+                    genuineCompletedUnitIds = genuineCompletedUnitIds,
+                    onOpenPackUnit = { unitId ->
+                        activeUnitId = unitId
+                        lessonReturnScreen = AppScreen.CONSONANTS
+                        currentScreen = AppScreen.LESSON
+                    },
+                    titleTamil = activeLoadedPack?.pack?.nativeName ?: "மெய் எழுத்துகள்",
                     modifier = Modifier.padding(innerPadding)
                 )
             }
@@ -451,6 +469,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                 key(unitId) {
                     LessonScreen(
                         unitId = unitId,
+                        packUnit = activePackUnits?.firstOrNull { it.id == unitId },
                         onCloseLesson = {
                             currentScreen = lessonReturnScreen
                         },

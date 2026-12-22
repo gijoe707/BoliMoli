@@ -65,6 +65,7 @@ import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
 import com.openpaperlabs.bolimoli.core.curriculum.ExerciseType
 import com.openpaperlabs.bolimoli.core.curriculum.LessonExercise
 import com.openpaperlabs.bolimoli.core.curriculum.UnitKind
+import com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit
 import com.openpaperlabs.bolimoli.core.progress.ProgressLogic
 import com.openpaperlabs.bolimoli.core.speech.SpeechRecognizerEngine
 import com.openpaperlabs.bolimoli.core.speech.AcousticSoundMatcher
@@ -83,6 +84,7 @@ import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperState
 @Composable
 fun LessonScreen(
     unitId: String,
+    packUnit: PhonicsUnit? = null,
     onCloseLesson: () -> Unit,
     /** Called once, as soon as the last exercise is finished, so the result is saved even if the child leaves from the menu. */
     onLessonCompleted: (starsEarned: Int, usedSelfCheck: Boolean) -> Unit,
@@ -101,7 +103,16 @@ fun LessonScreen(
         }
     }
 
-    val exercises = remember(unitId) { CurriculumRepository.getExercisesForUnit(unitId) }
+    val exercises = remember(unitId, packUnit) {
+        packUnit?.let { unit ->
+            listOf(
+                LessonExercise("ex_${unit.id}_precursor", ExerciseType.PRECURSOR_HEAR_SOUND, unit, "Listen to ${unit.text}", emptyList()),
+                LessonExercise("ex_${unit.id}_reading", ExerciseType.READING_SKILL_TEST, unit, "Which letter is '${unit.text}'?", emptyList()),
+                LessonExercise("ex_${unit.id}_writing_freehand", ExerciseType.FREEHAND_WRITING_TEST, unit, "Write '${unit.text}'"),
+                LessonExercise("ex_${unit.id}_speech", ExerciseType.SAY_LETTER, unit, "Say '${unit.text}'")
+            )
+        } ?: CurriculumRepository.getExercisesForUnit(unitId)
+    }
     var currentIndex by remember { mutableIntStateOf(0) }
     var selectedOptionId by remember { mutableStateOf<String?>(null) }
     var isCorrectFeedback by remember { mutableStateOf<Boolean?>(null) }

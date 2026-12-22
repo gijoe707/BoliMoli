@@ -56,6 +56,9 @@ fun LearningPathScreen(
     dailyGoalMinutes: Int = 15,
     vowelsCompleted: Boolean = false,
     consonantsCompleted: Boolean = false,
+    learningLanguageTitle: String = "தமிழ் கற்போம்",
+    vowelCountLabel: String = "Vowels - 12 sounds + ஃ",
+    consonantCountLabel: String = "Consonants - 18 letters x 13 sounds each",
     onOpenVowels: () -> Unit,
     onOpenConsonants: () -> Unit,
     onStartReadAloud: () -> Unit,
@@ -98,7 +101,7 @@ fun LearningPathScreen(
 
             // Title
             Text(
-                text = "தமிழ் கற்போம்",
+                text = learningLanguageTitle,
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = BoliPurple
@@ -187,7 +190,7 @@ fun LearningPathScreen(
             item {
                 PathCard(
                     title = "உயிர் எழுத்துகள்",
-                    subtitle = "Vowels - 12 sounds + ஃ",
+                    subtitle = vowelCountLabel,
                     icon = "அ",
                     cardColor = BoliVowelContainer,
                     iconBackground = BoliPurple,
@@ -202,7 +205,7 @@ fun LearningPathScreen(
             item {
                 PathCard(
                     title = "மெய் எழுத்துகள்",
-                    subtitle = "Consonants - 18 letters x 13 sounds each",
+                    subtitle = consonantCountLabel,
                     icon = "க",
                     cardColor = BoliConsonantContainer,
                     iconBackground = BoliConsonantText,
