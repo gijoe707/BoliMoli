@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "ml:letters",
+      "title": "Letters",
+      "items": [
+        "അ",
+        "ആ",
+        "ഇ",
+        "ഈ",
+        "ഉ",
+        "ഊ",
+        "ഋ",
+        "എ",
+        "ഏ",
+        "ഐ",
+        "ഒ",
+        "ഓ"
+      ]
+    }
+  ]
+}

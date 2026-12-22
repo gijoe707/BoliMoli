@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "kn:letters",
+      "title": "Letters",
+      "items": [
+        "ಅ",
+        "ಆ",
+        "ಇ",
+        "ಈ",
+        "ಉ",
+        "ಊ",
+        "ಋ",
+        "ಎ",
+        "ಏ",
+        "ಐ",
+        "ಒ",
+        "ಓ"
+      ]
+    }
+  ]
+}

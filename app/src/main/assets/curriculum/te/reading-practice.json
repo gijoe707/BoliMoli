@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "te:letters",
+      "title": "Letters",
+      "items": [
+        "అ",
+        "ఆ",
+        "ఇ",
+        "ఈ",
+        "ఉ",
+        "ఊ",
+        "ఋ",
+        "ఎ",
+        "ఏ",
+        "ఐ",
+        "ఒ",
+        "ఓ"
+      ]
+    }
+  ]
+}

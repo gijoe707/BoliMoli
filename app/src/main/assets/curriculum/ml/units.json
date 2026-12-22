@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "ml:unit_v_1",
+      "text": "അ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "ml:unit_v_2",
+      "text": "ആ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "ml:unit_v_3",
+      "text": "ഇ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "ml:unit_v_4",
+      "text": "ഈ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "ml:unit_v_5",
+      "text": "ഉ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "ml:unit_v_6",
+      "text": "ഊ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "ml:unit_v_7",
+      "text": "ഋ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "ml:unit_v_8",
+      "text": "എ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "ml:unit_v_9",
+      "text": "ഏ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "ml:unit_v_10",
+      "text": "ഐ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "ml:unit_v_11",
+      "text": "ഒ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "ml:unit_v_12",
+      "text": "ഓ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "ml:unit_v_13",
+      "text": "ഔ",
+      "kind": "VOWEL",
+      "transliteration": "",
+      "difficulty": 1
+    },
+    {
+      "id": "ml:unit_c_1",
+      "text": "ക",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_2",
+      "text": "ഖ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_3",
+      "text": "ഗ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_4",
+      "text": "ഘ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_5",
+      "text": "ങ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_6",
+      "text": "ച",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_7",
+      "text": "ഛ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_8",
+      "text": "ജ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_9",
+      "text": "ഝ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_10",
+      "text": "ഞ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_11",
+      "text": "ട",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_12",
+      "text": "ઠ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_13",
+      "text": "ഡ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_14",
+      "text": "ഢ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_15",
+      "text": "ണ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_16",
+      "text": "ത",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_17",
+      "text": "ഥ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_18",
+      "text": "ദ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_19",
+      "text": "ധ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_20",
+      "text": "ന",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_21",
+      "text": "പ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_22",
+      "text": "ഫ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_23",
+      "text": "ബ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_24",
+      "text": "ഭ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_25",
+      "text": "മ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_26",
+      "text": "യ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_27",
+      "text": "ര",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_28",
+      "text": "ല",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_29",
+      "text": "വ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_30",
+      "text": "ശ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_31",
+      "text": "ഷ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_32",
+      "text": "സ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_33",
+      "text": "ഹ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_34",
+      "text": "ള",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_35",
+      "text": "ഴ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    },
+    {
+      "id": "ml:unit_c_36",
+      "text": "റ",
+      "kind": "CONSONANT",
+      "transliteration": "",
+      "difficulty": 2
+    }
+  ]
+}

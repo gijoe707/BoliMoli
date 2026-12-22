@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "prompts": {
+    "precursor": "Listen",
+    "reading": "Choose the letter",
+    "speech": "Say the letter",
+    "fallback": "I said it!"
+  }
+}

@@ -76,12 +76,13 @@ import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperState
 fun TestYourKnowledgeScreen(
     onBack: () -> Unit,
     onActivityCompleted: (Int) -> Unit = {},
+    speechLocale: String = "ta-IN",
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
 
     // Audio Engine
-    val audioEngine = remember { AppAudioEngine(context) }
+    val audioEngine = remember(speechLocale) { AppAudioEngine(context, speechLocale) }
     DisposableEffect(Unit) {
         onDispose { audioEngine.release() }
     }
@@ -130,6 +131,7 @@ fun TestYourKnowledgeScreen(
             val engine = SpeechRecognizerEngine(
                 context = context,
                 isolatedSound = false,
+                localeTag = speechLocale,
                 biasingStrings = listOf(currentWord.wordTamil),
                 onStateChanged = { newState ->
                     speechState = newState

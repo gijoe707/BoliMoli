@@ -31,7 +31,7 @@ class PackJsonParserTest {
             if (it.name == "app") it.parentFile else it
         }
         val assets = File(projectRoot, "app/src/main/assets/curriculum")
-        listOf("ta" to 247, "hi" to 49).forEach { (id, expectedCount) ->
+        listOf("ta" to 247, "hi" to 49, "te" to 46, "kn" to 46, "ml" to 49).forEach { (id, expectedCount) ->
             val packJson = File(assets, "$id/pack.json").readText(Charsets.UTF_8)
             val unitsJson = File(assets, "$id/units.json").readText(Charsets.UTF_8)
             val pack = PackJsonParser.parsePackJson(packJson)

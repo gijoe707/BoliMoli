@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "kn",
+  "nativeName": "ಕನ್ನಡ",
+  "englishName": "Kannada",
+  "script": "Kannada",
+  "direction": "ltr",
+  "ttsLocale": "kn-IN",
+  "sttLocale": "kn-IN",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "virama": "್",
+    "loneConsonantCarrier": null,
+    "shortLongTwins": []
+  },
+  "unitCount": 46
+}

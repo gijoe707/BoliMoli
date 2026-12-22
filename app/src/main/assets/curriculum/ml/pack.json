@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "ml",
+  "nativeName": "മലയാളം",
+  "englishName": "Malayalam",
+  "script": "Malayalam",
+  "direction": "ltr",
+  "ttsLocale": "ml-IN",
+  "sttLocale": "ml-IN",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "virama": "്",
+    "loneConsonantCarrier": null,
+    "shortLongTwins": []
+  },
+  "unitCount": 49
+}

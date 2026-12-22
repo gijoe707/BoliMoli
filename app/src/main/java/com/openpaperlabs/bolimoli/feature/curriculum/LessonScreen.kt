@@ -112,7 +112,15 @@ fun LessonScreen(
         packUnit?.let { unit ->
             listOf(
                 LessonExercise("ex_${unit.id}_precursor", ExerciseType.PRECURSOR_HEAR_SOUND, unit, "Listen to ${unit.text}", emptyList()),
-                LessonExercise("ex_${unit.id}_reading", ExerciseType.READING_SKILL_TEST, unit, "Which letter is '${unit.text}'?", emptyList()),
+                LessonExercise(
+                    "ex_${unit.id}_listening",
+                    ExerciseType.LISTENING_SKILL_TEST,
+                    unit,
+                    "Listen and choose '${unit.text}'",
+                    listOf(com.openpaperlabs.bolimoli.core.curriculum.ExerciseOption("correct_${unit.id}", unit.text, isCorrect = true))
+                ),
+                LessonExercise("ex_${unit.id}_reading", ExerciseType.READING_SKILL_TEST, unit, "Which letter is '${unit.text}'?", listOf(com.openpaperlabs.bolimoli.core.curriculum.ExerciseOption("correct_read_${unit.id}", unit.text, isCorrect = true))),
+                LessonExercise("ex_${unit.id}_writing_guided", ExerciseType.WRITING_SKILL_TEST, unit, "Trace '${unit.text}'"),
                 LessonExercise("ex_${unit.id}_writing_freehand", ExerciseType.FREEHAND_WRITING_TEST, unit, "Write '${unit.text}'"),
                 LessonExercise("ex_${unit.id}_speech", ExerciseType.SAY_LETTER, unit, "Say '${unit.text}'")
             )

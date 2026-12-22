@@ -25,6 +25,21 @@ object LanguageRegistry {
             reviewStatus = "draft",
             speech = SpeechMetadata("hi-IN", "hi-IN", loneConsonantCarrier = null, virama = "\u094D"),
             unitCount = 49
+        ),
+        "te" to LanguagePack(
+            id = "te", schemaVersion = 1, nativeName = "తెలుగు", englishName = "Telugu",
+            script = "Telugu", direction = "ltr", reviewStatus = "draft",
+            speech = SpeechMetadata("te-IN", "te-IN", virama = "\u0C4D"), unitCount = 46
+        ),
+        "kn" to LanguagePack(
+            id = "kn", schemaVersion = 1, nativeName = "ಕನ್ನಡ", englishName = "Kannada",
+            script = "Kannada", direction = "ltr", reviewStatus = "draft",
+            speech = SpeechMetadata("kn-IN", "kn-IN", virama = "\u0CCD"), unitCount = 46
+        ),
+        "ml" to LanguagePack(
+            id = "ml", schemaVersion = 1, nativeName = "മലയാളം", englishName = "Malayalam",
+            script = "Malayalam", direction = "ltr", reviewStatus = "draft",
+            speech = SpeechMetadata("ml-IN", "ml-IN", virama = "\u0D4D"), unitCount = 49
         )
     )
 

@@ -245,10 +245,11 @@ val VOCABULARY_CATEGORIES = listOf(
 fun VocabularySpeechScreen(
     onBack: () -> Unit,
     onActivityCompleted: (Int) -> Unit = {},
+    speechLocale: String = "ta-IN",
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val audioEngine = remember { AppAudioEngine(context) }
+    val audioEngine = remember(speechLocale) { AppAudioEngine(context, speechLocale) }
     var selectedCategory by remember { mutableStateOf<VocabularyCategory?>(null) }
 
     var activeItemIndex by remember { mutableIntStateOf(0) }
@@ -267,7 +268,7 @@ fun VocabularySpeechScreen(
 
     val speechEngine = remember(currentItem) {
         if (currentItem == null) null else {
-            SpeechRecognizerEngine(context) { speechState ->
+            SpeechRecognizerEngine(context = context, localeTag = speechLocale) { speechState ->
                 when (speechState) {
                     is SpeechState.Listening -> {
                         isListening = true

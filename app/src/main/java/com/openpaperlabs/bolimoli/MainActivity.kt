@@ -550,6 +550,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                             )
                         )
                     },
+                    speechLocale = activeLoadedPack?.pack?.speech?.ttsLocale ?: "ta-IN",
                     modifier = Modifier.padding(innerPadding)
                 )
             }
@@ -569,6 +570,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                             )
                         )
                     },
+                    speechLocale = activeLoadedPack?.pack?.speech?.ttsLocale ?: "ta-IN",
                     modifier = Modifier.padding(innerPadding)
                 )
             }
@@ -607,6 +609,13 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     onEditProfile = { id, name, avatar -> editProfile(id, name, avatar) },
                     onDeleteProfile = { id -> deleteProfile(id) },
                     onSwitchProfile = { currentScreen = AppScreen.PROFILE_SELECT },
+                    learningPreviewEnabled = previewLanguagesEnabled,
+                    onLearningLanguageChange = { languageId ->
+                        if (activeProfile != null) {
+                            profileStore.updateLearningLanguage(activeProfile.id, languageId)
+                            profiles = profileStore.loadProfiles()
+                        }
+                    },
                     modifier = Modifier.padding(innerPadding)
                 )
             }

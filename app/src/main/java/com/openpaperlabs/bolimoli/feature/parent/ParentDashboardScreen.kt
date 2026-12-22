@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
 import com.openpaperlabs.bolimoli.core.profile.ChildProfile
+import com.openpaperlabs.bolimoli.core.language.LanguageRegistry
 
 @Composable
 fun ParentDashboardScreen(
@@ -73,6 +74,8 @@ fun ParentDashboardScreen(
     onEditProfile: (id: String, name: String, avatar: String) -> Unit = { _, _, _ -> },
     onDeleteProfile: (id: String) -> Unit = {},
     onSwitchProfile: () -> Unit = {},
+    learningPreviewEnabled: Boolean = false,
+    onLearningLanguageChange: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -210,6 +213,34 @@ fun ParentDashboardScreen(
                                 )
                             }
                         }
+                    }
+                }
+
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+                ) {
+                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text("Learning language", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                        val choices = listOf("ta") + if (learningPreviewEnabled) listOf("hi", "te", "kn", "ml") else emptyList()
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            items(choices) { languageId ->
+                                val pack = LanguageRegistry.get(languageId)
+                                FilterChip(
+                                    selected = activeProfile?.learningLanguageId == languageId,
+                                    onClick = { onLearningLanguageChange(languageId) },
+                                    label = { Text("${pack.nativeName} / ${pack.englishName}") }
+                                )
+                            }
+                        }
+                        Text(
+                            if (learningPreviewEnabled) "Draft packs are visible only for preview."
+                            else "Enable Preview languages in the menu to show draft packs.",
+                            fontSize = 12.sp,
+                            color = Color(0xFF79747E)
+                        )
                     }
                 }
 

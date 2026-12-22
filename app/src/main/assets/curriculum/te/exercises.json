@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "templates": [
+    "PRECURSOR_HEAR_SOUND",
+    "READING_SKILL_TEST",
+    "WRITING_SKILL_TEST",
+    "FREEHAND_WRITING_TEST",
+    "SAY_LETTER"
+  ]
+}
