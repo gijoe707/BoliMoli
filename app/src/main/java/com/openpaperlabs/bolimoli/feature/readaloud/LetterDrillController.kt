@@ -48,7 +48,8 @@ import java.text.Normalizer
 class LetterDrillController(
     private val context: Context,
     private val audio: AppAudioEngine,
-    val letters: List<String>
+    val letters: List<String>,
+    localeTag: String = "ta-IN"
 ) : StreamingSpeechListener.Callbacks {
 
     /** The curriculum unit of every letter (null = not a curriculum letter: it is skipped). */
@@ -63,7 +64,7 @@ class LetterDrillController(
     }
 
     private val handler = Handler(Looper.getMainLooper())
-    private val listener = StreamingSpeechListener(context, this).also {
+    private val listener = StreamingSpeechListener(context, this, localeTag).also {
         // One letter is short: judge it after a short silence (a sentence reader waits 2.5 s).
         it.silenceMs = 1200L
     }

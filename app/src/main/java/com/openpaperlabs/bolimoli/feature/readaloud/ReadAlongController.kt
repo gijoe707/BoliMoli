@@ -42,7 +42,8 @@ class ReadAlongController(
     initialPosition: Int = 0,
     private val onPositionChanged: ((Int) -> Unit)? = null,
     /** Reading drill (made-up letter combinations): words are judged without their pulli and the recognizer is biased. */
-    private val drillMode: Boolean = false
+    private val drillMode: Boolean = false,
+    localeTag: String = "ta-IN"
 ) : StreamingSpeechListener.Callbacks {
 
     /** Every word of every sentence, in reading order. */
@@ -55,7 +56,7 @@ class ReadAlongController(
 
     private val tracker = ReadAlongTracker(words, initialPosition, ignorePulli = drillMode)
     private val handler = Handler(Looper.getMainLooper())
-    private val listener = StreamingSpeechListener(context, this)
+    private val listener = StreamingSpeechListener(context, this, localeTag)
 
     var statuses: List<WordStatus> by mutableStateOf(tracker.statuses)
         private set
