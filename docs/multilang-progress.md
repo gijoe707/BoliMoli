@@ -1,7 +1,7 @@
 # Multi-language progress ledger
 Last updated: 2026-12-22   Build: GREEN   Tests: 31 passing / 31 total
 ## NEXT ACTION
-Convert loaded pack units into shared PhonicsUnit models, route active pack values through the learning path and letter grids, verify Tamil parity, then add Hindi content.
+Continue native-review gates and remaining screen engine routing. Pack loading, Tamil golden parity, Hindi draft content, 22-locale fallbacks, active-pack grids/lessons, and TTS/STT locale routing are implemented.
 ## Task table
 | ID | title | status | files touched | tests added | notes |
 |---|---|---|---|---|---|

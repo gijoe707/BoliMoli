@@ -1,5 +1,9 @@
 # 📱 Phonics-ta-IN (தமிழ் ஒலியியல் & வாசிப்புப் பயிற்சி)
 
+## Multi-language status
+
+Tamil remains the complete baseline. The app has bundled Tamil/Hindi pack assets, a validated pack loader and parser, profile learning-language persistence, per-language progress namespacing, 22 interface locale configurations, and active-pack curriculum/speech routing. Hindi and fallback UI translations are draft-only until native review.
+
 **Phonics-ta-IN** is an advanced, interactive Android mobile application built with **Jetpack Compose** and **Kotlin**, designed specifically to help children and learners master Tamil phonics, letter sounds, vocabulary pronunciation, and continuous reading fluency (Grades 1–3).
 
 ---
