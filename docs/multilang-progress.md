@@ -10,7 +10,7 @@ Continue native-review gates and remaining screen engine routing. Pack loading, 
 | A1 | Pack contract and schema | [~] | docs/language-pack-contract.md, assets ta/hi | no | Contract and generated Tamil/Hindi JSON assets added |
 | A2 | Pack model and registry | [~] | core/language | 5 tests | Validator/registry/draft metadata, JSON parser and AssetManager runtime loader added |
 | B1 | Learning language in profile | [x] | ChildProfile/ProfileStore | ProfileLogicTest | Backward-compatible 3-field decode and 4-field persistence |
-| B2 | Per-language progress | [~] | ProgressStore | no | Namespaced files and legacy ID migration implemented; broader integration pending |
+| B2 | Per-language progress | [~] | ProgressStore | no | Namespaced files and legacy ID migration implemented; draft preview/picker is now visible |
 | C1-C6 | UI localization | [~] | res/values*, locales_config.xml, drawer | LocaleResourceParityTest | 22 locale config/fallback resources and live selector added; hard-coded Compose audit remains |
 | D1-D5 | Shared engines | [~] | LessonScreen, LetterGridScreens, MainActivity, AppAudioEngine, SpeechRecognizerEngine, StreamingSpeechListener, SpeechTextRules | SpeechTextRulesTest | Pack units reach grids/lessons; TTS/STT/streaming recognizer locale and carrier/virama rules are configurable |
 | E1-E4 | Additional packs | [~] | assets curriculum/hi | no | Hindi draft metadata and 49-unit asset added; native content unreviewed |

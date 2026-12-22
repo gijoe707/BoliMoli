@@ -322,6 +322,11 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     }
                     profileStore.saveInterfaceLanguage(interfaceLanguageTag)
                 },
+                previewLanguagesEnabled = previewLanguagesEnabled,
+                onPreviewLanguagesChange = {
+                    previewLanguagesEnabled = !previewLanguagesEnabled
+                    profileStore.savePreviewLanguagesEnabled(previewLanguagesEnabled)
+                },
                 onNavigate = { target ->
                     currentScreen = target
                     scope.launch { drawerState.close() }

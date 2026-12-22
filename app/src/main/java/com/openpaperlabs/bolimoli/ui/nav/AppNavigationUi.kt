@@ -122,6 +122,8 @@ fun AppDrawerContent(
     onLearningLanguageChange: () -> Unit = {},
     interfaceLanguageName: String = "English",
     onInterfaceLanguageChange: () -> Unit = {},
+    previewLanguagesEnabled: Boolean = false,
+    onPreviewLanguagesChange: () -> Unit = {},
     onNavigate: (AppScreen) -> Unit
 ) {
     val highlighted = AppMenu.highlightFor(currentScreen)
@@ -170,6 +172,17 @@ fun AppDrawerContent(
                     },
                     selected = false,
                     onClick = onInterfaceLanguageChange,
+                    modifier = Modifier.padding(horizontal = 12.dp)
+                )
+                NavigationDrawerItem(
+                    label = {
+                        Column {
+                            Text("Preview languages")
+                            Text(if (previewLanguagesEnabled) "On - draft packs visible" else "Off - Tamil only", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    },
+                    selected = previewLanguagesEnabled,
+                    onClick = onPreviewLanguagesChange,
                     modifier = Modifier.padding(horizontal = 12.dp)
                 )
             }
