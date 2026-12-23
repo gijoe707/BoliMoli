@@ -2,7 +2,7 @@
 Last updated: 2026-12-23
 
 ## NEXT ACTION
-Remove the remaining in-screen back buttons (Tamil reading, vocabulary, stories, custom reader, parent, licenses) so only `AppTopBar` shows back. Then render phone screenshots (Paparaazzi was not added; see blockers) and do another Phase 7 pass on the home map label positions.
+Phase 3 letter grids in `LetterGridScreens.kt`: add a `KidsRibbon` per letter kind (vowels, consonants, uyirmei) above the existing `KidsLetterTile` grid. Keep the same tap callbacks. Verify with `:app:compileDebugKotlin --offline`. Screenshot rendering stays blocked (see blockers).
 
 ## Task table
 | ID | task | status | files | evidence |
@@ -12,10 +12,10 @@ Remove the remaining in-screen back buttons (Tamil reading, vocabulary, stories,
 | P0.3 | Defect ledger | [x] | docs/ui-polish-v2-defects.md | D1–D18 marked |
 | P1.1 | KidsDepth shape, clip, wrap | [x] | ui/theme/KidsUi.kt | one shape for lip and face; no internal fillMaxWidth |
 | P1.2 | Real font weights + bundled Tamil | [x] | Type.kt, res/font | Nunito, Noto Sans Tamil, Baloo Thambi 2 variable fonts |
-| P1.3 | One scene behind a slim top bar | [x] | SkyScene.kt, MainActivity, AppNavigationUi | menu only on Home; back on other screens |
+| P1.3 | One scene behind a slim top bar | [x] | SkyScene.kt, MainActivity, ChromeBack.kt, AppNavigationUi | menu only on Home; one back; inner levels use NestedBackHandler |
 | P1.4 | SkyScene | [x] | SkyScene.kt | day, sunrise, dusk, quiz, plain, parent |
 | P1.5 | Component states | [~] | KidsUi.kt | track, choice tile, icons, ribbon, letter tile; gallery preview not added |
-| P1.6 | Contrast and Color(0x guard | [x] | UiPolishGuardTest.kt | :app:testDebugUnitTest :app:lintDebug :app:assembleDebug green on 2026-12-23 |
+| P1.6 | Contrast and Color(0x guard | [x] | UiPolishGuardTest.kt | :app:testDebugUnitTest :app:lintDebug :app:assembleDebug green on 2026-12-23 after the single-back change |
 | P2 | Winding home map | [~] | LearningPathScreen.kt | cubic road, five lands, label cards, Kili on the current node |
 | P3 | Hubs and grids | [ ] | LetterGridScreens and others | back button removed from the letter grid only |
 | P4 | Lesson, quiz, drill, reader | [~] | TestYourKnowledgeScreen, LetterDrillPlayer, ReadAlongUi | quiz uses remaining height; Kili is in the column, not over the button |

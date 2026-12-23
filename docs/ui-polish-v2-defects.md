@@ -8,7 +8,7 @@
 | D4 | [x] | Nunito variable `wght` axis per weight |
 | D5 | [~] | Noto Sans Tamil and Baloo Thambi 2 are bundled. Many screens still pass a raw fontSize |
 | D6 | [x] | SkyScene is full-screen; scaffold is transparent; kidsSky is a no-op when hosted |
-| D7 | [~] | Top bar is back OR menu. Letter grid dropped its back button. Other screens still add their own |
+| D7 | [x] | Top bar is the only back. Inner levels (reading group, vocabulary category, story, pasted text) register `NestedBackHandler`. Lesson keeps its close button (Phase 4). Quiz empty-state Back and lesson completion Back to path stay as content actions |
 | D8 | [~] | Home draws a cubic road, land ribbons and side labels. Needs a screenshot pass |
 | D9 | [x] | Node label is one line, smaller when the word is long |
 | D10 | [x] | Track defaults to BoliTrack; white tracks are remapped |

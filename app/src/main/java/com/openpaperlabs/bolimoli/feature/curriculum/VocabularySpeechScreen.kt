@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Mic
@@ -39,6 +38,7 @@ import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
 import com.openpaperlabs.bolimoli.ui.theme.StageLip
 import com.openpaperlabs.bolimoli.ui.theme.SuccessLip
 import com.openpaperlabs.bolimoli.ui.theme.kidsSky
+import com.openpaperlabs.bolimoli.ui.nav.NestedBackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -334,6 +334,11 @@ fun VocabularySpeechScreen(
         }
     }
 
+    NestedBackHandler(enabled = selectedCategory != null) {
+        selectedCategory = null
+        speechEngine?.destroy()
+    }
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -345,19 +350,6 @@ fun VocabularySpeechScreen(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            KidsIconButton(
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "Back",
-                onClick = {
-                    if (selectedCategory != null) {
-                        selectedCategory = null
-                        speechEngine?.destroy()
-                    } else {
-                        onBack()
-                    }
-                }
-            )
-            Spacer(modifier = Modifier.width(8.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = currentCategory?.titleTamil ?: if (packWords == null) {

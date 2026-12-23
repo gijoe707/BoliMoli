@@ -269,17 +269,29 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
         backgroundMusic?.setAllowed(musicEnabled && !sessionMuted)
     }
 
+    // A screen can claim back for an inner level (open story, word list, pasted text).
+    // The same action runs from the top bar and from the system back.
+    val chromeBack = remember { com.openpaperlabs.bolimoli.ui.nav.ChromeBackController() }
+    val leaveScreen: () -> Unit = {
+        val nested = chromeBack.override
+        if (nested != null) {
+            nested()
+        } else {
+            currentScreen = when (currentScreen) {
+                AppScreen.CONSONANT_FAMILY -> AppScreen.CONSONANTS
+                AppScreen.LESSON -> lessonReturnScreen
+                else -> AppScreen.LEARNING_PATH
+            }
+        }
+    }
+
     // System back goes up one level instead of leaving the app.
     // On the picker with nobody signed in there is nowhere to go back to, so back leaves the app.
     BackHandler(
         enabled = currentScreen != AppScreen.LEARNING_PATH &&
             !(currentScreen == AppScreen.PROFILE_SELECT && activeProfile == null)
     ) {
-        currentScreen = when (currentScreen) {
-            AppScreen.CONSONANT_FAMILY -> AppScreen.CONSONANTS
-            AppScreen.LESSON -> lessonReturnScreen
-            else -> AppScreen.LEARNING_PATH
-        }
+        leaveScreen()
     }
 
     // Back closes the menu first, if it is open
@@ -300,7 +312,8 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
     androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
         com.openpaperlabs.bolimoli.ui.theme.SkyScene(skyVariant, Modifier.fillMaxSize())
         androidx.compose.runtime.CompositionLocalProvider(
-            com.openpaperlabs.bolimoli.ui.theme.LocalSceneHosted provides true
+            com.openpaperlabs.bolimoli.ui.theme.LocalSceneHosted provides true,
+            com.openpaperlabs.bolimoli.ui.nav.LocalChromeBack provides chromeBack
         ) {
     ModalNavigationDrawer(
         drawerState = drawerState,
@@ -344,17 +357,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                 // The picker has no menu: nobody has chosen a profile yet, so nothing else may open
                 showMenu = currentScreen == AppScreen.LEARNING_PATH,
                 title = com.openpaperlabs.bolimoli.ui.nav.AppMenu.chromeTitle(currentScreen),
-                onBackClick = if (showBack) {
-                    {
-                        currentScreen = when (currentScreen) {
-                            AppScreen.CONSONANT_FAMILY -> AppScreen.CONSONANTS
-                            AppScreen.LESSON -> lessonReturnScreen
-                            else -> AppScreen.LEARNING_PATH
-                        }
-                    }
-                } else {
-                    null
-                },
+                onBackClick = if (showBack) leaveScreen else null,
                 showMute = (currentScreen == AppScreen.LEARNING_PATH || currentScreen == AppScreen.PROFILE_SELECT) &&
                     musicEnabled,
                 isMuted = sessionMuted,

@@ -9,7 +9,7 @@ import com.openpaperlabs.bolimoli.ui.theme.StageLip
 import com.openpaperlabs.bolimoli.ui.theme.kidsSky
 import android.content.ClipboardManager
 import android.content.Context
-import androidx.activity.compose.BackHandler
+import com.openpaperlabs.bolimoli.ui.nav.NestedBackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,12 +20,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -70,7 +68,7 @@ fun CustomTextReaderScreen(
     val isReading = readingText != null && readingSentences.isNotEmpty()
 
     // Back from reading returns to the text, not out of the screen.
-    BackHandler(enabled = isReading) {
+    NestedBackHandler(enabled = isReading) {
         onReadingTextChange(null)
         onReadingPositionChange(0)
     }
@@ -85,19 +83,6 @@ fun CustomTextReaderScreen(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            KidsIconButton(
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "Back",
-                onClick = {
-                    if (isReading) {
-                        onReadingTextChange(null)
-                        onReadingPositionChange(0)
-                    } else {
-                        onBack()
-                    }
-                }
-            )
-            Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = "Read Your Own Text",
                 style = MaterialTheme.typography.titleLarge,

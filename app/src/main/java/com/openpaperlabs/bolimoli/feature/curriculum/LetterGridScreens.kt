@@ -13,8 +13,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -41,7 +39,6 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliUyirmeiText
 import com.openpaperlabs.bolimoli.ui.theme.BoliVowelContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliVowelLip
 import com.openpaperlabs.bolimoli.ui.theme.BoliVowelText
-import com.openpaperlabs.bolimoli.ui.theme.KidsIconButton
 import com.openpaperlabs.bolimoli.ui.theme.KidsLatin
 import com.openpaperlabs.bolimoli.ui.theme.KidsLetterTile
 import com.openpaperlabs.bolimoli.ui.theme.KidsTamil

@@ -9,7 +9,7 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.Art
-import com.openpaperlabs.bolimoli.ui.theme.KidsIconButton
+import com.openpaperlabs.bolimoli.ui.nav.NestedBackHandler
 import com.openpaperlabs.bolimoli.ui.theme.KidsStage
 import com.openpaperlabs.bolimoli.ui.theme.kidsSky
 import androidx.compose.foundation.clickable
@@ -29,8 +29,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -149,6 +147,10 @@ fun ReadAloudScreen(
 
     var gradeFilter by remember { mutableStateOf("All") }
 
+    NestedBackHandler(enabled = selectedStory != null) {
+        selectedStory = null
+    }
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -159,18 +161,6 @@ fun ReadAloudScreen(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            KidsIconButton(
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "Back",
-                onClick = {
-                    if (selectedStory != null) {
-                        selectedStory = null
-                    } else {
-                        onBack()
-                    }
-                }
-            )
-            Spacer(modifier = Modifier.width(8.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = when {

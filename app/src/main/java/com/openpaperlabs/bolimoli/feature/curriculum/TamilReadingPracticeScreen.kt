@@ -4,7 +4,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,8 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -40,7 +37,7 @@ import com.openpaperlabs.bolimoli.feature.readaloud.ReadAlongPlayer
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
-import com.openpaperlabs.bolimoli.ui.theme.KidsIconButton
+import com.openpaperlabs.bolimoli.ui.nav.NestedBackHandler
 import com.openpaperlabs.bolimoli.ui.theme.KidsLatin
 import com.openpaperlabs.bolimoli.ui.theme.KidsStage
 import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
@@ -81,6 +78,10 @@ fun TamilReadingPracticeScreen(
     var selectedGroupId by rememberSaveable { mutableStateOf<String?>(null) }
     var isWordPhase by rememberSaveable(selectedGroupId) { mutableStateOf(false) }
     val selectedGroup = groups.firstOrNull { it.id == selectedGroupId }
+
+    NestedBackHandler(enabled = selectedGroup != null) {
+        selectedGroupId = null
+    }
 
     Column(
         modifier = modifier
@@ -146,27 +147,20 @@ fun TamilReadingPracticeScreen(
                 }
             }
         } else {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                KidsIconButton(
-                    icon = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back to groups",
-                    onClick = { selectedGroupId = null }
+            Column {
+                Text(
+                    text = selectedGroup.titleTamil,
+                    fontFamily = KidsTamil,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 20.sp,
+                    color = BoliTextPrimaryLight
                 )
-                Column {
-                    Text(
-                        text = selectedGroup.titleTamil,
-                        fontFamily = KidsTamil,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 20.sp,
-                        color = BoliTextPrimaryLight
-                    )
-                    Text(
-                        selectedGroup.titleEnglish,
-                        fontFamily = KidsLatin,
-                        fontSize = 14.sp,
-                        color = BoliTextSecondaryLight
-                    )
-                }
+                Text(
+                    selectedGroup.titleEnglish,
+                    fontFamily = KidsLatin,
+                    fontSize = 14.sp,
+                    color = BoliTextSecondaryLight
+                )
             }
 
             Spacer(Modifier.height(8.dp))
