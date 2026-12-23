@@ -56,6 +56,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -96,7 +97,9 @@ fun LetterDrillPlayer(
     modifier: Modifier = Modifier,
     finishLabel: String? = null,
     finishSubtitle: String? = null,
-    speechLocale: String = "ta-IN"
+    speechLocale: String = "ta-IN",
+    /** Called with the stars earned when the last letter is read. */
+    onStarsEarned: ((Int) -> Unit)? = null
 ) {
     if (letters.isEmpty()) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -122,7 +125,10 @@ fun LetterDrillPlayer(
     val lifecycleOwner = remember(context) { context.findDrillLifecycleOwner() }
     DisposableEffect(lifecycleOwner, controller) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_STOP) controller.stopMic()
+            if (event == Lifecycle.Event.ON_STOP) {
+                controller.stopMic()
+                controller.pauseClock()
+            }
         }
         lifecycleOwner?.lifecycle?.addObserver(observer)
         onDispose { lifecycleOwner?.lifecycle?.removeObserver(observer) }
@@ -138,9 +144,11 @@ fun LetterDrillPlayer(
         }
     }
 
+    val latestOnStarsEarned by rememberUpdatedState(onStarsEarned)
     var showCompletion by remember(controller) { mutableStateOf(false) }
     LaunchedEffect(controller, controller.finished) {
         if (controller.finished) {
+            latestOnStarsEarned?.invoke(StoryStars.starsFor(letters.size, controller.stats()))
             delay(DRILL_COMPLETION_DELAY_MS)
             showCompletion = true
         }
@@ -148,6 +156,8 @@ fun LetterDrillPlayer(
 
     if (showCompletion) {
         DrillCompletionCard(
+            stats = if (onStarsEarned != null) controller.stats() else null,
+            letterCount = letters.size,
             finishLabel = finishLabel,
             finishSubtitle = finishSubtitle,
             onAgain = {
@@ -361,6 +371,8 @@ fun LetterDrillPlayer(
 
 @Composable
 private fun DrillCompletionCard(
+    stats: ReadingStats?,
+    letterCount: Int,
     finishLabel: String?,
     finishSubtitle: String?,
     onAgain: () -> Unit,
@@ -381,6 +393,7 @@ private fun DrillCompletionCard(
                     fontWeight = FontWeight.Bold,
                     color = DRILL_GREEN_TEXT
                 )
+                if (stats != null) EarnedStars(letterCount, stats)
                 Spacer(modifier = Modifier.height(24.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),

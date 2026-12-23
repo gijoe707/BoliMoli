@@ -189,11 +189,15 @@ class ProgressStore(context: Context, profileId: String, private val languageId:
     fun load(): ProgressState {
         val activityMap = ProgressLogic.decodeStars(prefs.getString(KEY_ACTIVITY_STARS, "") ?: "")
         val languagePrefix = "$languageId:"
+        // Pack lesson ids are saved without their "xx:" prefix, so it is put back here. Built-in Tamil ids and
+        // activity keys never had one; adding it made letters lose their ticks and replays count stars twice.
+        fun restoreUnitId(id: String): String =
+            if (languageId == "ta") stripLanguagePrefix(id, languagePrefix) else namespaceId(id, languagePrefix)
         val stars = ProgressLogic.decodeStars(prefs.getString(KEY_STARS, "") ?: "")
-            .mapKeys { (id, _) -> namespaceId(id, languagePrefix) }
-        val completed = (prefs.getStringSet(KEY_COMPLETED, null)?.map { namespaceId(it, languagePrefix) }?.toSet() ?: emptySet())
-        val genuine = (prefs.getStringSet(KEY_GENUINE, null)?.map { namespaceId(it, languagePrefix) }?.toSet() ?: emptySet())
-        val activity = activityMap.mapKeys { (id, _) -> namespaceId(id, languagePrefix) }
+            .mapKeys { (id, _) -> restoreUnitId(id) }
+        val completed = (prefs.getStringSet(KEY_COMPLETED, null)?.map { restoreUnitId(it) }?.toSet() ?: emptySet())
+        val genuine = (prefs.getStringSet(KEY_GENUINE, null)?.map { restoreUnitId(it) }?.toSet() ?: emptySet())
+        val activity = activityMap.mapKeys { (id, _) -> stripLanguagePrefix(id, languagePrefix) }
         return ProgressState(
             starsByUnit = stars,
             starsByActivity = activity,

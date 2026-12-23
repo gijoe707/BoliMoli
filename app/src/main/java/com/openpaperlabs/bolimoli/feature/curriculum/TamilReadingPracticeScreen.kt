@@ -45,6 +45,15 @@ import com.openpaperlabs.bolimoli.ui.theme.KidsLatin
 import com.openpaperlabs.bolimoli.ui.theme.KidsStage
 import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
 import com.openpaperlabs.bolimoli.ui.theme.kidsSky
+import com.openpaperlabs.bolimoli.ui.theme.StageLip
+import com.openpaperlabs.bolimoli.ui.theme.StarIcon
+import com.openpaperlabs.bolimoli.ui.theme.StarLip
+import com.openpaperlabs.bolimoli.feature.readaloud.StoryStars
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 
 /** The made-up words of a group are shown this many to a row (a row is one "sentence" of the read-along reader). */
 private const val WORDS_PER_ROW = 6
@@ -62,7 +71,9 @@ fun TamilReadingPracticeScreen(
     languageId: String = "ta",
     languagePack: LoadedPack? = null,
     speechLocale: String = "ta-IN",
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    activityStars: Map<String, Int> = emptyMap(),
+    onStarsEarned: (key: String, stars: Int) -> Unit = { _, _ -> }
 ) {
     val context = LocalContext.current
     val pack = remember(languageId, languagePack) {
@@ -142,10 +153,15 @@ fun TamilReadingPracticeScreen(
                         )
                     }
                     items(section.groups, key = { it.id }) { group ->
-                        GroupCard(group = group, onClick = {
+                        GroupCard(
+                            group = group,
+                            letterStars = activityStars[drillKey(group.id)] ?: 0,
+                            wordStars = activityStars[wordsKey(group.id)] ?: 0,
+                            onClick = {
                             selectedGroupId = group.id
                             isWordPhase = false
-                        })
+                            }
+                        )
                     }
                 }
             }
@@ -190,6 +206,7 @@ fun TamilReadingPracticeScreen(
                     onFinished = { selectedGroupId = null },
                     wordFontSize = 24.sp,
                     drillMode = true,
+                    onStarsEarned = { stars -> onStarsEarned(wordsKey(selectedGroup.id), stars) },
                     modifier = Modifier.weight(1f).fillMaxWidth()
                 )
             } else {
@@ -217,11 +234,30 @@ fun TamilReadingPracticeScreen(
                     letters = selectedGroup.letters,
                     speechLocale = speechLocale,
                     onFinished = { isWordPhase = true },
+                    onStarsEarned = { stars -> onStarsEarned(drillKey(selectedGroup.id), stars) },
                     finishLabel = learningLine(MenuLabel.PRACTISE_WORDS),
                     finishSubtitle = stringResource(R.string.ui_practise_words),
                     modifier = Modifier.weight(1f).fillMaxWidth()
                 )
             }
+        }
+    }
+}
+
+private fun drillKey(groupId: String) = "drill_" + StoryStars.activityKey(groupId)
+
+private fun wordsKey(groupId: String) = "words_" + StoryStars.activityKey(groupId)
+
+@Composable
+private fun StarsLine(label: String, stars: Int) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = "$label: $stars of 3 stars" }
+    ) {
+        Text(label, fontFamily = KidsLatin, fontSize = 12.sp, color = BoliTextSecondaryLight)
+        Spacer(Modifier.width(6.dp))
+        repeat(3) {
+            StarIcon(tint = if (it < stars) StarLip else StageLip, modifier = Modifier.size(16.dp))
         }
     }
 }
@@ -238,7 +274,12 @@ private fun wordRows(group: TamilReadingPracticeGroup): List<ReadAloudSentence> 
     }
 
 @Composable
-private fun GroupCard(group: TamilReadingPracticeGroup, onClick: () -> Unit) {
+private fun GroupCard(
+    group: TamilReadingPracticeGroup,
+    letterStars: Int,
+    wordStars: Int,
+    onClick: () -> Unit
+) {
     KidsStage(
         modifier = Modifier
             .fillMaxWidth()
@@ -271,6 +312,9 @@ private fun GroupCard(group: TamilReadingPracticeGroup, onClick: () -> Unit) {
                 fontSize = 12.sp,
                 color = BoliTextSecondaryLight
             )
+            Spacer(Modifier.height(6.dp))
+            StarsLine("Letters", letterStars)
+            StarsLine("Words", wordStars)
         }
     }
 }

@@ -20,6 +20,7 @@ import com.openpaperlabs.bolimoli.ui.theme.Art
 import com.openpaperlabs.bolimoli.ui.theme.KidsButton
 import com.openpaperlabs.bolimoli.ui.theme.KidsIconButton
 import com.openpaperlabs.bolimoli.ui.theme.KidsStage
+import com.openpaperlabs.bolimoli.ui.theme.KidsStarCoin
 import com.openpaperlabs.bolimoli.ui.theme.StageLip
 import android.Manifest
 import android.content.Context
@@ -64,6 +65,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -129,7 +131,11 @@ fun ReadAlongPlayer(
     onPositionChanged: ((Int) -> Unit)? = null,
     /** Reading drill: made-up words (see [ReadAlongController]). */
     drillMode: Boolean = false,
-    speechLocale: String = "ta-IN"
+    speechLocale: String = "ta-IN",
+    initialStats: ReadingStats = ReadingStats(),
+    onStatsChanged: ((ReadingStats) -> Unit)? = null,
+    /** Set for stories: called with the stars earned when the last word is read. */
+    onStarsEarned: ((Int) -> Unit)? = null
 ) {
     if (sentences.isEmpty()) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -148,7 +154,9 @@ fun ReadAlongPlayer(
             initialPosition,
             onPositionChanged,
             drillMode,
-            speechLocale
+            speechLocale,
+            initialStats,
+            onStatsChanged
         )
     }
 
@@ -163,7 +171,10 @@ fun ReadAlongPlayer(
     val lifecycleOwner = remember(context) { context.findLifecycleOwner() }
     DisposableEffect(lifecycleOwner, controller) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_STOP) controller.stopMic()
+            if (event == Lifecycle.Event.ON_STOP) {
+                controller.stopMic()
+                controller.pauseClock()
+            }
         }
         lifecycleOwner?.lifecycle?.addObserver(observer)
         onDispose { lifecycleOwner?.lifecycle?.removeObserver(observer) }
@@ -191,9 +202,13 @@ fun ReadAlongPlayer(
         }
     }
 
+    val scored = onStarsEarned != null
+    val latestOnStarsEarned by rememberUpdatedState(onStarsEarned)
     var showCompletion by remember(controller) { mutableStateOf(false) }
     LaunchedEffect(controller, controller.finished) {
         if (controller.finished) {
+            // Saved straight away, so leaving during the last burst does not lose the stars.
+            latestOnStarsEarned?.invoke(StoryStars.starsFor(controller.words.size, controller.stats()))
             delay(COMPLETION_DELAY_MS)
             showCompletion = true
         }
@@ -201,6 +216,8 @@ fun ReadAlongPlayer(
 
     if (showCompletion) {
         CompletionCard(
+            stats = if (scored) controller.stats() else null,
+            wordCount = controller.words.size,
             onReadAgain = {
                 controller.reset()
                 shownSentence = 0
@@ -247,6 +264,7 @@ fun ReadAlongPlayer(
                             icon = Icons.AutoMirrored.Filled.VolumeUp,
                             contentDescription = "Hear these sentences",
                             onClick = {
+                                controller.noteHelp()
                                 for (sIdx in startSentenceIndex..endSentenceIndex) {
                                     controller.readSentenceAloud(sIdx)
                                 }
@@ -666,8 +684,29 @@ private fun WordBreakdownDialog(
     }
 }
 
+/** Three star coins and what they were based on. Put it in a centred column. */
+@Composable
+internal fun EarnedStars(wordCount: Int, stats: ReadingStats) {
+    val earned = StoryStars.starsFor(wordCount, stats)
+    val seconds = stats.activeMillis / 1000
+    Spacer(modifier = Modifier.height(12.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        repeat(3) { KidsStarCoin(filled = it < earned) }
+    }
+    Spacer(modifier = Modifier.height(10.dp))
+    Text(
+        text = "Time ${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}, " +
+            "mistakes ${stats.mistakes}, helps ${stats.helps}",
+        fontSize = 14.sp,
+        color = BoliTextSecondaryLight,
+        textAlign = TextAlign.Center
+    )
+}
+
 @Composable
 private fun CompletionCard(
+    stats: ReadingStats?,
+    wordCount: Int,
     onReadAgain: () -> Unit,
     onFinished: () -> Unit,
     modifier: Modifier = Modifier
@@ -686,6 +725,7 @@ private fun CompletionCard(
                     fontWeight = FontWeight.Bold,
                     color = GREEN_TEXT
                 )
+                if (stats != null) EarnedStars(wordCount, stats)
                 Spacer(modifier = Modifier.height(24.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),

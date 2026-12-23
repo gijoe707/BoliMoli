@@ -3,6 +3,7 @@ package com.openpaperlabs.bolimoli.feature.readaloud
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -103,6 +104,12 @@ class LetterDrillController(
 
     private var shortStreak = 0
     private val missCounts = HashMap<Int, Int>()
+    private val score = StatsRecorder { SystemClock.elapsedRealtime() }
+
+    /** Mistakes, helps and reading time so far. */
+    fun stats(): ReadingStats = score.stats()
+
+    fun pauseClock() = score.pause()
 
     private val listenTask = Runnable { listenOnce() }
 
@@ -117,6 +124,7 @@ class LetterDrillController(
 
     fun startMic() {
         if (released || finished) return
+        score.start()
         micWanted = true
         micState = MicState.LISTENING
         message = LISTENING_MESSAGE
@@ -287,6 +295,7 @@ class LetterDrillController(
 
     private fun markWrong(index: Int) {
         cancelAttempt()
+        score.mistake()
         statuses = statuses.withStatus(index, WordStatus.WRONG)
         val misses = (missCounts[index] ?: 0) + 1
         missCounts[index] = misses
@@ -306,6 +315,7 @@ class LetterDrillController(
     }
 
     private fun finishDrill() {
+        score.pause()
         micWanted = false
         stopAll()
         micState = MicState.OFF
@@ -323,6 +333,7 @@ class LetterDrillController(
     /** "I said it!": accept the current letter without listening. */
     fun markCurrentLetterRead() {
         if (released || finished || position !in letters.indices) return
+        score.help()
         markCorrect(position)
     }
 
@@ -335,6 +346,7 @@ class LetterDrillController(
         position = 0
         finished = false
         missCounts.clear()
+        score.reset()
         shortStreak = 0
         kili.reset()
         micState = MicState.OFF
@@ -392,6 +404,7 @@ class LetterDrillController(
     /** The child tapped a letter: say it (the microphone is closed meanwhile). */
     fun speakLetter(index: Int) {
         if (released || index !in letters.indices) return
+        if (!finished) score.help()
         val spoken = WordMatching.key(letters[index]).ifEmpty { letters[index] }
         beginSpeech()
         audio.speakSequenceThen(listOf(spoken), 0L) { onSpeechEnded() }
@@ -414,6 +427,7 @@ class LetterDrillController(
             kili.cheer("Well done!")
             return
         }
+        if (!finished) score.help()
         kili.help("letter:${unit.id}", KiliCoach.planForLetter(unit.text, unit.keywordTamil))
     }
 

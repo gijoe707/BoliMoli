@@ -11,6 +11,11 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.Art
 import com.openpaperlabs.bolimoli.ui.nav.NestedBackHandler
 import com.openpaperlabs.bolimoli.ui.theme.KidsStage
+import com.openpaperlabs.bolimoli.ui.theme.StageLip
+import com.openpaperlabs.bolimoli.ui.theme.StarIcon
+import com.openpaperlabs.bolimoli.ui.theme.StarLip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.openpaperlabs.bolimoli.ui.theme.kidsSky
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -137,7 +142,14 @@ fun ReadAloudScreen(
     stories: List<ReadAloudStory>? = null,
     languageName: String = "Tamil",
     reviewStatus: String = "approved",
-    speechLocale: String = "ta-IN"
+    speechLocale: String = "ta-IN",
+    storyStars: Map<String, Int> = emptyMap(),
+    /** The story the saved position and stats belong to. */
+    resumeStoryId: String? = null,
+    onResumeStoryChange: (String) -> Unit = {},
+    readingStats: ReadingStats = ReadingStats(),
+    onReadingStatsChange: (ReadingStats) -> Unit = {},
+    onStoryCompleted: (storyId: String, stars: Int) -> Unit = { _, _ -> }
 ) {
     val storyLibrary = stories ?: STORIES_LIBRARY
     var selectedStory by rememberSaveable(stateSaver = androidx.compose.runtime.saveable.Saver(
@@ -240,7 +252,16 @@ fun ReadAloudScreen(
                     items(filteredStories, key = { it.id }) { story ->
                         StoryCard(
                             story = story,
-                            onClick = { selectedStory = story }
+                            stars = storyStars[StoryStars.activityKey(story.id)] ?: 0,
+                            onClick = {
+                                // A different story starts from the top with a clean score.
+                                if (story.id != resumeStoryId) {
+                                    onResumeStoryChange(story.id)
+                                    onReadingPositionChange(0)
+                                    onReadingStatsChange(ReadingStats())
+                                }
+                                selectedStory = story
+                            }
                         )
                     }
                 }
@@ -250,8 +271,12 @@ fun ReadAloudScreen(
                 sentences = selectedStory!!.sentences,
                 onFinished = {
                     onReadingPositionChange(0)
+                    onReadingStatsChange(ReadingStats())
                     selectedStory = null
                 },
+                initialStats = readingStats,
+                onStatsChanged = onReadingStatsChange,
+                onStarsEarned = { stars -> onStoryCompleted(selectedStory!!.id, stars) },
                 onOpenLesson = onOpenLesson,
                 initialPosition = readingPosition,
                 onPositionChanged = onReadingPositionChange,
@@ -265,6 +290,7 @@ fun ReadAloudScreen(
 @Composable
 private fun StoryCard(
     story: ReadAloudStory,
+    stars: Int,
     onClick: () -> Unit
 ) {
     val gradeColor = when (story.gradeLevel) {
@@ -342,6 +368,20 @@ private fun StoryCard(
                     fontSize = 13.sp,
                     color = BoliTextSecondaryLight
                 )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier.semantics { contentDescription = "$stars of 3 stars" }
+                ) {
+                    repeat(3) {
+                        StarIcon(
+                            tint = if (it < stars) StarLip else StageLip,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
             }
         }
     }

@@ -67,6 +67,14 @@ import com.openpaperlabs.bolimoli.core.mascot.KiliCoach
 import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperRow
 import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperState
 import com.openpaperlabs.bolimoli.core.language.PackWord
+import com.openpaperlabs.bolimoli.feature.readaloud.EarnedStars
+import com.openpaperlabs.bolimoli.feature.readaloud.ReadingStats
+import com.openpaperlabs.bolimoli.feature.readaloud.StatsRecorder
+import com.openpaperlabs.bolimoli.feature.readaloud.StoryStars
+import com.openpaperlabs.bolimoli.ui.theme.StarIcon
+import com.openpaperlabs.bolimoli.ui.theme.StarLip
+import android.os.SystemClock
+import androidx.compose.foundation.layout.size
 
 data class VocabularyCategory(
     val id: String,
@@ -250,7 +258,8 @@ val VOCABULARY_CATEGORIES = listOf(
 @Composable
 fun VocabularySpeechScreen(
     onBack: () -> Unit,
-    onActivityCompleted: (Int) -> Unit = {},
+    onActivityCompleted: (categoryId: String, stars: Int) -> Unit = { _, _ -> },
+    categoryStars: Map<String, Int> = emptyMap(),
     speechLocale: String = "ta-IN",
     packWords: List<PackWord>? = null,
     modifier: Modifier = Modifier
@@ -261,6 +270,18 @@ fun VocabularySpeechScreen(
         packWords?.let(PackExerciseContent::vocabularyCategories) ?: VOCABULARY_CATEGORIES
     }
     var selectedCategory by remember { mutableStateOf<VocabularyCategory?>(null) }
+
+    // One run through a category: which words were said, and the score for them.
+    val score = remember { StatsRecorder { SystemClock.elapsedRealtime() } }
+    val saidItems = remember { mutableSetOf<Int>() }
+    var result by remember { mutableStateOf<ReadingStats?>(null) }
+    var missedWords by remember { mutableIntStateOf(0) }
+    fun startRun() {
+        score.reset()
+        saidItems.clear()
+        result = null
+        missedWords = 0
+    }
 
     var activeItemIndex by remember { mutableIntStateOf(0) }
     val currentCategory = selectedCategory
@@ -297,10 +318,11 @@ fun VocabularySpeechScreen(
                         }
                         if (matched) {
                             isPassed = true
+                            saidItems.add(activeItemIndex)
                             speechStatusText = "Great job! Recognized: '${currentItem.tamil}'"
                             audioEngine.speakText(if (packWords == null) "சரியாக சொன்னாய்!" else "Great job!")
-                            onActivityCompleted(1)
                         } else {
+                            score.mistake()
                             speechStatusText = "Heard '${speechState.topMatch}'. Try again!"
                         }
                     }
@@ -386,7 +408,9 @@ fun VocabularySpeechScreen(
                     items(categories, key = { it.id }) { cat ->
                         CategoryCard(
                             category = cat,
+                            stars = categoryStars["vocab_${StoryStars.activityKey(cat.id)}"] ?: 0,
                             onClick = {
+                                startRun()
                                 selectedCategory = cat
                                 activeItemIndex = 0
                                 isPassed = false
@@ -403,12 +427,40 @@ fun VocabularySpeechScreen(
                     color = BoliTextSecondaryLight
                 )
             }
+        } else if (result != null) {
+            KidsStage(modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    val stats = result!!
+                    if (missedWords == 0) {
+                        Text("Well done!", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = BoliSuccess)
+                        EarnedStars(currentCategory.items.size, stats)
+                    } else {
+                        Text(
+                            text = "Say every word to earn stars. $missedWords left.",
+                            fontSize = 18.sp,
+                            color = BoliTextSecondaryLight
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(20.dp))
+                    KidsButton(
+                        label = "Done",
+                        onClick = {
+                            result = null
+                            selectedCategory = null
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            }
         } else if (currentItem != null) {
             KidsStage(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
-                    .clickable { audioEngine.speakText(currentItem.tamil) },
+                    .clickable {
+                        score.help()
+                        audioEngine.speakText(currentItem.tamil)
+                    },
                 expand = true
             ) {
                 Column(
@@ -483,6 +535,7 @@ fun VocabularySpeechScreen(
             KiliHelperRow(
                 helper = kili,
                 onTap = {
+                    score.help()
                     // Kili talks, so the microphone must not be listening at the same time
                     speechEngine?.stopListening()
                     isListening = false
@@ -539,6 +592,7 @@ fun VocabularySpeechScreen(
                         if (isListening) {
                             speechEngine?.stopListening()
                         } else if (hasPermission) {
+                            score.start()
                             speechEngine?.startListening()
                         } else {
                             permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
@@ -566,7 +620,15 @@ fun VocabularySpeechScreen(
                             isPassed = false
                             speechStatusText = "Tap mic to speak '${currentCategory.items[activeItemIndex].tamil}'"
                         } else {
-                            selectedCategory = null
+                            val stats = score.stats()
+                            missedWords = currentCategory.items.size - saidItems.size
+                            result = stats
+                            if (missedWords == 0) {
+                                onActivityCompleted(
+                                    currentCategory.id,
+                                    StoryStars.starsFor(currentCategory.items.size, stats)
+                                )
+                            }
                         }
                     },
                     container = if (isPassed) BoliSuccess else BoliPurple,
@@ -583,6 +645,8 @@ fun VocabularySpeechScreen(
                 subtitle = stringResource(R.string.ui_said_it),
                 onClick = {
                     isPassed = true
+                    score.help()
+                    saidItems.add(activeItemIndex)
                     speechStatusText = "Marked as spoken correctly!"
                     audioEngine.speakText(currentItem.tamil)
                 },
@@ -599,6 +663,7 @@ fun VocabularySpeechScreen(
 @Composable
 private fun CategoryCard(
     category: VocabularyCategory,
+    stars: Int,
     onClick: () -> Unit
 ) {
     KidsStage(
@@ -628,6 +693,15 @@ private fun CategoryCard(
                 fontSize = 12.sp,
                 color = BoliTextSecondaryLight
             )
+            Spacer(modifier = Modifier.height(6.dp))
+            Row {
+                repeat(3) {
+                    StarIcon(
+                        tint = if (it < stars) StarLip else StageLip,
+                        modifier = Modifier.padding(horizontal = 2.dp).size(18.dp)
+                    )
+                }
+            }
         }
     }
 }

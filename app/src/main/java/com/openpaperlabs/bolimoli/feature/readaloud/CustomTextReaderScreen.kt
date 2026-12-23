@@ -56,7 +56,11 @@ fun CustomTextReaderScreen(
     onReadingTextChange: (String?) -> Unit = {},
     readingPosition: Int = 0,
     onReadingPositionChange: (Int) -> Unit = {},
-    speechLocale: String = "ta-IN"
+    speechLocale: String = "ta-IN",
+    readingStats: ReadingStats = ReadingStats(),
+    onReadingStatsChange: (ReadingStats) -> Unit = {},
+    storyStars: Map<String, Int> = emptyMap(),
+    onTextCompleted: (key: String, stars: Int) -> Unit = { _, _ -> }
 ) {
     val context = LocalContext.current
     var showReviewDialog by remember { mutableStateOf(false) }
@@ -66,11 +70,19 @@ fun CustomTextReaderScreen(
         readingText?.let { ReadAlongText.toSentences(it) } ?: emptyList()
     }
     val isReading = readingText != null && readingSentences.isNotEmpty()
+    val readingWords = remember(readingSentences) { readingSentences.flatMap { it.words } }
+    val earnsStars = readingWords.size >= StoryStars.MIN_OWN_TEXT_WORDS
+
+    // Every fresh start or exit clears the position and the score together.
+    fun restartScore() {
+        onReadingPositionChange(0)
+        onReadingStatsChange(ReadingStats())
+    }
 
     // Back from reading returns to the text, not out of the screen.
     NestedBackHandler(enabled = isReading) {
         onReadingTextChange(null)
-        onReadingPositionChange(0)
+        restartScore()
     }
 
     Column(
@@ -96,7 +108,7 @@ fun CustomTextReaderScreen(
                     contentDescription = "Edit text",
                     onClick = {
                         onReadingTextChange(null)
-                        onReadingPositionChange(0)
+                        restartScore()
                     }
                 )
             }
@@ -109,7 +121,14 @@ fun CustomTextReaderScreen(
                 sentences = readingSentences,
                 onFinished = {
                     onReadingTextChange(null)
-                    onReadingPositionChange(0)
+                    restartScore()
+                },
+                initialStats = readingStats,
+                onStatsChanged = onReadingStatsChange,
+                onStarsEarned = if (earnsStars) {
+                    { stars -> onTextCompleted(StoryStars.ownTextKey(readingWords), stars) }
+                } else {
+                    null
                 },
                 wordFontSize = 18.sp,
                 onOpenLesson = onOpenLesson,
@@ -173,6 +192,20 @@ fun CustomTextReaderScreen(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 val wordCount = draftSentences.sumOf { it.words.size }
+                val bestStars = storyStars[StoryStars.ownTextKey(draftSentences.flatMap { it.words })] ?: 0
+                if (wordCount in 1 until StoryStars.MIN_OWN_TEXT_WORDS) {
+                    Text(
+                        text = "Add at least ${StoryStars.MIN_OWN_TEXT_WORDS} words to earn stars",
+                        color = BoliTextSecondaryLight,
+                        fontSize = 14.sp
+                    )
+                } else if (bestStars > 0) {
+                    Text(
+                        text = "Best for this text: $bestStars of 3 stars",
+                        color = BoliTextSecondaryLight,
+                        fontSize = 14.sp
+                    )
+                }
                 Text(
                     text = if (draftSentences.isEmpty()) {
                         "Nothing to read yet"
@@ -193,7 +226,7 @@ fun CustomTextReaderScreen(
                         if (distinct.isNotEmpty()) {
                             showReviewDialog = true
                         } else {
-                            onReadingPositionChange(0)
+                            restartScore()
                             onReadingTextChange(draftText)
                         }
                     },
@@ -210,7 +243,7 @@ fun CustomTextReaderScreen(
             distinctLetters = distinct,
             onStartReading = {
                 showReviewDialog = false
-                onReadingPositionChange(0)
+                restartScore()
                 onReadingTextChange(draftText)
             },
             onOpenLesson = onOpenLesson,

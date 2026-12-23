@@ -56,6 +56,8 @@ import com.openpaperlabs.bolimoli.feature.parent.ParentDashboardScreen
 import com.openpaperlabs.bolimoli.feature.profile.ProfileSelectScreen
 import com.openpaperlabs.bolimoli.feature.readaloud.CustomTextReaderScreen
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadAloudScreen
+import com.openpaperlabs.bolimoli.feature.readaloud.ReadingStats
+import com.openpaperlabs.bolimoli.feature.readaloud.StoryStars
 import com.openpaperlabs.bolimoli.ui.theme.BoliMoliTheme
 
 enum class AppScreen {
@@ -139,7 +141,10 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
     var customDraftText by rememberSaveable { mutableStateOf("") }
     var customReadingText by rememberSaveable { mutableStateOf<String?>(null) }
     var customReadingPosition by rememberSaveable { mutableIntStateOf(0) }
+    var customReadingStats by rememberSaveable { mutableStateOf("") }
     var storyReadingPosition by rememberSaveable { mutableIntStateOf(0) }
+    var storyResumeId by rememberSaveable { mutableStateOf<String?>(null) }
+    var storyReadingStats by rememberSaveable { mutableStateOf("") }
 
     // The child's mute button on the main page. Not saved, so music is back on at every new launch.
     // (The parent's on/off setting is saved separately in the ProfileStore and applies to every profile.)
@@ -168,6 +173,17 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
         progress = updated
         progressStore?.save(updated)
     }
+    // Completion stars for practice activities: only the best score per key counts towards the total.
+    fun awardStars(activityKey: String, stars: Int) {
+        commit(
+            ProgressLogic.recordActivityCompleted(
+                state = progress,
+                activityKey = activityKey,
+                starsEarned = stars,
+                today = ProgressLogic.today()
+            )
+        )
+    }
 
     // --- Profile actions ---
     fun selectProfile(id: String) {
@@ -176,7 +192,10 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
             customDraftText = ""
             customReadingText = null
             customReadingPosition = 0
+            customReadingStats = ""
             storyReadingPosition = 0
+            storyResumeId = null
+            storyReadingStats = ""
             activeUnitId = null
             lessonReturnScreen = AppScreen.LEARNING_PATH
         }
@@ -562,6 +581,12 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                         },
                         readingPosition = storyReadingPosition,
                         onReadingPositionChange = { storyReadingPosition = it },
+                        storyStars = progress.starsByActivity,
+                        resumeStoryId = storyResumeId,
+                        onResumeStoryChange = { storyResumeId = it },
+                        readingStats = ReadingStats.decode(storyReadingStats),
+                        onReadingStatsChange = { storyReadingStats = it.encode() },
+                        onStoryCompleted = { storyId, stars -> awardStars(StoryStars.activityKey(storyId), stars) },
                         stories = if (activeLearningLanguageId == "ta") {
                             null
                         } else {
@@ -595,6 +620,10 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     onReadingTextChange = { customReadingText = it },
                     readingPosition = customReadingPosition,
                     onReadingPositionChange = { customReadingPosition = it },
+                    readingStats = ReadingStats.decode(customReadingStats),
+                    onReadingStatsChange = { customReadingStats = it.encode() },
+                    storyStars = progress.starsByActivity,
+                    onTextCompleted = { key, stars -> awardStars(key, stars) },
                     speechLocale = activeLoadedPack?.pack?.speech?.sttLocale ?: "ta-IN",
                     modifier = Modifier.padding(innerPadding)
                 )
@@ -606,16 +635,10 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                         onBack = {
                             currentScreen = AppScreen.LEARNING_PATH
                         },
-                        onActivityCompleted = { stars ->
-                            commit(
-                                ProgressLogic.recordActivityCompleted(
-                                    state = progress,
-                                    activityKey = "vocab_speech",
-                                    starsEarned = stars,
-                                    today = ProgressLogic.today()
-                                )
-                            )
+                        onActivityCompleted = { categoryId, stars ->
+                            awardStars("vocab_${StoryStars.activityKey(categoryId)}", stars)
                         },
+                        categoryStars = progress.starsByActivity,
                         speechLocale = activeLoadedPack?.pack?.speech?.ttsLocale ?: "ta-IN",
                         packWords = if (activeLearningLanguageId == "ta") null else activeLoadedPack?.words.orEmpty(),
                         modifier = Modifier.padding(innerPadding)
@@ -652,7 +675,9 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                         languageId = activeLearningLanguageId,
                         languagePack = activeLoadedPack,
                         speechLocale = activeLoadedPack?.pack?.speech?.sttLocale ?: "ta-IN",
-                        modifier = Modifier.padding(innerPadding)
+                        modifier = Modifier.padding(innerPadding),
+                        activityStars = progress.starsByActivity,
+                        onStarsEarned = { key, stars -> awardStars(key, stars) }
                     )
                 }
             }

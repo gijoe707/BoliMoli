@@ -3,6 +3,7 @@ package com.openpaperlabs.bolimoli.feature.readaloud
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -43,8 +44,48 @@ class ReadAlongController(
     private val onPositionChanged: ((Int) -> Unit)? = null,
     /** Reading drill (made-up letter combinations): words are judged without their pulli and the recognizer is biased. */
     private val drillMode: Boolean = false,
-    localeTag: String = "ta-IN"
+    localeTag: String = "ta-IN",
+    initialStats: ReadingStats = ReadingStats(),
+    private val onStatsChanged: ((ReadingStats) -> Unit)? = null
 ) : StreamingSpeechListener.Callbacks {
+
+    private var mistakes = initialStats.mistakes
+    private var helps = initialStats.helps
+    private var activeMillis = initialStats.activeMillis
+
+    /** When the reading clock was started, or null while it is stopped. */
+    private var clockStartedAt: Long? = null
+
+    /** Mistakes, helps and reading time so far. */
+    fun stats(): ReadingStats = ReadingStats(
+        mistakes,
+        helps,
+        activeMillis + (clockStartedAt?.let { SystemClock.elapsedRealtime() - it } ?: 0L)
+    )
+
+    private fun publishStats() {
+        onStatsChanged?.invoke(stats())
+    }
+
+    /** The clock runs from the child's first action until the last word. */
+    private fun startClock() {
+        if (released || finished || clockStartedAt != null) return
+        clockStartedAt = SystemClock.elapsedRealtime()
+    }
+
+    fun pauseClock() {
+        val startedAt = clockStartedAt ?: return
+        activeMillis += SystemClock.elapsedRealtime() - startedAt
+        clockStartedAt = null
+        publishStats()
+    }
+
+    fun noteHelp() {
+        if (released || finished) return
+        startClock()
+        helps++
+        publishStats()
+    }
 
     /** Every word of every sentence, in reading order. */
     val words: List<String> = sentences.flatMap { it.words }
@@ -131,6 +172,7 @@ class ReadAlongController(
 
     fun startMic() {
         if (released || finished) return
+        startClock()
         micWanted = true
         micState = MicState.LISTENING
         message = LISTENING_MESSAGE
@@ -184,6 +226,7 @@ class ReadAlongController(
     /** "I said it!": accept the current word without listening (also the way on when speech recognition is missing). */
     fun markCurrentWordRead() {
         if (released || finished) return
+        noteHelp()
         if (activeBreakdownWord?.wordIndex == position) {
             activeBreakdownWord = null
         }
@@ -208,6 +251,7 @@ class ReadAlongController(
         currentSentence = sentenceOf(minOf(tracker.position, words.lastIndex))
         finished = tracker.isFinished
         onPositionChanged?.invoke(tracker.position)
+        publishStats()
         updateBias()
     }
 
@@ -218,6 +262,7 @@ class ReadAlongController(
     }
 
     private fun finishReading() {
+        pauseClock()
         micWanted = false
         handler.removeCallbacks(settleTask)
         listener.stop()
@@ -233,6 +278,10 @@ class ReadAlongController(
         listener.stop()
         tracker.reset()
         missCounts.clear()
+        mistakes = 0
+        helps = 0
+        activeMillis = 0L
+        clockStartedAt = null
         kili.reset()
         demoWord = -1
         activeBreakdownWord = null
@@ -246,6 +295,7 @@ class ReadAlongController(
     /** The child tapped a word: open breakdown dialog based on attempt count (letters -> syllables -> full word). */
     fun onWordTapped(index: Int) {
         if (released || index !in words.indices) return
+        noteHelp()
         val word = words[index]
         val misses = missCounts[index] ?: 0
         val mode = when {
@@ -299,6 +349,8 @@ class ReadAlongController(
         Log.d(TAG, "wrong: expected '${words[index]}', heard '$heard'")
         val misses = (missCounts[index] ?: 0) + 1
         missCounts[index] = misses
+        mistakes++
+        publishStats()
         message = LISTENING_MESSAGE
     }
 
@@ -319,6 +371,7 @@ class ReadAlongController(
             kili.cheer("Well done!")
             return
         }
+        noteHelp()
         val word = words[target]
         kili.help("$target:$word", KiliCoach.planForWord(word))
     }
@@ -393,6 +446,7 @@ class ReadAlongController(
     }
 
     fun release() {
+        pauseClock()
         released = true
         micWanted = false
         kili.release()
