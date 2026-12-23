@@ -19,7 +19,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -31,6 +30,12 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleLip
 import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.KidsButton
+import com.openpaperlabs.bolimoli.ui.theme.KidsDoneTick
+import com.openpaperlabs.bolimoli.ui.theme.KidsStarRow
+import com.openpaperlabs.bolimoli.core.progress.ActivityKeys
+import com.openpaperlabs.bolimoli.core.progress.ItemProgress
+import com.openpaperlabs.bolimoli.core.progress.PathProgress
+import com.openpaperlabs.bolimoli.core.progress.ProgressState
 import com.openpaperlabs.bolimoli.ui.theme.KidsIconButton
 import com.openpaperlabs.bolimoli.ui.theme.KidsLatin
 import com.openpaperlabs.bolimoli.ui.theme.KidsStage
@@ -258,8 +263,10 @@ val VOCABULARY_CATEGORIES = listOf(
 @Composable
 fun VocabularySpeechScreen(
     onBack: () -> Unit,
+    /** Every word of the category has been said, in this visit or an earlier one. */
     onActivityCompleted: (categoryId: String, stars: Int) -> Unit = { _, _ -> },
-    categoryStars: Map<String, Int> = emptyMap(),
+    onWordSpoken: (categoryId: String, word: String, heardByMicrophone: Boolean) -> Unit = { _, _, _ -> },
+    progress: ProgressState = ProgressState(),
     speechLocale: String = "ta-IN",
     packWords: List<PackWord>? = null,
     modifier: Modifier = Modifier
@@ -273,12 +280,14 @@ fun VocabularySpeechScreen(
 
     // One run through a category: which words were said, and the score for them.
     val score = remember { StatsRecorder { SystemClock.elapsedRealtime() } }
-    val saidItems = remember { mutableSetOf<Int>() }
+    val saidThisRun = remember { mutableSetOf<Int>() }
+    // Words finished in any visit. A local copy, because the microphone callback outlives a recomposition.
+    val spokenKeys = remember { progress.completedActivityKeys.toMutableSet() }
     var result by remember { mutableStateOf<ReadingStats?>(null) }
     var missedWords by remember { mutableIntStateOf(0) }
     fun startRun() {
         score.reset()
-        saidItems.clear()
+        saidThisRun.clear()
         result = null
         missedWords = 0
     }
@@ -286,6 +295,26 @@ fun VocabularySpeechScreen(
     var activeItemIndex by remember { mutableIntStateOf(0) }
     val currentCategory = selectedCategory
     val currentItem = currentCategory?.items?.getOrNull(activeItemIndex)
+
+    fun wordsLeft(category: VocabularyCategory): Int =
+        category.items.count { ActivityKeys.wordSaid(category.id, it.tamil) !in spokenKeys }
+
+    /** Three stars need every word to have been accepted by the microphone at some time. */
+    fun categoryStars(category: VocabularyCategory): Int {
+        val allHeard = category.items.all { ActivityKeys.wordHeard(category.id, it.tamil) in spokenKeys }
+        val stars = StoryStars.starsFor(category.items.size, score.stats().copy(selfChecks = 0))
+        return if (allHeard) stars else minOf(stars, 2)
+    }
+
+    /** Saves the word at once, so leaving half-way keeps it. The last missing word finishes the category. */
+    fun wordSpoken(category: VocabularyCategory, item: VocabularyItem, heardByMicrophone: Boolean) {
+        val leftBefore = wordsLeft(category)
+        saidThisRun += activeItemIndex
+        spokenKeys += ActivityKeys.wordSaid(category.id, item.tamil)
+        if (heardByMicrophone) spokenKeys += ActivityKeys.wordHeard(category.id, item.tamil)
+        onWordSpoken(category.id, item.tamil, heardByMicrophone)
+        if (leftBefore > 0 && wordsLeft(category) == 0) onActivityCompleted(category.id, categoryStars(category))
+    }
 
     var isListening by remember(currentItem) { mutableStateOf(false) }
     var speechStatusText by remember(currentItem) {
@@ -318,7 +347,7 @@ fun VocabularySpeechScreen(
                         }
                         if (matched) {
                             isPassed = true
-                            saidItems.add(activeItemIndex)
+                            wordSpoken(currentCategory, currentItem, heardByMicrophone = true)
                             speechStatusText = "Great job! Recognized: '${currentItem.tamil}'"
                             audioEngine.speakText(if (packWords == null) "சரியாக சொன்னாய்!" else "Great job!")
                         } else {
@@ -408,7 +437,7 @@ fun VocabularySpeechScreen(
                     items(categories, key = { it.id }) { cat ->
                         CategoryCard(
                             category = cat,
-                            stars = categoryStars["vocab_${StoryStars.activityKey(cat.id)}"] ?: 0,
+                            progress = PathProgress.activity(progress, ActivityKeys.vocabulary(cat.id)),
                             onClick = {
                                 startRun()
                                 selectedCategory = cat
@@ -433,7 +462,11 @@ fun VocabularySpeechScreen(
                     val stats = result!!
                     if (missedWords == 0) {
                         Text("Well done!", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = BoliSuccess)
-                        EarnedStars(currentCategory.items.size, stats)
+                        EarnedStars(currentCategory.items.size, stats, earned = if (saidThisRun.size == currentCategory.items.size) {
+                            categoryStars(currentCategory)
+                        } else {
+                            PathProgress.activity(progress, ActivityKeys.vocabulary(currentCategory.id)).stars
+                        })
                     } else {
                         Text(
                             text = "Say every word to earn stars. $missedWords left.",
@@ -476,9 +509,10 @@ fun VocabularySpeechScreen(
                             fontWeight = FontWeight.Bold,
                             color = BoliPurple
                         )
-                        if (isPassed) {
+                        val wordKey = ActivityKeys.wordSaid(currentCategory.id, currentItem.tamil)
+                        if (isPassed || wordKey in progress.completedActivityKeys) {
                             Spacer(modifier = Modifier.width(8.dp))
-                            Icon(Icons.Default.CheckCircle, contentDescription = null, tint = BoliSuccess)
+                            KidsDoneTick()
                         }
                     }
 
@@ -621,13 +655,11 @@ fun VocabularySpeechScreen(
                             speechStatusText = "Tap mic to speak '${currentCategory.items[activeItemIndex].tamil}'"
                         } else {
                             val stats = score.stats()
-                            missedWords = currentCategory.items.size - saidItems.size
+                            missedWords = wordsLeft(currentCategory)
                             result = stats
-                            if (missedWords == 0) {
-                                onActivityCompleted(
-                                    currentCategory.id,
-                                    StoryStars.starsFor(currentCategory.items.size, stats)
-                                )
+                            // Paging through without speaking must not improve the score
+                            if (saidThisRun.size == currentCategory.items.size) {
+                                onActivityCompleted(currentCategory.id, categoryStars(currentCategory))
                             }
                         }
                     },
@@ -646,7 +678,7 @@ fun VocabularySpeechScreen(
                 onClick = {
                     isPassed = true
                     score.help()
-                    saidItems.add(activeItemIndex)
+                    wordSpoken(currentCategory, currentItem, heardByMicrophone = false)
                     speechStatusText = "Marked as spoken correctly!"
                     audioEngine.speakText(currentItem.tamil)
                 },
@@ -663,7 +695,7 @@ fun VocabularySpeechScreen(
 @Composable
 private fun CategoryCard(
     category: VocabularyCategory,
-    stars: Int,
+    progress: ItemProgress,
     onClick: () -> Unit
 ) {
     KidsStage(
@@ -694,13 +726,12 @@ private fun CategoryCard(
                 color = BoliTextSecondaryLight
             )
             Spacer(modifier = Modifier.height(6.dp))
-            Row {
-                repeat(3) {
-                    StarIcon(
-                        tint = if (it < stars) StarLip else StageLip,
-                        modifier = Modifier.padding(horizontal = 2.dp).size(18.dp)
-                    )
-                }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                KidsStarRow(progress.stars)
+                if (progress.done) KidsDoneTick()
             }
         }
     }

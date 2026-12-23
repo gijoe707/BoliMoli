@@ -2,6 +2,7 @@ package com.openpaperlabs.bolimoli.feature.curriculum
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,6 +13,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.material3.Text
 import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.R
@@ -28,6 +30,9 @@ import com.openpaperlabs.bolimoli.core.curriculum.ConsonantFamily
 import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
 import com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit
 import com.openpaperlabs.bolimoli.core.curriculum.UnitKind
+import com.openpaperlabs.bolimoli.core.progress.ItemProgress
+import com.openpaperlabs.bolimoli.core.progress.PathProgress
+import com.openpaperlabs.bolimoli.core.progress.ProgressState
 import com.openpaperlabs.bolimoli.ui.theme.BoliAythamContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliAythamLip
 import com.openpaperlabs.bolimoli.ui.theme.BoliAythamText
@@ -60,7 +65,7 @@ private const val GRID_COLUMNS = 4
 fun VowelsScreen(
     onBack: () -> Unit,
     onOpenUnit: (unitId: String) -> Unit,
-    genuineCompletedUnitIds: Set<String> = emptySet(),
+    progress: ProgressState = ProgressState(),
     packUnits: List<PhonicsUnit>? = null,
     titleTamil: String = "உயிர் எழுத்துகள்",
     subtitle: String = "Vowels - tap a sound to practise it",
@@ -68,12 +73,7 @@ fun VowelsScreen(
 ) {
     val vowels = packUnits?.filter { it.kind == UnitKind.UYIR || it.kind == UnitKind.AYTHAM }
         ?: CurriculumRepository.VOWEL_UNITS
-    val firstOpen = vowels.firstOrNull { it.id !in genuineCompletedUnitIds }?.id
-        ?: if (packUnits == null && CurriculumRepository.UNIT_AYTHAM.id !in genuineCompletedUnitIds) {
-            CurriculumRepository.UNIT_AYTHAM.id
-        } else {
-            null
-        }
+    val nextUp = nextUnitId(progress, if (packUnits == null) vowels + CurriculumRepository.UNIT_AYTHAM else vowels)
     GridPage(
         titleTamil = learningLine(MenuLabel.VOWELS),
         subtitle = stringResource(R.string.ui_menu_vowels),
@@ -84,8 +84,8 @@ fun VowelsScreen(
             UnitTile(
                 unit = unit,
                 onClick = { onOpenUnit(unit.id) },
-                isGenuinelyCompleted = genuineCompletedUnitIds.contains(unit.id),
-                bobbing = unit.id == firstOpen
+                progress = PathProgress.unit(progress, unit.id),
+                bobbing = unit.id == nextUp
             )
         }
         if (packUnits == null) {
@@ -96,8 +96,8 @@ fun VowelsScreen(
                 UnitTile(
                     unit = CurriculumRepository.UNIT_AYTHAM,
                     onClick = { onOpenUnit(CurriculumRepository.UNIT_AYTHAM.id) },
-                    isGenuinelyCompleted = genuineCompletedUnitIds.contains(CurriculumRepository.UNIT_AYTHAM.id),
-                    bobbing = CurriculumRepository.UNIT_AYTHAM.id == firstOpen
+                    progress = PathProgress.unit(progress, CurriculumRepository.UNIT_AYTHAM.id),
+                    bobbing = CurriculumRepository.UNIT_AYTHAM.id == nextUp
                 )
             }
         }
@@ -112,20 +112,17 @@ fun VowelsScreen(
 fun ConsonantsScreen(
     onBack: () -> Unit,
     onOpenFamily: (familyIndex: Int) -> Unit,
-    completedFamilyIndexes: Set<Int> = emptySet(),
     packUnits: List<PhonicsUnit>? = null,
-    genuineCompletedUnitIds: Set<String> = emptySet(),
+    progress: ProgressState = ProgressState(),
     onOpenPackUnit: (unitId: String) -> Unit = {},
     titleTamil: String = "மெய் எழுத்துகள்",
     modifier: Modifier = Modifier
 ) {
     val consonants = packUnits?.filter { it.kind == UnitKind.MEI }
-    val firstOpenUnit = consonants?.firstOrNull { it.id !in genuineCompletedUnitIds }?.id
-    val firstOpenFamily = if (consonants == null) {
-        CurriculumRepository.CONSONANT_FAMILIES.firstOrNull { it.index !in completedFamilyIndexes }?.index
-    } else {
-        null
-    }
+    val families = CurriculumRepository.CONSONANT_FAMILIES
+    val familyProgress = families.map { family -> PathProgress.units(progress, family.units.map { it.id }) }
+    val nextUnit = consonants?.let { nextUnitId(progress, it) }
+    val nextFamily = PathProgress.nextUp(familyProgress)
     GridPage(
         titleTamil = learningLine(MenuLabel.CONSONANTS),
         subtitle = stringResource(R.string.ui_menu_consonants),
@@ -137,17 +134,17 @@ fun ConsonantsScreen(
                 UnitTile(
                     unit = unit,
                     onClick = { onOpenPackUnit(unit.id) },
-                    isGenuinelyCompleted = unit.id in genuineCompletedUnitIds,
-                    bobbing = unit.id == firstOpenUnit
+                    progress = PathProgress.unit(progress, unit.id),
+                    bobbing = unit.id == nextUnit
                 )
             }
         } else {
-            items(CurriculumRepository.CONSONANT_FAMILIES, key = { it.index }) { family ->
+            itemsIndexed(families, key = { _, family -> family.index }) { position, family ->
                 FamilyTile(
                     family = family,
                     onClick = { onOpenFamily(family.index) },
-                    isCompleted = family.index in completedFamilyIndexes,
-                    bobbing = family.index == firstOpenFamily
+                    progress = familyProgress[position],
+                    bobbing = position == nextFamily
                 )
             }
         }
@@ -163,7 +160,7 @@ fun ConsonantFamilyScreen(
     familyIndex: Int,
     onBack: () -> Unit,
     onOpenUnit: (unitId: String) -> Unit,
-    genuineCompletedUnitIds: Set<String> = emptySet(),
+    progress: ProgressState = ProgressState(),
     modifier: Modifier = Modifier
 ) {
     val family = CurriculumRepository.getFamily(familyIndex)
@@ -173,7 +170,7 @@ fun ConsonantFamilyScreen(
         return
     }
     val ordered = listOf(family.mei) + family.uyirmei
-    val firstOpen = ordered.firstOrNull { it.id !in genuineCompletedUnitIds }?.id
+    val nextUp = nextUnitId(progress, ordered)
 
     GridPage(
         titleTamil = "${family.mei.text}  ·  ${learningLine(MenuLabel.CONSONANTS)}",
@@ -188,8 +185,8 @@ fun ConsonantFamilyScreen(
             UnitTile(
                 unit = family.mei,
                 onClick = { onOpenUnit(family.mei.id) },
-                isGenuinelyCompleted = genuineCompletedUnitIds.contains(family.mei.id),
-                bobbing = family.mei.id == firstOpen
+                progress = PathProgress.unit(progress, family.mei.id),
+                bobbing = family.mei.id == nextUp
             )
         }
         item(span = { GridItemSpan(maxLineSpan) }) {
@@ -199,8 +196,8 @@ fun ConsonantFamilyScreen(
             UnitTile(
                 unit = unit,
                 onClick = { onOpenUnit(unit.id) },
-                isGenuinelyCompleted = genuineCompletedUnitIds.contains(unit.id),
-                bobbing = unit.id == firstOpen
+                progress = PathProgress.unit(progress, unit.id),
+                bobbing = unit.id == nextUp
             )
         }
     }
@@ -209,6 +206,9 @@ fun ConsonantFamilyScreen(
 // ---------------------------------------------------------------------------------------------
 // Shared pieces
 // ---------------------------------------------------------------------------------------------
+
+private fun nextUnitId(progress: ProgressState, units: List<PhonicsUnit>): String? =
+    PathProgress.nextUp(units.map { PathProgress.unit(progress, it.id) })?.let { units[it].id }
 
 @Composable
 private fun GridPage(
@@ -234,6 +234,8 @@ private fun GridPage(
 
         LazyVerticalGrid(
             columns = GridCells.Fixed(if (wide) 6 else GRID_COLUMNS),
+            // Room for the marks on the rim of the first and last row
+            contentPadding = PaddingValues(vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.fillMaxSize(),
@@ -265,7 +267,7 @@ private fun SectionLabel(titleTamil: String, subtitle: String) {
 private fun UnitTile(
     unit: PhonicsUnit,
     onClick: () -> Unit,
-    isGenuinelyCompleted: Boolean = false,
+    progress: ItemProgress,
     bobbing: Boolean = false,
     modifier: Modifier = Modifier
 ) {
@@ -281,7 +283,8 @@ private fun UnitTile(
         face = background,
         ink = letterColor,
         lip = lip,
-        completed = isGenuinelyCompleted,
+        completed = progress.done,
+        stars = progress.stars,
         bobbing = bobbing,
         onClick = onClick,
         modifier = modifier
@@ -292,7 +295,7 @@ private fun UnitTile(
 private fun FamilyTile(
     family: ConsonantFamily,
     onClick: () -> Unit,
-    isCompleted: Boolean = false,
+    progress: ItemProgress,
     bobbing: Boolean = false,
     modifier: Modifier = Modifier
 ) {
@@ -302,7 +305,8 @@ private fun FamilyTile(
         face = BoliConsonantContainer,
         ink = BoliConsonantText,
         lip = BoliConsonantLip,
-        completed = isCompleted,
+        completed = progress.done,
+        stars = progress.stars,
         bobbing = bobbing,
         onClick = onClick,
         modifier = modifier

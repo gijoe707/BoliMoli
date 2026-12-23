@@ -333,7 +333,7 @@ class LetterDrillController(
     /** "I said it!": accept the current letter without listening. */
     fun markCurrentLetterRead() {
         if (released || finished || position !in letters.indices) return
-        score.help()
+        score.selfCheck()
         markCorrect(position)
     }
 

@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import android.content.Context
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -32,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.curriculum.TamilReadingPracticeGroup
+import com.openpaperlabs.bolimoli.core.curriculum.TamilReadingPracticePack
 import com.openpaperlabs.bolimoli.core.curriculum.TamilReadingPracticeRepository
 import com.openpaperlabs.bolimoli.core.language.LoadedPack
 import com.openpaperlabs.bolimoli.feature.readaloud.LetterDrillPlayer
@@ -48,7 +50,10 @@ import com.openpaperlabs.bolimoli.ui.theme.kidsSky
 import com.openpaperlabs.bolimoli.ui.theme.StageLip
 import com.openpaperlabs.bolimoli.ui.theme.StarIcon
 import com.openpaperlabs.bolimoli.ui.theme.StarLip
-import com.openpaperlabs.bolimoli.feature.readaloud.StoryStars
+import com.openpaperlabs.bolimoli.core.progress.ActivityKeys
+import com.openpaperlabs.bolimoli.core.progress.PathProgress
+import com.openpaperlabs.bolimoli.core.progress.ProgressState
+import com.openpaperlabs.bolimoli.ui.theme.KidsDoneTick
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -57,6 +62,19 @@ import androidx.compose.ui.semantics.semantics
 
 /** The made-up words of a group are shown this many to a row (a row is one "sentence" of the read-along reader). */
 private const val WORDS_PER_ROW = 6
+
+/** The reading practice content of a language. The home path uses it too, to know which groups exist. */
+fun loadReadingPractice(context: Context, languageId: String, languagePack: LoadedPack?): TamilReadingPracticePack =
+    if (languagePack == null) {
+        TamilReadingPracticeRepository.load(context, languageId)
+    } else {
+        TamilReadingPracticeRepository.load(
+            context = context,
+            languageId = languageId,
+            availableUnits = languagePack.units.map { it.text },
+            availableWords = languagePack.words.map { it.text }
+        )
+    }
 
 /**
  * Reading practice, built from the Tamil reading practice sheet (assets/curriculum/ta/reading-practice.json).
@@ -72,21 +90,12 @@ fun TamilReadingPracticeScreen(
     languagePack: LoadedPack? = null,
     speechLocale: String = "ta-IN",
     modifier: Modifier = Modifier,
-    activityStars: Map<String, Int> = emptyMap(),
+    progress: ProgressState = ProgressState(),
     onStarsEarned: (key: String, stars: Int) -> Unit = { _, _ -> }
 ) {
     val context = LocalContext.current
     val pack = remember(languageId, languagePack) {
-        if (languagePack == null) {
-            TamilReadingPracticeRepository.load(context, languageId)
-        } else {
-            TamilReadingPracticeRepository.load(
-                context = context,
-                languageId = languageId,
-                availableUnits = languagePack.units.map { it.text },
-                availableWords = languagePack.words.map { it.text }
-            )
-        }
+        loadReadingPractice(context, languageId, languagePack)
     }
     val groups = remember(pack) { pack.sections.flatMap { it.groups } }
     var selectedGroupId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -143,20 +152,29 @@ fun TamilReadingPracticeScreen(
             LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 pack.sections.forEach { section ->
                     item(key = "section-${section.id}") {
-                        Text(
-                            text = "${section.titleTamil}  ·  ${section.titleEnglish}",
-                            fontFamily = KidsTamil,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 20.sp,
-                            color = BoliTextPrimaryLight,
+                        val sectionProgress =
+                            PathProgress.group(section.groups.map { PathProgress.readingGroup(progress, it.id) })
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.padding(top = 8.dp, bottom = 2.dp)
-                        )
+                        ) {
+                            Text(
+                                text = "${section.titleTamil}  ·  ${section.titleEnglish}",
+                                fontFamily = KidsTamil,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 20.sp,
+                                color = BoliTextPrimaryLight,
+                                modifier = Modifier.weight(1f)
+                            )
+                            if (sectionProgress.done) KidsDoneTick()
+                        }
                     }
                     items(section.groups, key = { it.id }) { group ->
                         GroupCard(
                             group = group,
-                            letterStars = activityStars[drillKey(group.id)] ?: 0,
-                            wordStars = activityStars[wordsKey(group.id)] ?: 0,
+                            done = PathProgress.readingGroup(progress, group.id).done,
+                            letterStars = PathProgress.activity(progress, ActivityKeys.drill(group.id)).stars,
+                            wordStars = PathProgress.activity(progress, ActivityKeys.words(group.id)).stars,
                             onClick = {
                             selectedGroupId = group.id
                             isWordPhase = false
@@ -206,7 +224,7 @@ fun TamilReadingPracticeScreen(
                     onFinished = { selectedGroupId = null },
                     wordFontSize = 24.sp,
                     drillMode = true,
-                    onStarsEarned = { stars -> onStarsEarned(wordsKey(selectedGroup.id), stars) },
+                    onStarsEarned = { stars -> onStarsEarned(ActivityKeys.words(selectedGroup.id), stars) },
                     modifier = Modifier.weight(1f).fillMaxWidth()
                 )
             } else {
@@ -234,7 +252,7 @@ fun TamilReadingPracticeScreen(
                     letters = selectedGroup.letters,
                     speechLocale = speechLocale,
                     onFinished = { isWordPhase = true },
-                    onStarsEarned = { stars -> onStarsEarned(drillKey(selectedGroup.id), stars) },
+                    onStarsEarned = { stars -> onStarsEarned(ActivityKeys.drill(selectedGroup.id), stars) },
                     finishLabel = learningLine(MenuLabel.PRACTISE_WORDS),
                     finishSubtitle = stringResource(R.string.ui_practise_words),
                     modifier = Modifier.weight(1f).fillMaxWidth()
@@ -243,10 +261,6 @@ fun TamilReadingPracticeScreen(
         }
     }
 }
-
-private fun drillKey(groupId: String) = "drill_" + StoryStars.activityKey(groupId)
-
-private fun wordsKey(groupId: String) = "words_" + StoryStars.activityKey(groupId)
 
 @Composable
 private fun StarsLine(label: String, stars: Int) {
@@ -276,6 +290,7 @@ private fun wordRows(group: TamilReadingPracticeGroup): List<ReadAloudSentence> 
 @Composable
 private fun GroupCard(
     group: TamilReadingPracticeGroup,
+    done: Boolean,
     letterStars: Int,
     wordStars: Int,
     onClick: () -> Unit
@@ -286,13 +301,17 @@ private fun GroupCard(
             .clickable(onClick = onClick)
     ) {
         Column(Modifier.fillMaxWidth()) {
-            Text(
-                group.titleTamil,
-                fontFamily = KidsTamil,
-                fontWeight = FontWeight.Bold,
-                fontSize = 18.sp,
-                color = BoliTextPrimaryLight
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    group.titleTamil,
+                    fontFamily = KidsTamil,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp,
+                    color = BoliTextPrimaryLight,
+                    modifier = Modifier.weight(1f)
+                )
+                if (done) KidsDoneTick()
+            }
             Text(
                 group.titleEnglish,
                 fontFamily = KidsLatin,

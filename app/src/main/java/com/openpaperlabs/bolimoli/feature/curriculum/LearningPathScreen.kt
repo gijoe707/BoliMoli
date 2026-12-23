@@ -1,11 +1,9 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,20 +30,19 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.openpaperlabs.bolimoli.R
-import com.openpaperlabs.bolimoli.feature.mascot.KiliMascot
-import com.openpaperlabs.bolimoli.feature.mascot.KiliMood
+import com.openpaperlabs.bolimoli.core.progress.ItemProgress
+import com.openpaperlabs.bolimoli.core.progress.PathProgress
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
-import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleLip
 import com.openpaperlabs.bolimoli.ui.theme.BoliStarGold
 import com.openpaperlabs.bolimoli.ui.theme.BoliStarInk
 import com.openpaperlabs.bolimoli.ui.theme.BoliStarGoldContainer
@@ -60,28 +57,24 @@ import com.openpaperlabs.bolimoli.ui.theme.Grass
 import com.openpaperlabs.bolimoli.ui.theme.GrassLip
 import com.openpaperlabs.bolimoli.ui.theme.KidsCard
 import com.openpaperlabs.bolimoli.ui.theme.KidsEnter
+import com.openpaperlabs.bolimoli.ui.theme.KidsPathIconInset
+import com.openpaperlabs.bolimoli.ui.theme.KidsPathIconSize
 import com.openpaperlabs.bolimoli.ui.theme.KidsPathNode
 import com.openpaperlabs.bolimoli.ui.theme.KidsProgressTrack
 import com.openpaperlabs.bolimoli.ui.theme.KidsRibbon
 import com.openpaperlabs.bolimoli.ui.theme.RoadCream
 import com.openpaperlabs.bolimoli.ui.theme.RoadEdge
-import com.openpaperlabs.bolimoli.ui.theme.StageLip
 import com.openpaperlabs.bolimoli.ui.theme.StarLip
-import com.openpaperlabs.bolimoli.ui.theme.StreakLip
+import com.openpaperlabs.bolimoli.ui.theme.SuccessLip
 import com.openpaperlabs.bolimoli.ui.theme.WorldBlue
-import com.openpaperlabs.bolimoli.ui.theme.WorldBlueLip
 import com.openpaperlabs.bolimoli.ui.theme.WorldGreen
 import com.openpaperlabs.bolimoli.ui.theme.WorldTeal
-import com.openpaperlabs.bolimoli.ui.theme.WorldTealLip
 
 private data class PathStop(
     val icon: String,
-    val tamil: String,
-    val english: String,
-    val container: Color,
-    val lip: Color,
-    val contentColor: Color,
-    val completed: Boolean,
+    val title: String,
+    val subtitle: String,
+    val progress: ItemProgress,
     val onClick: () -> Unit,
     val iconFont: FontFamily = FontFamily.Default
 )
@@ -104,8 +97,8 @@ fun LearningPathScreen(
     currentStreak: Int,
     minutesLearnedToday: Int = 0,
     dailyGoalMinutes: Int = 15,
-    vowelsCompleted: Boolean = false,
-    consonantsCompleted: Boolean = false,
+    /** The seven stops in drawing order, from [PathProgress.stops]. */
+    stopProgress: List<ItemProgress>,
     learningLanguageId: String = "ta",
     pathUnits: List<com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit>? = null,
     sampleWord: String? = null,
@@ -141,42 +134,40 @@ fun LearningPathScreen(
             title = stringResource(R.string.land_vowels_name),
             tint = BoliPurple,
             stops = listOf(
-                PathStop(marks.vowelIcon, marks.vowelTitle, vowelCountLabel, BoliPurple, BoliPurpleLip, Color.White, vowelsCompleted, onOpenVowels, scriptFont)
+                PathStop(marks.vowelIcon, marks.vowelTitle, vowelCountLabel, stopProgress[0], onOpenVowels, scriptFont)
             )
         ),
         MapLand(
             title = stringResource(R.string.land_consonants_name),
             tint = WorldBlue,
             stops = listOf(
-                PathStop(marks.consonantIcon, marks.consonantTitle, consonantCountLabel, WorldBlue, WorldBlueLip, Color.White, consonantsCompleted, onOpenConsonants, scriptFont)
+                PathStop(marks.consonantIcon, marks.consonantTitle, consonantCountLabel, stopProgress[1], onOpenConsonants, scriptFont)
             )
         ),
         MapLand(
             title = stringResource(R.string.land_blending_name),
             tint = WorldGreen,
             stops = listOf(
-                PathStop(marks.readingIcon, marks.readingTitle, stringResource(R.string.ui_stop_reading), WorldGreen, GrassLip, Color.White, false, onStartTamilReadingPractice, scriptFont),
-                PathStop(marks.wordIcon, marks.wordTitle, stringResource(R.string.ui_stop_vocabulary), BoliStarGold, StarLip, BoliStarInk, false, onStartVocabularySpeech, scriptFont)
+                PathStop(marks.readingIcon, marks.readingTitle, stringResource(R.string.ui_stop_reading), stopProgress[2], onStartTamilReadingPractice, scriptFont),
+                PathStop(marks.wordIcon, marks.wordTitle, stringResource(R.string.ui_stop_vocabulary), stopProgress[3], onStartVocabularySpeech, scriptFont)
             )
         ),
         MapLand(
             title = stringResource(R.string.land_script_name),
             tint = BoliStreakOrange,
             stops = listOf(
-                PathStop(marks.storyIcon, marks.storyTitle, stringResource(R.string.ui_stop_stories), BoliStreakOrange, StreakLip, Color.White, false, onStartReadAloud, scriptFont)
+                PathStop(marks.storyIcon, marks.storyTitle, stringResource(R.string.ui_stop_stories), stopProgress[4], onStartReadAloud, scriptFont)
             )
         ),
         MapLand(
             title = stringResource(R.string.land_home_name),
             tint = WorldTeal,
             stops = listOf(
-                PathStop(marks.quizIcon, marks.quizTitle, stringResource(R.string.ui_stop_quiz), WorldTeal, WorldTealLip, Color.White, false, onStartTestKnowledge, scriptFont),
-                PathStop(marks.customIcon, marks.customTitle, stringResource(R.string.ui_stop_custom), Color.White, StageLip, BoliPurple, false, onStartCustomReader, scriptFont)
+                PathStop(marks.quizIcon, marks.quizTitle, stringResource(R.string.ui_stop_quiz), stopProgress[5], onStartTestKnowledge, scriptFont),
+                PathStop(marks.customIcon, marks.customTitle, stringResource(R.string.ui_stop_custom), stopProgress[6], onStartCustomReader, scriptFont)
             )
         )
     )
-    val stops = lands.flatMap { it.stops }
-    val currentIndex = stops.indexOfFirst { !it.completed }.coerceAtLeast(0)
 
     KidsEnter {
         Column(
@@ -234,22 +225,16 @@ fun LearningPathScreen(
                 }
             }
             Spacer(Modifier.height(8.dp))
-            WindingMap(
-                lands = lands,
-                currentIndex = currentIndex,
-                streakDays = currentStreak
-            )
+            WindingMap(lands)
             Spacer(Modifier.height(24.dp))
         }
     }
 }
 
 @Composable
-private fun WindingMap(
-    lands: List<MapLand>,
-    currentIndex: Int,
-    streakDays: Int
-) {
+private fun WindingMap(lands: List<MapLand>) {
+    val stops = lands.flatMap { it.stops }
+    val nextUp = PathProgress.nextUp(stops.map { it.progress })
     val centers = remember { mutableStateMapOf<Int, Offset>() }
     val mapOrigin = remember { mutableStateOf(Offset.Zero) }
     Box(
@@ -258,23 +243,30 @@ private fun WindingMap(
             .onGloballyPositioned { mapOrigin.value = it.positionInRoot() }
     ) {
         Canvas(Modifier.matchParentSize()) {
-            val ordered = centers.entries.sortedBy { it.key }.map { it.value }
-            if (ordered.size >= 2) {
+            // One piece of road per stop, so the piece leading into a done stop can be green.
+            val pieces = (1..stops.lastIndex).mapNotNull { index ->
+                val a = centers[index - 1] ?: return@mapNotNull null
+                val b = centers[index] ?: return@mapNotNull null
+                val midY = (a.y + b.y) / 2f
                 val road = Path().apply {
-                    moveTo(ordered.first().x, ordered.first().y)
-                    for (i in 0 until ordered.lastIndex) {
-                        val a = ordered[i]
-                        val b = ordered[i + 1]
-                        val midY = (a.y + b.y) / 2f
-                        cubicTo(a.x, midY, b.x, midY, b.x, b.y)
-                    }
+                    moveTo(a.x, a.y)
+                    cubicTo(a.x, midY, b.x, midY, b.x, b.y)
                 }
-                drawPath(road, RoadEdge, style = Stroke(width = 36.dp.toPx(), cap = StrokeCap.Round))
-                drawPath(road, RoadCream, style = Stroke(width = 28.dp.toPx(), cap = StrokeCap.Round))
+                road to stops[index].progress.done
+            }
+            // Open pieces first, so a done piece is never covered at the joint.
+            pieces.sortedBy { (_, done) -> done }.forEach { (road, done) ->
+                val edge = if (done) SuccessLip else RoadEdge
+                drawPath(road, edge, style = Stroke(width = 36.dp.toPx(), cap = StrokeCap.Round))
+                drawPath(
+                    road,
+                    if (done) BoliSuccess else RoadCream,
+                    style = Stroke(width = 28.dp.toPx(), cap = StrokeCap.Round)
+                )
                 // Round stepping dots, sized in dp so they look the same on every screen.
                 drawPath(
                     road,
-                    RoadEdge,
+                    edge,
                     style = Stroke(
                         width = 7.dp.toPx(),
                         cap = StrokeCap.Round,
@@ -303,109 +295,52 @@ private fun WindingMap(
                 land.stops.forEach { stop ->
                     val index = seen
                     seen += 1
-                    val labelOnRight = index % 2 == 0
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 12.dp)
-                            .semantics { contentDescription = "${stop.tamil}, ${stop.english}" }
-                            .testTag("map_stop_$index"),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        if (labelOnRight) {
-                            MapMascotSlot(show = index == currentIndex, streakDays = streakDays)
-                            MapNode(
-                                stop = stop,
-                                index = index,
-                                currentIndex = currentIndex,
-                                onPlaced = { center -> centers[index] = center - mapOrigin.value }
-                            )
-                            Spacer(Modifier.width(12.dp))
-                            MapLabel(stop, Modifier.weight(1f).testTag("map_label_$index"))
-                        } else {
-                            MapLabel(stop, Modifier.weight(1f).testTag("map_label_$index"))
-                            Spacer(Modifier.width(12.dp))
-                            MapNode(
-                                stop = stop,
-                                index = index,
-                                currentIndex = currentIndex,
-                                onPlaced = { center -> centers[index] = center - mapOrigin.value }
-                            )
-                            MapMascotSlot(show = index == currentIndex, streakDays = streakDays)
-                        }
-                    }
+                    MapStop(
+                        stop = stop,
+                        index = index,
+                        bouncing = index == nextUp,
+                        onIconPlaced = { center -> centers[index] = center - mapOrigin.value }
+                    )
                 }
             }
         }
     }
 }
 
+/** The bubbles alternate left and right, with the icon on the outer side, so the road winds between them. */
 @Composable
-private fun MapNode(
-    stop: PathStop,
-    index: Int,
-    currentIndex: Int,
-    onPlaced: (Offset) -> Unit
-) {
-    KidsPathNode(
-        icon = stop.icon,
-        tamil = stop.tamil,
-        english = stop.english,
-        container = stop.container,
-        lip = stop.lip,
-        contentColor = stop.contentColor,
-        completed = stop.completed,
-        current = index == currentIndex,
-        onClick = stop.onClick,
-        showCaptions = false,
-        iconFont = stop.iconFont,
-        modifier = Modifier
-            .testTag("map_node_$index")
-            .onGloballyPositioned { coords ->
-                val topLeft = coords.positionInRoot()
-                onPlaced(topLeft + Offset(coords.size.width / 2f, coords.size.height / 2f))
-            }
-    )
-}
-
-@Composable
-private fun MapLabel(stop: PathStop, modifier: Modifier = Modifier) {
-    KidsCard(
-        modifier = modifier.clickable(onClick = stop.onClick),
-        lip = if (stop.container == Color.White) StageLip else stop.container,
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+private fun MapStop(stop: PathStop, index: Int, bouncing: Boolean, onIconPlaced: (Offset) -> Unit) {
+    val iconAtEnd = index % 2 == 1
+    val iconFromEdge = with(LocalDensity.current) { (KidsPathIconInset + KidsPathIconSize / 2).toPx() }
+    Box(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
+        contentAlignment = if (iconAtEnd) Alignment.CenterEnd else Alignment.CenterStart
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(
-                text = stop.tamil,
-                style = BoliText.tamilTitle.copy(fontFamily = stop.iconFont),
-                maxLines = 1,
-                softWrap = false,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = stop.english,
-                style = BoliText.caption,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
+        // Measured outside the bouncing bubble, so the road stays still.
+        Box(
+            Modifier
+                .fillMaxWidth(0.86f)
+                .onGloballyPositioned { coords ->
+                    val x = if (iconAtEnd) coords.size.width - iconFromEdge else iconFromEdge
+                    onIconPlaced(coords.positionInRoot() + Offset(x, coords.size.height / 2f))
+                }
+        ) {
+            KidsPathNode(
+                icon = stop.icon,
+                title = stop.title,
+                subtitle = stop.subtitle,
+                done = stop.progress.done,
+                stars = stop.progress.stars,
+                bouncing = bouncing,
+                onClick = stop.onClick,
+                iconFont = stop.iconFont,
+                iconAtEnd = iconAtEnd,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .semantics { if (stop.progress.done) stateDescription = "Done" }
+                    .testTag("map_stop_$index")
             )
         }
-    }
-}
-
-@Composable
-private fun MapMascotSlot(show: Boolean, streakDays: Int) {
-    if (show) {
-        KiliMascot(
-            mood = KiliMood.IDLE,
-            modifier = Modifier
-                .width(64.dp)
-                .height(72.dp)
-                .testTag("map_kili"),
-            description = pluralStringResource(R.plurals.ui_streak_days, streakDays, streakDays)
-        )
-    } else {
-        Spacer(Modifier.width(64.dp))
     }
 }
 

@@ -11,11 +11,12 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.Art
 import com.openpaperlabs.bolimoli.ui.nav.NestedBackHandler
 import com.openpaperlabs.bolimoli.ui.theme.KidsStage
-import com.openpaperlabs.bolimoli.ui.theme.StageLip
-import com.openpaperlabs.bolimoli.ui.theme.StarIcon
-import com.openpaperlabs.bolimoli.ui.theme.StarLip
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import com.openpaperlabs.bolimoli.ui.theme.KidsDoneTick
+import com.openpaperlabs.bolimoli.ui.theme.KidsStarRow
+import com.openpaperlabs.bolimoli.core.progress.ActivityKeys
+import com.openpaperlabs.bolimoli.core.progress.ItemProgress
+import com.openpaperlabs.bolimoli.core.progress.PathProgress
+import com.openpaperlabs.bolimoli.core.progress.ProgressState
 import com.openpaperlabs.bolimoli.ui.theme.kidsSky
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -143,7 +144,7 @@ fun ReadAloudScreen(
     languageName: String = "Tamil",
     reviewStatus: String = "approved",
     speechLocale: String = "ta-IN",
-    storyStars: Map<String, Int> = emptyMap(),
+    progress: ProgressState = ProgressState(),
     /** The story the saved position and stats belong to. */
     resumeStoryId: String? = null,
     onResumeStoryChange: (String) -> Unit = {},
@@ -252,7 +253,7 @@ fun ReadAloudScreen(
                     items(filteredStories, key = { it.id }) { story ->
                         StoryCard(
                             story = story,
-                            stars = storyStars[StoryStars.activityKey(story.id)] ?: 0,
+                            progress = PathProgress.activity(progress, ActivityKeys.story(story.id)),
                             onClick = {
                                 // A different story starts from the top with a clean score.
                                 if (story.id != resumeStoryId) {
@@ -290,7 +291,7 @@ fun ReadAloudScreen(
 @Composable
 private fun StoryCard(
     story: ReadAloudStory,
-    stars: Int,
+    progress: ItemProgress,
     onClick: () -> Unit
 ) {
     val gradeColor = when (story.gradeLevel) {
@@ -371,17 +372,11 @@ private fun StoryCard(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    modifier = Modifier.semantics { contentDescription = "$stars of 3 stars" }
-                ) {
-                    repeat(3) {
-                        StarIcon(
-                            tint = if (it < stars) StarLip else StageLip,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                }
+                KidsStarRow(progress.stars, starSize = 20.dp)
+            }
+            if (progress.done) {
+                Spacer(modifier = Modifier.width(8.dp))
+                KidsDoneTick(size = 28.dp)
             }
         }
     }

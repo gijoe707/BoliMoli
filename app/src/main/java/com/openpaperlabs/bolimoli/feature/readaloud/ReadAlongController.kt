@@ -51,6 +51,7 @@ class ReadAlongController(
 
     private var mistakes = initialStats.mistakes
     private var helps = initialStats.helps
+    private var selfChecks = initialStats.selfChecks
     private var activeMillis = initialStats.activeMillis
 
     /** When the reading clock was started, or null while it is stopped. */
@@ -60,7 +61,8 @@ class ReadAlongController(
     fun stats(): ReadingStats = ReadingStats(
         mistakes,
         helps,
-        activeMillis + (clockStartedAt?.let { SystemClock.elapsedRealtime() - it } ?: 0L)
+        activeMillis + (clockStartedAt?.let { SystemClock.elapsedRealtime() - it } ?: 0L),
+        selfChecks
     )
 
     private fun publishStats() {
@@ -226,6 +228,7 @@ class ReadAlongController(
     /** "I said it!": accept the current word without listening (also the way on when speech recognition is missing). */
     fun markCurrentWordRead() {
         if (released || finished) return
+        selfChecks++
         noteHelp()
         if (activeBreakdownWord?.wordIndex == position) {
             activeBreakdownWord = null
@@ -280,6 +283,7 @@ class ReadAlongController(
         missCounts.clear()
         mistakes = 0
         helps = 0
+        selfChecks = 0
         activeMillis = 0L
         clockStartedAt = null
         kili.reset()

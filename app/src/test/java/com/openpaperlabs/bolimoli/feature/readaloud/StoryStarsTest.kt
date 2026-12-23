@@ -21,6 +21,13 @@ class StoryStarsTest {
     }
 
     @Test
+    fun selfCheckNeverEarnsThreeStarsAndSurvivesSaving() {
+        val stats = ReadingStats(helps = 1, activeMillis = 60_000, selfChecks = 1)
+        assertEquals(2, StoryStars.starsFor(25, stats))
+        assertEquals(stats, ReadingStats.decode(stats.encode()))
+    }
+
+    @Test
     fun packStoryKeysDropTheLanguagePrefix() {
         assertEquals("story_1", StoryStars.activityKey("hi:story_1"))
         assertEquals("story_fox_grapes", StoryStars.activityKey("story_fox_grapes"))

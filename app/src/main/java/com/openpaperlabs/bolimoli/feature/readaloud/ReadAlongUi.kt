@@ -686,8 +686,11 @@ private fun WordBreakdownDialog(
 
 /** Three star coins and what they were based on. Put it in a centred column. */
 @Composable
-internal fun EarnedStars(wordCount: Int, stats: ReadingStats) {
-    val earned = StoryStars.starsFor(wordCount, stats)
+internal fun EarnedStars(
+    wordCount: Int,
+    stats: ReadingStats,
+    earned: Int = StoryStars.starsFor(wordCount, stats)
+) {
     val seconds = stats.activeMillis / 1000
     Spacer(modifier = Modifier.height(12.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

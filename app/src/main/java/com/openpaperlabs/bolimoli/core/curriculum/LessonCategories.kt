@@ -28,18 +28,18 @@ object LessonCategories {
     }
 
     /**
-     * A random OTHER lesson from the same category. Lessons the child has not finished properly yet
-     * ([genuineCompletedUnitIds]) are picked first; if everything is finished, any other lesson is picked.
+     * A random OTHER lesson from the same category. Lessons the child has not finished yet
+     * ([completedUnitIds]) are picked first; if everything is finished, any other lesson is picked.
      * Returns null when the category has no other lesson.
      */
     fun randomUnitId(
         unitId: String,
-        genuineCompletedUnitIds: Set<String>,
+        completedUnitIds: Set<String>,
         random: Random = Random.Default
     ): String? {
         val others = unitsFor(unitId).filter { it.id != unitId }
         if (others.isEmpty()) return null
-        val unfinished = others.filter { it.id !in genuineCompletedUnitIds }
+        val unfinished = others.filter { it.id !in completedUnitIds }
         return (unfinished.ifEmpty { others }).random(random).id
     }
 }

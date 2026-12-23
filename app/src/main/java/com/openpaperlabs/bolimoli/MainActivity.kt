@@ -36,7 +36,13 @@ import com.openpaperlabs.bolimoli.core.profile.ProfileStore
 import com.openpaperlabs.bolimoli.ui.nav.AppDrawerContent
 import com.openpaperlabs.bolimoli.ui.nav.AppTopBar
 import kotlinx.coroutines.launch
+import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
+import com.openpaperlabs.bolimoli.core.curriculum.UnitKind
+import com.openpaperlabs.bolimoli.core.progress.ActivityKeys
+import com.openpaperlabs.bolimoli.core.progress.PathProgress
 import com.openpaperlabs.bolimoli.core.progress.ProgressLogic
+import com.openpaperlabs.bolimoli.feature.curriculum.VOCABULARY_CATEGORIES
+import com.openpaperlabs.bolimoli.feature.curriculum.loadReadingPractice
 import com.openpaperlabs.bolimoli.core.progress.ProgressState
 import com.openpaperlabs.bolimoli.core.language.LanguageIds
 import com.openpaperlabs.bolimoli.core.language.LanguageRegistry
@@ -57,7 +63,7 @@ import com.openpaperlabs.bolimoli.feature.profile.ProfileSelectScreen
 import com.openpaperlabs.bolimoli.feature.readaloud.CustomTextReaderScreen
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadAloudScreen
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadingStats
-import com.openpaperlabs.bolimoli.feature.readaloud.StoryStars
+import com.openpaperlabs.bolimoli.feature.readaloud.STORIES_LIBRARY
 import com.openpaperlabs.bolimoli.ui.theme.BoliMoliTheme
 
 enum class AppScreen {
@@ -242,16 +248,41 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
     val minutesLearnedToday = ProgressLogic.minutesToday(progress, today)
     val weeklyMinutes = ProgressLogic.weeklyMinutes(progress, today)
     val completedUnitIds = progress.completedUnitIds
-    val genuineCompletedUnitIds = progress.genuineCompletedUnitIds
-    // A section gets its tick on the main screens once every letter inside it is finished
-    val vowelsCompleted = remember(genuineCompletedUnitIds) {
-        ProgressLogic.vowelsComplete(genuineCompletedUnitIds)
+    // What each stop of the home path contains in the current language. Tamil uses the built-in curriculum.
+    val isTamil = activeLearningLanguageId == "ta"
+    val readingGroupIds = remember(activeLearningLanguageId, activeLoadedPack) {
+        runCatching {
+            loadReadingPractice(context, activeLearningLanguageId, activeLoadedPack)
+                .sections.flatMap { it.groups }.map { it.id }
+        }.getOrDefault(emptyList())
     }
-    val completedFamilyIndexes = remember(genuineCompletedUnitIds) {
-        ProgressLogic.completedFamilyIndexes(genuineCompletedUnitIds)
-    }
-    val consonantsCompleted = remember(genuineCompletedUnitIds) {
-        ProgressLogic.consonantsComplete(genuineCompletedUnitIds)
+    val stopProgress = remember(progress, activeLoadedPack, readingGroupIds) {
+        val units = activePackUnits.orEmpty()
+        PathProgress.stops(
+            state = progress,
+            vowelIds = if (isTamil) {
+                (CurriculumRepository.VOWEL_UNITS + CurriculumRepository.UNIT_AYTHAM).map { it.id }
+            } else {
+                units.filter { it.kind == UnitKind.UYIR || it.kind == UnitKind.AYTHAM }.map { it.id }
+            },
+            consonantIds = if (isTamil) {
+                CurriculumRepository.CONSONANT_FAMILIES.flatMap { it.units }.map { it.id }
+            } else {
+                units.filter { it.kind == UnitKind.MEI }.map { it.id }
+            },
+            readingGroupIds = readingGroupIds,
+            vocabularyCategoryIds = if (isTamil) {
+                VOCABULARY_CATEGORIES.map { it.id }
+            } else {
+                PackExerciseContent.vocabularyCategories(activeLoadedPack?.words.orEmpty()).map { it.id }
+            },
+            storyIds = if (isTamil) {
+                STORIES_LIBRARY.map { it.id }
+            } else {
+                PackExerciseContent.stories(activeLoadedPack?.stories.orEmpty()).map { it.id }
+            },
+            hasQuiz = isTamil || activeLoadedPack?.words.orEmpty().isNotEmpty()
+        )
     }
 
     // Real time spent in lessons: counted from opening a lesson until leaving it
@@ -424,8 +455,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     currentStreak = streakDays,
                     minutesLearnedToday = minutesLearnedToday,
                     dailyGoalMinutes = dailyGoalMinutes,
-                    vowelsCompleted = vowelsCompleted,
-                    consonantsCompleted = consonantsCompleted,
+                    stopProgress = stopProgress,
                     learningLanguageId = activeLearningLanguageId,
                     pathUnits = pathUnits,
                     sampleWord = if (activeLearningLanguageId == "ta") null else activeLoadedPack?.words?.firstOrNull()?.text,
@@ -484,7 +514,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                         lessonReturnScreen = AppScreen.VOWELS
                         currentScreen = AppScreen.LESSON
                     },
-                    genuineCompletedUnitIds = genuineCompletedUnitIds,
+                    progress = progress,
                     packUnits = if (activeLearningLanguageId == "ta") null else activePackUnits,
                     titleTamil = activeLoadedPack?.pack?.nativeName ?: "உயிர் எழுத்துகள்",
                     subtitle = "Letters - tap a sound to practise it",
@@ -501,9 +531,8 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                         activeFamilyIndex = familyIndex
                         currentScreen = AppScreen.CONSONANT_FAMILY
                     },
-                    completedFamilyIndexes = completedFamilyIndexes,
                     packUnits = if (activeLearningLanguageId == "ta") null else activePackUnits,
-                    genuineCompletedUnitIds = genuineCompletedUnitIds,
+                    progress = progress,
                     onOpenPackUnit = { unitId ->
                         activeUnitId = unitId
                         lessonReturnScreen = AppScreen.CONSONANTS
@@ -525,7 +554,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                         lessonReturnScreen = AppScreen.CONSONANT_FAMILY
                         currentScreen = AppScreen.LESSON
                     },
-                    genuineCompletedUnitIds = genuineCompletedUnitIds,
+                    progress = progress,
                     modifier = Modifier.padding(innerPadding)
                 )
             }
@@ -537,7 +566,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                 val hasOtherLessons = LessonCategories.unitsFor(unitId).size > 1
                 val goNext: () -> Unit = { nextUnitId?.let { activeUnitId = it } }
                 val goRandom: () -> Unit = {
-                    LessonCategories.randomUnitId(unitId, genuineCompletedUnitIds)?.let { activeUnitId = it }
+                    LessonCategories.randomUnitId(unitId, completedUnitIds)?.let { activeUnitId = it }
                 }
                 // key(unitId) gives every lesson a fresh start when Next / Random switches to another one
                 key(unitId) {
@@ -581,12 +610,12 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                         },
                         readingPosition = storyReadingPosition,
                         onReadingPositionChange = { storyReadingPosition = it },
-                        storyStars = progress.starsByActivity,
+                        progress = progress,
                         resumeStoryId = storyResumeId,
                         onResumeStoryChange = { storyResumeId = it },
                         readingStats = ReadingStats.decode(storyReadingStats),
                         onReadingStatsChange = { storyReadingStats = it.encode() },
-                        onStoryCompleted = { storyId, stars -> awardStars(StoryStars.activityKey(storyId), stars) },
+                        onStoryCompleted = { storyId, stars -> awardStars(ActivityKeys.story(storyId), stars) },
                         stories = if (activeLearningLanguageId == "ta") {
                             null
                         } else {
@@ -622,7 +651,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     onReadingPositionChange = { customReadingPosition = it },
                     readingStats = ReadingStats.decode(customReadingStats),
                     onReadingStatsChange = { customReadingStats = it.encode() },
-                    storyStars = progress.starsByActivity,
+                    progress = progress,
                     onTextCompleted = { key, stars -> awardStars(key, stars) },
                     speechLocale = activeLoadedPack?.pack?.speech?.sttLocale ?: "ta-IN",
                     modifier = Modifier.padding(innerPadding)
@@ -636,9 +665,20 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                             currentScreen = AppScreen.LEARNING_PATH
                         },
                         onActivityCompleted = { categoryId, stars ->
-                            awardStars("vocab_${StoryStars.activityKey(categoryId)}", stars)
+                            awardStars(ActivityKeys.vocabulary(categoryId), stars)
                         },
-                        categoryStars = progress.starsByActivity,
+                        onWordSpoken = { categoryId, word, heardByMicrophone ->
+                            commit(
+                                ProgressLogic.recordWordSpoken(
+                                    state = progress,
+                                    categoryId = categoryId,
+                                    word = word,
+                                    heardByMicrophone = heardByMicrophone,
+                                    today = ProgressLogic.today()
+                                )
+                            )
+                        },
+                        progress = progress,
                         speechLocale = activeLoadedPack?.pack?.speech?.ttsLocale ?: "ta-IN",
                         packWords = if (activeLearningLanguageId == "ta") null else activeLoadedPack?.words.orEmpty(),
                         modifier = Modifier.padding(innerPadding)
@@ -652,13 +692,14 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                         onBack = {
                             currentScreen = AppScreen.LEARNING_PATH
                         },
-                        onActivityCompleted = { stars ->
+                        onActivityCompleted = { stars, finished ->
                             commit(
                                 ProgressLogic.recordActivityCompleted(
                                     state = progress,
-                                    activityKey = "test_knowledge",
+                                    activityKey = ActivityKeys.QUIZ,
                                     starsEarned = stars,
-                                    today = ProgressLogic.today()
+                                    today = ProgressLogic.today(),
+                                    finished = finished
                                 )
                             )
                         },
@@ -676,7 +717,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                         languagePack = activeLoadedPack,
                         speechLocale = activeLoadedPack?.pack?.speech?.sttLocale ?: "ta-IN",
                         modifier = Modifier.padding(innerPadding),
-                        activityStars = progress.starsByActivity,
+                        progress = progress,
                         onStarsEarned = { key, stars -> awardStars(key, stars) }
                     )
                 }

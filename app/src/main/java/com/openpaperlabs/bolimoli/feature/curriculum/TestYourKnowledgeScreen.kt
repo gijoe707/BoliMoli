@@ -64,7 +64,8 @@ import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperState
 @Composable
 fun TestYourKnowledgeScreen(
     onBack: () -> Unit,
-    onActivityCompleted: (Int) -> Unit = {},
+    /** [finished] is false for the score saved after each word, true once the whole test is done. */
+    onActivityCompleted: (stars: Int, finished: Boolean) -> Unit = { _, _ -> },
     speechLocale: String = "ta-IN",
     packWords: List<PackWord>? = null,
     modifier: Modifier = Modifier
@@ -147,6 +148,9 @@ fun TestYourKnowledgeScreen(
     // Score & Progress State
     var totalStars by remember { mutableIntStateOf(0) }
     var isTestComplete by remember { mutableStateOf(false) }
+    var usedSelfCheck by remember { mutableStateOf(false) }
+    // "I said it!" finishes a word but rules out three stars for the test
+    val finishStars = if (usedSelfCheck) 2 else 3
 
     // Speech Engine instance
     var speechEngine by remember { mutableStateOf<SpeechRecognizerEngine?>(null) }
@@ -211,11 +215,12 @@ fun TestYourKnowledgeScreen(
         selectedMeaningChoice = null
         meaningPassed = false
 
-        onActivityCompleted(totalStars)
-
         if (currentWordIndex < testWords.lastIndex) {
+            // Three stars are only for a finished test
+            onActivityCompleted(minOf(totalStars, 2), false)
             currentWordIndex++
         } else {
+            onActivityCompleted(finishStars, true)
             isTestComplete = true
             audioEngine.speakText(
                 if (usesTamilContent) "வாழ்த்துகள்! தொடர் சோதனையை வெற்றிகரமாக நிறைவு செய்தீர்கள்!"
@@ -233,6 +238,7 @@ fun TestYourKnowledgeScreen(
         selectedMeaningChoice = null
         meaningPassed = false
         isTestComplete = false
+        usedSelfCheck = false
     }
 
     Column(
@@ -336,7 +342,13 @@ fun TestYourKnowledgeScreen(
                             color = BoliPurpleDark,
                             textAlign = TextAlign.Center
                         )
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(12.dp))
+                        KidsDoneTick(size = 36.dp)
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            repeat(3) { KidsStarCoin(filled = it < finishStars) }
+                        }
+                        Spacer(modifier = Modifier.height(12.dp))
                         Text(
                             text = if (usesTamilContent) {
                                 "அனைத்து நிலைகளின் (Level 1-7+) ரேண்டம் வார்த்தைகளையும் வெற்றிகரமாகப் பயிற்சி செய்தீர்கள்! ஈட்டிய நட்ச்சத்திரங்கள்: $totalStars ⭐️"
@@ -526,6 +538,7 @@ fun TestYourKnowledgeScreen(
                                     subtitle = stringResource(R.string.ui_said_it),
                                     onClick = {
                                         speechPassed = true
+                                        usedSelfCheck = true
                                         totalStars += 1
                                         audioEngine.speakText(
                                             if (usesTamilContent) "சரியாக உச்சரித்ததாக ஏற்றுக்கொள்ளப்பட்டது!"

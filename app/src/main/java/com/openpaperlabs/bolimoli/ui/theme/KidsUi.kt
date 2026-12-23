@@ -14,7 +14,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -68,6 +67,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.animation.AnimatedVisibility
@@ -108,18 +108,19 @@ fun KidsEnter(content: @Composable () -> Unit) {
 }
 
 @Composable
-fun Modifier.kidsBob(enabled: Boolean): Modifier {
+fun Modifier.kidsBob(enabled: Boolean, reach: Dp = 4.dp): Modifier {
+    if (!enabled || !boliMotionEnabled()) return this
     val transition = rememberInfiniteTransition(label = "bob")
     val y by transition.animateFloat(
-        initialValue = -4f,
-        targetValue = 4f,
+        initialValue = -reach.value,
+        targetValue = reach.value,
         animationSpec = infiniteRepeatable(
             animation = tween(durationMillis = 700, easing = LinearEasing),
             repeatMode = RepeatMode.Reverse
         ),
         label = "bobY"
     )
-    return if (enabled && boliMotionEnabled()) this.offset(y = y.dp) else this
+    return this.offset { IntOffset(0, y.dp.roundToPx()) }
 }
 
 @Composable
@@ -558,6 +559,7 @@ fun KidsLetterTile(
     ink: Color,
     lip: Color,
     completed: Boolean,
+    stars: Int,
     bobbing: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -604,103 +606,139 @@ fun KidsLetterTile(
                     overflow = TextOverflow.Ellipsis
                 )
             }
-            if (completed) {
-                StarIcon(
-                    tint = StarLip,
-                    modifier = Modifier.align(Alignment.TopEnd).size(18.dp)
+        }
+        // On the rim of the tile, so the marks never cover the letter
+        if (completed) {
+            KidsDoneTick(Modifier.align(Alignment.TopEnd).offset(x = 5.dp, y = (-7).dp), size = 22.dp)
+            if (stars > 0) {
+                KidsStarRow(
+                    stars,
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .offset(y = 5.dp)
+                        .background(Color.White, CircleShape)
+                        .padding(horizontal = 5.dp, vertical = 2.dp),
+                    starSize = 12.dp
                 )
             }
         }
     }
 }
 
+/**
+ * One stop on the home path: icon and text share one bubble.
+ * Every stop looks the same; only [done] changes the colour of the bubble and of the icon disc.
+ */
 @Composable
 fun KidsPathNode(
     icon: String,
-    tamil: String,
-    english: String,
-    container: Color,
-    lip: Color,
-    contentColor: Color,
-    completed: Boolean,
-    current: Boolean,
+    title: String,
+    subtitle: String,
+    done: Boolean,
+    stars: Int,
+    bouncing: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    showCaptions: Boolean = true,
-    iconFont: FontFamily = KidsTamil
+    iconFont: FontFamily = KidsTamil,
+    iconAtEnd: Boolean = false
 ) {
-    Column(
-        modifier = modifier.kidsBob(current),
-        horizontalAlignment = Alignment.CenterHorizontally
+    KidsDepth(
+        container = if (done) BoliSuccess else Color.White,
+        lip = if (done) SuccessLip else StageLip,
+        onClick = onClick,
+        shape = RoundedCornerShape(percent = 50),
+        minHeight = KidsPathIconSize + 20.dp,
+        fillWidth = true,
+        contentPadding = PaddingValues(KidsPathIconInset),
+        modifier = modifier.kidsBob(bouncing, reach = 7.dp)
     ) {
-        Box(contentAlignment = Alignment.Center) {
-            if (current) {
-                val motion = boliMotionEnabled()
-                val pulse = rememberInfiniteTransition(label = "halo")
-                val grow by pulse.animateFloat(
-                    initialValue = 0.94f,
-                    targetValue = 1.08f,
-                    animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
-                    label = "haloScale"
-                )
-                Box(
-                    Modifier
-                        .size(108.dp)
-                        .graphicsLayer {
-                            val s = if (motion) grow else 1f
-                            scaleX = s
-                            scaleY = s
-                        }
-                        .background(Color.White.copy(alpha = 0.75f), CircleShape)
-                        .border(4.dp, BoliStarGold, CircleShape)
-                )
-            }
-            KidsDepth(
-                container = container,
-                lip = lip,
-                circleSize = 92.dp,
-                onClick = onClick,
-                contentPadding = PaddingValues(0.dp)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            if (!iconAtEnd) PathIcon(icon, iconFont, done)
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = if (iconAtEnd) 16.dp else 0.dp, end = if (iconAtEnd) 0.dp else 16.dp)
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(70.dp)
-                        .border(3.dp, contentColor.copy(alpha = 0.45f), CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = icon,
-                        color = contentColor,
-                        fontSize = if (icon.length > 2) 20.sp else 32.sp,
-                        fontWeight = FontWeight.Bold,
-                        fontFamily = iconFont,
-                        maxLines = 1,
-                        softWrap = false,
-                        textAlign = TextAlign.Center
-                    )
+                Text(
+                    text = title,
+                    style = BoliText.tamilTitle.copy(fontFamily = iconFont),
+                    color = BoliTextPrimaryLight,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = subtitle,
+                    style = BoliText.caption,
+                    color = BoliTextPrimaryLight,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                if (done && stars > 0) {
+                    KidsStarRow(stars, starSize = 18.dp, filled = BoliStarGoldContainer, empty = SuccessLip)
                 }
             }
-            if (completed) {
-                StarIcon(
-                    tint = BoliStarGold,
-                    modifier = Modifier.align(Alignment.TopEnd).size(22.dp)
-                )
-            }
+            if (iconAtEnd) PathIcon(icon, iconFont, done)
         }
-        if (showCaptions) {
-            Text(
-                text = tamil,
-                style = BoliText.tamilTitle,
-                textAlign = TextAlign.Center,
-                maxLines = 1
-            )
-            Text(
-                text = english,
-                style = BoliText.caption,
-                textAlign = TextAlign.Center,
-                maxLines = 2
-            )
-        }
+    }
+}
+
+/** Size and inset of the icon disc in [KidsPathNode], so the road can run through its centre. */
+val KidsPathIconSize = 64.dp
+val KidsPathIconInset = 10.dp
+
+@Composable
+private fun PathIcon(icon: String, font: FontFamily, done: Boolean) {
+    Box(
+        modifier = Modifier
+            .size(KidsPathIconSize)
+            .background(if (done) SuccessLip else BoliPurple, CircleShape),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = icon,
+            color = Color.White,
+            fontSize = if (icon.length > 2) 15.sp else 28.sp,
+            fontWeight = FontWeight.Bold,
+            fontFamily = font,
+            maxLines = 1,
+            softWrap = false,
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+/** The done mark away from the home path: a white check on a green circle. */
+@Composable
+fun KidsDoneTick(modifier: Modifier = Modifier, size: Dp = 24.dp) {
+    Box(
+        modifier = modifier
+            .size(size)
+            .background(BoliSuccess, CircleShape)
+            .semantics { contentDescription = "Done" },
+        contentAlignment = Alignment.Center
+    ) {
+        CheckIcon(tint = Color.White, modifier = Modifier.size(size * 0.66f))
+    }
+}
+
+/** How well it went, as three small stars. */
+@Composable
+fun KidsStarRow(
+    stars: Int,
+    modifier: Modifier = Modifier,
+    starSize: Dp = 18.dp,
+    filled: Color = StarLip,
+    empty: Color = StageLip
+) {
+    Row(
+        modifier = modifier.semantics { contentDescription = "$stars of 3 stars" },
+        horizontalArrangement = Arrangement.spacedBy(starSize / 6)
+    ) {
+        repeat(3) { StarIcon(tint = if (it < stars) filled else empty, modifier = Modifier.size(starSize)) }
     }
 }
 

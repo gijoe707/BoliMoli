@@ -4,6 +4,10 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliOutlineLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.KidsButton
+import com.openpaperlabs.bolimoli.ui.theme.KidsDoneTick
+import com.openpaperlabs.bolimoli.ui.theme.KidsStarRow
+import com.openpaperlabs.bolimoli.core.progress.PathProgress
+import com.openpaperlabs.bolimoli.core.progress.ProgressState
 import com.openpaperlabs.bolimoli.ui.theme.KidsIconButton
 import com.openpaperlabs.bolimoli.ui.theme.StageLip
 import com.openpaperlabs.bolimoli.ui.theme.kidsSky
@@ -59,7 +63,7 @@ fun CustomTextReaderScreen(
     speechLocale: String = "ta-IN",
     readingStats: ReadingStats = ReadingStats(),
     onReadingStatsChange: (ReadingStats) -> Unit = {},
-    storyStars: Map<String, Int> = emptyMap(),
+    progress: ProgressState = ProgressState(),
     onTextCompleted: (key: String, stars: Int) -> Unit = { _, _ -> }
 ) {
     val context = LocalContext.current
@@ -151,6 +155,18 @@ fun CustomTextReaderScreen(
                     fontSize = 15.sp
                 )
 
+                val ownText = PathProgress.ownText(progress)
+                if (ownText.done) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        KidsDoneTick()
+                        KidsStarRow(ownText.stars)
+                    }
+                }
+
                 Spacer(modifier = Modifier.height(12.dp))
 
                 OutlinedTextField(
@@ -192,7 +208,7 @@ fun CustomTextReaderScreen(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 val wordCount = draftSentences.sumOf { it.words.size }
-                val bestStars = storyStars[StoryStars.ownTextKey(draftSentences.flatMap { it.words })] ?: 0
+                val bestStars = progress.starsByActivity[StoryStars.ownTextKey(draftSentences.flatMap { it.words })] ?: 0
                 if (wordCount in 1 until StoryStars.MIN_OWN_TEXT_WORDS) {
                     Text(
                         text = "Add at least ${StoryStars.MIN_OWN_TEXT_WORDS} words to earn stars",

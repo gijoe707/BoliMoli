@@ -2,7 +2,6 @@ package com.openpaperlabs.bolimoli.core.progress
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
 import java.time.LocalDate
 
 /**
@@ -20,7 +19,9 @@ data class ProgressState(
     val lastActiveEpochDay: Long = NEVER,
     /** Every lesson the child finished (including ones finished with the "I said it" self-check). */
     val completedUnitIds: Set<String> = emptySet(),
-    /** Lessons finished without the self-check button. These get the green tick. */
+    /** Finished activities. Separate from the stars, because a quiz has a score before it is finished. */
+    val completedActivityKeys: Set<String> = emptySet(),
+    /** Lessons finished without the self-check button. Kept for old saves; nothing shown to the child uses it. */
     val genuineCompletedUnitIds: Set<String> = emptySet(),
     /** Seconds spent inside lessons and activities, per epoch day. Only the most recent days are kept. */
     val secondsByEpochDay: Map<Long, Int> = emptyMap(),
@@ -101,17 +102,44 @@ object ProgressLogic {
         state: ProgressState,
         activityKey: String,
         starsEarned: Int,
-        today: Long
+        today: Long,
+        /** False for a score saved part-way: the stars count, the activity does not become done. */
+        finished: Boolean = true
     ): ProgressState {
         val touched = touchActive(state, today)
         val currentBest = touched.starsByActivity[activityKey] ?: 0
-        val newBest = maxOf(currentBest, starsEarned.coerceAtLeast(0))
+        val newBest = maxOf(currentBest, starsEarned.coerceIn(0, 3))
         val diff = newBest - currentBest
         return touched.copy(
             starsByActivity = touched.starsByActivity + (activityKey to newBest),
-            activityStars = touched.activityStars + diff
+            activityStars = touched.activityStars + diff,
+            completedActivityKeys =
+                if (finished) touched.completedActivityKeys + activityKey else touched.completedActivityKeys
         )
     }
+
+    /** Remembers one spoken vocabulary word. Self-check finishes the word but never counts as heard. */
+    fun recordWordSpoken(
+        state: ProgressState,
+        categoryId: String,
+        word: String,
+        heardByMicrophone: Boolean,
+        today: Long
+    ): ProgressState {
+        val touched = touchActive(state, today)
+        val keys = buildSet {
+            add(ActivityKeys.wordSaid(categoryId, word))
+            if (heardByMicrophone) add(ActivityKeys.wordHeard(categoryId, word))
+        }
+        return touched.copy(completedActivityKeys = touched.completedActivityKeys + keys)
+    }
+
+    /**
+     * Saves from before the done set existed only have stars. Those were awarded at the end of an activity,
+     * except for the quiz, which was scored after every word.
+     */
+    fun restoreCompletedActivities(saved: Set<String>, stars: Map<String, Int>): Set<String> =
+        saved + stars.filter { (key, value) -> value > 0 && key != ActivityKeys.QUIZ }.keys
 
     fun addStudySeconds(state: ProgressState, seconds: Int, today: Long): ProgressState {
         val capped = seconds.coerceAtMost(MAX_LESSON_VISIT_SECONDS)
@@ -130,23 +158,6 @@ object ProgressLogic {
         val monday = today - (dayOfWeek - 1)
         return (0..6).map { (state.secondsByEpochDay[monday + it] ?: 0) / 60 }
     }
-
-    // --- Completion of whole sections (drives the ticks on the main screens) ---
-
-    /** All 12 vowels plus the aytham letter are finished. */
-    fun vowelsComplete(genuineCompletedUnitIds: Set<String>): Boolean =
-        (CurriculumRepository.VOWEL_UNITS + CurriculumRepository.UNIT_AYTHAM)
-            .all { it.id in genuineCompletedUnitIds }
-
-    /** Consonant families (by index) whose mei and all 12 uyirmei letters are finished. */
-    fun completedFamilyIndexes(genuineCompletedUnitIds: Set<String>): Set<Int> =
-        CurriculumRepository.CONSONANT_FAMILIES
-            .filter { family -> family.units.all { it.id in genuineCompletedUnitIds } }
-            .map { it.index }
-            .toSet()
-
-    fun consonantsComplete(genuineCompletedUnitIds: Set<String>): Boolean =
-        completedFamilyIndexes(genuineCompletedUnitIds).size == CurriculumRepository.CONSONANT_FAMILIES.size
 
     // --- Storage format ---
 
@@ -177,6 +188,18 @@ object ProgressLogic {
             .toMap()
 }
 
+/** Ids are saved without their "xx:" prefix, because ':' separates id and stars in the saved text. */
+internal object ProgressIds {
+    fun strip(id: String, languageId: String): String = id.removePrefix("$languageId:")
+
+    /** Pack lesson ids get their prefix back. Built-in Tamil ids never had one. */
+    fun restoreUnitId(id: String, languageId: String): String = when {
+        languageId == "ta" -> strip(id, languageId)
+        id.contains(':') -> id
+        else -> "$languageId:$id"
+    }
+}
+
 /**
  * Saves and loads one profile's [ProgressState] on the device so progress survives closing the app.
  * Every profile has its own file, so stars, streak and ticks never mix between children.
@@ -188,16 +211,14 @@ class ProgressStore(context: Context, profileId: String, private val languageId:
 
     fun load(): ProgressState {
         val activityMap = ProgressLogic.decodeStars(prefs.getString(KEY_ACTIVITY_STARS, "") ?: "")
-        val languagePrefix = "$languageId:"
         // Pack lesson ids are saved without their "xx:" prefix, so it is put back here. Built-in Tamil ids and
         // activity keys never had one; adding it made letters lose their ticks and replays count stars twice.
-        fun restoreUnitId(id: String): String =
-            if (languageId == "ta") stripLanguagePrefix(id, languagePrefix) else namespaceId(id, languagePrefix)
+        fun restoreUnitId(id: String): String = ProgressIds.restoreUnitId(id, languageId)
         val stars = ProgressLogic.decodeStars(prefs.getString(KEY_STARS, "") ?: "")
             .mapKeys { (id, _) -> restoreUnitId(id) }
         val completed = (prefs.getStringSet(KEY_COMPLETED, null)?.map { restoreUnitId(it) }?.toSet() ?: emptySet())
         val genuine = (prefs.getStringSet(KEY_GENUINE, null)?.map { restoreUnitId(it) }?.toSet() ?: emptySet())
-        val activity = activityMap.mapKeys { (id, _) -> stripLanguagePrefix(id, languagePrefix) }
+        val activity = activityMap.mapKeys { (id, _) -> ProgressIds.strip(id, languageId) }
         return ProgressState(
             starsByUnit = stars,
             starsByActivity = activity,
@@ -205,6 +226,10 @@ class ProgressStore(context: Context, profileId: String, private val languageId:
             streakDays = sharedPrefs.getInt(KEY_STREAK, 0),
             lastActiveEpochDay = sharedPrefs.getLong(KEY_LAST_ACTIVE, ProgressState.NEVER),
             completedUnitIds = completed,
+            completedActivityKeys = ProgressLogic.restoreCompletedActivities(
+                prefs.getStringSet(KEY_COMPLETED_ACTIVITIES, null)?.toSet() ?: emptySet(),
+                activity
+            ),
             genuineCompletedUnitIds = genuine,
             secondsByEpochDay = ProgressLogic.decodeSeconds(prefs.getString(KEY_SECONDS, "") ?: ""),
             dailyGoalMinutes = prefs.getInt(KEY_GOAL, 15)
@@ -212,12 +237,12 @@ class ProgressStore(context: Context, profileId: String, private val languageId:
     }
 
     fun save(state: ProgressState) {
-        val languagePrefix = "$languageId:"
         prefs.edit()
-            .putString(KEY_STARS, ProgressLogic.encodeStars(state.starsByUnit.mapKeys { (id, _) -> stripLanguagePrefix(id, languagePrefix) }))
-            .putString(KEY_ACTIVITY_STARS, ProgressLogic.encodeStars(state.starsByActivity.mapKeys { (id, _) -> stripLanguagePrefix(id, languagePrefix) }))
-            .putStringSet(KEY_COMPLETED, state.completedUnitIds.map { stripLanguagePrefix(it, languagePrefix) }.toMutableSet())
-            .putStringSet(KEY_GENUINE, state.genuineCompletedUnitIds.map { stripLanguagePrefix(it, languagePrefix) }.toMutableSet())
+            .putString(KEY_STARS, ProgressLogic.encodeStars(state.starsByUnit.mapKeys { (id, _) -> ProgressIds.strip(id, languageId) }))
+            .putString(KEY_ACTIVITY_STARS, ProgressLogic.encodeStars(state.starsByActivity.mapKeys { (id, _) -> ProgressIds.strip(id, languageId) }))
+            .putStringSet(KEY_COMPLETED, state.completedUnitIds.map { ProgressIds.strip(it, languageId) }.toMutableSet())
+            .putStringSet(KEY_GENUINE, state.genuineCompletedUnitIds.map { ProgressIds.strip(it, languageId) }.toMutableSet())
+            .putStringSet(KEY_COMPLETED_ACTIVITIES, state.completedActivityKeys.toMutableSet())
             .putString(KEY_SECONDS, ProgressLogic.encodeSeconds(state.secondsByEpochDay))
             .putInt(KEY_GOAL, state.dailyGoalMinutes)
             .apply()
@@ -238,6 +263,7 @@ class ProgressStore(context: Context, profileId: String, private val languageId:
         private const val KEY_LAST_ACTIVE = "last_active_epoch_day"
         private const val KEY_COMPLETED = "completed_unit_ids"
         private const val KEY_GENUINE = "genuine_completed_unit_ids"
+        private const val KEY_COMPLETED_ACTIVITIES = "completed_activity_keys"
         private const val KEY_SECONDS = "seconds_by_day"
         private const val KEY_GOAL = "daily_goal_minutes"
 
@@ -252,12 +278,6 @@ class ProgressStore(context: Context, profileId: String, private val languageId:
                 "${LEGACY_PREFS_NAME}_${profileId}_shared",
                 Context.MODE_PRIVATE
             )
-
-        private fun namespaceId(id: String, prefix: String): String =
-            if (id.contains(':')) id else prefix + id
-
-        private fun stripLanguagePrefix(id: String, prefix: String): String =
-            if (id.startsWith(prefix)) id.removePrefix(prefix) else id
 
         /** Erases everything saved for a deleted profile. */
         fun delete(context: Context, profileId: String) {
