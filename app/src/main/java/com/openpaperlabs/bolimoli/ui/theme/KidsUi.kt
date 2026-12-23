@@ -8,6 +8,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -42,11 +43,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import android.provider.Settings
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
@@ -64,7 +72,22 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import kotlinx.coroutines.delay
 
-fun Modifier.kidsSky(): Modifier = background(Brush.verticalGradient(listOf(SkyTop, SkyBottom)))
+@Composable
+fun boliMotionEnabled(): Boolean {
+    val context = LocalContext.current
+    val scale = Settings.Global.getFloat(
+        context.contentResolver,
+        Settings.Global.ANIMATOR_DURATION_SCALE,
+        1f
+    )
+    return scale > 0f
+}
+
+@Composable
+fun Modifier.kidsSky(): Modifier {
+    if (LocalSceneHosted.current) return this
+    return background(Brush.verticalGradient(listOf(SkyTop, SkyMid, SkyBottom)))
+}
 
 @Composable
 fun KidsEnter(content: @Composable () -> Unit) {
@@ -108,18 +131,25 @@ fun Modifier.kidsShake(trigger: Int): Modifier {
     return graphicsLayer { translationX = shift.value * density }
 }
 
-private fun DrawScope.drawFaceHighlight() {
+private fun DrawScope.drawGloss(shape: Shape) {
     drawRect(
         brush = Brush.verticalGradient(
-            0f to Color.White.copy(alpha = 0.35f),
-            0.42f to Color.Transparent
+            0f to Color.White.copy(alpha = 0.38f),
+            0.45f to Color.Transparent
         )
+    )
+    val outline = shape.createOutline(size, layoutDirection, this)
+    drawOutline(
+        outline = outline,
+        color = Color.White.copy(alpha = 0.55f),
+        style = Stroke(width = 2.dp.toPx())
     )
 }
 
 /**
- * Chunky control: a darker lip under a face that squishes down on press.
- * [circleSize] draws a round button. Otherwise the control is a rounded block.
+ * Chunky control. One shape is used for the lip and the face, so corners match.
+ * Width comes from [modifier]. The face lifts by [lipThickness] and slides down on press.
+ * The gloss is drawn after the clip, so it cannot paint a rectangle past the corners.
  */
 @Composable
 fun KidsDepth(
@@ -140,18 +170,28 @@ fun KidsDepth(
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val canPress = enabled && onClick != null
+    val motion = boliMotionEnabled()
+    val travel = if (lipThickness < 6.dp) lipThickness else 6.dp
     val press by animateDpAsState(
-        targetValue = if (pressed && canPress) 6.dp else 0.dp,
-        animationSpec = spring(dampingRatio = 0.55f, stiffness = 500f),
+        targetValue = if (pressed && canPress) travel else 0.dp,
+        animationSpec = if (motion) spring(dampingRatio = 0.55f, stiffness = 500f) else snap(),
         label = "kidsPress"
     )
     val scale by animateFloatAsState(
-        targetValue = if (pressed && canPress) 0.98f else 1f,
-        animationSpec = spring(dampingRatio = 0.55f, stiffness = 500f),
+        targetValue = if (pressed && canPress && motion) 0.98f else 1f,
+        animationSpec = if (motion) spring(dampingRatio = 0.55f, stiffness = 500f) else snap(),
         label = "kidsScale"
     )
-    val face = if (enabled) container else container.copy(alpha = 0.45f)
-    val edge = if (enabled) lip else lip.copy(alpha = 0.35f)
+    val haptic = LocalHapticFeedback.current
+    LaunchedEffect(pressed) {
+        if (pressed && canPress && motion) {
+            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        }
+    }
+    val faceColor = if (enabled) container else DisabledFace
+    val edge = if (enabled) lip else DisabledLip
+    val drawnShape = if (circleSize != null) CircleShape else shape
+    val fillsParent = circleSize != null || square || expand
     val clickMod = if (onClick != null) {
         Modifier.clickable(
             interactionSource = interaction,
@@ -163,57 +203,32 @@ fun KidsDepth(
         Modifier
     }
 
-    if (circleSize != null) {
-        Box(
-            modifier
-                .size(circleSize)
-                .graphicsLayer { scaleX = scale; scaleY = scale }
-                .then(clickMod)
-        ) {
-            Box(Modifier.fillMaxSize().background(edge, CircleShape))
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .padding(bottom = lipThickness)
-                    .offset(y = press)
-                    .background(face, CircleShape)
-                    .drawBehind { drawFaceHighlight() },
-                contentAlignment = Alignment.Center,
-                content = content
-            )
-        }
-        return
-    }
-
-    Column(
-        (if (square) modifier.aspectRatio(1f) else modifier)
+    Box(
+        modifier
+            .then(if (circleSize != null) Modifier.size(circleSize) else Modifier)
+            .then(if (square) Modifier.aspectRatio(1f) else Modifier)
             .then(if (expand) Modifier.fillMaxSize() else Modifier)
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .then(clickMod)
     ) {
+        Box(Modifier.matchParentSize().clip(drawnShape).background(edge))
         Box(
             Modifier
-                .fillMaxWidth()
+                .then(if (fillsParent) Modifier.matchParentSize() else Modifier)
+                .padding(bottom = lipThickness)
                 .then(
-                    when {
-                        square || expand -> Modifier.weight(1f)
-                        else -> Modifier.defaultMinSize(minHeight = minHeight)
-                    }
+                    if (!fillsParent) Modifier.defaultMinSize(minHeight = minHeight) else Modifier
                 )
                 .offset(y = press)
-                .background(face, shape)
-                .drawBehind { drawFaceHighlight() }
+                .clip(drawnShape)
+                .background(faceColor)
+                .drawWithContent {
+                    drawContent()
+                    drawGloss(drawnShape)
+                }
                 .padding(contentPadding),
+            contentAlignment = Alignment.Center,
             content = content
-        )
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(lipThickness)
-                .background(
-                    edge,
-                    RoundedCornerShape(bottomStart = 22.dp, bottomEnd = 22.dp)
-                )
         )
     }
 }
@@ -248,10 +263,8 @@ fun KidsButton(
             }
             Text(
                 text = label,
-                color = contentColor,
-                fontFamily = KidsLatin,
-                fontWeight = FontWeight.Bold,
-                fontSize = 18.sp,
+                color = if (enabled) contentColor else DisabledInk,
+                style = BoliText.button,
                 textAlign = TextAlign.Center
             )
         }
@@ -266,12 +279,13 @@ fun KidsIconButton(
     modifier: Modifier = Modifier,
     container: Color = Color.White,
     lip: Color = StageLip,
-    iconTint: Color = BoliPurple
+    iconTint: Color = BoliPurple,
+    size: Dp = 64.dp
 ) {
     KidsDepth(
         container = container,
         lip = lip,
-        circleSize = 64.dp,
+        circleSize = size,
         lipThickness = 8.dp,
         onClick = onClick,
         modifier = modifier.semantics { this.contentDescription = contentDescription },
@@ -288,7 +302,8 @@ fun KidsChip(
     container: Color,
     lip: Color,
     contentColor: Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    leading: (@Composable () -> Unit)? = null
 ) {
     KidsDepth(
         container = container,
@@ -300,7 +315,11 @@ fun KidsChip(
         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(emoji, fontSize = 16.sp)
+            if (leading != null) {
+                leading()
+            } else if (emoji.isNotEmpty()) {
+                Text(emoji, fontSize = 16.sp)
+            }
             Box(Modifier.size(6.dp))
             Text(
                 text = label,
@@ -357,21 +376,28 @@ fun KidsProgressTrack(
     progress: Float,
     modifier: Modifier = Modifier,
     fill: Color = BoliPurple,
-    track: Color = Color.White
+    track: Color = BoliTrack
 ) {
     val clamped = progress.coerceIn(0f, 1f)
+    val trackColor = if (track == Color.White) BoliTrack else track
+    val shape = RoundedCornerShape(percent = 50)
     Box(
         modifier
             .fillMaxWidth()
-            .height(18.dp)
-            .background(track, RoundedCornerShape(percent = 50))
+            .height(16.dp)
+            .clip(shape)
+            .background(trackColor)
     ) {
         Box(
             Modifier
-                .fillMaxWidth(clamped.coerceAtLeast(0.04f))
-                .height(18.dp)
-                .background(fill, RoundedCornerShape(percent = 50))
-                .drawBehind { drawFaceHighlight() }
+                .fillMaxWidth(clamped.coerceAtLeast(0.06f))
+                .height(16.dp)
+                .clip(shape)
+                .background(fill)
+                .drawWithContent {
+                    drawContent()
+                    drawGloss(shape)
+                }
         )
     }
 }
@@ -391,12 +417,16 @@ fun KidsChoiceTile(
     val container = when (state) {
         KidsAnswer.Idle -> Color.White
         KidsAnswer.Correct -> BoliSuccessContainer
-        KidsAnswer.Wrong -> BoliErrorContainer
+        KidsAnswer.Wrong -> TryAgainContainer
     }
     val lip = when (state) {
         KidsAnswer.Idle -> StageLip
         KidsAnswer.Correct -> SuccessLip
-        KidsAnswer.Wrong -> BoliError
+        KidsAnswer.Wrong -> TryAgainLip
+    }
+    val ink = when (state) {
+        KidsAnswer.Wrong -> TryAgainInk
+        else -> BoliTextPrimaryLight
     }
     KidsDepth(
         container = container,
@@ -413,12 +443,20 @@ fun KidsChoiceTile(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
+            if (state == KidsAnswer.Correct) {
+                CheckIcon(tint = SuccessLip, modifier = Modifier.size(22.dp))
+                Box(Modifier.size(8.dp))
+            } else if (state == KidsAnswer.Wrong) {
+                RetryIcon(tint = TryAgainInk, modifier = Modifier.size(22.dp))
+                Box(Modifier.size(8.dp))
+            }
             Text(
                 text = label,
                 fontSize = if (letterFace) 28.sp else 20.sp,
                 fontWeight = FontWeight.Bold,
                 fontFamily = if (letterFace) KidsTamil else KidsLatin,
-                color = BoliTextPrimaryLight,
+                color = ink,
+                maxLines = 2,
                 modifier = Modifier.weight(1f)
             )
             if (!subtext.isNullOrBlank()) {
@@ -460,13 +498,19 @@ fun KidsLetterTile(
                 modifier = Modifier.align(Alignment.Center),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(
-                    text = letter,
-                    fontSize = 36.sp,
-                    fontWeight = FontWeight.Bold,
-                    fontFamily = KidsTamil,
-                    color = ink
-                )
+                Box(
+                    modifier = Modifier.height(48.dp).fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = letter,
+                        style = BoliText.learningTile,
+                        color = ink,
+                        maxLines = 1,
+                        softWrap = false,
+                        textAlign = TextAlign.Center
+                    )
+                }
                 Text(
                     text = phonics,
                     fontSize = 13.sp,
@@ -477,11 +521,9 @@ fun KidsLetterTile(
                 )
             }
             if (completed) {
-                Text(
-                    text = "★",
-                    color = StarLip,
-                    fontSize = 18.sp,
-                    modifier = Modifier.align(Alignment.TopEnd)
+                StarIcon(
+                    tint = StarLip,
+                    modifier = Modifier.align(Alignment.TopEnd).size(18.dp)
                 )
             }
         }
@@ -499,7 +541,8 @@ fun KidsPathNode(
     completed: Boolean,
     current: Boolean,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showCaptions: Boolean = true
 ) {
     Column(
         modifier = modifier.kidsBob(current),
@@ -523,35 +566,57 @@ fun KidsPathNode(
                 Text(
                     text = icon,
                     color = contentColor,
-                    fontSize = 32.sp,
+                    fontSize = if (icon.length > 2) 20.sp else 28.sp,
                     fontWeight = FontWeight.Bold,
-                    fontFamily = KidsTamil
+                    fontFamily = KidsTamil,
+                    maxLines = 1,
+                    softWrap = false,
+                    textAlign = TextAlign.Center
                 )
             }
             if (completed) {
-                Text(
-                    text = "★",
-                    color = StarLip,
-                    fontSize = 22.sp,
-                    modifier = Modifier.align(Alignment.TopEnd)
+                StarIcon(
+                    tint = BoliStarGold,
+                    modifier = Modifier.align(Alignment.TopEnd).size(22.dp)
                 )
             }
         }
+        if (showCaptions) {
+            Text(
+                text = tamil,
+                style = BoliText.tamilTitle,
+                textAlign = TextAlign.Center,
+                maxLines = 1
+            )
+            Text(
+                text = english,
+                style = BoliText.caption,
+                textAlign = TextAlign.Center,
+                maxLines = 2
+            )
+        }
+    }
+}
+
+@Composable
+fun KidsRibbon(title: String, tint: Color, modifier: Modifier = Modifier) {
+    KidsDepth(
+        container = Color.White,
+        lip = tint,
+        modifier = modifier,
+        shape = RoundedCornerShape(20.dp),
+        lipThickness = 5.dp,
+        minHeight = 44.dp,
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+    ) {
         Text(
-            text = tamil,
-            fontFamily = KidsTamil,
-            fontWeight = FontWeight.Bold,
-            fontSize = 18.sp,
+            text = title,
+            style = BoliText.heading,
             color = BoliTextPrimaryLight,
-            textAlign = TextAlign.Center
-        )
-        Text(
-            text = english,
-            fontFamily = KidsLatin,
-            fontWeight = FontWeight.Bold,
-            fontSize = 14.sp,
-            color = BoliTextSecondaryLight,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.fillMaxWidth()
         )
     }
 }
@@ -590,10 +655,79 @@ fun KidsStarCoin(filled: Boolean, modifier: Modifier = Modifier) {
         modifier = modifier,
         contentPadding = PaddingValues(0.dp)
     ) {
-        Text(
-            text = if (filled) "★" else "☆",
-            color = if (filled) BoliStarInk else BoliTextSecondaryLight,
-            fontSize = 28.sp
+        StarIcon(
+            tint = if (filled) BoliStarInk else BoliTextSecondaryLight,
+            modifier = Modifier.size(28.dp)
         )
     }
+}
+
+@Composable
+fun StarIcon(tint: Color, modifier: Modifier = Modifier) {
+    androidx.compose.foundation.Canvas(modifier) {
+        drawPath(starPath(size.minDimension), tint)
+    }
+}
+
+@Composable
+fun FlameIcon(tint: Color, modifier: Modifier = Modifier) {
+    androidx.compose.foundation.Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val path = androidx.compose.ui.graphics.Path().apply {
+            moveTo(w * 0.5f, h * 0.02f)
+            cubicTo(w * 0.78f, h * 0.28f, w * 0.92f, h * 0.48f, w * 0.78f, h * 0.72f)
+            cubicTo(w * 0.7f, h * 0.9f, w * 0.58f, h * 0.98f, w * 0.5f, h * 0.98f)
+            cubicTo(w * 0.28f, h * 0.98f, w * 0.12f, h * 0.78f, w * 0.18f, h * 0.52f)
+            cubicTo(w * 0.24f, h * 0.36f, w * 0.32f, h * 0.42f, w * 0.36f, h * 0.28f)
+            cubicTo(w * 0.4f, h * 0.16f, w * 0.44f, h * 0.1f, w * 0.5f, h * 0.02f)
+            close()
+        }
+        drawPath(path, tint)
+    }
+}
+
+@Composable
+fun CheckIcon(tint: Color, modifier: Modifier = Modifier) {
+    androidx.compose.foundation.Canvas(modifier) {
+        val path = androidx.compose.ui.graphics.Path().apply {
+            moveTo(size.width * 0.16f, size.height * 0.52f)
+            lineTo(size.width * 0.4f, size.height * 0.76f)
+            lineTo(size.width * 0.84f, size.height * 0.24f)
+        }
+        drawPath(path, tint, style = Stroke(width = size.minDimension * 0.16f, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+    }
+}
+
+@Composable
+fun RetryIcon(tint: Color, modifier: Modifier = Modifier) {
+    androidx.compose.foundation.Canvas(modifier) {
+        val stroke = Stroke(width = size.minDimension * 0.14f, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+        drawArc(
+            color = tint,
+            startAngle = 40f,
+            sweepAngle = 280f,
+            useCenter = false,
+            topLeft = Offset(size.width * 0.18f, size.height * 0.18f),
+            size = androidx.compose.ui.geometry.Size(size.width * 0.64f, size.height * 0.64f),
+            style = stroke
+        )
+    }
+}
+
+private fun starPath(diameter: Float): androidx.compose.ui.graphics.Path {
+    val path = androidx.compose.ui.graphics.Path()
+    val cx = diameter / 2f
+    val cy = diameter / 2f
+    val outer = diameter / 2f
+    val inner = outer * 0.42f
+    for (i in 0 until 10) {
+        val angle = Math.toRadians((-90.0 + i * 36.0))
+        val radius = if (i % 2 == 0) outer else inner
+        val x = cx + (radius * kotlin.math.cos(angle)).toFloat()
+        val y = cy + (radius * kotlin.math.sin(angle)).toFloat()
+        if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+    }
+    path.close()
+    return path
 }

@@ -67,7 +67,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import com.openpaperlabs.bolimoli.core.audio.AppAudioEngine
 import com.openpaperlabs.bolimoli.feature.mascot.KiliCheer
-import com.openpaperlabs.bolimoli.feature.mascot.KiliCorner
+import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperRow
 import kotlinx.coroutines.delay
 
 private const val DRILL_COMPLETION_DELAY_MS = 1000L
@@ -280,7 +280,7 @@ fun LetterDrillPlayer(
                     progress = { done.toFloat() / letters.size.coerceAtLeast(1) },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(6.dp),
+                        .height(14.dp),
                     color = BoliPurple,
                     trackColor = BoliTrack
                 )
@@ -332,6 +332,13 @@ fun LetterDrillPlayer(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
+                KiliHelperRow(
+                    helper = controller.kili,
+                    onTap = { controller.onKiliTapped() }
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
                 KidsButton(
                     label = "I said it!",
                     onClick = { controller.markCurrentLetterRead() },
@@ -342,14 +349,6 @@ fun LetterDrillPlayer(
             }
         }
 
-        // Kili only does something when she is touched: she says the letter that was read wrongly, then a word with it
-        KiliCorner(
-            helper = controller.kili,
-            onTap = { controller.onKiliTapped() },
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = 4.dp, bottom = 4.dp)
-        )
     }
 }
 

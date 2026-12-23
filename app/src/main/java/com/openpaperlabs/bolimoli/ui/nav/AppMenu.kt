@@ -66,6 +66,13 @@ object AppMenu {
     }
 
     /** The accordion section that holds [screen], or null for Home and for lessons. */
+    fun chromeTitle(screen: AppScreen): String? = when (screen) {
+        AppScreen.LEARNING_PATH, AppScreen.PROFILE_SELECT -> null
+        AppScreen.CONSONANT_FAMILY -> "Consonants"
+        AppScreen.LESSON -> "Lesson"
+        else -> allDestinations.firstOrNull { it.screen == screen }?.titleEnglish
+    }
+
     fun sectionIdFor(screen: AppScreen): String? {
         val target = highlightFor(screen) ?: return null
         return sections.firstOrNull { section -> section.items.any { it.screen == target } }?.id

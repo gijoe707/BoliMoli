@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -52,7 +53,6 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliStreakOrange
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
 import com.openpaperlabs.bolimoli.ui.theme.KidsChip
 import com.openpaperlabs.bolimoli.ui.theme.KidsIconButton
-import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
 import com.openpaperlabs.bolimoli.ui.theme.StageLip
 import com.openpaperlabs.bolimoli.ui.theme.StarLip
 import com.openpaperlabs.bolimoli.ui.theme.StreakLip
@@ -94,20 +94,22 @@ fun AppTopBar(
         modifier = modifier
             .fillMaxWidth()
             .windowInsetsPadding(WindowInsets.statusBars)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = 12.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (onBackClick != null) {
             KidsIconButton(
                 icon = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "Back",
-                onClick = onBackClick
+                contentDescription = stringResource(R.string.ui_back),
+                onClick = onBackClick,
+                size = 56.dp
             )
         } else if (showMenu) {
             KidsIconButton(
                 icon = Icons.Filled.Menu,
-                contentDescription = "Open menu",
-                onClick = onMenuClick
+                contentDescription = stringResource(R.string.ui_open_menu),
+                onClick = onMenuClick,
+                size = 56.dp
             )
         }
 
@@ -115,9 +117,7 @@ fun AppTopBar(
             Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = title,
-                fontSize = 20.sp,
-                fontFamily = KidsTamil,
-                fontWeight = FontWeight.Bold,
+                style = com.openpaperlabs.bolimoli.ui.theme.BoliText.heading,
                 color = BoliTextPrimaryLight,
                 maxLines = 1,
                 modifier = Modifier.weight(1f)
@@ -126,23 +126,35 @@ fun AppTopBar(
             Spacer(modifier = Modifier.width(8.dp))
         }
 
-        if (stars != null) {
-            KidsChip(
-                emoji = "★",
-                label = "$stars",
-                container = BoliStarGold,
-                lip = StarLip,
-                contentColor = BoliStarInk
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-        }
         if (streakDays != null) {
             KidsChip(
-                emoji = "\uD83D\uDD25",
+                emoji = "",
                 label = "$streakDays",
                 container = BoliStreakOrange,
                 lip = StreakLip,
-                contentColor = Color.White
+                contentColor = Color.White,
+                leading = {
+                    com.openpaperlabs.bolimoli.ui.theme.FlameIcon(
+                        tint = Color.White,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+        }
+        if (stars != null) {
+            KidsChip(
+                emoji = "",
+                label = "$stars",
+                container = BoliStarGold,
+                lip = StarLip,
+                contentColor = BoliStarInk,
+                leading = {
+                    com.openpaperlabs.bolimoli.ui.theme.StarIcon(
+                        tint = BoliStarInk,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
             )
         }
 
@@ -151,8 +163,9 @@ fun AppTopBar(
         if (showMute) {
             KidsIconButton(
                 icon = if (isMuted) Icons.AutoMirrored.Filled.VolumeOff else Icons.AutoMirrored.Filled.VolumeUp,
-                contentDescription = if (isMuted) "Unmute music" else "Mute music",
+                contentDescription = stringResource(if (isMuted) R.string.ui_unmute_music else R.string.ui_mute_music),
                 onClick = onToggleMute,
+                size = 56.dp,
                 container = if (isMuted) BoliPurpleContainer else Color.White,
                 lip = StageLip,
                 iconTint = BoliPurple

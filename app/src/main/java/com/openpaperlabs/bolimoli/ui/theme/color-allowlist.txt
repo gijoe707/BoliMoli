@@ -1,0 +1,3 @@
+# Illustration files that may keep raw Color(0x) literals.
+# Paths are relative to app/src/main/java and use forward slashes.
+com/openpaperlabs/bolimoli/feature/mascot/KiliMascot.kt

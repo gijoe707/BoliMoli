@@ -13,4 +13,15 @@
     <string name="ui_collapse">समेटें</string>
     <string name="ui_expand">फैलाएँ</string>
     <string name="ui_learn_title">मिलकर सीखें</string>
+    <string name="ui_back">Back</string>
+    <string name="ui_open_menu">Open menu</string>
+    <string name="ui_mute_music">Mute music</string>
+    <string name="ui_unmute_music">Unmute music</string>
+    <string name="ui_daily_goal">Today</string>
+    <string name="ui_daily_goal_met">Daily goal met</string>
+    <string name="ui_minutes_of_goal">%1$d / %2$d min</string>
+    <plurals name="ui_streak_days">
+        <item quantity="one">%d day streak</item>
+        <item quantity="other">%d day streak</item>
+    </plurals>
 </resources>

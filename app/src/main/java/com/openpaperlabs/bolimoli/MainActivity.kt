@@ -287,6 +287,21 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
         scope.launch { drawerState.close() }
     }
 
+    val skyVariant = when (currentScreen) {
+        AppScreen.READ_ALOUD -> com.openpaperlabs.bolimoli.ui.theme.SkyVariant.Dusk
+        AppScreen.CUSTOM_READER -> com.openpaperlabs.bolimoli.ui.theme.SkyVariant.Sunrise
+        AppScreen.TEST_KNOWLEDGE -> com.openpaperlabs.bolimoli.ui.theme.SkyVariant.Quiz
+        AppScreen.PARENT_DASHBOARD -> com.openpaperlabs.bolimoli.ui.theme.SkyVariant.Parent
+        AppScreen.LICENSES -> com.openpaperlabs.bolimoli.ui.theme.SkyVariant.Plain
+        else -> com.openpaperlabs.bolimoli.ui.theme.SkyVariant.Day
+    }
+    val showBack = currentScreen != AppScreen.LEARNING_PATH &&
+        !(currentScreen == AppScreen.PROFILE_SELECT && activeProfile == null)
+    androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
+        com.openpaperlabs.bolimoli.ui.theme.SkyScene(skyVariant, Modifier.fillMaxSize())
+        androidx.compose.runtime.CompositionLocalProvider(
+            com.openpaperlabs.bolimoli.ui.theme.LocalSceneHosted provides true
+        ) {
     ModalNavigationDrawer(
         drawerState = drawerState,
         // Opened only with the menu button, so swipes never clash with tracing or scrolling
@@ -327,8 +342,19 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
             AppTopBar(
                 onMenuClick = { scope.launch { drawerState.open() } },
                 // The picker has no menu: nobody has chosen a profile yet, so nothing else may open
-                showMenu = currentScreen != AppScreen.PROFILE_SELECT,
-                // No point muting music the parent has switched off
+                showMenu = currentScreen == AppScreen.LEARNING_PATH,
+                title = com.openpaperlabs.bolimoli.ui.nav.AppMenu.chromeTitle(currentScreen),
+                onBackClick = if (showBack) {
+                    {
+                        currentScreen = when (currentScreen) {
+                            AppScreen.CONSONANT_FAMILY -> AppScreen.CONSONANTS
+                            AppScreen.LESSON -> lessonReturnScreen
+                            else -> AppScreen.LEARNING_PATH
+                        }
+                    }
+                } else {
+                    null
+                },
                 showMute = (currentScreen == AppScreen.LEARNING_PATH || currentScreen == AppScreen.PROFILE_SELECT) &&
                     musicEnabled,
                 isMuted = sessionMuted,
@@ -337,7 +363,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                 streakDays = if (currentScreen == AppScreen.LEARNING_PATH) streakDays else null
             )
         },
-        containerColor = com.openpaperlabs.bolimoli.ui.theme.SkyBottom
+        containerColor = androidx.compose.ui.graphics.Color.Transparent
     ) { innerPadding ->
         when (currentScreen) {
             AppScreen.PROFILE_SELECT -> {
@@ -653,4 +679,6 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
         }
     }
     } // ModalNavigationDrawer
+        }
+    }
 }

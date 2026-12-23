@@ -58,6 +58,24 @@ val APP_LICENSES: List<LicenseItem> = listOf(
         title = "Happy Commercial (Piano)",
         subtitle = "Background music · MaxKoMusic · CC BY-SA 3.0",
         rawResId = R.raw.music_license
+    ),
+    LicenseItem(
+        id = "nunito",
+        title = "Nunito",
+        subtitle = "Latin UI type · SIL Open Font License",
+        rawResId = R.raw.ofl_nunito
+    ),
+    LicenseItem(
+        id = "noto-sans-tamil",
+        title = "Noto Sans Tamil",
+        subtitle = "Learning letters · SIL Open Font License",
+        rawResId = R.raw.ofl_noto_sans_tamil
+    ),
+    LicenseItem(
+        id = "baloo-thambi-2",
+        title = "Baloo Thambi 2",
+        subtitle = "Tamil display type · SIL Open Font License",
+        rawResId = R.raw.ofl_baloo_thambi_2
     )
 )
 

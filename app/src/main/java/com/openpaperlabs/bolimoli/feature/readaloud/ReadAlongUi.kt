@@ -84,7 +84,7 @@ import com.openpaperlabs.bolimoli.core.text.TamilSyllableSegmenter
 import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
 import com.openpaperlabs.bolimoli.core.text.TamilTransliteration
 import com.openpaperlabs.bolimoli.feature.mascot.KiliCheer
-import com.openpaperlabs.bolimoli.feature.mascot.KiliCorner
+import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperRow
 import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.cos
@@ -309,7 +309,7 @@ fun ReadAlongPlayer(
                 progress = { done.toFloat() / controller.words.size.coerceAtLeast(1) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(6.dp),
+                    .height(14.dp),
                 color = BoliPurple,
                 trackColor = BoliTrack
             )
@@ -361,6 +361,13 @@ fun ReadAlongPlayer(
 
             Spacer(modifier = Modifier.height(8.dp))
 
+            KiliHelperRow(
+                helper = controller.kili,
+                onTap = { controller.onKiliTapped() }
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
             KidsButton(
                 label = "I said it!",
                 onClick = { controller.markCurrentWordRead() },
@@ -371,14 +378,6 @@ fun ReadAlongPlayer(
         }
     }
 
-    // Kili only does something when she is touched: she spells / syllables / says the word that was read wrongly
-    KiliCorner(
-        helper = controller.kili,
-        onTap = { controller.onKiliTapped() },
-        modifier = Modifier
-            .align(Alignment.BottomEnd)
-            .padding(end = 4.dp, bottom = 4.dp)
-    )
     }
 
     val activeBreakdown = controller.activeBreakdownWord
