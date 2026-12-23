@@ -166,6 +166,7 @@ fun KidsDepth(
     circleSize: Dp? = null,
     square: Boolean = false,
     expand: Boolean = false,
+    fillWidth: Boolean = false,
     enabled: Boolean = true,
     onClick: (() -> Unit)? = null,
     contentPadding: PaddingValues = PaddingValues(horizontal = 22.dp, vertical = 12.dp),
@@ -218,7 +219,13 @@ fun KidsDepth(
         Box(Modifier.matchParentSize().clip(drawnShape).background(edge))
         Box(
             Modifier
-                .then(if (fillsParent) Modifier.matchParentSize() else Modifier)
+                .then(
+                    when {
+                        fillsParent -> Modifier.matchParentSize()
+                        fillWidth -> Modifier.fillMaxWidth()
+                        else -> Modifier
+                    }
+                )
                 .padding(bottom = lipThickness)
                 .then(
                     if (!fillsParent) Modifier.defaultMinSize(minHeight = minHeight) else Modifier
@@ -246,31 +253,62 @@ fun KidsButton(
     lip: Color = BoliPurpleLip,
     contentColor: Color = Color.White,
     enabled: Boolean = true,
+    fillWidth: Boolean = false,
+    subtitle: String? = null,
     leading: (@Composable () -> Unit)? = null
 ) {
     KidsDepth(
         container = container,
         lip = lip,
-        modifier = modifier.defaultMinSize(minHeight = 64.dp),
+        modifier = modifier.defaultMinSize(minHeight = if (subtitle != null) 76.dp else 64.dp),
         enabled = enabled,
+        fillWidth = fillWidth,
         onClick = onClick,
-        minHeight = 56.dp
+        minHeight = if (subtitle != null) 68.dp else 56.dp
     ) {
-        Row(
-            modifier = Modifier.align(Alignment.Center),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-            if (leading != null) {
-                leading()
-                Box(Modifier.size(8.dp))
+        if (subtitle == null) {
+            Row(
+                modifier = Modifier.align(Alignment.Center),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                if (leading != null) {
+                    leading()
+                    Box(Modifier.size(8.dp))
+                }
+                Text(
+                    text = label,
+                    color = if (enabled) contentColor else DisabledInk,
+                    style = BoliText.button,
+                    textAlign = TextAlign.Center
+                )
             }
-            Text(
-                text = label,
-                color = if (enabled) contentColor else DisabledInk,
-                style = BoliText.button,
-                textAlign = TextAlign.Center
-            )
+        } else {
+            Column(
+                modifier = Modifier.align(Alignment.Center).fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = label,
+                    color = if (enabled) contentColor else DisabledInk,
+                    fontFamily = FontFamily.Default,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = subtitle,
+                    color = if (enabled) contentColor else DisabledInk,
+                    fontFamily = FontFamily.Default,
+                    fontWeight = FontWeight.Medium,
+                    fontSize = 12.sp,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }
@@ -580,7 +618,8 @@ fun KidsPathNode(
     current: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    showCaptions: Boolean = true
+    showCaptions: Boolean = true,
+    iconFont: FontFamily = KidsTamil
 ) {
     Column(
         modifier = modifier.kidsBob(current),
@@ -606,7 +645,7 @@ fun KidsPathNode(
                     color = contentColor,
                     fontSize = if (icon.length > 2) 20.sp else 28.sp,
                     fontWeight = FontWeight.Bold,
-                    fontFamily = KidsTamil,
+                    fontFamily = iconFont,
                     maxLines = 1,
                     softWrap = false,
                     textAlign = TextAlign.Center

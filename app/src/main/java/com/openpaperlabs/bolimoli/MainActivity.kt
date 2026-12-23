@@ -313,8 +313,10 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
         com.openpaperlabs.bolimoli.ui.theme.SkyScene(skyVariant, Modifier.fillMaxSize())
         androidx.compose.runtime.CompositionLocalProvider(
             com.openpaperlabs.bolimoli.ui.theme.LocalSceneHosted provides true,
-            com.openpaperlabs.bolimoli.ui.nav.LocalChromeBack provides chromeBack
+            com.openpaperlabs.bolimoli.ui.nav.LocalChromeBack provides chromeBack,
+            com.openpaperlabs.bolimoli.ui.nav.LocalLearningLanguageId provides activeLearningLanguageId
         ) {
+            com.openpaperlabs.bolimoli.ui.nav.InterfaceLanguageProvider(interfaceLanguageTag) {
     ModalNavigationDrawer(
         drawerState = drawerState,
         // Opened only with the menu button, so swipes never clash with tracing or scrolling
@@ -327,6 +329,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                 learningLanguageName = LanguageRegistry.get(activeLearningLanguageId).let {
                     "${it.nativeName} / ${it.englishName}"
                 },
+                learningLanguageId = activeLearningLanguageId,
                 onLearningLanguageChange = {
                     if (activeProfile != null) {
                         val choices = LanguageIds.learningOrder
@@ -356,7 +359,13 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                 onMenuClick = { scope.launch { drawerState.open() } },
                 // The picker has no menu: nobody has chosen a profile yet, so nothing else may open
                 showMenu = currentScreen == AppScreen.LEARNING_PATH,
-                title = com.openpaperlabs.bolimoli.ui.nav.AppMenu.chromeTitle(currentScreen),
+                title = com.openpaperlabs.bolimoli.ui.nav.AppMenu.chromeLearningTitle(
+                    activeLearningLanguageId,
+                    currentScreen
+                ),
+                subtitle = com.openpaperlabs.bolimoli.ui.nav.AppMenu.chromeTitleRes(currentScreen)?.let {
+                    androidx.compose.ui.res.stringResource(it)
+                },
                 onBackClick = if (showBack) leaveScreen else null,
                 showMute = (currentScreen == AppScreen.LEARNING_PATH || currentScreen == AppScreen.PROFILE_SELECT) &&
                     musicEnabled,
@@ -383,6 +392,14 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
             }
 
             AppScreen.LEARNING_PATH -> {
+                val pathUnits = if (activeLearningLanguageId == "ta") null else activePackUnits
+                val vowelCount = pathUnits?.count {
+                    it.kind == com.openpaperlabs.bolimoli.core.curriculum.UnitKind.UYIR ||
+                        it.kind == com.openpaperlabs.bolimoli.core.curriculum.UnitKind.AYTHAM
+                }
+                val consonantCount = pathUnits?.count {
+                    it.kind == com.openpaperlabs.bolimoli.core.curriculum.UnitKind.MEI
+                }
                 LearningPathScreen(
                     currentStars = totalStars,
                     currentStreak = streakDays,
@@ -390,6 +407,20 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     dailyGoalMinutes = dailyGoalMinutes,
                     vowelsCompleted = vowelsCompleted,
                     consonantsCompleted = consonantsCompleted,
+                    learningLanguageId = activeLearningLanguageId,
+                    pathUnits = pathUnits,
+                    sampleWord = if (activeLearningLanguageId == "ta") null else activeLoadedPack?.words?.firstOrNull()?.text,
+                    sampleStory = if (activeLearningLanguageId == "ta") null else activeLoadedPack?.stories?.firstOrNull()?.title,
+                    vowelCountLabel = if (vowelCount == null) {
+                        "Vowels - 12 sounds + ஃ"
+                    } else {
+                        "Vowels - $vowelCount sounds"
+                    },
+                    consonantCountLabel = if (consonantCount == null) {
+                        "Consonants - 18 letters x 13 sounds each"
+                    } else {
+                        "Consonants - $consonantCount letters"
+                    },
                     learningLanguageTitle = activeLoadedPack?.pack?.let {
                         "${it.nativeName} — ${it.englishName}"
                     } ?: "தமிழ் கற்போம்",
@@ -682,6 +713,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
         }
     }
     } // ModalNavigationDrawer
+            }
         }
     }
 }

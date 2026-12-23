@@ -43,10 +43,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.profile.ChildProfile
 import com.openpaperlabs.bolimoli.feature.profile.ProfileEditorDialog
 
@@ -75,15 +78,11 @@ fun ProfilesCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
+            ParentLines(ParentLabel.PROFILES)
             Text(
-                text = "சுயவிவரங்கள் (Profiles)",
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                color = BoliTextPrimaryLight
-            )
-            Text(
-                text = "Each child has their own stars, streak and progress.",
+                text = stringResource(R.string.ui_profiles_hint),
                 fontSize = 12.sp,
+                fontFamily = FontFamily.Default,
                 color = BoliTextSecondaryLight
             )
 
@@ -124,8 +123,9 @@ fun ProfilesCard(
                                 )
                                 if (isActive) {
                                     Text(
-                                        text = "Active now",
+                                        text = stringResource(R.string.ui_active_now),
                                         fontSize = 12.sp,
+                                        fontFamily = FontFamily.Default,
                                         color = BoliSuccess,
                                         fontWeight = FontWeight.Medium
                                     )
@@ -134,14 +134,14 @@ fun ProfilesCard(
                             IconButton(onClick = { editing = profile }) {
                                 Icon(
                                     Icons.Filled.Edit,
-                                    contentDescription = "Edit ${profile.name}",
+                                    contentDescription = stringResource(R.string.ui_edit_named, profile.name),
                                     tint = BoliPurple
                                 )
                             }
                             IconButton(onClick = { deleting = profile }) {
                                 Icon(
                                     Icons.Filled.Delete,
-                                    contentDescription = "Delete ${profile.name}",
+                                    contentDescription = stringResource(R.string.ui_delete_named, profile.name),
                                     tint = BoliError
                                 )
                             }
@@ -164,7 +164,13 @@ fun ProfilesCard(
                 ) {
                     Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("சேர் (Add)", fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    ParentLines(
+                        ParentLabel.ADD,
+                        titleColor = Color.White,
+                        subtitleColor = Color.White,
+                        titleSize = 14.sp,
+                        centered = true
+                    )
                 }
                 if (profiles.size > 1) {
                     OutlinedButton(
@@ -172,7 +178,7 @@ fun ProfilesCard(
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text("மாற்று (Switch)", fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                        ParentLines(ParentLabel.SWITCH, titleSize = 14.sp, centered = true)
                     }
                 }
             }
@@ -207,12 +213,24 @@ fun ProfilesCard(
         AlertDialog(
             onDismissRequest = { deleting = null },
             title = {
-                Text("நீக்கு (Delete) ${profile.name}?", fontWeight = FontWeight.Bold)
+                Column {
+                    Text(
+                        "${parentLearning(ParentLabel.DELETE)} ${profile.name}?",
+                        fontFamily = FontFamily.Default,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        stringResource(R.string.ui_delete_named, profile.name),
+                        fontFamily = FontFamily.Default,
+                        fontSize = 12.sp
+                    )
+                }
             },
             text = {
                 Text(
-                    "${profile.name}'s stars, streak and lesson progress will be erased. This cannot be undone.",
-                    fontSize = 14.sp
+                    stringResource(R.string.ui_delete_profile_body, profile.name),
+                    fontSize = 14.sp,
+                    fontFamily = FontFamily.Default
                 )
             },
             confirmButton = {
@@ -223,12 +241,18 @@ fun ProfilesCard(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = BoliError)
                 ) {
-                    Text("நீக்கு (Delete)")
+                    ParentLines(
+                        ParentLabel.DELETE,
+                        titleColor = Color.White,
+                        subtitleColor = Color.White,
+                        titleSize = 14.sp,
+                        centered = true
+                    )
                 }
             },
             dismissButton = {
                 TextButton(onClick = { deleting = null }) {
-                    Text("ரத்து (Cancel)")
+                    ParentLines(ParentLabel.CANCEL, titleSize = 14.sp, centered = true)
                 }
             }
         )

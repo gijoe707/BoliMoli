@@ -36,6 +36,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -76,7 +77,8 @@ private data class PathStop(
     val lip: Color,
     val contentColor: Color,
     val completed: Boolean,
-    val onClick: () -> Unit
+    val onClick: () -> Unit,
+    val iconFont: FontFamily = FontFamily.Default
 )
 
 private data class MapLand(
@@ -99,6 +101,10 @@ fun LearningPathScreen(
     dailyGoalMinutes: Int = 15,
     vowelsCompleted: Boolean = false,
     consonantsCompleted: Boolean = false,
+    learningLanguageId: String = "ta",
+    pathUnits: List<com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit>? = null,
+    sampleWord: String? = null,
+    sampleStory: String? = null,
     learningLanguageTitle: String = "தமிழ் கற்போம்",
     vowelCountLabel: String = "Vowels - 12 sounds + ஃ",
     consonantCountLabel: String = "Consonants - 18 letters x 13 sounds each",
@@ -119,42 +125,48 @@ fun LearningPathScreen(
         0f
     }
     val isGoalHit = minutesLearnedToday >= dailyGoalMinutes
+    val marks = pathMarks(learningLanguageId, pathUnits, sampleWord, sampleStory)
+    val scriptFont = if (learningLanguageId == "ta") {
+        com.openpaperlabs.bolimoli.ui.theme.KidsTamil
+    } else {
+        androidx.compose.ui.text.font.FontFamily.Default
+    }
     val lands = listOf(
         MapLand(
             title = stringResource(R.string.land_vowels_name),
             tint = BoliPurple,
             stops = listOf(
-                PathStop("அ", "உயிர்", vowelCountLabel, BoliPurple, BoliPurpleLip, Color.White, vowelsCompleted, onOpenVowels)
+                PathStop(marks.vowelIcon, marks.vowelTitle, vowelCountLabel, BoliPurple, BoliPurpleLip, Color.White, vowelsCompleted, onOpenVowels, scriptFont)
             )
         ),
         MapLand(
             title = stringResource(R.string.land_consonants_name),
             tint = WorldBlue,
             stops = listOf(
-                PathStop("க", "மெய்", consonantCountLabel, WorldBlue, WorldBlueLip, Color.White, consonantsCompleted, onOpenConsonants)
+                PathStop(marks.consonantIcon, marks.consonantTitle, consonantCountLabel, WorldBlue, WorldBlueLip, Color.White, consonantsCompleted, onOpenConsonants, scriptFont)
             )
         ),
         MapLand(
             title = stringResource(R.string.land_blending_name),
             tint = WorldGreen,
             stops = listOf(
-                PathStop("வா", "வாசிப்பு", stringResource(R.string.ui_stop_reading), WorldGreen, GrassLip, Color.White, false, onStartTamilReadingPractice),
-                PathStop("சொல்", "சொற்கள்", stringResource(R.string.ui_stop_vocabulary), BoliStarGold, StarLip, BoliStarInk, false, onStartVocabularySpeech)
+                PathStop(marks.readingIcon, marks.readingTitle, stringResource(R.string.ui_stop_reading), WorldGreen, GrassLip, Color.White, false, onStartTamilReadingPractice, scriptFont),
+                PathStop(marks.wordIcon, marks.wordTitle, stringResource(R.string.ui_stop_vocabulary), BoliStarGold, StarLip, BoliStarInk, false, onStartVocabularySpeech, scriptFont)
             )
         ),
         MapLand(
             title = stringResource(R.string.land_script_name),
             tint = BoliStreakOrange,
             stops = listOf(
-                PathStop("கதை", "கதைகள்", stringResource(R.string.ui_stop_stories), BoliStreakOrange, StreakLip, Color.White, false, onStartReadAloud)
+                PathStop(marks.storyIcon, marks.storyTitle, stringResource(R.string.ui_stop_stories), BoliStreakOrange, StreakLip, Color.White, false, onStartReadAloud, scriptFont)
             )
         ),
         MapLand(
             title = stringResource(R.string.land_home_name),
             tint = WorldTeal,
             stops = listOf(
-                PathStop("?", "சோதனை", stringResource(R.string.ui_stop_quiz), WorldTeal, WorldTealLip, Color.White, false, onStartTestKnowledge),
-                PathStop("உரை", "என் உரை", stringResource(R.string.ui_stop_custom), Color.White, StageLip, BoliPurple, false, onStartCustomReader)
+                PathStop(marks.quizIcon, marks.quizTitle, stringResource(R.string.ui_stop_quiz), WorldTeal, WorldTealLip, Color.White, false, onStartTestKnowledge, scriptFont),
+                PathStop(marks.customIcon, marks.customTitle, stringResource(R.string.ui_stop_custom), Color.White, StageLip, BoliPurple, false, onStartCustomReader, scriptFont)
             )
         )
     )
@@ -322,6 +334,7 @@ private fun MapNode(
         current = index == currentIndex,
         onClick = stop.onClick,
         showCaptions = false,
+        iconFont = stop.iconFont,
         modifier = Modifier
             .testTag("map_node_$index")
             .onGloballyPositioned { coords ->
@@ -340,7 +353,7 @@ private fun MapLabel(stop: PathStop, modifier: Modifier = Modifier) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 text = stop.tamil,
-                style = BoliText.tamilTitle,
+                style = BoliText.tamilTitle.copy(fontFamily = stop.iconFont),
                 maxLines = 1,
                 softWrap = false,
                 overflow = TextOverflow.Ellipsis
@@ -369,6 +382,102 @@ private fun MapMascotSlot(show: Boolean, streakDays: Int) {
     } else {
         Spacer(Modifier.width(64.dp))
     }
+}
+
+private data class PathMarks(
+    val vowelIcon: String,
+    val vowelTitle: String,
+    val consonantIcon: String,
+    val consonantTitle: String,
+    val readingIcon: String,
+    val readingTitle: String,
+    val wordIcon: String,
+    val wordTitle: String,
+    val storyIcon: String,
+    val storyTitle: String,
+    val quizIcon: String,
+    val quizTitle: String,
+    val customIcon: String,
+    val customTitle: String
+)
+
+private data class ScriptStops(
+    val vowelTitle: String,
+    val consonantTitle: String,
+    val readingIcon: String,
+    val readingTitle: String,
+    val wordIcon: String,
+    val wordTitle: String,
+    val storyIcon: String,
+    val storyTitle: String,
+    val quizTitle: String,
+    val customIcon: String,
+    val customTitle: String
+)
+
+private val SCRIPT_STOPS = mapOf(
+    "hi" to ScriptStops("स्वर", "व्यंजन", "पढ़ो", "पठन", "शब्द", "शब्द", "कथा", "कहानी", "परीक्षा", "लेख", "मेरा लेख"),
+    "te" to ScriptStops("అచ్చు", "హల్లు", "చదు", "చదువు", "పదం", "పదాలు", "కథ", "కథలు", "పరీక్ష", "రాత", "నా రాత"),
+    "kn" to ScriptStops("ಅಚ್ಚು", "ವ್ಯಂಜನ", "ಓದು", "ಓದು", "ಪದ", "ಪದಗಳು", "ಕಥೆ", "ಕಥೆಗಳು", "ಪರೀಕ್ಷೆ", "ಬರಹ", "ನನ್ನ ಬರಹ"),
+    "ml" to ScriptStops("സ്വരം", "വ്യഞ്ജനം", "വായി", "വായന", "പദം", "പദങ്ങൾ", "കഥ", "കഥകൾ", "പരീക്ഷ", "എഴുത്ത്", "എന്റെ എഴുത്ത്")
+)
+
+private fun pathMarks(
+    languageId: String,
+    pathUnits: List<com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit>?,
+    sampleWord: String?,
+    sampleStory: String?
+): PathMarks {
+    if (languageId == "ta" || pathUnits.isNullOrEmpty()) {
+        return PathMarks(
+            vowelIcon = "அ", vowelTitle = "உயிர்",
+            consonantIcon = "க", consonantTitle = "மெய்",
+            readingIcon = "வா", readingTitle = "வாசிப்பு",
+            wordIcon = "சொல்", wordTitle = "சொற்கள்",
+            storyIcon = "கதை", storyTitle = "கதைகள்",
+            quizIcon = "?", quizTitle = "சோதனை",
+            customIcon = "உரை", customTitle = "என் உரை"
+        )
+    }
+    val vowelIcon = pathUnits.firstOrNull {
+        it.kind == com.openpaperlabs.bolimoli.core.curriculum.UnitKind.UYIR
+    }?.text ?: "அ"
+    val consonantIcon = pathUnits.firstOrNull {
+        it.kind == com.openpaperlabs.bolimoli.core.curriculum.UnitKind.MEI
+    }?.text ?: vowelIcon
+    val wordGlyph = sampleWord?.let { firstGraphemes(it, 2) }
+    val storyGlyph = sampleStory?.let { firstGraphemes(it, 2) }
+    val script = SCRIPT_STOPS[languageId]
+    fun circle(text: String?, fallback: String) = text?.let { firstGraphemes(it, 2) } ?: fallback
+    return PathMarks(
+        vowelIcon = vowelIcon,
+        vowelTitle = script?.vowelTitle ?: vowelIcon,
+        consonantIcon = consonantIcon,
+        consonantTitle = script?.consonantTitle ?: consonantIcon,
+        readingIcon = circle(script?.readingIcon, wordGlyph ?: vowelIcon),
+        readingTitle = script?.readingTitle ?: sampleWord ?: vowelIcon,
+        wordIcon = circle(script?.wordIcon, wordGlyph ?: consonantIcon),
+        wordTitle = script?.wordTitle ?: sampleWord ?: consonantIcon,
+        storyIcon = circle(script?.storyIcon, storyGlyph ?: vowelIcon),
+        storyTitle = script?.storyTitle ?: sampleStory ?: vowelIcon,
+        quizIcon = "?",
+        quizTitle = script?.quizTitle ?: "?",
+        customIcon = circle(script?.customIcon, wordGlyph ?: consonantIcon),
+        customTitle = script?.customTitle ?: sampleWord ?: consonantIcon
+    )
+}
+
+private fun firstGraphemes(text: String, count: Int): String {
+    if (text.isEmpty() || count <= 0) return text
+    val breaks = java.text.BreakIterator.getCharacterInstance()
+    breaks.setText(text)
+    var end = 0
+    repeat(count) {
+        val next = breaks.next()
+        if (next == java.text.BreakIterator.DONE) return text
+        end = next
+    }
+    return text.substring(0, end)
 }
 
 

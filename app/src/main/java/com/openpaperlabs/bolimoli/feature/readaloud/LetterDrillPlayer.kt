@@ -1,5 +1,9 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import androidx.compose.ui.res.stringResource
+import com.openpaperlabs.bolimoli.R
+import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
+import com.openpaperlabs.bolimoli.ui.nav.learningLine
 import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
 import com.openpaperlabs.bolimoli.ui.theme.BoliError
 import com.openpaperlabs.bolimoli.ui.theme.BoliOutlineLight
@@ -90,7 +94,8 @@ fun LetterDrillPlayer(
     letters: List<String>,
     onFinished: () -> Unit,
     modifier: Modifier = Modifier,
-    finishLabel: String = "Continue",
+    finishLabel: String? = null,
+    finishSubtitle: String? = null,
     speechLocale: String = "ta-IN"
 ) {
     if (letters.isEmpty()) {
@@ -144,6 +149,7 @@ fun LetterDrillPlayer(
     if (showCompletion) {
         DrillCompletionCard(
             finishLabel = finishLabel,
+            finishSubtitle = finishSubtitle,
             onAgain = {
                 controller.reset()
                 showCompletion = false
@@ -340,7 +346,8 @@ fun LetterDrillPlayer(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 KidsButton(
-                    label = "I said it!",
+                    label = learningLine(MenuLabel.SAID_IT),
+                    subtitle = stringResource(R.string.ui_said_it),
                     onClick = { controller.markCurrentLetterRead() },
                     container = Color.White,
                     lip = StageLip,
@@ -354,7 +361,8 @@ fun LetterDrillPlayer(
 
 @Composable
 private fun DrillCompletionCard(
-    finishLabel: String,
+    finishLabel: String?,
+    finishSubtitle: String?,
     onAgain: () -> Unit,
     onFinished: () -> Unit,
     modifier: Modifier = Modifier
@@ -387,9 +395,15 @@ private fun DrillCompletionCard(
                         contentColor = BoliPurple
                     )
                     KidsButton(
-                        label = finishLabel,
+                        label = finishLabel ?: learningLine(MenuLabel.CONTINUE),
+                        subtitle = finishSubtitle ?: if (finishLabel == null) {
+                            stringResource(R.string.ui_continue)
+                        } else {
+                            null
+                        },
                         onClick = onFinished,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
+                        fillWidth = true
                     )
                 }
             }

@@ -12,6 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
+import androidx.compose.ui.res.stringResource
+import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
+import com.openpaperlabs.bolimoli.ui.nav.learningLine
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -214,11 +217,8 @@ fun TamilReadingPracticeScreen(
                     letters = selectedGroup.letters,
                     speechLocale = speechLocale,
                     onFinished = { isWordPhase = true },
-                    finishLabel = if (languageId == "ta") {
-                        "சொல் பயிற்சிக்குச் செல்  ·  Practise words"
-                    } else {
-                        "Practise words"
-                    },
+                    finishLabel = learningLine(MenuLabel.PRACTISE_WORDS),
+                    finishSubtitle = stringResource(R.string.ui_practise_words),
                     modifier = Modifier.weight(1f).fillMaxWidth()
                 )
             }

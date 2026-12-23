@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -75,11 +76,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.R
+import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
+import com.openpaperlabs.bolimoli.ui.nav.learningLine
 import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
 import com.openpaperlabs.bolimoli.core.profile.ChildProfile
 import com.openpaperlabs.bolimoli.core.language.LanguageRegistry
@@ -130,8 +135,22 @@ fun ParentDashboardScreen(
     // Real completion of the course (the app does not track per-answer accuracy yet)
     val completionPercent = if (totalUnits == 0) 0 else (totalMastered * 100) / totalUnits
 
-    var heatMapFilter by remember { mutableStateOf("Needs Practice") }
+    var heatMapFilter by remember { mutableStateOf(MasteryFilter.NEEDS_PRACTICE) }
     var showReportExportDialog by remember { mutableStateOf(false) }
+    val streakLabel = if (currentStreak == 1) {
+        stringResource(R.string.ui_one_day)
+    } else {
+        stringResource(R.string.ui_day_count, currentStreak)
+    }
+    val dayNames = listOf(
+        stringResource(R.string.ui_day_mon),
+        stringResource(R.string.ui_day_tue),
+        stringResource(R.string.ui_day_wed),
+        stringResource(R.string.ui_day_thu),
+        stringResource(R.string.ui_day_fri),
+        stringResource(R.string.ui_day_sat),
+        stringResource(R.string.ui_day_sun)
+    )
 
     Surface(
         modifier = modifier.fillMaxSize(),
@@ -154,14 +173,16 @@ fun ParentDashboardScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f, fill = false)) {
                         Text(
-                            text = "பெற்றோர் பகுப்பாய்வு",
+                            text = learningLine(MenuLabel.PARENT_DASHBOARD),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
+                            fontFamily = FontFamily.Default,
                             color = BoliPurple
                         )
                         Text(
-                            text = "Live Analytics Dashboard",
+                            text = stringResource(R.string.ui_parent_dashboard),
                             fontSize = 12.sp,
+                            fontFamily = FontFamily.Default,
                             color = BoliOutlineLight
                         )
                     }
@@ -177,7 +198,7 @@ fun ParentDashboardScreen(
                 IconButton(onClick = { showReportExportDialog = true }) {
                     Icon(
                         Icons.Filled.Share,
-                        contentDescription = "Export Report",
+                        contentDescription = stringResource(R.string.ui_export_report),
                         tint = BoliPurple
                     )
                 }
@@ -224,10 +245,11 @@ fun ParentDashboardScreen(
                                     fontWeight = FontWeight.Bold,
                                     color = BoliTextPrimaryLight
                                 )
-                                Text(
-                                    text = "Active Student Profile",
-                                    fontSize = 13.sp,
-                                    color = BoliTextSecondaryLight
+                                ParentLines(
+                                    ParentLabel.ACTIVE_PROFILE,
+                                    titleColor = BoliTextSecondaryLight,
+                                    titleSize = 13.sp,
+                                    subtitleColor = BoliTextSecondaryLight
                                 )
                             }
                         }
@@ -244,7 +266,7 @@ fun ParentDashboardScreen(
                                 Text("🔥", fontSize = 16.sp)
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = if (currentStreak == 1) "1 Day" else "$currentStreak Days",
+                                    text = streakLabel,
                                     fontWeight = FontWeight.Bold,
                                     color = BoliStreakOrange,
                                     fontSize = 13.sp
@@ -322,15 +344,15 @@ fun ParentDashboardScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(
-                                    text = "கற்ற எழுத்துகள்",
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = BoliSuccess
+                                ParentLines(
+                                    ParentLabel.LETTERS_LEARNED,
+                                    titleColor = BoliSuccess,
+                                    titleSize = 13.sp,
+                                    subtitleColor = BoliSuccess
                                 )
                                 Icon(
                                     Icons.Filled.CheckCircle,
-                                    contentDescription = "Mastered",
+                                    contentDescription = stringResource(R.string.ui_filter_mastered),
                                     tint = BoliSuccess,
                                     modifier = Modifier.size(20.dp)
                                 )
@@ -367,29 +389,29 @@ fun ParentDashboardScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(
-                                    text = "கவனிக்க வேண்டும்",
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = BoliError
+                                ParentLines(
+                                    ParentLabel.NEEDS_ATTENTION,
+                                    titleColor = BoliError,
+                                    titleSize = 13.sp,
+                                    subtitleColor = BoliError
                                 )
                                 Icon(
                                     Icons.Filled.Warning,
-                                    contentDescription = "Needs Practice",
+                                    contentDescription = stringResource(R.string.ui_status_needs_practice),
                                     tint = BoliError,
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = "${weakSounds.size} Sounds",
+                                text = stringResource(R.string.ui_sound_count, weakSounds.size),
                                 fontSize = 22.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = BoliDangerDark
                             )
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = "Needs Focus",
+                                text = stringResource(R.string.ui_needs_focus),
                                 fontSize = 12.sp,
                                 color = BoliError,
                                 fontWeight = FontWeight.Medium
@@ -412,15 +434,15 @@ fun ParentDashboardScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Column {
+                                ParentLines(ParentLabel.TODAY_PRACTICE)
                                 Text(
-                                    text = "இன்றைய பயிற்சி நேரம் (Daily Practice)",
-                                    fontSize = 16.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = BoliTextPrimaryLight
-                                )
-                                Text(
-                                    text = "$minutesLearnedToday / $dailyGoalMinutes Minutes Today",
+                                    text = stringResource(
+                                        R.string.ui_minutes_today,
+                                        minutesLearnedToday,
+                                        dailyGoalMinutes
+                                    ),
                                     fontSize = 13.sp,
+                                    fontFamily = FontFamily.Default,
                                     color = BoliPurple,
                                     fontWeight = FontWeight.Medium
                                 )
@@ -430,8 +452,9 @@ fun ParentDashboardScreen(
                                 color = BoliPurpleContainer
                             ) {
                                 Text(
-                                    text = "$completionPercent% Complete",
+                                    text = stringResource(R.string.ui_percent_complete, completionPercent),
                                     fontSize = 12.sp,
+                                    fontFamily = FontFamily.Default,
                                     fontWeight = FontWeight.Bold,
                                     color = BoliPurpleDark,
                                     modifier = Modifier.padding(
@@ -452,7 +475,6 @@ fun ParentDashboardScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.Bottom
                         ) {
-                            val dayNames = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
                             val todayIndex = java.time.LocalDate.now().dayOfWeek.value - 1
                             val weeklyDays = dayNames.mapIndexed { index, name ->
                                 Triple(name, weeklyMinutes.getOrElse(index) { 0 }, index == todayIndex)
@@ -490,6 +512,7 @@ fun ParentDashboardScreen(
                                     Text(
                                         text = day,
                                         fontSize = 12.sp,
+                                        fontFamily = FontFamily.Default,
                                         fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
                                         color = if (isToday) BoliPurple else Color(
                                             0xFF79747E
@@ -509,15 +532,11 @@ fun ParentDashboardScreen(
                     elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
+                        ParentLines(ParentLabel.WEAK_SOUNDS)
                         Text(
-                            text = "கவனிக்க வேண்டிய ஒலிகள் (Weak Sounds Priority)",
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = BoliTextPrimaryLight
-                        )
-                        Text(
-                            text = "Tap 'Practice 🎯' to start targeted lesson for weak sound:",
+                            text = stringResource(R.string.ui_weak_sounds_hint),
                             fontSize = 12.sp,
+                            fontFamily = FontFamily.Default,
                             color = BoliTextSecondaryLight
                         )
 
@@ -525,8 +544,9 @@ fun ParentDashboardScreen(
 
                         if (weakSounds.isEmpty()) {
                             Text(
-                                "All unlocked sounds are mastered! Great job!",
+                                stringResource(R.string.ui_all_mastered),
                                 fontSize = 14.sp,
+                                fontFamily = FontFamily.Default,
                                 color = BoliSuccess,
                                 fontWeight = FontWeight.Bold
                             )
@@ -567,14 +587,19 @@ fun ParentDashboardScreen(
                                                 Spacer(modifier = Modifier.width(12.dp))
                                                 Column {
                                                     Text(
-                                                        text = "Sound: /${item.transliteration}/",
+                                                        text = stringResource(
+                                                            R.string.ui_sound_label,
+                                                            item.transliteration
+                                                        ),
                                                         fontSize = 15.sp,
+                                                        fontFamily = FontFamily.Default,
                                                         fontWeight = FontWeight.Bold,
                                                         color = BoliTextPrimaryLight
                                                     )
                                                     Text(
-                                                        text = "Status: Needs Practice",
+                                                        text = stringResource(R.string.ui_status_needs_practice),
                                                         fontSize = 12.sp,
+                                                        fontFamily = FontFamily.Default,
                                                         color = BoliDanger,
                                                         fontWeight = FontWeight.Medium
                                                     )
@@ -585,13 +610,25 @@ fun ParentDashboardScreen(
                                                 onClick = { onOpenLesson(item.unitId) },
                                                 shape = RoundedCornerShape(12.dp),
                                                 colors = ButtonDefaults.buttonColors(containerColor = BoliPurple),
-                                                modifier = Modifier.height(36.dp)
+                                                modifier = Modifier.heightIn(min = 56.dp)
                                             ) {
-                                                Text(
-                                                    "Practice 🎯",
-                                                    fontSize = 12.sp,
-                                                    fontWeight = FontWeight.Bold
-                                                )
+                                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                                    Text(
+                                                        learningLine(MenuLabel.PRACTICE),
+                                                        fontSize = 13.sp,
+                                                        fontFamily = FontFamily.Default,
+                                                        fontWeight = FontWeight.Bold,
+                                                        maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis
+                                                    )
+                                                    Text(
+                                                        stringResource(R.string.ui_practice),
+                                                        fontSize = 11.sp,
+                                                        fontFamily = FontFamily.Default,
+                                                        maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis
+                                                    )
+                                                }
                                             }
                                         }
                                     }
@@ -609,12 +646,7 @@ fun ParentDashboardScreen(
                     elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
-                        Text(
-                            text = "எழுத்துகளின் தேர்ச்சி வரைபடம் (Letter Mastery Heat Map)",
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = BoliTextPrimaryLight
-                        )
+                        ParentLines(ParentLabel.MASTERY_MAP)
                         Spacer(modifier = Modifier.height(8.dp))
 
                         // Filter Chips
@@ -622,12 +654,18 @@ fun ParentDashboardScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            val options = listOf("Needs Practice", "Mastered", "Not Started", "All")
+                            val options = MasteryFilter.entries
                             items(options) { filter ->
                                 FilterChip(
-                                    selected = (heatMapFilter == filter),
+                                    selected = heatMapFilter == filter,
                                     onClick = { heatMapFilter = filter },
-                                    label = { Text(filter, fontSize = 12.sp) }
+                                    label = {
+                                        Text(
+                                            masteryFilterLabel(filter),
+                                            fontSize = 12.sp,
+                                            fontFamily = FontFamily.Default
+                                        )
+                                    }
                                 )
                             }
                         }
@@ -637,10 +675,10 @@ fun ParentDashboardScreen(
                         // Filtered Heat Map Items
                         val filteredList = remember(heatMapFilter, allMasteryGrid) {
                             when (heatMapFilter) {
-                                "Needs Practice" -> allMasteryGrid.filter { it.status == MasteryStatus.NEEDS_PRACTICE }
-                                "Mastered" -> allMasteryGrid.filter { it.status == MasteryStatus.MASTERED }
-                                "Not Started" -> allMasteryGrid.filter { it.status == MasteryStatus.NOT_STARTED }
-                                else -> allMasteryGrid
+                                MasteryFilter.NEEDS_PRACTICE -> allMasteryGrid.filter { it.status == MasteryStatus.NEEDS_PRACTICE }
+                                MasteryFilter.MASTERED -> allMasteryGrid.filter { it.status == MasteryStatus.MASTERED }
+                                MasteryFilter.NOT_STARTED -> allMasteryGrid.filter { it.status == MasteryStatus.NOT_STARTED }
+                                MasteryFilter.ALL -> allMasteryGrid
                             }
                         }
 
@@ -701,15 +739,11 @@ fun ParentDashboardScreen(
                     elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
+                        ParentLines(ParentLabel.DAILY_GOAL)
                         Text(
-                            text = "தினசரி இலக்கு அமைப்புகள் (Daily Goal Settings)",
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = BoliTextPrimaryLight
-                        )
-                        Text(
-                            text = "Set daily learning time goal (updates main screen timer):",
+                            text = stringResource(R.string.ui_daily_goal_hint),
                             fontSize = 12.sp,
+                            fontFamily = FontFamily.Default,
                             color = BoliTextSecondaryLight
                         )
                         Spacer(modifier = Modifier.height(12.dp))
@@ -759,15 +793,11 @@ fun ParentDashboardScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
+                            ParentLines(ParentLabel.MUSIC)
                             Text(
-                                text = "பின்னணி இசை (Background Music)",
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = BoliTextPrimaryLight
-                            )
-                            Text(
-                                text = "Plays softly on the main page. Your choice is remembered.",
+                                text = stringResource(R.string.ui_background_music_hint),
                                 fontSize = 12.sp,
+                                fontFamily = FontFamily.Default,
                                 color = BoliTextSecondaryLight
                             )
                         }
@@ -786,27 +816,21 @@ fun ParentDashboardScreen(
 
     // Export Progress Report Dialog
     if (showReportExportDialog) {
-        val streakText = if (currentStreak == 1) "1 Day" else "$currentStreak Days"
+        val shareChooser = stringResource(R.string.ui_share_chooser)
         val reportText = """
-            📊 BoliMoli Child Progress Report
-            ------------------------------------
-            Student Profile: $profileName
-            Current Streak: $streakText
-            Letters Mastered: $totalMastered / $totalUnits
-            Course Completion: $completionPercent%
-            Minutes Learned Today: $minutesLearnedToday / $dailyGoalMinutes min
+            ${stringResource(R.string.ui_report_title)}
+            ${stringResource(R.string.ui_report_student)}: $profileName
+            ${stringResource(R.string.ui_report_streak)}: $streakLabel
+            ${stringResource(R.string.ui_report_letters)}: $totalMastered / $totalUnits
+            ${stringResource(R.string.ui_report_completion)}: $completionPercent%
+            ${stringResource(R.string.ui_report_minutes)}: $minutesLearnedToday / $dailyGoalMinutes
         """.trimIndent()
 
         AlertDialog(
             onDismissRequest = { showReportExportDialog = false },
-            title = {
-                Text(
-                    "அறிக்கை பகிர்தல் (Export Report)",
-                    fontWeight = FontWeight.Bold
-                )
-            },
+            title = { ParentLines(ParentLabel.EXPORT) },
             text = {
-                Text(reportText, fontSize = 13.sp)
+                Text(reportText, fontSize = 13.sp, fontFamily = FontFamily.Default)
             },
             confirmButton = {
                 Button(onClick = {
@@ -815,19 +839,37 @@ fun ParentDashboardScreen(
                         putExtra(Intent.EXTRA_TEXT, reportText)
                         type = "text/plain"
                     }
-                    context.startActivity(Intent.createChooser(sendIntent, "Share Progress Report"))
+                    context.startActivity(Intent.createChooser(sendIntent, shareChooser))
                     showReportExportDialog = false
                 }) {
-                    Text("பகிர் (Share Report)")
+                    ParentLines(
+                        ParentLabel.SHARE,
+                        titleColor = Color.White,
+                        subtitleColor = Color.White,
+                        titleSize = 14.sp,
+                        centered = true
+                    )
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showReportExportDialog = false }) {
-                    Text("மூடு (Close)")
+                    ParentLines(ParentLabel.CLOSE, titleSize = 14.sp, centered = true)
                 }
             }
         )
     }
+}
+
+private enum class MasteryFilter {
+    NEEDS_PRACTICE, MASTERED, NOT_STARTED, ALL
+}
+
+@Composable
+private fun masteryFilterLabel(filter: MasteryFilter): String = when (filter) {
+    MasteryFilter.NEEDS_PRACTICE -> stringResource(R.string.ui_filter_needs_practice)
+    MasteryFilter.MASTERED -> stringResource(R.string.ui_filter_mastered)
+    MasteryFilter.NOT_STARTED -> stringResource(R.string.ui_filter_not_started)
+    MasteryFilter.ALL -> stringResource(R.string.ui_filter_all)
 }
 
 @Composable
@@ -841,13 +883,22 @@ private fun ParentLanguageDropdown(
     val selectedName = options.firstOrNull { it.tag == selectedTag }?.name ?: options.first().name
 
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(title, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        Text(
+            title,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            fontFamily = FontFamily.Default
+        )
         Box {
             OutlinedButton(
                 modifier = Modifier.fillMaxWidth(),
                 onClick = { expanded = true }
             ) {
-                Text(selectedName, modifier = Modifier.weight(1f))
+                Text(
+                    selectedName,
+                    modifier = Modifier.weight(1f),
+                    fontFamily = FontFamily.Default
+                )
                 Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null)
             }
             DropdownMenu(
@@ -856,7 +907,7 @@ private fun ParentLanguageDropdown(
             ) {
                 options.forEach { option ->
                     DropdownMenuItem(
-                        text = { Text(option.name) },
+                        text = { Text(option.name, fontFamily = FontFamily.Default) },
                         onClick = {
                             expanded = false
                             onSelect(option.tag)

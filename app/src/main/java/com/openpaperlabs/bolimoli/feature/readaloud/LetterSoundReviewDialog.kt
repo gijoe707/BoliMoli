@@ -1,5 +1,9 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import androidx.compose.ui.res.stringResource
+import com.openpaperlabs.bolimoli.R
+import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
+import com.openpaperlabs.bolimoli.ui.nav.learningLine
 import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
 import com.openpaperlabs.bolimoli.ui.theme.BoliError
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
@@ -483,7 +487,8 @@ fun LetterSoundReviewDialog(
                         Spacer(modifier = Modifier.height(8.dp))
 
                         KidsButton(
-                            label = "I said it! (Pass)",
+                            label = learningLine(MenuLabel.SAID_IT),
+                            subtitle = stringResource(R.string.ui_said_it),
                             onClick = {
                                 if (!passedLetters.contains(currentLetter)) {
                                     passedLetters.add(currentLetter)

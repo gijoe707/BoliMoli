@@ -38,7 +38,12 @@ import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
 import com.openpaperlabs.bolimoli.ui.theme.StageLip
 import com.openpaperlabs.bolimoli.ui.theme.SuccessLip
 import com.openpaperlabs.bolimoli.ui.theme.kidsSky
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import com.openpaperlabs.bolimoli.R
+import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
 import com.openpaperlabs.bolimoli.ui.nav.NestedBackHandler
+import com.openpaperlabs.bolimoli.ui.nav.learningLine
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -352,23 +357,15 @@ fun VocabularySpeechScreen(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = currentCategory?.titleTamil ?: if (packWords == null) {
-                        "சொற்களஞ்சியம் (Vocabulary Hub)"
-                    } else {
-                        "Vocabulary"
-                    },
-                    fontFamily = KidsTamil,
+                    text = currentCategory?.titleTamil ?: learningLine(MenuLabel.VOCABULARY),
+                    fontFamily = FontFamily.Default,
                     fontWeight = FontWeight.Bold,
                     fontSize = 22.sp,
                     color = BoliPurple
                 )
                 Text(
-                    text = currentCategory?.titleEnglish ?: if (packWords == null) {
-                        "Explore everyday Tamil topics & practice speech"
-                    } else {
-                        "Practise words in the selected learning language"
-                    },
-                    fontFamily = KidsLatin,
+                    text = currentCategory?.titleEnglish ?: stringResource(R.string.ui_menu_vocabulary),
+                    fontFamily = FontFamily.Default,
                     fontSize = 13.sp,
                     color = BoliTextSecondaryLight
                 )
@@ -526,6 +523,7 @@ fun VocabularySpeechScreen(
                     container = Color.White,
                     lip = StageLip,
                     contentColor = BoliPurple,
+                    fillWidth = true,
                     modifier = Modifier.weight(1f)
                 )
 
@@ -573,6 +571,7 @@ fun VocabularySpeechScreen(
                     },
                     container = if (isPassed) BoliSuccess else BoliPurple,
                     lip = if (isPassed) SuccessLip else BoliPurpleLip,
+                    fillWidth = true,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -580,7 +579,8 @@ fun VocabularySpeechScreen(
             Spacer(modifier = Modifier.height(12.dp))
 
             KidsButton(
-                label = "I said it! (Self Check)",
+                label = learningLine(MenuLabel.SAID_IT),
+                subtitle = stringResource(R.string.ui_said_it),
                 onClick = {
                     isPassed = true
                     speechStatusText = "Marked as spoken correctly!"
@@ -589,6 +589,7 @@ fun VocabularySpeechScreen(
                 container = Color.White,
                 lip = StageLip,
                 contentColor = BoliPurple,
+                fillWidth = true,
                 modifier = Modifier.fillMaxWidth()
             )
         }

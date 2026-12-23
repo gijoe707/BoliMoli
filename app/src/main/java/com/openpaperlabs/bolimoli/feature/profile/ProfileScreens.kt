@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,7 +33,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.profile.ChildProfile
+import com.openpaperlabs.bolimoli.feature.parent.ParentLabel
+import com.openpaperlabs.bolimoli.feature.parent.ParentLines
+import com.openpaperlabs.bolimoli.feature.parent.parentLearning
 import com.openpaperlabs.bolimoli.core.profile.ProfileLogic
 import com.openpaperlabs.bolimoli.core.progress.ProgressLogic
 import com.openpaperlabs.bolimoli.core.progress.ProgressStore
@@ -253,11 +258,8 @@ fun ProfileEditorDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text(
-                if (initial == null) "New profile" else "Edit profile",
-                fontFamily = KidsLatin,
-                fontWeight = FontWeight.Bold,
-                style = MaterialTheme.typography.titleLarge
+            ParentLines(
+                if (initial == null) ParentLabel.NEW_PROFILE else ParentLabel.EDIT_PROFILE
             )
         },
         text = {
@@ -266,17 +268,30 @@ fun ProfileEditorDialog(
                     value = name,
                     onValueChange = { name = it.take(ProfileLogic.MAX_NAME_LENGTH) },
                     singleLine = true,
-                    label = { Text("Child's name", fontFamily = KidsLatin) },
+                    label = {
+                        Text(
+                            stringResource(R.string.ui_child_name),
+                            fontFamily = FontFamily.Default
+                        )
+                    },
                     isError = error == ProfileLogic.NameError.DUPLICATE,
                     supportingText = {
                         if (error == ProfileLogic.NameError.DUPLICATE) {
-                            Text("This name is already used by another profile", fontFamily = KidsLatin)
+                            Text(
+                                stringResource(R.string.ui_name_used),
+                                fontFamily = FontFamily.Default
+                            )
                         }
                     },
                     modifier = Modifier.fillMaxWidth()
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Picture", fontFamily = KidsLatin, fontSize = 16.sp, color = BoliTextSecondaryLight)
+                    Text(
+                        stringResource(R.string.ui_picture),
+                        fontFamily = FontFamily.Default,
+                        fontSize = 16.sp,
+                        color = BoliTextSecondaryLight
+                    )
                     ProfileLogic.AVATARS.chunked(4).forEach { rowAvatars ->
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             rowAvatars.forEach { emoji ->
@@ -299,14 +314,16 @@ fun ProfileEditorDialog(
         },
         confirmButton = {
             KidsButton(
-                label = "Save",
+                label = parentLearning(ParentLabel.SAVE),
+                subtitle = stringResource(R.string.ui_save),
                 onClick = { onSave(name.trim(), avatar) },
                 enabled = error == null
             )
         },
         dismissButton = {
             KidsButton(
-                label = "Cancel",
+                label = parentLearning(ParentLabel.CANCEL),
+                subtitle = stringResource(R.string.ui_cancel),
                 onClick = onDismiss,
                 container = androidx.compose.ui.graphics.Color.White,
                 lip = StageLip,

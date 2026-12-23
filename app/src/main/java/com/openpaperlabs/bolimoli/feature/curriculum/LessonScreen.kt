@@ -1,5 +1,10 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import com.openpaperlabs.bolimoli.R
+import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
+import com.openpaperlabs.bolimoli.ui.nav.learningLine
 import com.openpaperlabs.bolimoli.ui.theme.BoliBackgroundLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
 import com.openpaperlabs.bolimoli.ui.theme.BoliError
@@ -332,7 +337,8 @@ fun LessonScreen(
 
         // Bottom Continue Button
         KidsButton(
-            label = "Continue",
+            label = learningLine(MenuLabel.CONTINUE),
+            subtitle = stringResource(R.string.ui_continue),
             onClick = {
                 selectedOptionId = null
                 isCorrectFeedback = null
@@ -786,13 +792,24 @@ fun VocabularyWordSpeechView(
             shape = RoundedCornerShape(16.dp),
             color = Art.cFFE3F2FD
         ) {
-            Text(
-                text = "Vocabulary Speech Practice",
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
-                color = Art.cFF1565C0,
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
-            )
+            Column(
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = learningLine(MenuLabel.VOCABULARY),
+                    fontFamily = FontFamily.Default,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Art.cFF1565C0
+                )
+                Text(
+                    text = stringResource(R.string.ui_menu_vocabulary),
+                    fontFamily = FontFamily.Default,
+                    fontSize = 11.sp,
+                    color = Art.cFF1565C0
+                )
+            }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -902,7 +919,8 @@ fun VocabularyWordSpeechView(
         Spacer(modifier = Modifier.height(16.dp))
 
         KidsButton(
-            label = "I said it",
+            label = learningLine(MenuLabel.SAID_IT),
+            subtitle = stringResource(R.string.ui_said_it),
             onClick = {
                 isPassed = true
                 speechStatusText = "Marked as spoken correctly!"
@@ -1230,7 +1248,8 @@ fun SayLetterView(
 
         // Self-Check Fallback Button
         KidsButton(
-            label = "I said it",
+            label = learningLine(MenuLabel.SAID_IT),
+            subtitle = stringResource(R.string.ui_said_it),
             onClick = {
                 isPassed = true
                 speechStatusText = "Marked as spoken correctly!"

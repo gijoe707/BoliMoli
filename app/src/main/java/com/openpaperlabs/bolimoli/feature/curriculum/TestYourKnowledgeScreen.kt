@@ -22,6 +22,10 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Icon
+import androidx.compose.ui.res.stringResource
+import com.openpaperlabs.bolimoli.R
+import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
+import com.openpaperlabs.bolimoli.ui.nav.learningLine
 import com.openpaperlabs.bolimoli.ui.theme.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -518,7 +522,8 @@ fun TestYourKnowledgeScreen(
                             if (!speechPassed) {
                                 Spacer(modifier = Modifier.height(8.dp))
                                 KidsButton(
-                                    label = if (usesTamilContent) "சரியாகப் பேசினேன் (Self Check)" else "I said it (Self Check)",
+                                    label = learningLine(MenuLabel.SAID_IT),
+                                    subtitle = stringResource(R.string.ui_said_it),
                                     onClick = {
                                         speechPassed = true
                                         totalStars += 1

@@ -14,6 +14,11 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Text
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import com.openpaperlabs.bolimoli.R
+import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
+import com.openpaperlabs.bolimoli.ui.nav.learningLine
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -70,8 +75,8 @@ fun VowelsScreen(
             null
         }
     GridPage(
-        titleTamil = titleTamil,
-        subtitle = subtitle,
+        titleTamil = learningLine(MenuLabel.VOWELS),
+        subtitle = stringResource(R.string.ui_menu_vowels),
         onBack = onBack,
         modifier = modifier
     ) {
@@ -122,8 +127,8 @@ fun ConsonantsScreen(
         null
     }
     GridPage(
-        titleTamil = titleTamil,
-        subtitle = "Consonants - tap one to see its lesson",
+        titleTamil = learningLine(MenuLabel.CONSONANTS),
+        subtitle = stringResource(R.string.ui_menu_consonants),
         onBack = onBack,
         modifier = modifier
     ) {
@@ -171,8 +176,8 @@ fun ConsonantFamilyScreen(
     val firstOpen = ordered.firstOrNull { it.id !in genuineCompletedUnitIds }?.id
 
     GridPage(
-        titleTamil = "${family.mei.text}  ·  மெய் & உயிர்மெய்",
-        subtitle = "Consonant ${family.mei.phonicsSound} - ${family.units.size} sounds",
+        titleTamil = "${family.mei.text}  ·  ${learningLine(MenuLabel.CONSONANTS)}",
+        subtitle = stringResource(R.string.ui_menu_consonants),
         onBack = onBack,
         modifier = modifier
     ) {
@@ -227,14 +232,14 @@ private fun GridPage(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = titleTamil,
-                    fontFamily = KidsTamil,
+                    fontFamily = FontFamily.Default,
                     fontWeight = FontWeight.Bold,
                     fontSize = 26.sp,
                     color = BoliTextPrimaryLight
                 )
                 Text(
                     text = subtitle,
-                    fontFamily = KidsLatin,
+                    fontFamily = FontFamily.Default,
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
                     color = BoliTextSecondaryLight

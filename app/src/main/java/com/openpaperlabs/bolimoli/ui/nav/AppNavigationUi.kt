@@ -1,5 +1,9 @@
 package com.openpaperlabs.bolimoli.ui.nav
 
+import android.content.Context
+import android.content.ContextWrapper
+import android.content.res.Configuration
+import android.content.res.Resources
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -31,7 +35,14 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import android.view.View
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,6 +50,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -59,6 +71,81 @@ import com.openpaperlabs.bolimoli.ui.theme.StreakLip
 import java.util.Locale
 
 data class InterfaceLanguageOption(val tag: String, val name: String)
+
+/** The language the child is learning. Exercise titles and buttons read this. */
+val LocalLearningLanguageId = staticCompositionLocalOf { "ta" }
+
+@Composable
+fun learningLine(label: MenuLabel): String =
+    AppMenu.learningLabel(LocalLearningLanguageId.current, label)
+
+/**
+ * Strings follow [languageTag] even when the activity has not recreated yet.
+ * The activity stays the base context, so speech and permissions still find it.
+ *
+ * With android:localeConfig set, createConfigurationContext keeps the current
+ * app locale, so the interface line stayed English. updateConfiguration writes
+ * the selected locale onto the resources stringResource actually reads.
+ */
+@Composable
+fun InterfaceLanguageProvider(
+    languageTag: String,
+    content: @Composable () -> Unit
+) {
+    val base = LocalContext.current
+    val incoming = LocalConfiguration.current
+    val tag = languageTag.ifBlank { "en" }
+    val localized = remember(
+        base,
+        tag,
+        incoming.screenWidthDp,
+        incoming.screenHeightDp,
+        incoming.densityDpi,
+        incoming.orientation,
+        incoming.fontScale,
+        incoming.uiMode
+    ) {
+        InterfaceLocaleContext(base, Locale.forLanguageTag(tag))
+    }
+    val layoutDirection =
+        if (localized.overrideConfiguration.layoutDirection == View.LAYOUT_DIRECTION_RTL) {
+            LayoutDirection.Rtl
+        } else {
+            LayoutDirection.Ltr
+        }
+    CompositionLocalProvider(
+        LocalContext provides localized,
+        LocalConfiguration provides localized.overrideConfiguration,
+        LocalLayoutDirection provides layoutDirection,
+        content = content
+    )
+}
+
+private class InterfaceLocaleContext(
+    base: Context,
+    locale: Locale
+) : ContextWrapper(base) {
+    val overrideConfiguration: Configuration
+    private val localeResources: Resources
+
+    init {
+        val config = Configuration(base.resources.configuration)
+        config.setLocale(locale)
+        config.setLayoutDirection(locale)
+        overrideConfiguration = Configuration(config)
+        @Suppress("DEPRECATION")
+        base.resources.updateConfiguration(config, base.resources.displayMetrics)
+        val applied = base.resources.configuration.locales.get(0).language
+        localeResources = if (applied == locale.language) {
+            base.resources
+        } else {
+            @Suppress("DEPRECATION")
+            Resources(base.resources.assets, base.resources.displayMetrics, config)
+        }
+    }
+
+    override fun getResources(): Resources = localeResources
+}
 
 private val interfaceLanguageTags = listOf(
     "en", "as", "bn", "brx", "doi", "gu", "hi", "kn", "ks", "kok", "mai",
@@ -88,6 +175,7 @@ fun AppTopBar(
     onToggleMute: () -> Unit,
     stars: Int? = null,
     streakDays: Int? = null,
+    subtitle: String? = null,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -115,13 +203,26 @@ fun AppTopBar(
 
         if (title != null) {
             Spacer(modifier = Modifier.width(8.dp))
-            Text(
-                text = title,
-                style = com.openpaperlabs.bolimoli.ui.theme.BoliText.heading,
-                color = BoliTextPrimaryLight,
-                maxLines = 1,
-                modifier = Modifier.weight(1f)
-            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    fontFamily = FontFamily.Default,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp,
+                    color = BoliTextPrimaryLight,
+                    maxLines = 1
+                )
+                if (subtitle != null) {
+                    Text(
+                        text = subtitle,
+                        fontFamily = FontFamily.Default,
+                        fontWeight = FontWeight.Medium,
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1
+                    )
+                }
+            }
         } else {
             Spacer(modifier = Modifier.width(8.dp))
         }
@@ -184,6 +285,7 @@ fun AppDrawerContent(
     profileName: String? = null,
     profileAvatar: String? = null,
     learningLanguageName: String = "Tamil",
+    learningLanguageId: String = "ta",
     onLearningLanguageChange: () -> Unit = {},
     interfaceLanguageTag: String = "",
     onInterfaceLanguageChange: (String) -> Unit = {},
@@ -205,6 +307,7 @@ fun AppDrawerContent(
                 text = stringResource(R.string.ui_learn_title),
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
+                fontFamily = FontFamily.Default,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
             )
@@ -219,8 +322,16 @@ fun AppDrawerContent(
                 NavigationDrawerItem(
                     label = {
                         Column {
-                            Text(stringResource(R.string.ui_learning_language))
-                            Text(learningLanguageName, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(
+                                stringResource(R.string.ui_learning_language),
+                                fontFamily = FontFamily.Default
+                            )
+                            Text(
+                                learningLanguageName,
+                                fontSize = 12.sp,
+                                fontFamily = FontFamily.Default,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                     },
                     selected = false,
@@ -230,10 +341,14 @@ fun AppDrawerContent(
                 NavigationDrawerItem(
                     label = {
                         Column {
-                            Text(stringResource(R.string.ui_interface_language))
+                            Text(
+                                stringResource(R.string.ui_interface_language),
+                                fontFamily = FontFamily.Default
+                            )
                             Text(
                                 interfaceLanguageName(interfaceLanguageTag),
                                 fontSize = 12.sp,
+                                fontFamily = FontFamily.Default,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -245,7 +360,12 @@ fun AppDrawerContent(
             }
 
             NavigationDrawerItem(
-                label = { DestinationLabel(AppMenu.home.titleTamil, AppMenu.home.titleEnglish) },
+                label = {
+                    DestinationLabel(
+                        AppMenu.learningLabel(learningLanguageId, AppMenu.home.label),
+                        stringResource(AppMenu.home.titleRes)
+                    )
+                },
                 selected = highlighted == AppMenu.home.screen,
                 onClick = { onNavigate(AppMenu.home.screen) },
                 modifier = Modifier.padding(horizontal = 12.dp).heightIn(min = 56.dp)
@@ -255,8 +375,8 @@ fun AppDrawerContent(
                 val expanded = expandedId == section.id
                 SectionHeader(
                     icon = section.icon,
-                    titleTamil = section.titleTamil,
-                    titleEnglish = section.titleEnglish,
+                    titleLearning = AppMenu.learningLabel(learningLanguageId, section.label),
+                    titleInterface = stringResource(section.titleRes),
                     expanded = expanded,
                     onClick = { expandedId = if (expanded) null else section.id }
                 )
@@ -264,7 +384,12 @@ fun AppDrawerContent(
                     Column {
                         section.items.forEach { item ->
                             NavigationDrawerItem(
-                                label = { DestinationLabel(item.titleTamil, item.titleEnglish) },
+                                label = {
+                                    DestinationLabel(
+                                        AppMenu.learningLabel(learningLanguageId, item.label),
+                                        stringResource(item.titleRes)
+                                    )
+                                },
                                 selected = highlighted == item.screen,
                                 onClick = { onNavigate(item.screen) },
                                 modifier = Modifier
@@ -334,8 +459,8 @@ fun InterfaceLanguageDialog(
 @Composable
 private fun SectionHeader(
     icon: String,
-    titleTamil: String,
-    titleEnglish: String,
+    titleLearning: String,
+    titleInterface: String,
     expanded: Boolean,
     onClick: () -> Unit
 ) {
@@ -349,24 +474,40 @@ private fun SectionHeader(
         Text(icon, fontSize = 20.sp)
         Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(titleTamil, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
-            Text(titleEnglish, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                titleLearning,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = FontFamily.Default,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                titleInterface,
+                fontSize = 12.sp,
+                fontFamily = FontFamily.Default,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
         Icon(
             imageVector = if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
             contentDescription = if (expanded)
-                "${stringResource(R.string.ui_collapse)} $titleEnglish"
+                "${stringResource(R.string.ui_collapse)} $titleInterface"
             else
-                "${stringResource(R.string.ui_expand)} $titleEnglish",
+                "${stringResource(R.string.ui_expand)} $titleInterface",
             tint = MaterialTheme.colorScheme.primary
         )
     }
 }
 
 @Composable
-private fun DestinationLabel(titleTamil: String, titleEnglish: String) {
+private fun DestinationLabel(titleLearning: String, titleInterface: String) {
     Column {
-        Text(titleTamil, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-        Text(titleEnglish, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(titleLearning, fontSize = 15.sp, fontWeight = FontWeight.Medium, fontFamily = FontFamily.Default)
+        Text(
+            titleInterface,
+            fontSize = 12.sp,
+            fontFamily = FontFamily.Default,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
