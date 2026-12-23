@@ -14,6 +14,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -45,6 +46,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -116,7 +119,7 @@ fun Modifier.kidsBob(enabled: Boolean): Modifier {
         ),
         label = "bobY"
     )
-    return if (enabled) this.offset(y = y.dp) else this
+    return if (enabled && boliMotionEnabled()) this.offset(y = y.dp) else this
 }
 
 @Composable
@@ -575,7 +578,12 @@ fun KidsLetterTile(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Box(
-                    modifier = Modifier.height(48.dp).fillMaxWidth(),
+                    modifier = Modifier
+                        .height(48.dp)
+                        .fillMaxWidth()
+                        .drawBehind {
+                            drawCircle(Color.White.copy(alpha = 0.7f), radius = size.height * 0.62f)
+                        },
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -627,10 +635,24 @@ fun KidsPathNode(
     ) {
         Box(contentAlignment = Alignment.Center) {
             if (current) {
+                val motion = boliMotionEnabled()
+                val pulse = rememberInfiniteTransition(label = "halo")
+                val grow by pulse.animateFloat(
+                    initialValue = 0.94f,
+                    targetValue = 1.08f,
+                    animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
+                    label = "haloScale"
+                )
                 Box(
                     Modifier
                         .size(108.dp)
-                        .background(container.copy(alpha = 0.35f), CircleShape)
+                        .graphicsLayer {
+                            val s = if (motion) grow else 1f
+                            scaleX = s
+                            scaleY = s
+                        }
+                        .background(Color.White.copy(alpha = 0.75f), CircleShape)
+                        .border(4.dp, BoliStarGold, CircleShape)
                 )
             }
             KidsDepth(
@@ -640,16 +662,23 @@ fun KidsPathNode(
                 onClick = onClick,
                 contentPadding = PaddingValues(0.dp)
             ) {
-                Text(
-                    text = icon,
-                    color = contentColor,
-                    fontSize = if (icon.length > 2) 20.sp else 28.sp,
-                    fontWeight = FontWeight.Bold,
-                    fontFamily = iconFont,
-                    maxLines = 1,
-                    softWrap = false,
-                    textAlign = TextAlign.Center
-                )
+                Box(
+                    modifier = Modifier
+                        .size(70.dp)
+                        .border(3.dp, contentColor.copy(alpha = 0.45f), CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = icon,
+                        color = contentColor,
+                        fontSize = if (icon.length > 2) 20.sp else 32.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = iconFont,
+                        maxLines = 1,
+                        softWrap = false,
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
             if (completed) {
                 StarIcon(
@@ -678,10 +707,10 @@ fun KidsPathNode(
 @Composable
 fun KidsRibbon(title: String, tint: Color, modifier: Modifier = Modifier) {
     KidsDepth(
-        container = Color.White,
+        container = lerp(Color.White, tint, 0.14f),
         lip = tint,
         modifier = modifier,
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(percent = 50),
         lipThickness = 5.dp,
         minHeight = 44.dp,
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)

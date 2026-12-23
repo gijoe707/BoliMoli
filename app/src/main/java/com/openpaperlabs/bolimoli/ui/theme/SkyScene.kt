@@ -8,9 +8,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
 
 /** True when [SkyScene] is already painted behind this content, so screens do not stack a second sky. */
@@ -19,8 +25,8 @@ val LocalSceneHosted = staticCompositionLocalOf { false }
 enum class SkyVariant { Day, Sunrise, Dusk, Quiz, Plain, Parent }
 
 /**
- * Static full-screen scene. Drawing is cached; nothing animates.
- * Hills sit along the bottom. [SkyVariant.Plain] and [SkyVariant.Parent] skip scenery.
+ * Static full-screen scene: sun, clouds, far ridges, meadow and coconut palms. Nothing animates.
+ * [SkyVariant.Plain] and [SkyVariant.Parent] skip scenery.
  */
 @Composable
 fun SkyScene(variant: SkyVariant, modifier: Modifier = Modifier) {
@@ -52,38 +58,80 @@ fun SkyScene(variant: SkyVariant, modifier: Modifier = Modifier) {
                 val sun = when (variant) {
                     SkyVariant.Sunrise -> Color(0xFFFFC83D)
                     SkyVariant.Dusk -> Color(0xFFFFB7D5)
-                    else -> Color(0xFFFFF4C4)
+                    else -> Color(0xFFFFE89A)
                 }
+                val w = size.width
+                val h = size.height
+                val sunCenter = Offset(w * 0.82f, h * 0.11f)
+                val glow = Brush.radialGradient(
+                    listOf(sun.copy(alpha = 0.85f), sun.copy(alpha = 0f)),
+                    center = sunCenter,
+                    radius = 110.dp.toPx()
+                )
+                val farRidge = ridge(w, h, h * 0.83f, 34.dp.toPx())
+                val nearMeadow = ridge(w, h, h * 0.91f, -22.dp.toPx())
                 onDrawBehind {
                     drawRect(gradient)
                     if (!showScenery) return@onDrawBehind
-                    val sunCenter = Offset(size.width * 0.78f, size.height * 0.16f)
-                    drawCircle(sun.copy(alpha = 0.55f), radius = 78.dp.toPx(), center = sunCenter)
-                    drawCircle(Color.White.copy(alpha = 0.9f), radius = 36.dp.toPx(), center = sunCenter)
-                    val clouds = listOf(0.12f to 0.58f, 0.7f to 0.66f, 0.28f to 0.74f, 0.55f to 0.84f)
-                    clouds.forEach { (x, y) ->
-                        val c = Offset(size.width * x, size.height * y)
-                        drawRoundRect(
-                            color = CloudWhite,
-                            topLeft = c,
-                            size = Size(86.dp.toPx(), 28.dp.toPx()),
-                            cornerRadius = CornerRadius(20.dp.toPx())
-                        )
-                        drawCircle(CloudWhite, 18.dp.toPx(), c + Offset(22.dp.toPx(), 4.dp.toPx()))
-                        drawCircle(CloudWhite, 14.dp.toPx(), c + Offset(48.dp.toPx(), 8.dp.toPx()))
-                    }
-                    val hillY = size.height * 0.82f
-                    drawOval(
-                        color = HillDark,
-                        topLeft = Offset(-size.width * 0.15f, hillY),
-                        size = Size(size.width * 0.85f, size.height * 0.32f)
-                    )
-                    drawOval(
-                        color = Grass,
-                        topLeft = Offset(size.width * 0.25f, hillY + 18.dp.toPx()),
-                        size = Size(size.width * 0.95f, size.height * 0.3f)
-                    )
+                    drawCircle(glow, radius = 110.dp.toPx(), center = sunCenter)
+                    drawCircle(lerp(sun, Color.White, 0.35f), radius = 30.dp.toPx(), center = sunCenter)
+
+                    cloud(Offset(w * 0.06f, h * 0.09f), 1.0f)
+                    cloud(Offset(w * 0.66f, h * 0.34f), 0.75f)
+                    cloud(Offset(w * -0.04f, h * 0.55f), 0.85f)
+                    cloud(Offset(w * 0.58f, h * 0.70f), 1.1f)
+
+                    drawPath(farRidge, lerp(HillDark, bottom, 0.35f))
+                    palm(Offset(w * 0.07f, h * 0.90f), 108.dp.toPx(), lean = 16.dp.toPx())
+                    palm(Offset(w * 0.93f, h * 0.89f), 84.dp.toPx(), lean = -14.dp.toPx())
+                    drawPath(nearMeadow, Grass)
                 }
             }
     )
+}
+
+/** A rolling hill line that closes along the bottom edge. */
+private fun ridge(w: Float, h: Float, baseline: Float, swell: Float): Path = Path().apply {
+    moveTo(0f, baseline)
+    cubicTo(w * 0.2f, baseline - swell, w * 0.35f, baseline - swell, w * 0.52f, baseline)
+    cubicTo(w * 0.7f, baseline + swell, w * 0.86f, baseline - swell, w, baseline - swell * 0.4f)
+    lineTo(w, h)
+    lineTo(0f, h)
+    close()
+}
+
+/** One path, so the translucent puffs do not show darker overlaps. */
+private fun DrawScope.cloud(at: Offset, scale: Float) {
+    val u = 1.dp.toPx() * scale
+    val base = Path().apply {
+        addRoundRect(RoundRect(at.x, at.y + 14 * u, at.x + 92 * u, at.y + 40 * u, CornerRadius(13 * u)))
+    }
+    val small = Path().apply { addOval(Rect(at + Offset(32 * u, 16 * u), 18 * u)) }
+    val big = Path().apply { addOval(Rect(at + Offset(56 * u, 14 * u), 14 * u)) }
+    val puffs = Path().apply { op(small, big, androidx.compose.ui.graphics.PathOperation.Union) }
+    val shape = Path().apply { op(base, puffs, androidx.compose.ui.graphics.PathOperation.Union) }
+    drawPath(shape, CloudWhite)
+}
+
+private fun DrawScope.palm(foot: Offset, height: Float, lean: Float) {
+    val crown = Offset(foot.x + lean, foot.y - height)
+    val trunk = Path().apply {
+        moveTo(foot.x, foot.y)
+        quadraticTo(foot.x, foot.y - height * 0.55f, crown.x, crown.y)
+    }
+    drawPath(trunk, RoadEdge, style = Stroke(width = 8.dp.toPx(), cap = StrokeCap.Round))
+    val reach = height * 0.42f
+    listOf(-1f to -0.35f, -0.9f to 0.25f, -0.25f to -0.75f, 0.45f to -0.7f, 1f to -0.25f, 0.85f to 0.35f)
+        .forEach { (dx, dy) ->
+            val tip = crown + Offset(dx * reach, dy * reach)
+            val leaf = Path().apply {
+                moveTo(crown.x, crown.y)
+                quadraticTo(crown.x + dx * reach * 0.5f, crown.y + dy * reach - reach * 0.4f, tip.x, tip.y)
+                quadraticTo(crown.x + dx * reach * 0.5f, crown.y + dy * reach * 0.4f, crown.x, crown.y)
+                close()
+            }
+            drawPath(leaf, HillDark)
+        }
+    drawCircle(StreakLip, 5.dp.toPx(), crown + Offset(-4.dp.toPx(), 5.dp.toPx()))
+    drawCircle(StreakLip, 5.dp.toPx(), crown + Offset(5.dp.toPx(), 5.dp.toPx()))
 }

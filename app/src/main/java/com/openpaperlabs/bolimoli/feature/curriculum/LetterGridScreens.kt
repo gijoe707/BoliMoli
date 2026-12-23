@@ -2,7 +2,6 @@ package com.openpaperlabs.bolimoli.feature.curriculum
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,7 +14,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Text
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
 import com.openpaperlabs.bolimoli.ui.nav.learningLine
@@ -36,7 +34,9 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliAythamText
 import com.openpaperlabs.bolimoli.ui.theme.BoliConsonantContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliConsonantLip
 import com.openpaperlabs.bolimoli.ui.theme.BoliConsonantText
+import com.openpaperlabs.bolimoli.ui.theme.BoliText
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
+import com.openpaperlabs.bolimoli.ui.theme.KidsCard
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliUyirmeiContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliUyirmeiLip
@@ -225,26 +225,9 @@ private fun GridPage(
             .kidsSky()
             .padding(16.dp)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = titleTamil,
-                    fontFamily = FontFamily.Default,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 26.sp,
-                    color = BoliTextPrimaryLight
-                )
-                Text(
-                    text = subtitle,
-                    fontFamily = FontFamily.Default,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 15.sp,
-                    color = BoliTextSecondaryLight
-                )
-            }
+        KidsCard(modifier = Modifier.fillMaxWidth()) {
+            Text(text = titleTamil, style = BoliText.tamilDisplay)
+            Text(text = subtitle, style = BoliText.caption)
         }
 
         Spacer(modifier = Modifier.height(16.dp))

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -47,6 +48,10 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleLip
 import com.openpaperlabs.bolimoli.ui.theme.BoliStarGold
 import com.openpaperlabs.bolimoli.ui.theme.BoliStarInk
+import com.openpaperlabs.bolimoli.ui.theme.BoliStarGoldContainer
+import com.openpaperlabs.bolimoli.ui.theme.FlameIcon
+import com.openpaperlabs.bolimoli.ui.theme.KidsChip
+import com.openpaperlabs.bolimoli.ui.theme.StarIcon
 import com.openpaperlabs.bolimoli.ui.theme.BoliStreakOrange
 import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
@@ -188,21 +193,39 @@ fun LearningPathScreen(
                 modifier = Modifier.fillMaxWidth().testTag("map_title")
             )
             Spacer(Modifier.height(12.dp))
-            KidsCard(modifier = Modifier.fillMaxWidth().testTag("map_today")) {
+            KidsCard(modifier = Modifier.fillMaxWidth().testTag("map_today"), lip = if (isGoalHit) BoliSuccess else BoliStarGold) {
                 Column(Modifier.fillMaxWidth()) {
-                    Text(
-                        text = stringResource(if (isGoalHit) R.string.ui_daily_goal_met else R.string.ui_daily_goal),
-                        style = BoliText.heading,
-                        color = if (isGoalHit) BoliSuccess else BoliTextPrimaryLight
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(if (isGoalHit) R.string.ui_daily_goal_met else R.string.ui_daily_goal),
+                            style = BoliText.heading,
+                            color = if (isGoalHit) GrassLip else BoliTextPrimaryLight,
+                            modifier = Modifier.weight(1f)
+                        )
+                        KidsChip(
+                            emoji = "",
+                            label = "$currentStars",
+                            container = BoliStarGoldContainer,
+                            lip = StarLip,
+                            contentColor = BoliStarInk,
+                            leading = { StarIcon(tint = StarLip, modifier = Modifier.size(18.dp)) }
+                        )
+                    }
                     Text(
                         text = stringResource(R.string.ui_minutes_of_goal, minutesLearnedToday, dailyGoalMinutes),
                         style = BoliText.caption
                     )
-                    Text(
-                        text = pluralStringResource(R.plurals.ui_streak_days, currentStreak, currentStreak),
-                        style = BoliText.caption
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        FlameIcon(tint = BoliStreakOrange, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            text = pluralStringResource(R.plurals.ui_streak_days, currentStreak, currentStreak),
+                            style = BoliText.caption
+                        )
+                    }
                     Spacer(Modifier.height(8.dp))
                     KidsProgressTrack(
                         progress = goalProgress,
@@ -246,15 +269,16 @@ private fun WindingMap(
                         cubicTo(a.x, midY, b.x, midY, b.x, b.y)
                     }
                 }
-                drawPath(road, RoadEdge, style = Stroke(width = 40.dp.toPx(), cap = StrokeCap.Round))
-                drawPath(road, RoadCream, style = Stroke(width = 32.dp.toPx(), cap = StrokeCap.Round))
+                drawPath(road, RoadEdge, style = Stroke(width = 36.dp.toPx(), cap = StrokeCap.Round))
+                drawPath(road, RoadCream, style = Stroke(width = 28.dp.toPx(), cap = StrokeCap.Round))
+                // Round stepping dots, sized in dp so they look the same on every screen.
                 drawPath(
                     road,
-                    Color.White.copy(alpha = 0.85f),
+                    RoadEdge,
                     style = Stroke(
-                        width = 3.dp.toPx(),
+                        width = 7.dp.toPx(),
                         cap = StrokeCap.Round,
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(16f, 18f))
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(1f, 18.dp.toPx()))
                     )
                 )
             }
@@ -348,6 +372,7 @@ private fun MapNode(
 private fun MapLabel(stop: PathStop, modifier: Modifier = Modifier) {
     KidsCard(
         modifier = modifier.clickable(onClick = stop.onClick),
+        lip = if (stop.container == Color.White) StageLip else stop.container,
         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
