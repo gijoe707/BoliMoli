@@ -60,7 +60,7 @@ fun SkyScene(variant: SkyVariant, modifier: Modifier = Modifier) {
                     val sunCenter = Offset(size.width * 0.78f, size.height * 0.16f)
                     drawCircle(sun.copy(alpha = 0.55f), radius = 78.dp.toPx(), center = sunCenter)
                     drawCircle(Color.White.copy(alpha = 0.9f), radius = 36.dp.toPx(), center = sunCenter)
-                    val clouds = listOf(0.18f to 0.12f, 0.42f to 0.2f, 0.62f to 0.1f, 0.3f to 0.28f)
+                    val clouds = listOf(0.12f to 0.58f, 0.7f to 0.66f, 0.28f to 0.74f, 0.55f to 0.84f)
                     clouds.forEach { (x, y) ->
                         val c = Offset(size.width * x, size.height * y)
                         drawRoundRect(

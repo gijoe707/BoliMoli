@@ -2,7 +2,7 @@
 Last updated: 2026-12-23
 
 ## NEXT ACTION
-Phase 3 letter grids in `LetterGridScreens.kt`: add a `KidsRibbon` per letter kind (vowels, consonants, uyirmei) above the existing `KidsLetterTile` grid. Keep the same tap callbacks. Verify with `:app:compileDebugKotlin --offline`. Screenshot rendering stays blocked (see blockers).
+Phase 3 letter grids in `LetterGridScreens.kt`: add a `KidsRibbon` per letter kind (vowels, consonants, uyirmei) above the existing `KidsLetterTile` grid. Keep the same tap callbacks. Verify with `:app:compileDebugKotlin --offline`. Home-map overlap is fixed in code; rendered bounds at 200% font are still unverified (see docs/overlap-audit.md).
 
 ## Task table
 | ID | task | status | files | evidence |
@@ -16,7 +16,7 @@ Phase 3 letter grids in `LetterGridScreens.kt`: add a `KidsRibbon` per letter ki
 | P1.4 | SkyScene | [x] | SkyScene.kt | day, sunrise, dusk, quiz, plain, parent |
 | P1.5 | Component states | [~] | KidsUi.kt | track, choice tile, icons, ribbon, letter tile; gallery preview not added |
 | P1.6 | Contrast and Color(0x guard | [x] | UiPolishGuardTest.kt | :app:testDebugUnitTest :app:lintDebug :app:assembleDebug green on 2026-12-23 after the single-back change |
-| P2 | Winding home map | [~] | LearningPathScreen.kt | cubic road, five lands, label cards, Kili on the current node |
+| P2 | Winding home map | [~] | LearningPathScreen.kt | labels are columns beside nodes; road follows measured centers; ribbons wrap |
 | P3 | Hubs and grids | [ ] | LetterGridScreens and others | back button removed from the letter grid only |
 | P4 | Lesson, quiz, drill, reader | [~] | TestYourKnowledgeScreen, LetterDrillPlayer, ReadAlongUi | quiz uses remaining height; Kili is in the column, not over the button |
 | P5 | Rewards and motion | [ ] | — | system animator scale already gates KidsDepth |

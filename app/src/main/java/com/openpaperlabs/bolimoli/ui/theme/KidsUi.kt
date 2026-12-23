@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -150,6 +151,9 @@ private fun DrawScope.drawGloss(shape: Shape) {
  * Chunky control. One shape is used for the lip and the face, so corners match.
  * Width comes from [modifier]. The face lifts by [lipThickness] and slides down on press.
  * The gloss is drawn after the clip, so it cannot paint a rectangle past the corners.
+ *
+ * [content] is a [BoxScope]. Put a single child in it. Two siblings draw on top of each other.
+ * Use [KidsCard] or [KidsStage] when the content is a vertical stack of text.
  */
 @Composable
 fun KidsDepth(
@@ -338,6 +342,25 @@ fun KidsCard(
     container: Color = Color.White,
     lip: Color = StageLip,
     contentPadding: PaddingValues = PaddingValues(16.dp),
+    content: @Composable ColumnScope.() -> Unit
+) {
+    KidsCardBox(
+        modifier = modifier,
+        container = container,
+        lip = lip,
+        contentPadding = contentPadding
+    ) {
+        Column(Modifier.fillMaxWidth(), content = content)
+    }
+}
+
+/** Same chrome as [KidsCard], for a layout that places children with [BoxScope.align]. */
+@Composable
+fun KidsCardBox(
+    modifier: Modifier = Modifier,
+    container: Color = Color.White,
+    lip: Color = StageLip,
+    contentPadding: PaddingValues = PaddingValues(16.dp),
     content: @Composable BoxScope.() -> Unit
 ) {
     KidsDepth(
@@ -354,6 +377,21 @@ fun KidsCard(
 
 @Composable
 fun KidsStage(
+    modifier: Modifier = Modifier,
+    expand: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    KidsStageBox(modifier = modifier, expand = expand) {
+        Column(
+            modifier = if (expand) Modifier.fillMaxSize() else Modifier.fillMaxWidth(),
+            content = content
+        )
+    }
+}
+
+/** Same chrome as [KidsStage], for a layout that places children with [BoxScope.align]. */
+@Composable
+fun KidsStageBox(
     modifier: Modifier = Modifier,
     expand: Boolean = false,
     content: @Composable BoxScope.() -> Unit
@@ -615,8 +653,7 @@ fun KidsRibbon(title: String, tint: Color, modifier: Modifier = Modifier) {
             color = BoliTextPrimaryLight,
             textAlign = TextAlign.Center,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth()
+            overflow = TextOverflow.Ellipsis
         )
     }
 }

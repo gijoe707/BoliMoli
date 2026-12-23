@@ -24,7 +24,7 @@ import com.openpaperlabs.bolimoli.ui.theme.KidsConfetti
 import com.openpaperlabs.bolimoli.ui.theme.KidsIconButton
 import com.openpaperlabs.bolimoli.ui.theme.KidsLatin
 import com.openpaperlabs.bolimoli.ui.theme.KidsProgressTrack
-import com.openpaperlabs.bolimoli.ui.theme.KidsStage
+import com.openpaperlabs.bolimoli.ui.theme.KidsStageBox
 import com.openpaperlabs.bolimoli.ui.theme.KidsStarCoin
 import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
 import com.openpaperlabs.bolimoli.ui.theme.StageLip
@@ -363,7 +363,7 @@ fun HearAndSeeView(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        KidsStage(modifier = Modifier.size(220.dp)) {
+        KidsStageBox(modifier = Modifier.size(220.dp)) {
             Column(
                 modifier = Modifier
                     .align(Alignment.Center)
