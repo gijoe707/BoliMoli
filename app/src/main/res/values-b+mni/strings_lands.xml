@@ -17,18 +17,18 @@
   Roles: vowels = land 1, consonants = land 2, blending = land 3, script/tracing = land 4, home = hub.
 -->
 <resources>
-    <string name="land_vowels_name">Vowel Grove</string>
-    <string name="land_vowels_tagline">Wake the sleepy animals with your voice</string>
+    <string name="land_vowels_name">ꯁ꯭ꯋꯔꯒꯤ ꯂꯩꯀꯣꯜ</string>
+    <string name="land_vowels_tagline">ꯅꯍꯥꯛꯀꯤ ꯈꯣꯟꯖꯦꯜꯅ ꯇꯨꯝꯂꯤꯕ ꯁꯥꯁꯤꯡ ꯍꯧꯒꯠꯍꯟꯕꯤꯌꯨ</string>
 
-    <string name="land_consonants_name">Echo Forest</string>
-    <string name="land_consonants_tagline">Say the clear sounds back</string>
+    <string name="land_consonants_name">ꯈꯣꯟꯊꯣꯛꯀꯤ ꯎꯃꯪ</string>
+    <string name="land_consonants_tagline">ꯃꯌꯦꯛ ꯁꯦꯡꯕ ꯈꯣꯟꯖꯦꯜ ꯑꯃꯨꯛ ꯍꯥꯏꯕꯤꯌꯨ</string>
 
-    <string name="land_blending_name">Joining Island</string>
-    <string name="land_blending_tagline">Join a consonant and a vowel</string>
+    <string name="land_blending_name">ꯁꯝꯖꯤꯟꯕꯒꯤ ꯏꯊꯠ</string>
+    <string name="land_blending_tagline">ꯕ꯭ꯌꯟꯖꯟ ꯑꯃꯁꯨꯡ ꯁ꯭ꯋꯔ ꯁꯝꯖꯤꯟꯕꯤꯌꯨ</string>
 
-    <string name="land_script_name">Letter Porch</string>
-    <string name="land_script_tagline">Hear it, tap it, trace it</string>
+    <string name="land_script_name">ꯃꯌꯦꯛꯀꯤ ꯃꯥꯡꯒꯣꯜ</string>
+    <string name="land_script_tagline">ꯇꯥꯕꯤꯌꯨ, ꯁꯣꯛꯄꯤꯌꯨ, ꯏꯕꯤꯌꯨ</string>
 
-    <string name="land_home_name">Boli &amp; Moli’s Playground</string>
-    <string name="land_home_tagline">Everyday words, streaks and stickers</string>
+    <string name="land_home_name">Boli &amp; Moli ꯒꯤ ꯁꯥꯟꯅꯐꯝ</string>
+    <string name="land_home_tagline">ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯒꯤ ꯋꯥꯍꯩ, ꯅꯨꯃꯤꯠ ꯑꯃꯁꯨꯡ ꯁ꯭ꯇꯤꯀꯔ</string>
 </resources>

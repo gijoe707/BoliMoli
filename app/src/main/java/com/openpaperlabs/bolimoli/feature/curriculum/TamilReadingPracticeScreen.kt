@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.ui.nav.needsInterfaceLine
 import android.content.Context
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -112,8 +113,7 @@ fun TamilReadingPracticeScreen(
     ) {
         if (selectedGroup == null) {
             Text(
-                text = if (languageId == "ta") "முதலில் எழுத்துகள், பிறகு அவற்றால் உருவாகும் சொற்கள்"
-                else "Practise letters and words in the selected learning language.",
+                text = stringResource(R.string.ui_reading_intro),
                 fontFamily = KidsLatin,
                 fontSize = 16.sp,
                 color = BoliTextSecondaryLight
@@ -121,11 +121,7 @@ fun TamilReadingPracticeScreen(
             Spacer(Modifier.height(12.dp))
             if (pack.reviewStatus != "approved") {
                 Text(
-                    text = if (languageId == "ta") {
-                        "Source-sheet words are draft material and need Tamil teacher review."
-                    } else {
-                        "This language-pack content is draft material and needs native-speaker review."
-                    },
+                    text = stringResource(R.string.ui_draft),
                     fontFamily = KidsLatin,
                     fontSize = 14.sp,
                     color = BoliTextSecondaryLight
@@ -134,7 +130,7 @@ fun TamilReadingPracticeScreen(
             }
             if (groups.isEmpty()) {
                 Text(
-                    text = "Reading practice content is not available in this language pack yet.",
+                    text = stringResource(R.string.ui_no_content),
                     fontFamily = KidsLatin,
                     fontSize = 16.sp,
                     color = BoliTextSecondaryLight
@@ -150,7 +146,7 @@ fun TamilReadingPracticeScreen(
                             modifier = Modifier.padding(top = 8.dp, bottom = 2.dp)
                         ) {
                             Text(
-                                text = "${section.titleTamil}  ·  ${section.titleEnglish}",
+                                text = bothTitles(section.titleTamil, section.titleEnglish),
                                 fontFamily = KidsTamil,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 20.sp,
@@ -183,23 +179,19 @@ fun TamilReadingPracticeScreen(
                     fontSize = 20.sp,
                     color = BoliTextPrimaryLight
                 )
-                Text(
-                    selectedGroup.titleEnglish,
-                    fontFamily = KidsLatin,
-                    fontSize = 14.sp,
-                    color = BoliTextSecondaryLight
-                )
+                if (needsInterfaceLine()) {
+                    Text(
+                        selectedGroup.titleEnglish.let { readingTitle(it) },
+                        fontFamily = KidsLatin,
+                        fontSize = 14.sp,
+                        color = BoliTextSecondaryLight
+                    )
+                }
             }
 
             Spacer(Modifier.height(8.dp))
             Text(
-                text = if (languageId == "ta") {
-                    if (isWordPhase) "சொல் பயிற்சி  ·  Word practice" else "எழுத்துப் பயிற்சி  ·  Letter practice"
-                } else if (isWordPhase) {
-                    "Word practice"
-                } else {
-                    "Letter practice"
-                },
+                text = stringResource(if (isWordPhase) R.string.ui_word_practice else R.string.ui_letter_practice),
                 fontFamily = if (languageId == "ta") KidsTamil else KidsLatin,
                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,
@@ -224,12 +216,12 @@ fun TamilReadingPracticeScreen(
                         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                             Image(
                                 painter = painterResource(R.drawable.tamil_handwritten_vowel_reference),
-                                contentDescription = "Handwritten Tamil vowel-sign joining example from the original practice chart",
+                                contentDescription = stringResource(R.string.ui_handwritten),
                                 modifier = Modifier.fillMaxWidth().height(104.dp),
                                 contentScale = ContentScale.Fit
                             )
                             Text(
-                                text = "கையெழுத்து வரிசை எடுத்துக்காட்டு  ·  Handwritten joining example",
+                                text = stringResource(R.string.ui_handwritten),
                                 fontFamily = KidsTamil,
                                 fontSize = 14.sp,
                                 textAlign = TextAlign.Center,
@@ -255,9 +247,10 @@ fun TamilReadingPracticeScreen(
 
 @Composable
 private fun StarsLine(label: String, stars: Int) {
+    val spoken = "$label: " + stringResource(R.string.ui_stars_of_3, stars)
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = "$label: $stars of 3 stars" }
+        modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = spoken }
     ) {
         Text(label, fontFamily = KidsLatin, fontSize = 14.sp, color = BoliTextSecondaryLight)
         Spacer(Modifier.width(6.dp))
@@ -301,12 +294,14 @@ private fun GroupCard(
                 )
                 if (done) KidsDoneTick()
             }
-            Text(
-                group.titleEnglish,
-                fontFamily = KidsLatin,
-                fontSize = 14.sp,
-                color = BoliTextSecondaryLight
-            )
+            if (needsInterfaceLine()) {
+                Text(
+                    group.titleEnglish.let { readingTitle(it) },
+                    fontFamily = KidsLatin,
+                    fontSize = 14.sp,
+                    color = BoliTextSecondaryLight
+                )
+            }
             Spacer(Modifier.height(6.dp))
             Text(
                 group.letters.joinToString("  "),
@@ -315,14 +310,35 @@ private fun GroupCard(
                 color = BoliPurple
             )
             Text(
-                text = "${group.letters.size} letters  ·  ${group.words.size} words",
+                text = stringResource(R.string.ui_letters_words, group.letters.size, group.words.size),
                 fontFamily = KidsLatin,
                 fontSize = 14.sp,
                 color = BoliTextSecondaryLight
             )
             Spacer(Modifier.height(6.dp))
-            StarsLine("Letters", letterStars)
-            StarsLine("Words", wordStars)
+            StarsLine(stringResource(R.string.ui_menu_letters), letterStars)
+            StarsLine(stringResource(R.string.ui_words), wordStars)
         }
     }
 }
+
+/** The names in the reading sheets are English; this gives them in the interface language. */
+@Composable
+private fun readingTitle(english: String): String = when {
+    english.endsWith(SERIES) -> stringResource(R.string.ui_series, english.removeSuffix(SERIES))
+    english.startsWith(GROUP) -> stringResource(R.string.ui_group_n, english.removePrefix(GROUP))
+    english == "Consonant groups" -> stringResource(R.string.ui_groups)
+    english == "Independent vowels" -> stringResource(R.string.ui_ind_vowels)
+    english == "Vowels and vowel-sign series" -> stringResource(R.string.ui_vowels_series)
+    english == "Reading practice" -> stringResource(R.string.ui_menu_grouped_reading)
+    else -> english
+}
+
+@Composable
+private fun bothTitles(learning: String, english: String): String {
+    val own = readingTitle(english)
+    return if (!needsInterfaceLine()) learning else if (own == learning || learning == english) own else "$learning  ·  $own"
+}
+
+private const val SERIES = " vowel-sign series"
+private const val GROUP = "Consonant group "

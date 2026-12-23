@@ -63,7 +63,7 @@ fun VowelsScreen(
     progress: ProgressState = ProgressState(),
     packUnits: List<PhonicsUnit>? = null,
     titleTamil: String = "உயிர் எழுத்துகள்",
-    subtitle: String = "Vowels - tap a sound to practise it",
+    subtitle: String = stringResource(R.string.ui_tap_to_practise),
     modifier: Modifier = Modifier
 ) {
     val vowels = packUnits?.filter { it.kind == UnitKind.UYIR || it.kind == UnitKind.AYTHAM }
@@ -82,7 +82,7 @@ fun VowelsScreen(
         }
         if (packUnits == null) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                SectionLabel(titleTamil = "ஆய்த எழுத்து", subtitle = "Aytham - special letter")
+                SectionLabel(titleTamil = "ஆய்த எழுத்து", subtitle = stringResource(R.string.ui_aytham))
             }
             item(key = CurriculumRepository.UNIT_AYTHAM.id) {
                 UnitTile(
@@ -165,7 +165,7 @@ fun ConsonantFamilyScreen(
         modifier = modifier
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
-            SectionLabel(titleTamil = "${family.mei.text}  ·  மெய்", subtitle = "Consonant with pulli")
+            SectionLabel(titleTamil = "${family.mei.text}  ·  மெய்", subtitle = stringResource(R.string.ui_consonant_pulli))
         }
         item(key = family.mei.id) {
             UnitTile(
@@ -176,7 +176,7 @@ fun ConsonantFamilyScreen(
             )
         }
         item(span = { GridItemSpan(maxLineSpan) }) {
-            SectionLabel(titleTamil = "உயிர்மெய்", subtitle = "Consonant + each vowel (${family.uyirmei.size})")
+            SectionLabel(titleTamil = "உயிர்மெய்", subtitle = stringResource(R.string.ui_consonant_vowels, family.uyirmei.size))
         }
         items(family.uyirmei, key = { it.id }) { unit ->
             UnitTile(

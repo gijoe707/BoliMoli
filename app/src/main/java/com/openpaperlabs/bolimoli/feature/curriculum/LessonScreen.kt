@@ -136,23 +136,23 @@ fun LessonScreen(
         }
     }
 
-    val exercises = remember(unitId, packUnit) {
+    val exercises = remember(unitId, packUnit, context) {
         packUnit?.let { unit ->
             listOf(
-                LessonExercise("ex_${unit.id}_precursor", ExerciseType.PRECURSOR_HEAR_SOUND, unit, "Listen to ${unit.text}", emptyList()),
+                LessonExercise("ex_${unit.id}_precursor", ExerciseType.PRECURSOR_HEAR_SOUND, unit, context.getString(R.string.ui_pack_listen, unit.text), emptyList()),
                 LessonExercise(
                     "ex_${unit.id}_listening",
                     ExerciseType.LISTENING_SKILL_TEST,
                     unit,
-                    "Listen and choose '${unit.text}'",
+                    context.getString(R.string.ui_pack_choose, unit.text),
                     listOf(com.openpaperlabs.bolimoli.core.curriculum.ExerciseOption("correct_${unit.id}", unit.text, isCorrect = true))
                 ),
-                LessonExercise("ex_${unit.id}_reading", ExerciseType.READING_SKILL_TEST, unit, "Which letter is '${unit.text}'?", listOf(com.openpaperlabs.bolimoli.core.curriculum.ExerciseOption("correct_read_${unit.id}", unit.text, isCorrect = true))),
-                LessonExercise("ex_${unit.id}_writing_guided", ExerciseType.WRITING_SKILL_TEST, unit, "Trace '${unit.text}'"),
-                LessonExercise("ex_${unit.id}_writing_freehand", ExerciseType.FREEHAND_WRITING_TEST, unit, "Write '${unit.text}'"),
-                LessonExercise("ex_${unit.id}_speech", ExerciseType.SAY_LETTER, unit, "Say '${unit.text}'")
+                LessonExercise("ex_${unit.id}_reading", ExerciseType.READING_SKILL_TEST, unit, context.getString(R.string.ui_pack_which, unit.text), listOf(com.openpaperlabs.bolimoli.core.curriculum.ExerciseOption("correct_read_${unit.id}", unit.text, isCorrect = true))),
+                LessonExercise("ex_${unit.id}_writing_guided", ExerciseType.WRITING_SKILL_TEST, unit, context.getString(R.string.ui_pack_trace, unit.text)),
+                LessonExercise("ex_${unit.id}_writing_freehand", ExerciseType.FREEHAND_WRITING_TEST, unit, context.getString(R.string.ui_pack_write, unit.text)),
+                LessonExercise("ex_${unit.id}_speech", ExerciseType.SAY_LETTER, unit, context.getString(R.string.ui_pack_say, unit.text))
             )
-        } ?: CurriculumRepository.getExercisesForUnit(unitId)
+        } ?: CurriculumRepository.getExercisesForUnit(unitId).map { it.copy(promptText = lessonPrompt(context, it)) }
     }
     var currentIndex by remember { mutableIntStateOf(0) }
     var selectedOptionId by remember { mutableStateOf<String?>(null) }
@@ -189,7 +189,7 @@ fun LessonScreen(
         ) {
             KidsIconButton(
                 icon = Icons.Default.Close,
-                contentDescription = "Close Lesson",
+                contentDescription = stringResource(R.string.ui_close_lesson),
                 onClick = onCloseLesson
             )
 
@@ -376,7 +376,7 @@ fun HearAndSeeView(
                     color = BoliPurpleDark
                 )
                 Text(
-                    text = "Tap to hear",
+                    text = stringResource(R.string.ui_tap_to_hear),
                     fontFamily = KidsLatin,
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
@@ -388,7 +388,7 @@ fun HearAndSeeView(
         Spacer(modifier = Modifier.height(24.dp))
 
         Text(
-            text = "Keyword: ${exercise.targetUnit.keywordTamil} (${exercise.targetUnit.keywordEnglish})",
+            text = stringResource(R.string.ui_keyword, exercise.targetUnit.keywordTamil, exercise.targetUnit.keywordEnglish),
             fontSize = 20.sp,
             fontWeight = FontWeight.Medium,
             color = BoliTextSecondaryLight
@@ -423,7 +423,7 @@ fun ListenAndTapView(
         // Audio Prompt Play Button
         KidsIconButton(
             icon = Icons.Default.PlayArrow,
-            contentDescription = "Play sound prompt",
+            contentDescription = stringResource(R.string.ui_tap_to_hear),
             onClick = onPlaySound,
             container = BoliPurple,
             lip = com.openpaperlabs.bolimoli.ui.theme.BoliPurpleLip,
@@ -476,7 +476,7 @@ fun LessonCompletionView(
         }
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Lesson complete",
+            text = stringResource(R.string.ui_lesson_complete),
             fontFamily = KidsLatin,
             fontSize = 32.sp,
             fontWeight = FontWeight.Bold,
@@ -492,7 +492,7 @@ fun LessonCompletionView(
         }
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "$starsGained ${if (starsGained == 1) "Star" else "Stars"} earned",
+            text = stringResource(R.string.ui_stars_earned, starsGained),
             fontFamily = KidsLatin,
             fontWeight = FontWeight.Bold,
             fontSize = 24.sp,
@@ -506,7 +506,7 @@ fun LessonCompletionView(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             KidsButton(
-                label = "Random",
+                label = stringResource(R.string.ui_random),
                 onClick = { onRandom?.invoke() },
                 enabled = onRandom != null,
                 container = Color.White,
@@ -515,7 +515,7 @@ fun LessonCompletionView(
                 modifier = Modifier.weight(1f)
             )
             KidsButton(
-                label = "Next",
+                label = stringResource(R.string.ui_next),
                 onClick = { onNext?.invoke() },
                 enabled = onNext != null,
                 modifier = Modifier.weight(1f)
@@ -525,7 +525,7 @@ fun LessonCompletionView(
         Spacer(modifier = Modifier.height(8.dp))
 
         KidsButton(
-            label = "Back to path",
+            label = stringResource(R.string.ui_back_to_path),
             onClick = onBackToPath,
             container = Color.White,
             lip = StageLip,
@@ -550,7 +550,7 @@ fun PrecursorSoundView(
             color = Color.White
         ) {
             Text(
-                text = "Precursor Phonics Sound",
+                text = stringResource(R.string.ui_precursor),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
                 color = BoliTextSecondaryLight,
@@ -596,8 +596,8 @@ fun PrecursorSoundView(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.PlayArrow, contentDescription = "Play isolated sound", tint = BoliPurple)
-                        Text("Tap to hear sound", fontSize = 14.sp, color = BoliTextSecondaryLight)
+                        Icon(Icons.Default.PlayArrow, contentDescription = null, tint = BoliPurple)
+                        Text(stringResource(R.string.ui_tap_to_hear), fontSize = 14.sp, color = BoliTextSecondaryLight)
                     }
                 }
             }
@@ -622,7 +622,7 @@ fun SingleLetterMeaningView(
             color = BoliSuccessContainer
         ) {
             Text(
-                text = "ஓரெழுத்து ஒருமொழி (Single-Letter Word)",
+                text = stringResource(R.string.ui_single_letter_word),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
                 color = BoliSuccessInk,
@@ -666,7 +666,7 @@ fun SingleLetterMeaningView(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = "பொருள் (Meaning): ${singleWord?.meaningTamil ?: ""}",
+                    text = stringResource(R.string.ui_meaning, singleWord?.meaningTamil.orEmpty()),
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     color = BoliTextPrimaryLight
@@ -683,8 +683,8 @@ fun SingleLetterMeaningView(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.PlayArrow, contentDescription = "Play sound", tint = BoliPurple)
-                    Text("Tap to hear word", fontSize = 16.sp, color = BoliPurple)
+                    Icon(Icons.Default.PlayArrow, contentDescription = null, tint = BoliPurple)
+                    Text(stringResource(R.string.ui_tap_to_hear), fontSize = 16.sp, color = BoliPurple)
                 }
             }
         }
@@ -704,7 +704,7 @@ fun VocabularyWordSpeechView(
 
     var isListening by remember(exercise.id, targetWordText) { mutableStateOf(false) }
     var speechStatusText by remember(exercise.id, targetWordText) {
-        mutableStateOf("Tap the mic and say '$targetWordText'")
+        mutableStateOf(context.getString(R.string.ui_tap_mic_say, targetWordText))
     }
     var isPassed by remember(exercise.id, targetWordText) { mutableStateOf(false) }
 
@@ -718,22 +718,22 @@ fun VocabularyWordSpeechView(
             when (speechState) {
                 is SpeechState.Listening -> {
                     isListening = true
-                    speechStatusText = "Listening... Say '$targetWordText' now"
+                    speechStatusText = context.getString(R.string.ui_listening_say, targetWordText)
                 }
                 is SpeechState.Processing -> {
                     isListening = false
-                    speechStatusText = "Evaluating speech..."
+                    speechStatusText = context.getString(R.string.ui_checking)
                 }
                 is SpeechState.Recognized -> {
                     isListening = false
                     val isAccurate = speechState.candidates.any { SpeechRecognizerEngine.isMatch(it, targetWordText) }
                     if (isAccurate) {
                         isPassed = true
-                        speechStatusText = "Great job! Recognized: '$targetWordText'"
+                        speechStatusText = context.getString(R.string.ui_recognized, targetWordText)
                         audioEngine.speakText("சரியாக சொன்னாய்!")
                         onSpeechPass(false)
                     } else {
-                        speechStatusText = "Heard '${speechState.topMatch}'. Try again!"
+                        speechStatusText = context.getString(R.string.ui_heard_retry, speechState.topMatch)
                     }
                 }
                 is SpeechState.Error -> {
@@ -760,7 +760,7 @@ fun VocabularyWordSpeechView(
         if (isGranted) {
             speechEngine.startListening()
         } else {
-            speechStatusText = "Microphone permission required for speech test."
+            speechStatusText = context.getString(R.string.ui_mic_permission)
         }
     }
 
@@ -768,7 +768,7 @@ fun VocabularyWordSpeechView(
         // Kili talks, so the microphone must not be listening at the same time
         speechEngine.stopListening()
         isListening = false
-        speechStatusText = "Kili is helping. Then tap the mic and try again"
+        speechStatusText = context.getString(R.string.ui_kili_helping)
         kili.help("word:$targetWordText", kiliPlan)
     }
 
@@ -842,7 +842,7 @@ fun VocabularyWordSpeechView(
                 if (word != null && word.syllables.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Syllables: ${word.syllables.joinToString(" - ")}",
+                        text = stringResource(R.string.ui_syllables_of, word.syllables.joinToString(" - ")),
                         fontSize = 18.sp,
                         color = BoliPurple
                     )
@@ -901,7 +901,7 @@ fun VocabularyWordSpeechView(
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     Icons.Default.Mic,
-                    contentDescription = "Microphone",
+                    contentDescription = stringResource(R.string.ui_microphone),
                     tint = Color.White,
                     modifier = Modifier.size(44.dp)
                 )
@@ -915,7 +915,7 @@ fun VocabularyWordSpeechView(
             subtitle = stringResource(R.string.ui_said_it),
             onClick = {
                 isPassed = true
-                speechStatusText = "Marked as spoken correctly!"
+                speechStatusText = context.getString(R.string.ui_marked_correct)
                 audioEngine.speakText(targetWordText)
                 onSpeechPass(true)
             },
@@ -935,7 +935,7 @@ fun SayLetterView(
 ) {
     val context = LocalContext.current
     var isListening by remember { mutableStateOf(false) }
-    var speechStatusText by remember { mutableStateOf("Tap the mic and speak the sound") }
+    var speechStatusText by remember { mutableStateOf(context.getString(R.string.ui_tap_mic_sound)) }
     var isPassed by remember { mutableStateOf(false) }
     // true while the microphone is captured for the sound-match check (as opposed to the word recognizer)
     var isRecordingSound by remember { mutableStateOf(false) }
@@ -975,13 +975,13 @@ fun SayLetterView(
                     isListening = true
                     val keywordHint = exercise.targetUnit.keywordTamil
                     speechStatusText = wordFallbackNote?.let { note ->
-                        if (keywordHint.isNotBlank()) "$note\nSay a word with this sound, e.g. '$keywordHint', now"
-                        else "$note\nSay a word with this sound now"
-                    } ?: "Listening... Speak '${exercise.targetUnit.text}' now"
+                        if (keywordHint.isNotBlank()) note + "\n" + context.getString(R.string.ui_say_word_eg, keywordHint)
+                        else note + "\n" + context.getString(R.string.ui_say_word)
+                    } ?: context.getString(R.string.ui_listening_say, exercise.targetUnit.text)
                 }
                 is SpeechState.Processing -> {
                     isListening = false
-                    speechStatusText = "Evaluating speech..."
+                    speechStatusText = context.getString(R.string.ui_checking)
                 }
                 is SpeechState.Recognized -> {
                     isListening = false
@@ -990,16 +990,16 @@ fun SayLetterView(
                         isPassed = true
                         val heard = speechState.candidates.take(3).joinToString(", ") { "'$it'" }
                         speechStatusText = if (match == SoundMatch.EXACT) {
-                            "Great job! Heard: $heard"
+                            context.getString(R.string.ui_recognized, heard)
                         } else {
-                            "Good! Heard: $heard — a word with this sound.\nNow try saying just '${exercise.targetUnit.phonicsSound}'."
+                            context.getString(R.string.ui_good_heard, heard, exercise.targetUnit.phonicsSound)
                         }
                         audioEngine.speakText("சரியாக சொன்னாய்!")
                         onSpeechPass(false)
                     } else {
                         // Show top 3 candidates so we can diagnose what ASR returned
                         val topCandidates = speechState.candidates.take(3).joinToString(", ") { "'$it'" }
-                        speechStatusText = "Heard: $topCandidates\nSpeak '${exercise.targetUnit.phonicsSound}' clearly or tap 'I Said It!'"
+                        speechStatusText = context.getString(R.string.ui_heard_speak, topCandidates, exercise.targetUnit.phonicsSound)
                     }
                 }
                 is SpeechState.Error -> {
@@ -1034,19 +1034,19 @@ fun SayLetterView(
         when (result.verdict) {
             AcousticSoundMatcher.Verdict.MATCH -> {
                 isPassed = true
-                speechStatusText = "Great job! Your sound matches ${unit.phonicsSound}"
+                speechStatusText = context.getString(R.string.ui_sound_matches, unit.phonicsSound)
                 audioEngine.speakText("சரியாக சொன்னாய்!")
                 onSpeechPass(false)
             }
             AcousticSoundMatcher.Verdict.NO_MATCH ->
-                startWordFallback("That didn't match ${unit.phonicsSound} yet.")
+                startWordFallback(context.getString(R.string.ui_no_match, unit.phonicsSound))
             AcousticSoundMatcher.Verdict.NOT_VOICED ->
-                startWordFallback("A vowel should be a clear voiced sound.")
+                startWordFallback(context.getString(R.string.ui_not_voiced))
             AcousticSoundMatcher.Verdict.TOO_QUIET,
             AcousticSoundMatcher.Verdict.TOO_SHORT ->
-                startWordFallback("I couldn't hear that clearly.")
+                startWordFallback(context.getString(R.string.ui_unclear))
             AcousticSoundMatcher.Verdict.NOT_ENOUGH_REFERENCES ->
-                startWordFallback("Sound check isn't available yet.")
+                startWordFallback(context.getString(R.string.ui_no_sound_check))
         }
     }
 
@@ -1057,21 +1057,21 @@ fun SayLetterView(
         if (targetRef == null || peerRefs.size < AcousticSoundMatcher.MIN_PEERS) {
             // Reference sounds are still being built, or TTS cannot render this letter: words only.
             ReferenceSoundBank.ensure(context, audioEngine, listOf(unit) + peerUnits) { referenceTick++ }
-            startWordFallback("Sound check isn't available yet.")
+            startWordFallback(context.getString(R.string.ui_no_sound_check))
             return
         }
         audioEngine.stop() // don't record our own TTS voice
         isListening = true
         isRecordingSound = true
-        speechStatusText = "Listening... say just the sound ${unit.phonicsSound}"
+        speechStatusText = context.getString(R.string.ui_listening_sound, unit.phonicsSound)
         soundRecorder.start(
-            onSpeechStarted = { speechStatusText = "Hearing you..." }
+            onSpeechStarted = { speechStatusText = context.getString(R.string.ui_hearing) }
         ) { outcome ->
             isRecordingSound = false
             isListening = false
             when (outcome) {
                 is IsolatedSoundRecorder.Outcome.Captured -> {
-                    speechStatusText = "Comparing your sound..."
+                    speechStatusText = context.getString(R.string.ui_comparing)
                     val samples = outcome.samples
                     Thread {
                         val result = AcousticSoundMatcher.evaluate(
@@ -1084,8 +1084,8 @@ fun SayLetterView(
                         mainHandler.post { onAcousticResult(result) }
                     }.start()
                 }
-                IsolatedSoundRecorder.Outcome.NoSpeech -> startWordFallback("I didn't hear a sound.")
-                is IsolatedSoundRecorder.Outcome.Failed -> startWordFallback(outcome.message)
+                IsolatedSoundRecorder.Outcome.NoSpeech -> startWordFallback(context.getString(R.string.ui_no_sound))
+                is IsolatedSoundRecorder.Outcome.Failed -> startWordFallback(context.getString(R.string.ui_mic_unavailable))
             }
         }
     }
@@ -1096,7 +1096,7 @@ fun SayLetterView(
         if (isGranted) {
             startAcousticAttempt()
         } else {
-            speechStatusText = "Microphone permission required for speech test."
+            speechStatusText = context.getString(R.string.ui_mic_permission)
         }
     }
 
@@ -1111,7 +1111,7 @@ fun SayLetterView(
                 soundRecorder.cancel()
                 isRecordingSound = false
                 isListening = false
-                speechStatusText = "Tap the mic and speak the sound"
+                speechStatusText = context.getString(R.string.ui_tap_mic_sound)
             }
             isListening -> speechEngine.stopListening()
             hasPermission -> startAcousticAttempt()
@@ -1129,7 +1129,7 @@ fun SayLetterView(
             speechEngine.stopListening()
             isListening = false
         }
-        speechStatusText = "Kili is helping. Then tap the mic and try again"
+        speechStatusText = context.getString(R.string.ui_kili_helping)
         kili.help("letter:${unit.id}", kiliPlan)
     }
 
@@ -1175,10 +1175,10 @@ fun SayLetterView(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             Icons.Default.PlayArrow,
-                            contentDescription = "Listen prompt sound",
+                            contentDescription = null,
                             tint = BoliPurple
                         )
-                        Text("Tap to hear", fontSize = 14.sp, color = BoliTextSecondaryLight)
+                        Text(stringResource(R.string.ui_tap_to_hear), fontSize = 14.sp, color = BoliTextSecondaryLight)
                     }
                 }
             }
@@ -1199,9 +1199,9 @@ fun SayLetterView(
                 ReferenceSoundBank.available(peerUnits).size >= AcousticSoundMatcher.MIN_PEERS
         Text(
             text = if (soundCheckReady) {
-                "Sound check ready: say just the sound"
+                stringResource(R.string.ui_sound_ready)
             } else {
-                "Getting the sound check ready (saying a word works too)"
+                stringResource(R.string.ui_sound_preparing)
             },
             fontSize = 14.sp,
             color = BoliTextSecondaryLight
@@ -1229,7 +1229,7 @@ fun SayLetterView(
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     Icons.Default.Mic,
-                    contentDescription = "Microphone",
+                    contentDescription = stringResource(R.string.ui_microphone),
                     tint = Color.White,
                     modifier = Modifier.size(44.dp)
                 )
@@ -1244,7 +1244,7 @@ fun SayLetterView(
             subtitle = stringResource(R.string.ui_said_it),
             onClick = {
                 isPassed = true
-                speechStatusText = "Marked as spoken correctly!"
+                speechStatusText = context.getString(R.string.ui_marked_correct)
                 audioEngine.speakText(exercise.targetUnit.text)
                 onSpeechPass(true)
             },
@@ -1257,7 +1257,7 @@ fun SayLetterView(
         if (exercise.targetUnit.startingWords.isNotEmpty()) {
             Spacer(modifier = Modifier.height(20.dp))
             Text(
-                text = "Words with this sound (tap to hear)",
+                text = stringResource(R.string.ui_words_with_sound),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
                 color = BoliTextSecondaryLight
@@ -1277,5 +1277,22 @@ fun SayLetterView(
                 }
             }
         }
+    }
+}
+
+/** The task line of a Tamil lesson step, in the interface language. */
+private fun lessonPrompt(context: android.content.Context, exercise: LessonExercise): String {
+    val unit = exercise.targetUnit
+    return when (exercise.type) {
+        ExerciseType.PRECURSOR_HEAR_SOUND -> context.getString(R.string.ui_prompt_sound, unit.phonicsSound)
+        ExerciseType.LISTENING_SKILL_TEST -> context.getString(R.string.ui_prompt_listen)
+        ExerciseType.READING_SKILL_TEST -> context.getString(R.string.ui_prompt_word, unit.text)
+        ExerciseType.WRITING_SKILL_TEST -> context.getString(R.string.ui_prompt_trace, unit.text)
+        ExerciseType.FREEHAND_WRITING_TEST -> context.getString(R.string.ui_prompt_write, unit.text)
+        ExerciseType.SPEECH_PRECURSOR_TEST -> context.getString(R.string.ui_prompt_say, unit.phonicsSound)
+        ExerciseType.SINGLE_LETTER_MEANING_TEST -> exercise.singleLetterWord?.let {
+            context.getString(R.string.ui_prompt_meaning, it.letter, it.meaningEnglish, it.meaningTamil)
+        } ?: exercise.promptText
+        else -> exercise.promptText
     }
 }

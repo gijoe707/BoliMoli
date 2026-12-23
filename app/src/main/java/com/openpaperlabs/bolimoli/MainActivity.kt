@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli
 
+import androidx.compose.ui.res.stringResource
 import android.os.Bundle
 import android.os.SystemClock
 import androidx.appcompat.app.AppCompatActivity
@@ -461,14 +462,14 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     sampleWord = if (activeLearningLanguageId == "ta") null else activeLoadedPack?.words?.firstOrNull()?.text,
                     sampleStory = if (activeLearningLanguageId == "ta") null else activeLoadedPack?.stories?.firstOrNull()?.title,
                     vowelCountLabel = if (vowelCount == null) {
-                        "Vowels - 12 sounds + ஃ"
+                        stringResource(R.string.ui_path_vowels_ta)
                     } else {
-                        "Vowels - $vowelCount sounds"
+                        stringResource(R.string.ui_path_vowels, vowelCount)
                     },
                     consonantCountLabel = if (consonantCount == null) {
-                        "Consonants - 18 letters x 13 sounds each"
+                        stringResource(R.string.ui_path_consonants_ta)
                     } else {
-                        "Consonants - $consonantCount letters"
+                        stringResource(R.string.ui_path_consonants, consonantCount)
                     },
                     learningLanguageTitle = activeLoadedPack?.pack?.let {
                         "${it.nativeName} — ${it.englishName}"
@@ -517,7 +518,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     progress = progress,
                     packUnits = if (activeLearningLanguageId == "ta") null else activePackUnits,
                     titleTamil = activeLoadedPack?.pack?.nativeName ?: "உயிர் எழுத்துகள்",
-                    subtitle = "Letters - tap a sound to practise it",
+                    subtitle = stringResource(R.string.ui_tap_to_practise),
                     modifier = Modifier.padding(innerPadding)
                 )
             }

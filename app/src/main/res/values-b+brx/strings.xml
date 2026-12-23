@@ -13,18 +13,18 @@
     <string name="ui_collapse">दाब</string>
     <string name="ui_expand">गेरेब</string>
     <string name="ui_learn_title">मोजाङै लोगोसे फोरों</string>
-    <string name="ui_back">Back</string>
-    <string name="ui_open_menu">Open menu</string>
-    <string name="ui_mute_music">Mute music</string>
-    <string name="ui_unmute_music">Unmute music</string>
-    <string name="ui_daily_goal">Today</string>
-    <string name="ui_daily_goal_met">Daily goal met</string>
-    <string name="ui_minutes_of_goal">%1$d / %2$d min</string>
-    <string name="ui_stop_reading">Grouped letters, then words</string>
-    <string name="ui_stop_vocabulary">Vocabulary and speech</string>
-    <string name="ui_stop_stories">Stories to read along</string>
-    <string name="ui_stop_quiz">Speech and meaning quiz</string>
-    <string name="ui_stop_custom">Paste your own text</string>
+    <string name="ui_back">उनाव</string>
+    <string name="ui_open_menu">मेनु खेव</string>
+    <string name="ui_mute_music">देंखो बन्द खालाम</string>
+    <string name="ui_unmute_music">देंखो सोलाय</string>
+    <string name="ui_daily_goal">दिनै</string>
+    <string name="ui_daily_goal_met">दिनैनि थांखि आबुं जाबाय</string>
+    <string name="ui_minutes_of_goal">%1$d / %2$d मिनिट</string>
+    <string name="ui_stop_reading">हाखानि हान्जा, बेनि उनाव सोदोब</string>
+    <string name="ui_stop_vocabulary">सोदोब आरो उचार</string>
+    <string name="ui_stop_stories">लोगोसे फरायनाय सल\'</string>
+    <string name="ui_stop_quiz">उचार आरो ओंथिनि सोंथि</string>
+    <string name="ui_stop_custom">नोंथांनि लिरनायखौ थिसन</string>
     <string name="ui_menu_letters">हाखा</string>
     <string name="ui_menu_vowels">स्वर</string>
     <string name="ui_menu_consonants">व्यंजन</string>
@@ -97,7 +97,7 @@
     <string name="ui_report_completion">फरा जोबथा</string>
     <string name="ui_report_minutes">दिनैनि मिनिट</string>
     <plurals name="ui_streak_days">
-        <item quantity="one">%d day streak</item>
-        <item quantity="other">%d day streak</item>
+        <item quantity="one">सोलिबाय थानाय %d सान</item>
+        <item quantity="other">सोलिबाय थानाय %d सान</item>
     </plurals>
 </resources>

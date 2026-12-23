@@ -13,18 +13,18 @@
     <string name="ui_collapse">سَمٹاو</string>
     <string name="ui_expand">وُسعت دیو</string>
     <string name="ui_learn_title">اَکھٹھا سِکھو</string>
-    <string name="ui_back">Back</string>
-    <string name="ui_open_menu">Open menu</string>
-    <string name="ui_mute_music">Mute music</string>
-    <string name="ui_unmute_music">Unmute music</string>
-    <string name="ui_daily_goal">Today</string>
-    <string name="ui_daily_goal_met">Daily goal met</string>
-    <string name="ui_minutes_of_goal">%1$d / %2$d min</string>
-    <string name="ui_stop_reading">Grouped letters, then words</string>
-    <string name="ui_stop_vocabulary">Vocabulary and speech</string>
-    <string name="ui_stop_stories">Stories to read along</string>
-    <string name="ui_stop_quiz">Speech and meaning quiz</string>
-    <string name="ui_stop_custom">Paste your own text</string>
+    <string name="ui_back">واپس</string>
+    <string name="ui_open_menu">مینیو کھولِو</string>
+    <string name="ui_mute_music">موسیقی بند کٔرِو</string>
+    <string name="ui_unmute_music">موسیقی چلٲیو</string>
+    <string name="ui_daily_goal">اَز</string>
+    <string name="ui_daily_goal_met">اَزُک مقصد پوٗرٕ</string>
+    <string name="ui_minutes_of_goal">%1$d / %2$d مِنٹ</string>
+    <string name="ui_stop_reading">اکھرن ہٕنٛدۍ گروپ، پتہٕ لَفٕظ</string>
+    <string name="ui_stop_vocabulary">لَفٕظ تہٕ اُچار</string>
+    <string name="ui_stop_stories">سٟتۍ پَرنٕچ کَتھہٕ</string>
+    <string name="ui_stop_quiz">اُچار تہٕ معنی ہٕنٛدۍ سوال</string>
+    <string name="ui_stop_custom">پَنُن مَتن لٔگٲیو</string>
     <string name="ui_menu_letters">اکھر</string>
     <string name="ui_menu_vowels">سَوَر</string>
     <string name="ui_menu_consonants">وَینجَن</string>
@@ -97,7 +97,7 @@
     <string name="ui_report_completion">سبق مُکمل</string>
     <string name="ui_report_minutes">اَزُک مِنٹ</string>
     <plurals name="ui_streak_days">
-        <item quantity="one">%d day streak</item>
-        <item quantity="other">%d day streak</item>
+        <item quantity="one">لگاتار %d دۄہ</item>
+        <item quantity="other">لگاتار %d دۄہ</item>
     </plurals>
 </resources>

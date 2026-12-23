@@ -1,5 +1,8 @@
 package com.openpaperlabs.bolimoli.ui.theme
 
+import com.openpaperlabs.bolimoli.ui.nav.needsInterfaceLine
+import com.openpaperlabs.bolimoli.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -267,19 +270,21 @@ fun KidsButton(
     contentColor: Color = Color.White,
     enabled: Boolean = true,
     fillWidth: Boolean = false,
+    /** [label] again in the interface language. */
     subtitle: String? = null,
     leading: (@Composable () -> Unit)? = null
 ) {
+    val secondLine = subtitle?.takeIf { needsInterfaceLine() }
     KidsDepth(
         container = container,
         lip = lip,
-        modifier = modifier.defaultMinSize(minHeight = if (subtitle != null) 76.dp else 64.dp),
+        modifier = modifier.defaultMinSize(minHeight = if (secondLine != null) 76.dp else 64.dp),
         enabled = enabled,
         fillWidth = fillWidth,
         onClick = onClick,
-        minHeight = if (subtitle != null) 68.dp else 56.dp
+        minHeight = if (secondLine != null) 68.dp else 56.dp
     ) {
-        if (subtitle == null) {
+        if (secondLine == null) {
             Row(
                 modifier = Modifier.align(Alignment.Center),
                 verticalAlignment = Alignment.CenterVertically,
@@ -310,7 +315,7 @@ fun KidsButton(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = subtitle,
+                    text = secondLine,
                     color = if (enabled) contentColor else DisabledInk,
                     style = BoliText.caption,
                     textAlign = TextAlign.Center,
@@ -655,20 +660,22 @@ fun KidsLetterTile(
 fun KidsPathNode(
     icon: StopIcon,
     title: String,
+    /** What the stop is, in the learning language and then in the app language. Both lines look the same. */
+    scriptName: String,
     subtitle: String,
     done: Boolean,
     stars: Int,
     bouncing: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    titleFont: FontFamily = KidsTamil,
+    scriptFont: FontFamily = KidsTamil,
     iconAtEnd: Boolean = false
 ) {
     KidsDepth(
         container = if (done) BoliSuccess else Color.White,
         lip = if (done) SuccessLip else StageLip,
         onClick = onClick,
-        shape = RoundedCornerShape(percent = 50),
+        shape = RoundedCornerShape(KidsPathIconSize / 2 + KidsPathIconInset),
         minHeight = KidsPathIconSize + 20.dp,
         fillWidth = true,
         contentPadding = PaddingValues(KidsPathIconInset),
@@ -679,7 +686,7 @@ fun KidsPathNode(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            if (!iconAtEnd) PathIcon(icon, titleFont, done)
+            if (!iconAtEnd) PathIcon(icon, scriptFont, done)
             Column(
                 modifier = Modifier
                     .weight(1f)
@@ -687,14 +694,22 @@ fun KidsPathNode(
             ) {
                 Text(
                     text = title,
-                    style = BoliText.tamilTitle.copy(fontFamily = titleFont),
+                    style = BoliText.heading.copy(lineHeight = 26.sp),
+                    color = BoliTextPrimaryLight,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                val detail = BoliText.caption.copy(fontWeight = FontWeight.Medium)
+                Text(
+                    text = scriptName,
+                    style = detail.copy(fontFamily = scriptFont),
                     color = BoliTextPrimaryLight,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = subtitle,
-                    style = BoliText.caption,
+                    style = detail,
                     color = BoliTextPrimaryLight,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis
@@ -712,7 +727,7 @@ fun KidsPathNode(
                     )
                 }
             }
-            if (iconAtEnd) PathIcon(icon, titleFont, done)
+            if (iconAtEnd) PathIcon(icon, scriptFont, done)
         }
     }
 }
@@ -736,11 +751,12 @@ private fun PathIcon(icon: StopIcon, font: FontFamily, done: Boolean) {
 /** The done mark away from the home path: a white check on a green circle. */
 @Composable
 fun KidsDoneTick(modifier: Modifier = Modifier, size: Dp = 24.dp) {
+    val doneText = stringResource(R.string.ui_done)
     Box(
         modifier = modifier
             .size(size)
             .background(BoliSuccessInk, CircleShape)
-            .semantics { contentDescription = "Done" },
+            .semantics { contentDescription = doneText },
         contentAlignment = Alignment.Center
     ) {
         CheckIcon(tint = Color.White, modifier = Modifier.size(size * 0.66f))
@@ -755,8 +771,9 @@ fun KidsStarRow(
     starSize: Dp = 18.dp,
     onDark: Boolean = false
 ) {
+    val starsText = stringResource(R.string.ui_stars_of_3, stars)
     Row(
-        modifier = modifier.semantics { contentDescription = "$stars of 3 stars" },
+        modifier = modifier.semantics { contentDescription = starsText },
         horizontalArrangement = Arrangement.spacedBy(starSize / 6)
     ) {
         repeat(3) { ScoreStar(filled = it < stars, onDark = onDark, modifier = Modifier.size(starSize)) }
@@ -780,29 +797,6 @@ private fun ScoreStar(filled: Boolean, onDark: Boolean, modifier: Modifier = Mod
                 drawPath(star, edge, style = Stroke(width = line, join = StrokeJoin.Round))
             }
         }
-    }
-}
-
-/** Name of a part of the path. One neutral look, so it never competes with the stops. */
-@Composable
-fun KidsRibbon(title: String, modifier: Modifier = Modifier) {
-    KidsDepth(
-        container = BoliChipIdle,
-        lip = StageLip,
-        modifier = modifier,
-        shape = RoundedCornerShape(percent = 50),
-        lipThickness = 5.dp,
-        minHeight = 44.dp,
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
-    ) {
-        Text(
-            text = title,
-            style = BoliText.button,
-            color = BoliTextSecondaryLight,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
     }
 }
 

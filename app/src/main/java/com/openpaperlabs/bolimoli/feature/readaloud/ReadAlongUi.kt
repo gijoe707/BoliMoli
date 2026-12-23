@@ -139,7 +139,7 @@ fun ReadAlongPlayer(
 ) {
     if (sentences.isEmpty()) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text("Nothing to read yet.", color = BoliTextSecondaryLight)
+            Text(stringResource(R.string.ui_nothing_to_read), color = BoliTextSecondaryLight)
         }
         return
     }
@@ -186,7 +186,7 @@ fun ReadAlongPlayer(
         if (granted) {
             controller.startMic()
         } else {
-            controller.showMessage("The microphone is needed to listen. You can still tap \"I said it!\"")
+            controller.showMessage(context.getString(R.string.ui_mic_needed))
         }
     }
 
@@ -255,14 +255,14 @@ fun ReadAlongPlayer(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = if (sentences.size <= 3) "All ${sentences.size} Sentences" else "Sentences ${startSentenceIndex + 1}-${endSentenceIndex + 1} of ${sentences.size}",
+                            text = if (sentences.size <= 3) stringResource(R.string.ui_sentences_all, sentences.size) else stringResource(R.string.ui_sentences_range, startSentenceIndex + 1, endSentenceIndex + 1, sentences.size),
                             color = BoliTextSecondaryLight,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold
                         )
                         KidsIconButton(
                             icon = Icons.AutoMirrored.Filled.VolumeUp,
-                            contentDescription = "Hear these sentences",
+                            contentDescription = stringResource(R.string.ui_tap_to_hear),
                             onClick = {
                                 controller.noteHelp()
                                 for (sIdx in startSentenceIndex..endSentenceIndex) {
@@ -374,7 +374,7 @@ fun ReadAlongPlayer(
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         Icons.Default.Mic,
-                        contentDescription = if (controller.micState == MicState.OFF) "Start listening" else "Stop listening",
+                        contentDescription = stringResource(if (controller.micState == MicState.OFF) R.string.ui_start_listening else R.string.ui_stop_listening),
                         tint = if (controller.micState == MicState.HELPING) TryAgainInk else Color.White,
                         modifier = Modifier.size(40.dp)
                     )
@@ -463,7 +463,7 @@ private fun WordBreakdownDialog(
                     }
                     KidsIconButton(
                         icon = Icons.Default.Close,
-                        contentDescription = "Close",
+                        contentDescription = stringResource(R.string.ui_close),
                         onClick = onDismiss
                     )
                 }
@@ -472,9 +472,9 @@ private fun WordBreakdownDialog(
 
                 // Attempt Badge & Subtitle
                 val attemptText = when (state.misses) {
-                    1 -> "1st Attempt: Tap a letter to hear its sound"
-                    2 -> "2nd Attempt: Tap a syllable to hear its sound"
-                    else -> "Full Word Mode"
+                    1 -> stringResource(R.string.ui_attempt1)
+                    2 -> stringResource(R.string.ui_attempt2)
+                    else -> stringResource(R.string.ui_full_word_mode)
                 }
                 Surface(
                     shape = RoundedCornerShape(12.dp),
@@ -500,9 +500,9 @@ private fun WordBreakdownDialog(
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
                     val modes = listOf(
-                        BreakdownMode.LETTERS to "Letters",
-                        BreakdownMode.SYLLABLES to "Syllables",
-                        BreakdownMode.FULL_WORD to "Full Word"
+                        BreakdownMode.LETTERS to stringResource(R.string.ui_menu_letters),
+                        BreakdownMode.SYLLABLES to stringResource(R.string.ui_syllables),
+                        BreakdownMode.FULL_WORD to stringResource(R.string.ui_full_word)
                     )
                     modes.forEach { (mode, label) ->
                         val isSelected = state.mode == mode
@@ -531,7 +531,7 @@ private fun WordBreakdownDialog(
                 when (state.mode) {
                     BreakdownMode.LETTERS -> {
                         Text(
-                            text = "Tap any letter below to hear its individual sound:",
+                            text = stringResource(R.string.ui_tap_letter_below),
                             fontSize = 14.sp,
                             color = BoliTextSecondaryLight,
                             modifier = Modifier.fillMaxWidth()
@@ -578,7 +578,7 @@ private fun WordBreakdownDialog(
                                                 }
                                             ) {
                                                 Text(
-                                                    text = "Practice",
+                                                    text = stringResource(R.string.ui_practice),
                                                     fontSize = 14.sp,
                                                     fontWeight = FontWeight.Bold,
                                                     color = Color.White,
@@ -594,7 +594,7 @@ private fun WordBreakdownDialog(
 
                     BreakdownMode.SYLLABLES -> {
                         Text(
-                            text = "Tap a syllable to hear its sound:",
+                            text = stringResource(R.string.ui_tap_syllable),
                             fontSize = 14.sp,
                             color = BoliTextSecondaryLight,
                             modifier = Modifier.fillMaxWidth()
@@ -625,7 +625,7 @@ private fun WordBreakdownDialog(
                         if (syllables.size > 1) {
                             Spacer(modifier = Modifier.height(16.dp))
                             KidsButton(
-                                label = "Listen to all syllables",
+                                label = stringResource(R.string.ui_listen_syllables),
                                 onClick = { onPlaySyllables(syllables) },
                                 modifier = Modifier.fillMaxWidth(),
                                 container = Color.White,
@@ -669,7 +669,7 @@ private fun WordBreakdownDialog(
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
-                                        text = "Tap to listen to full word",
+                                        text = stringResource(R.string.ui_tap_to_hear),
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Medium,
                                         color = BoliPurple
@@ -698,8 +698,12 @@ internal fun EarnedStars(
     }
     Spacer(modifier = Modifier.height(10.dp))
     Text(
-        text = "Time ${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}, " +
-            "mistakes ${stats.mistakes}, helps ${stats.helps}",
+        text = stringResource(
+            R.string.ui_run_stats,
+            "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}",
+            stats.mistakes,
+            stats.helps
+        ),
         fontSize = 14.sp,
         color = BoliTextSecondaryLight,
         textAlign = TextAlign.Center
@@ -723,7 +727,7 @@ private fun CompletionCard(
                 KiliCheer(height = 130.dp)
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = "Well done!",
+                    text = stringResource(R.string.ui_well_done),
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     color = GREEN_TEXT
@@ -735,7 +739,7 @@ private fun CompletionCard(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     KidsButton(
-                        label = "Read again",
+                        label = stringResource(R.string.ui_read_again),
                         onClick = onReadAgain,
                         modifier = Modifier.weight(1f),
                         container = Color.White,
@@ -743,7 +747,7 @@ private fun CompletionCard(
                         contentColor = BoliPurple
                     )
                     KidsButton(
-                        label = "Finish",
+                        label = stringResource(R.string.ui_finish),
                         onClick = onFinished,
                         modifier = Modifier.weight(1f)
                     )

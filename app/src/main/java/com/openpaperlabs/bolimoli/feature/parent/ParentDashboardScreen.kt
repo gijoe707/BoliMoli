@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.ui.nav.needsInterfaceLine
 import com.openpaperlabs.bolimoli.ui.theme.BoliDanger
 import com.openpaperlabs.bolimoli.ui.theme.BoliDangerDark
 import com.openpaperlabs.bolimoli.ui.theme.BoliError
@@ -178,12 +179,14 @@ fun ParentDashboardScreen(
                             fontFamily = KidsTamil,
                             color = BoliPurple
                         )
-                        Text(
-                            text = stringResource(R.string.ui_parent_dashboard),
-                            fontSize = 12.sp,
-                            fontFamily = KidsTamil,
-                            color = BoliTextSecondaryLight
-                        )
+                        if (needsInterfaceLine()) {
+                            Text(
+                                text = stringResource(R.string.ui_parent_dashboard),
+                                fontSize = 12.sp,
+                                fontFamily = KidsTamil,
+                                color = BoliTextSecondaryLight
+                            )
+                        }
                     }
                     Spacer(modifier = Modifier.width(8.dp))
                     KiliMascot(
@@ -618,13 +621,15 @@ fun ParentDashboardScreen(
                                                         maxLines = 1,
                                                         overflow = TextOverflow.Ellipsis
                                                     )
-                                                    Text(
-                                                        stringResource(R.string.ui_practice),
-                                                        fontSize = 12.sp,
-                                                        fontFamily = KidsTamil,
-                                                        maxLines = 1,
-                                                        overflow = TextOverflow.Ellipsis
-                                                    )
+                                                    if (needsInterfaceLine()) {
+                                                        Text(
+                                                            stringResource(R.string.ui_practice),
+                                                            fontSize = 12.sp,
+                                                            fontFamily = KidsTamil,
+                                                            maxLines = 1,
+                                                            overflow = TextOverflow.Ellipsis
+                                                        )
+                                                    }
                                                 }
                                             }
                                         }

@@ -13,18 +13,18 @@
     <string name="ui_collapse">ചുരുക്കുക</string>
     <string name="ui_expand">വിപുലീകരിക്കുക</string>
     <string name="ui_learn_title">ഒരുമിച്ച് പഠിക്കാം</string>
-    <string name="ui_back">Back</string>
-    <string name="ui_open_menu">Open menu</string>
-    <string name="ui_mute_music">Mute music</string>
-    <string name="ui_unmute_music">Unmute music</string>
-    <string name="ui_daily_goal">Today</string>
-    <string name="ui_daily_goal_met">Daily goal met</string>
-    <string name="ui_minutes_of_goal">%1$d / %2$d min</string>
-    <string name="ui_stop_reading">Grouped letters, then words</string>
-    <string name="ui_stop_vocabulary">Vocabulary and speech</string>
-    <string name="ui_stop_stories">Stories to read along</string>
-    <string name="ui_stop_quiz">Speech and meaning quiz</string>
-    <string name="ui_stop_custom">Paste your own text</string>
+    <string name="ui_back">തിരികെ</string>
+    <string name="ui_open_menu">മെനു തുറക്കുക</string>
+    <string name="ui_mute_music">പാട്ട് നിർത്തുക</string>
+    <string name="ui_unmute_music">പാട്ട് വയ്ക്കുക</string>
+    <string name="ui_daily_goal">ഇന്ന്</string>
+    <string name="ui_daily_goal_met">ഇന്നത്തെ ലക്ഷ്യം പൂർത്തിയായി</string>
+    <string name="ui_minutes_of_goal">%1$d / %2$d മിനിറ്റ്</string>
+    <string name="ui_stop_reading">അക്ഷരക്കൂട്ടങ്ങൾ, പിന്നെ വാക്കുകൾ</string>
+    <string name="ui_stop_vocabulary">വാക്കുകളും ഉച്ചാരണവും</string>
+    <string name="ui_stop_stories">ഒപ്പം വായിക്കാൻ കഥകൾ</string>
+    <string name="ui_stop_quiz">ഉച്ചാരണവും അർത്ഥവും ക്വിസ്</string>
+    <string name="ui_stop_custom">നിങ്ങളുടെ എഴുത്ത് ഒട്ടിക്കുക</string>
     <string name="ui_menu_letters">അക്ഷരങ്ങൾ</string>
     <string name="ui_menu_vowels">സ്വരാക്ഷരങ്ങൾ</string>
     <string name="ui_menu_consonants">വ്യഞ്ജനാക്ഷരങ്ങൾ</string>
@@ -97,7 +97,7 @@
     <string name="ui_report_completion">പാഠം പൂർത്തി</string>
     <string name="ui_report_minutes">ഇന്നത്തെ മിനിറ്റ്</string>
     <plurals name="ui_streak_days">
-        <item quantity="one">%d day streak</item>
-        <item quantity="other">%d day streak</item>
+        <item quantity="one">%d ദിവസം തുടർച്ച</item>
+        <item quantity="other">%d ദിവസം തുടർച്ച</item>
     </plurals>
 </resources>

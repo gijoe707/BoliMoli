@@ -13,18 +13,18 @@
     <string name="ui_collapse">आकुंचित करात</string>
     <string name="ui_expand">विस्तार करात</string>
     <string name="ui_learn_title">एकठांय शिकया</string>
-    <string name="ui_back">Back</string>
-    <string name="ui_open_menu">Open menu</string>
-    <string name="ui_mute_music">Mute music</string>
-    <string name="ui_unmute_music">Unmute music</string>
-    <string name="ui_daily_goal">Today</string>
-    <string name="ui_daily_goal_met">Daily goal met</string>
-    <string name="ui_minutes_of_goal">%1$d / %2$d min</string>
-    <string name="ui_stop_reading">Grouped letters, then words</string>
-    <string name="ui_stop_vocabulary">Vocabulary and speech</string>
-    <string name="ui_stop_stories">Stories to read along</string>
-    <string name="ui_stop_quiz">Speech and meaning quiz</string>
-    <string name="ui_stop_custom">Paste your own text</string>
+    <string name="ui_back">फाटीं</string>
+    <string name="ui_open_menu">मेनू उगडात</string>
+    <string name="ui_mute_music">संगीत बंद करात</string>
+    <string name="ui_unmute_music">संगीत चालू करात</string>
+    <string name="ui_daily_goal">आयज</string>
+    <string name="ui_daily_goal_met">आयचें ध्येय पुराय</string>
+    <string name="ui_minutes_of_goal">%1$d / %2$d मिनटां</string>
+    <string name="ui_stop_reading">अक्षरांचे गट, मागीर शब्द</string>
+    <string name="ui_stop_vocabulary">शब्द आनी उच्चार</string>
+    <string name="ui_stop_stories">वांगडा वाचपाच्यो कथा</string>
+    <string name="ui_stop_quiz">उच्चार आनी अर्थाची चाचणी</string>
+    <string name="ui_stop_custom">तुमचो मजकूर चिकटायात</string>
     <string name="ui_menu_letters">अक्षर</string>
     <string name="ui_menu_vowels">स्वर</string>
     <string name="ui_menu_consonants">व्यंजन</string>
@@ -97,7 +97,7 @@
     <string name="ui_report_completion">पाठ पुराय</string>
     <string name="ui_report_minutes">आयजे मिनट</string>
     <plurals name="ui_streak_days">
-        <item quantity="one">%d day streak</item>
-        <item quantity="other">%d day streak</item>
+        <item quantity="one">%d दीस सतत</item>
+        <item quantity="other">%d दीस सतत</item>
     </plurals>
 </resources>

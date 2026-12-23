@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.core.speech
 
+import com.openpaperlabs.bolimoli.R
 import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
@@ -153,20 +154,20 @@ class StreamingSpeechListener(
             rec.startListening(buildIntent())
         } catch (e: Exception) {
             Log.w(TAG, "startListening failed", e)
-            retryOrGiveUp(e.message ?: "Could not start the microphone.")
+            retryOrGiveUp(context.getString(R.string.ui_mic_unavailable))
         }
     }
 
     private fun createRecognizer(): SpeechRecognizer? {
         if (!SpeechRecognizer.isRecognitionAvailable(context)) {
-            giveUp("Speech recognition is not available on this device. Use the \"I said it!\" button.")
+            giveUp(context.getString(R.string.ui_speech_unavailable))
             return null
         }
         val rec = try {
             SpeechRecognizer.createSpeechRecognizer(context)
         } catch (e: Exception) {
             Log.w(TAG, "createSpeechRecognizer failed", e)
-            giveUp("Could not start speech recognition. Use the \"I said it!\" button.")
+            giveUp(context.getString(R.string.ui_speech_unavailable))
             return null
         }
         generation++
@@ -299,17 +300,17 @@ class StreamingSpeechListener(
                     val lasted = SystemClock.elapsedRealtime() - sessionStartedAt
                     quickEnds = if (lasted < QUICK_END_MS) quickEnds + 1 else 0
                     if (quickEnds >= MAX_QUICK_ENDS) {
-                        giveUp("The microphone keeps stopping. Check that no other app is using it.")
+                        giveUp(context.getString(R.string.ui_mic_unavailable))
                     } else {
                         scheduleRestart(RESTART_DELAY_MS)
                     }
                 }
                 SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ->
-                    giveUp("Microphone permission is needed.")
+                    giveUp(context.getString(R.string.ui_mic_permission))
                 SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED, SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE ->
-                    giveUp("Tamil speech recognition is not available on this device. Use the \"I said it!\" button.")
+                    giveUp(context.getString(R.string.ui_speech_unavailable))
                 else ->
-                    retryOrGiveUp("Speech recognition stopped (error $error). Use the \"I said it!\" button.")
+                    retryOrGiveUp(context.getString(R.string.ui_speech_error, error))
             }
         }
     }

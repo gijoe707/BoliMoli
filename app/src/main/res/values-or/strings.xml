@@ -13,18 +13,18 @@
     <string name="ui_collapse">ସଂକୁଚିତ କରନ୍ତୁ</string>
     <string name="ui_expand">ବିସ୍ତାର କରନ୍ତୁ</string>
     <string name="ui_learn_title">ଏକାଠି ଶିଖିବା</string>
-    <string name="ui_back">Back</string>
-    <string name="ui_open_menu">Open menu</string>
-    <string name="ui_mute_music">Mute music</string>
-    <string name="ui_unmute_music">Unmute music</string>
-    <string name="ui_daily_goal">Today</string>
-    <string name="ui_daily_goal_met">Daily goal met</string>
-    <string name="ui_minutes_of_goal">%1$d / %2$d min</string>
-    <string name="ui_stop_reading">Grouped letters, then words</string>
-    <string name="ui_stop_vocabulary">Vocabulary and speech</string>
-    <string name="ui_stop_stories">Stories to read along</string>
-    <string name="ui_stop_quiz">Speech and meaning quiz</string>
-    <string name="ui_stop_custom">Paste your own text</string>
+    <string name="ui_back">ପଛକୁ</string>
+    <string name="ui_open_menu">ମେନୁ ଖୋଲନ୍ତୁ</string>
+    <string name="ui_mute_music">ସଙ୍ଗୀତ ବନ୍ଦ କରନ୍ତୁ</string>
+    <string name="ui_unmute_music">ସଙ୍ଗୀତ ଚାଲୁ କରନ୍ତୁ</string>
+    <string name="ui_daily_goal">ଆଜି</string>
+    <string name="ui_daily_goal_met">ଆଜିର ଲକ୍ଷ୍ୟ ପୂରଣ ହେଲା</string>
+    <string name="ui_minutes_of_goal">%1$d / %2$d ମିନିଟ</string>
+    <string name="ui_stop_reading">ଅକ୍ଷର ଗୋଷ୍ଠୀ, ତାପରେ ଶବ୍ଦ</string>
+    <string name="ui_stop_vocabulary">ଶବ୍ଦ ଓ ଉଚ୍ଚାରଣ</string>
+    <string name="ui_stop_stories">ଏକାଠି ପଢ଼ିବା ଗପ</string>
+    <string name="ui_stop_quiz">ଉଚ୍ଚାରଣ ଓ ଅର୍ଥ କୁଇଜ୍</string>
+    <string name="ui_stop_custom">ନିଜ ଲେଖା ପେଷ୍ଟ କରନ୍ତୁ</string>
     <string name="ui_menu_letters">ଅକ୍ଷର</string>
     <string name="ui_menu_vowels">ସ୍ୱର</string>
     <string name="ui_menu_consonants">ବ୍ୟଞ୍ଜନ</string>
@@ -97,7 +97,7 @@
     <string name="ui_report_completion">ପାଠ ସମ୍ପୂର୍ଣ୍ଣ</string>
     <string name="ui_report_minutes">ଆଜିର ମିନିଟ</string>
     <plurals name="ui_streak_days">
-        <item quantity="one">%d day streak</item>
-        <item quantity="other">%d day streak</item>
+        <item quantity="one">ଲଗାତାର %d ଦିନ</item>
+        <item quantity="other">ଲଗାତାର %d ଦିନ</item>
     </plurals>
 </resources>

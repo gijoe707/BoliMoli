@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.R
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
@@ -114,7 +115,13 @@ class ReadAlongController(
     var micState: MicState by mutableStateOf(MicState.OFF)
         private set
 
-    var message: String by mutableStateOf(IDLE_MESSAGE)
+    // Texts of the status line, in the interface language
+    private val idleMessage = context.getString(R.string.ui_read_idle)
+    private val listeningMessage = context.getString(R.string.ui_read_listening)
+    private val listenMessage = context.getString(R.string.ui_listen)
+    private val praise = context.getString(R.string.ui_well_done)
+
+    var message: String by mutableStateOf(idleMessage)
         private set
 
     var finished: Boolean by mutableStateOf(tracker.isFinished)
@@ -155,7 +162,7 @@ class ReadAlongController(
                 handler.removeCallbacks(settleTask)
                 listener.pause()
                 micState = MicState.HELPING
-                message = LISTEN_MESSAGE
+                message = listenMessage
             }
             pendingSpeech++
         }
@@ -177,7 +184,7 @@ class ReadAlongController(
         startClock()
         micWanted = true
         micState = MicState.LISTENING
-        message = LISTENING_MESSAGE
+        message = listeningMessage
         listener.start()
     }
 
@@ -187,7 +194,7 @@ class ReadAlongController(
         handler.removeCallbacks(settleTask)
         listener.stop()
         micState = MicState.OFF
-        message = IDLE_MESSAGE
+        message = idleMessage
     }
 
     fun showMessage(text: String) {
@@ -290,7 +297,7 @@ class ReadAlongController(
         demoWord = -1
         activeBreakdownWord = null
         micState = MicState.OFF
-        message = IDLE_MESSAGE
+        message = idleMessage
         publish()
     }
 
@@ -328,7 +335,7 @@ class ReadAlongController(
             handler.removeCallbacks(settleTask)
             listener.pause()
             micState = MicState.HELPING
-            message = LISTEN_MESSAGE
+            message = listenMessage
         }
         pendingSpeech++
         audio.speakSequenceThen(listOf(spoken), 0L) { onSpeechEnded() }
@@ -342,7 +349,7 @@ class ReadAlongController(
             handler.removeCallbacks(settleTask)
             listener.pause()
             micState = MicState.HELPING
-            message = LISTEN_MESSAGE
+            message = listenMessage
         }
         pendingSpeech++
         audio.speakSequenceThen(parts, SYLLABLE_PAUSE_MS) { onSpeechEnded() }
@@ -355,7 +362,7 @@ class ReadAlongController(
         missCounts[index] = misses
         mistakes++
         publishStats()
-        message = LISTENING_MESSAGE
+        message = listeningMessage
     }
 
     /**
@@ -372,7 +379,7 @@ class ReadAlongController(
             else -> -1
         }
         if (target < 0) {
-            kili.cheer("Well done!")
+            kili.cheer(praise)
             return
         }
         noteHelp()
@@ -384,7 +391,7 @@ class ReadAlongController(
     fun speakWord(index: Int) {
         if (released || index !in words.indices) return
         val spoken = WordMatching.key(words[index]).ifEmpty { words[index] }
-        speakWithMicClosed(listOf(spoken), 0L, LISTEN_MESSAGE)
+        speakWithMicClosed(listOf(spoken), 0L, listenMessage)
     }
 
     /** The speaker button: read a whole sentence to the child, word by word, highlighting each word. */
@@ -396,7 +403,7 @@ class ReadAlongController(
             handler.removeCallbacks(settleTask)
             listener.pause()
             micState = MicState.HELPING
-            message = LISTEN_MESSAGE
+            message = listenMessage
         }
         pendingSpeech++
 
@@ -445,7 +452,7 @@ class ReadAlongController(
     private fun resumeMicIfWanted() {
         if (released || finished || !micWanted) return
         micState = MicState.LISTENING
-        message = LISTENING_MESSAGE
+        message = listeningMessage
         listener.resume()
     }
 
@@ -471,9 +478,5 @@ class ReadAlongController(
         const val SYLLABLES_AFTER_MISSES = 2
         const val SYLLABLE_PAUSE_MS = 450L
 
-        const val IDLE_MESSAGE = "Tap the microphone, then just read"
-        const val LISTENING_MESSAGE = "Listening... keep reading"
-        const val HELPING_MESSAGE = "Listen, then say it again"
-        const val LISTEN_MESSAGE = "Listen..."
     }
 }

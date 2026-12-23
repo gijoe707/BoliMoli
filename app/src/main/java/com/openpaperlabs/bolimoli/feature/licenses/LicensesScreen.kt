@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.licenses
 
+import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.ui.theme.BoliBackgroundLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
@@ -90,7 +91,7 @@ fun LicensesScreen(
     ) {
         Column {
             Text(
-                text = "Tap an item to read it",
+                text = stringResource(R.string.ui_licence_tap),
                 fontSize = 13.sp,
                 color = BoliTextSecondaryLight
             )
@@ -120,7 +121,7 @@ private fun LicenseCard(license: LicenseItem) {
                 .use { it.readText() }
                 .trim()
         } catch (e: Exception) {
-            "License text could not be loaded."
+            context.getString(R.string.ui_licence_error)
         }
     }
 
@@ -154,7 +155,7 @@ private fun LicenseCard(license: LicenseItem) {
                 }
                 Icon(
                     imageVector = if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
-                    contentDescription = if (expanded) "Hide license" else "Show license",
+                    contentDescription = stringResource(if (expanded) R.string.ui_collapse else R.string.ui_expand),
                     tint = BoliPurple
                 )
             }

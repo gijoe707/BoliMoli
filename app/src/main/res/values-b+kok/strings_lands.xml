@@ -17,18 +17,18 @@
   Roles: vowels = land 1, consonants = land 2, blending = land 3, script/tracing = land 4, home = hub.
 -->
 <resources>
-    <string name="land_vowels_name">Vowel Grove</string>
-    <string name="land_vowels_tagline">Wake the sleepy animals with your voice</string>
+    <string name="land_vowels_name">स्वरांची बाग</string>
+    <string name="land_vowels_tagline">तुमच्या आवाजान न्हिदिल्ल्या जनावरांक जागयात</string>
 
-    <string name="land_consonants_name">Echo Forest</string>
-    <string name="land_consonants_tagline">Say the clear sounds back</string>
+    <string name="land_consonants_name">पडसादाचें रान</string>
+    <string name="land_consonants_tagline">स्पश्ट आवाज परत सांगात</string>
 
-    <string name="land_blending_name">Joining Island</string>
-    <string name="land_blending_tagline">Join a consonant and a vowel</string>
+    <string name="land_blending_name">जोडपाचें जुंवें</string>
+    <string name="land_blending_tagline">व्यंजन आनी स्वर जोडात</string>
 
-    <string name="land_script_name">Letter Porch</string>
-    <string name="land_script_tagline">Hear it, tap it, trace it</string>
+    <string name="land_script_name">अक्षरांचो सोपो</string>
+    <string name="land_script_tagline">आयकात, हात लायात, बरयात</string>
 
-    <string name="land_home_name">Boli &amp; Moli’s Playground</string>
-    <string name="land_home_tagline">Everyday words, streaks and stickers</string>
+    <string name="land_home_name">Boli &amp; Moli चें खेळामळ</string>
+    <string name="land_home_tagline">दिसपट्टे शब्द, दीस आनी स्टिकर</string>
 </resources>

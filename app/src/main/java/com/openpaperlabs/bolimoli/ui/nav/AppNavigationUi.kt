@@ -79,6 +79,14 @@ data class InterfaceLanguageOption(val tag: String, val name: String)
 /** The language the child is learning. Exercise titles and buttons read this. */
 val LocalLearningLanguageId = staticCompositionLocalOf { "ta" }
 
+/**
+ * Labels are shown twice: in the learning language and in the interface language.
+ * When both are the same language, the second line would only repeat the first.
+ */
+@Composable
+fun needsInterfaceLine(): Boolean =
+    LocalConfiguration.current.locales[0].language != LocalLearningLanguageId.current
+
 @Composable
 fun learningLine(label: MenuLabel): String =
     AppMenu.learningLabel(LocalLearningLanguageId.current, label)
@@ -214,7 +222,7 @@ fun AppTopBar(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
-                if (subtitle != null) {
+                if (subtitle != null && needsInterfaceLine()) {
                     Text(
                         text = subtitle,
                         style = BoliText.caption,
@@ -479,12 +487,14 @@ private fun SectionHeader(
                 fontFamily = KidsTamil,
                 color = MaterialTheme.colorScheme.onSurface
             )
-            Text(
-                titleInterface,
-                fontSize = 14.sp,
-                fontFamily = KidsTamil,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            if (needsInterfaceLine()) {
+                Text(
+                    titleInterface,
+                    fontSize = 14.sp,
+                    fontFamily = KidsTamil,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         }
         Icon(
             imageVector = if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
@@ -508,11 +518,13 @@ private fun DestinationIcon(destination: MenuDestination, learningLanguageId: St
 private fun DestinationLabel(titleLearning: String, titleInterface: String) {
     Column {
         Text(titleLearning, fontSize = 16.sp, fontWeight = FontWeight.Medium, fontFamily = KidsTamil)
-        Text(
-            titleInterface,
-            fontSize = 14.sp,
-            fontFamily = KidsTamil,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        if (needsInterfaceLine()) {
+            Text(
+                titleInterface,
+                fontSize = 14.sp,
+                fontFamily = KidsTamil,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }

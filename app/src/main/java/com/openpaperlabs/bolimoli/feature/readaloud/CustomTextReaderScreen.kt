@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.R
+import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.KidsButton
@@ -101,7 +103,7 @@ fun CustomTextReaderScreen(
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 KidsIconButton(
                     icon = Icons.Default.Edit,
-                    contentDescription = "Edit text",
+                    contentDescription = stringResource(R.string.ui_edit_text),
                     onClick = {
                         onReadingTextChange(null)
                         restartScore()
@@ -141,7 +143,7 @@ fun CustomTextReaderScreen(
                     .verticalScroll(rememberScrollState())
             ) {
                 Text(
-                    text = "Paste or type the text you want to practise. The app listens while you read it aloud.",
+                    text = stringResource(R.string.ui_paste_hint),
                     color = BoliTextSecondaryLight,
                     fontSize = 16.sp
                 )
@@ -167,7 +169,7 @@ fun CustomTextReaderScreen(
                         .fillMaxWidth()
                         .heightIn(min = 220.dp),
                     textStyle = TextStyle(fontFamily = KidsTamil, fontSize = 20.sp, lineHeight = 30.sp),
-                    placeholder = { Text("Paste your text here", fontSize = 20.sp) },
+                    placeholder = { Text(stringResource(R.string.ui_paste_placeholder), fontSize = 20.sp) },
                     shape = RoundedCornerShape(16.dp),
                     colors = kidsFieldColors()
                 )
@@ -179,7 +181,7 @@ fun CustomTextReaderScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     KidsButton(
-                        label = "Paste",
+                        label = stringResource(R.string.ui_paste),
                         onClick = { clipboardText(context)?.let { onDraftTextChange(it) } },
                         modifier = Modifier.weight(1f),
                         container = Color.White,
@@ -187,7 +189,7 @@ fun CustomTextReaderScreen(
                         contentColor = BoliPurple
                     )
                     KidsButton(
-                        label = "Clear",
+                        label = stringResource(R.string.ui_clear),
                         onClick = { onDraftTextChange("") },
                         enabled = draftText.isNotEmpty(),
                         modifier = Modifier.weight(1f),
@@ -203,23 +205,22 @@ fun CustomTextReaderScreen(
                 val bestStars = progress.starsByActivity[StoryStars.ownTextKey(draftSentences.flatMap { it.words })] ?: 0
                 if (wordCount in 1 until StoryStars.MIN_OWN_TEXT_WORDS) {
                     Text(
-                        text = "Add at least ${StoryStars.MIN_OWN_TEXT_WORDS} words to earn stars",
+                        text = stringResource(R.string.ui_min_words, StoryStars.MIN_OWN_TEXT_WORDS),
                         color = BoliTextSecondaryLight,
                         fontSize = 14.sp
                     )
                 } else if (bestStars > 0) {
                     Text(
-                        text = "Best for this text: $bestStars of 3 stars",
+                        text = stringResource(R.string.ui_best_stars, bestStars),
                         color = BoliTextSecondaryLight,
                         fontSize = 14.sp
                     )
                 }
                 Text(
                     text = if (draftSentences.isEmpty()) {
-                        "Nothing to read yet"
+                        stringResource(R.string.ui_nothing_to_read)
                     } else {
-                        "$wordCount words in ${draftSentences.size} " +
-                            if (draftSentences.size == 1) "part" else "parts"
+                        stringResource(R.string.ui_words_parts, wordCount, draftSentences.size)
                     },
                     color = BoliTextSecondaryLight,
                     fontSize = 14.sp
@@ -228,7 +229,7 @@ fun CustomTextReaderScreen(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 KidsButton(
-                    label = "Start reading",
+                    label = stringResource(R.string.ui_start_reading),
                     onClick = {
                         val distinct = extractDistinctLetters(draftText)
                         if (distinct.isNotEmpty()) {

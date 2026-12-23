@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.R
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
@@ -80,7 +81,18 @@ class LetterDrillController(
     var micState: MicState by mutableStateOf(MicState.OFF)
         private set
 
-    var message: String by mutableStateOf(IDLE_MESSAGE)
+    // Texts of the status line, in the interface language
+    private val idleMessage = context.getString(R.string.ui_drill_idle)
+    private val listeningMessage = context.getString(R.string.ui_drill_listening)
+    private val hearingMessage = context.getString(R.string.ui_hearing)
+    private val checkingMessage = context.getString(R.string.ui_checking)
+    private val louderMessage = context.getString(R.string.ui_louder)
+    private val tryAgainMessage = context.getString(R.string.ui_retry)
+    private val helpMessage = context.getString(R.string.ui_drill_help)
+    private val listenMessage = context.getString(R.string.ui_listen)
+    private val praise = context.getString(R.string.ui_well_done)
+
+    var message: String by mutableStateOf(idleMessage)
         private set
 
     var finished: Boolean by mutableStateOf(false)
@@ -127,7 +139,7 @@ class LetterDrillController(
         score.start()
         micWanted = true
         micState = MicState.LISTENING
-        message = LISTENING_MESSAGE
+        message = listeningMessage
         ensureReferences()
         listenOnce()
     }
@@ -137,7 +149,7 @@ class LetterDrillController(
         micWanted = false
         stopAll()
         micState = MicState.OFF
-        message = IDLE_MESSAGE
+        message = idleMessage
     }
 
     fun showMessage(text: String) {
@@ -192,15 +204,15 @@ class LetterDrillController(
         targetRef: Array<FloatArray>,
         peerRefs: List<Array<FloatArray>>
     ) {
-        message = LISTENING_MESSAGE
+        message = listeningMessage
         val rec = IsolatedSoundRecorder()
         recorder = rec
-        rec.start(onSpeechStarted = { if (token == attempt) message = HEARING_MESSAGE }) { outcome ->
+        rec.start(onSpeechStarted = { if (token == attempt) message = hearingMessage }) { outcome ->
             if (released || token != attempt) return@start
             recorder = null
             when (outcome) {
                 is IsolatedSoundRecorder.Outcome.Captured -> {
-                    message = CHECKING_MESSAGE
+                    message = checkingMessage
                     val samples = outcome.samples
                     Thread {
                         val result = AcousticSoundMatcher.evaluate(
@@ -216,7 +228,7 @@ class LetterDrillController(
                     }.start()
                 }
                 IsolatedSoundRecorder.Outcome.NoSpeech -> scheduleListen(0L) // nobody spoke: just keep listening
-                is IsolatedSoundRecorder.Outcome.Failed -> giveUp(outcome.message)
+                is IsolatedSoundRecorder.Outcome.Failed -> giveUp(context.getString(R.string.ui_mic_unavailable))
             }
         }
     }
@@ -233,7 +245,7 @@ class LetterDrillController(
             AcousticSoundMatcher.Verdict.TOO_SHORT -> {
                 // Not judged: say it again. After a few of these in a row the recognizer takes over for this letter.
                 shortStreak++
-                message = LOUDER_MESSAGE
+                message = louderMessage
                 scheduleListen(RETRY_DELAY_MS)
             }
             AcousticSoundMatcher.Verdict.NOT_ENOUGH_REFERENCES -> {
@@ -245,7 +257,7 @@ class LetterDrillController(
 
     /** Fallback: the speech recognizer, judged like the lessons judge a spoken letter. */
     private fun listenWithRecognizer(index: Int, unit: PhonicsUnit) {
-        message = LISTENING_MESSAGE
+        message = listeningMessage
         listener.biasingStrings = listOf(unit.text)
         when {
             !recognizerRunning -> {
@@ -299,7 +311,7 @@ class LetterDrillController(
         statuses = statuses.withStatus(index, WordStatus.WRONG)
         val misses = (missCounts[index] ?: 0) + 1
         missCounts[index] = misses
-        message = if (misses >= HELP_AFTER_MISSES) HELP_MESSAGE else TRY_AGAIN_MESSAGE
+        message = if (misses >= HELP_AFTER_MISSES) helpMessage else tryAgainMessage
         scheduleListen(RETRY_DELAY_MS)
     }
 
@@ -309,7 +321,7 @@ class LetterDrillController(
         if (position >= letters.size) {
             finishDrill()
         } else {
-            message = LISTENING_MESSAGE
+            message = listeningMessage
             scheduleListen(delayMs)
         }
     }
@@ -350,7 +362,7 @@ class LetterDrillController(
         shortStreak = 0
         kili.reset()
         micState = MicState.OFF
-        message = IDLE_MESSAGE
+        message = idleMessage
     }
 
     // ---- stopping things ----------------------------------------------------------------------
@@ -387,7 +399,7 @@ class LetterDrillController(
         if (micWanted) {
             cancelAttempt()
             micState = MicState.HELPING
-            message = LISTEN_MESSAGE
+            message = listenMessage
         }
         pendingSpeech++
     }
@@ -396,7 +408,7 @@ class LetterDrillController(
         if (pendingSpeech > 0) pendingSpeech--
         if (pendingSpeech == 0 && !released && !finished && micWanted) {
             micState = MicState.LISTENING
-            message = LISTENING_MESSAGE
+            message = listeningMessage
             scheduleListen(RESUME_DELAY_MS)
         }
     }
@@ -424,7 +436,7 @@ class LetterDrillController(
         }
         val unit = if (target >= 0) units[target] else null
         if (unit == null) {
-            kili.cheer("Well done!")
+            kili.cheer(praise)
             return
         }
         if (!finished) score.help()
@@ -465,13 +477,5 @@ class LetterDrillController(
         /** From this many misses of the same letter on, the message points to Kili and "I said it!". */
         private const val HELP_AFTER_MISSES = 3
 
-        const val IDLE_MESSAGE = "Tap the microphone, then read each letter"
-        const val LISTENING_MESSAGE = "Listening... read the letter"
-        const val HEARING_MESSAGE = "Hearing you..."
-        const val CHECKING_MESSAGE = "Checking..."
-        const val LOUDER_MESSAGE = "Say it a little louder"
-        const val TRY_AGAIN_MESSAGE = "Try again"
-        const val HELP_MESSAGE = "Touch Kili to hear it, or tap \"I said it!\""
-        const val LISTEN_MESSAGE = "Listen..."
     }
 }

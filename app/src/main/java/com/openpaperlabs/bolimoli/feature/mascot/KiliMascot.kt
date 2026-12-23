@@ -1,5 +1,8 @@
 package com.openpaperlabs.bolimoli.feature.mascot
 
+import com.openpaperlabs.bolimoli.core.mascot.KiliCoach
+import com.openpaperlabs.bolimoli.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -98,7 +101,7 @@ fun KiliMascot(
     mood: KiliMood,
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
-    description: String = "Kili the parrot. Touch her for help."
+    description: String = stringResource(R.string.ui_kili)
 ) {
     // 0..1, repeating while she is talking or cheering; resting at 0 when idle
     val phase = remember { Animatable(0f) }
@@ -333,7 +336,7 @@ fun KiliBubble(speech: KiliSpeech?, note: String?, modifier: Modifier = Modifier
         ) {
             if (speech != null) {
                 Text(
-                    text = speech.caption,
+                    text = kiliCaption(speech.caption),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     color = BoliTextSecondaryLight
@@ -441,4 +444,17 @@ fun KiliCheer(modifier: Modifier = Modifier, height: Dp = 120.dp) {
             .aspectRatio(KILI_ASPECT),
         onClick = { tick++ }
     )
+}
+
+/** The coach is plain Kotlin and names its steps in English; this is the line in the interface language. */
+@Composable
+private fun kiliCaption(caption: String): String = when (caption) {
+    KiliCoach.CAPTION_SPELL -> stringResource(R.string.ui_kili_spell)
+    KiliCoach.CAPTION_PARTS -> stringResource(R.string.ui_kili_parts)
+    KiliCoach.CAPTION_WORD -> stringResource(R.string.ui_kili_word)
+    KiliCoach.CAPTION_WORD_BY_WORD -> stringResource(R.string.ui_kili_word_by_word)
+    KiliCoach.CAPTION_TOGETHER -> stringResource(R.string.ui_kili_together)
+    KiliCoach.CAPTION_SOUND -> stringResource(R.string.ui_kili_sound)
+    KiliCoach.CAPTION_EXAMPLE -> stringResource(R.string.ui_kili_example)
+    else -> caption
 }

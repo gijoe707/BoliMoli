@@ -13,18 +13,18 @@
     <string name="ui_collapse">आकुंचित करा</string>
     <string name="ui_expand">विस्तृत करा</string>
     <string name="ui_learn_title">एकत्र शिकूया</string>
-    <string name="ui_back">Back</string>
-    <string name="ui_open_menu">Open menu</string>
-    <string name="ui_mute_music">Mute music</string>
-    <string name="ui_unmute_music">Unmute music</string>
-    <string name="ui_daily_goal">Today</string>
-    <string name="ui_daily_goal_met">Daily goal met</string>
-    <string name="ui_minutes_of_goal">%1$d / %2$d min</string>
-    <string name="ui_stop_reading">Grouped letters, then words</string>
-    <string name="ui_stop_vocabulary">Vocabulary and speech</string>
-    <string name="ui_stop_stories">Stories to read along</string>
-    <string name="ui_stop_quiz">Speech and meaning quiz</string>
-    <string name="ui_stop_custom">Paste your own text</string>
+    <string name="ui_back">मागे</string>
+    <string name="ui_open_menu">मेनू उघडा</string>
+    <string name="ui_mute_music">संगीत बंद करा</string>
+    <string name="ui_unmute_music">संगीत सुरू करा</string>
+    <string name="ui_daily_goal">आज</string>
+    <string name="ui_daily_goal_met">आजचे ध्येय पूर्ण</string>
+    <string name="ui_minutes_of_goal">%1$d / %2$d मिनिटे</string>
+    <string name="ui_stop_reading">अक्षरगट, नंतर शब्द</string>
+    <string name="ui_stop_vocabulary">शब्द आणि उच्चार</string>
+    <string name="ui_stop_stories">सोबत वाचायच्या गोष्टी</string>
+    <string name="ui_stop_quiz">उच्चार आणि अर्थ प्रश्नमंजुषा</string>
+    <string name="ui_stop_custom">तुमचा मजकूर चिकटवा</string>
     <string name="ui_menu_letters">अक्षरे</string>
     <string name="ui_menu_vowels">स्वर</string>
     <string name="ui_menu_consonants">व्यंजन</string>
@@ -97,7 +97,7 @@
     <string name="ui_report_completion">धडा पूर्ण</string>
     <string name="ui_report_minutes">आजची मिनिटे</string>
     <plurals name="ui_streak_days">
-        <item quantity="one">%d day streak</item>
-        <item quantity="other">%d day streak</item>
+        <item quantity="one">%d दिवस सलग</item>
+        <item quantity="other">%d दिवस सलग</item>
     </plurals>
 </resources>

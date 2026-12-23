@@ -17,18 +17,18 @@
   Roles: vowels = land 1, consonants = land 2, blending = land 3, script/tracing = land 4, home = hub.
 -->
 <resources>
-    <string name="land_vowels_name">Vowel Grove</string>
-    <string name="land_vowels_tagline">Wake the sleepy animals with your voice</string>
+    <string name="land_vowels_name">स्वर बागान</string>
+    <string name="land_vowels_tagline">नोंथांनि गारांजों उन्दुनाय जुनारखौ फोजाखां</string>
 
-    <string name="land_consonants_name">Echo Forest</string>
-    <string name="land_consonants_tagline">Say the clear sounds back</string>
+    <string name="land_consonants_name">रिंखांनाय हाग्रा</string>
+    <string name="land_consonants_tagline">रोखा रिंसारथिखौ फिन बुं</string>
 
-    <string name="land_blending_name">Joining Island</string>
-    <string name="land_blending_tagline">Join a consonant and a vowel</string>
+    <string name="land_blending_name">दाजाबनाय द्विप</string>
+    <string name="land_blending_tagline">व्यंजन आरो स्वर दाजाब</string>
 
-    <string name="land_script_name">Letter Porch</string>
-    <string name="land_script_tagline">Hear it, tap it, trace it</string>
+    <string name="land_script_name">हाखानि बारान्दा</string>
+    <string name="land_script_tagline">खोनासं, नारसि, लिर</string>
 
-    <string name="land_home_name">Boli &amp; Moli’s Playground</string>
-    <string name="land_home_tagline">Everyday words, streaks and stickers</string>
+    <string name="land_home_name">Boli &amp; Moli नि गेलेग्रा फोथार</string>
+    <string name="land_home_tagline">सानफ्रोमबोनि सोदोब, सान आरो स्टिकार</string>
 </resources>

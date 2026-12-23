@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.ui.nav.needsInterfaceLine
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -316,14 +317,14 @@ fun VocabularySpeechScreen(
 
     var isListening by remember(currentItem) { mutableStateOf(false) }
     var speechStatusText by remember(currentItem) {
-        mutableStateOf(currentItem?.let { "Tap the mic and say '${it.tamil}'" } ?: "")
+        mutableStateOf(currentItem?.let { context.getString(R.string.ui_tap_mic_say, it.tamil) } ?: "")
     }
     var isPassed by remember(currentItem) { mutableStateOf(false) }
 
     // Kili the parrot: touch her for help with the word (spell it, then in parts, then whole); she cheers on a pass
     val kili = remember { KiliHelperState(audioEngine) }
     LaunchedEffect(isPassed) {
-        if (isPassed) kili.cheer(if (packWords == null) "மிகச் சிறப்பு!" else "Great job!")
+        if (isPassed) kili.cheer(if (packWords == null) "மிகச் சிறப்பு!" else context.getString(R.string.ui_great_job))
     }
 
     val speechEngine = remember(currentItem) {
@@ -332,11 +333,11 @@ fun VocabularySpeechScreen(
                 when (speechState) {
                     is SpeechState.Listening -> {
                         isListening = true
-                        speechStatusText = "Listening... Say '${currentItem.tamil}'"
+                        speechStatusText = context.getString(R.string.ui_listening_say, currentItem.tamil)
                     }
                     is SpeechState.Processing -> {
                         isListening = false
-                        speechStatusText = "Evaluating speech..."
+                        speechStatusText = context.getString(R.string.ui_checking)
                     }
                     is SpeechState.Recognized -> {
                         isListening = false
@@ -346,11 +347,11 @@ fun VocabularySpeechScreen(
                         if (matched) {
                             isPassed = true
                             wordSpoken(currentCategory, currentItem, heardByMicrophone = true)
-                            speechStatusText = "Great job! Recognized: '${currentItem.tamil}'"
+                            speechStatusText = context.getString(R.string.ui_recognized, currentItem.tamil)
                             audioEngine.speakText(if (packWords == null) "சரியாக சொன்னாய்!" else "Great job!")
                         } else {
                             score.mistake()
-                            speechStatusText = "Heard '${speechState.topMatch}'. Try again!"
+                            speechStatusText = context.getString(R.string.ui_heard_retry, speechState.topMatch)
                         }
                     }
                     is SpeechState.Error -> {
@@ -384,7 +385,7 @@ fun VocabularySpeechScreen(
         if (isGranted) {
             speechEngine?.startListening()
         } else {
-            speechStatusText = "Microphone permission required."
+            speechStatusText = context.getString(R.string.ui_mic_permission)
         }
     }
 
@@ -406,13 +407,15 @@ fun VocabularySpeechScreen(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = currentCategory.titleTamil,
+                    text = if (packWords == null) currentCategory.titleTamil else stringResource(R.string.ui_menu_vocabulary),
                     style = BoliText.tamilTitle
                 )
-                Text(
-                    text = currentCategory.titleEnglish,
-                    style = BoliText.caption
-                )
+                if (needsInterfaceLine()) {
+                    Text(
+                        text = categoryTitle(currentCategory),
+                        style = BoliText.caption
+                    )
+                }
             }
         }
 
@@ -436,14 +439,14 @@ fun VocabularySpeechScreen(
                                 selectedCategory = cat
                                 activeItemIndex = 0
                                 isPassed = false
-                                speechStatusText = "Tap mic to speak '${cat.items.first().tamil}'"
+                                speechStatusText = context.getString(R.string.ui_tap_mic_say, cat.items.first().tamil)
                             }
                         )
                     }
                 }
             } else {
                 Text(
-                    text = "Vocabulary content is not available in this language pack yet.",
+                    text = stringResource(R.string.ui_no_content),
                     fontFamily = KidsLatin,
                     fontSize = 16.sp,
                     color = BoliTextSecondaryLight
@@ -454,7 +457,7 @@ fun VocabularySpeechScreen(
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     val stats = result!!
                     if (missedWords == 0) {
-                        Text("Well done!", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = BoliSuccessInk)
+                        Text(stringResource(R.string.ui_well_done), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = BoliSuccessInk)
                         EarnedStars(currentCategory.items.size, stats, earned = if (saidThisRun.size == currentCategory.items.size) {
                             categoryStars(currentCategory)
                         } else {
@@ -462,14 +465,14 @@ fun VocabularySpeechScreen(
                         })
                     } else {
                         Text(
-                            text = "Say every word to earn stars. $missedWords left.",
+                            text = stringResource(R.string.ui_say_every, missedWords),
                             fontSize = 18.sp,
                             color = BoliTextSecondaryLight
                         )
                     }
                     Spacer(modifier = Modifier.height(20.dp))
                     KidsButton(
-                        label = "Done",
+                        label = stringResource(R.string.ui_done),
                         onClick = {
                             result = null
                             selectedCategory = null
@@ -496,7 +499,7 @@ fun VocabularySpeechScreen(
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            text = "${currentItem.emoji} Item ${activeItemIndex + 1} of ${currentCategory.items.size}",
+                            text = currentItem.emoji + " " + stringResource(R.string.ui_item_of, activeItemIndex + 1, currentCategory.items.size),
                             fontFamily = KidsLatin,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
@@ -548,7 +551,7 @@ fun VocabularySpeechScreen(
                         Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, tint = BoliPurple)
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            "Tap to hear pronunciation",
+                            stringResource(R.string.ui_tap_to_hear),
                             fontFamily = KidsLatin,
                             fontSize = 16.sp,
                             color = BoliPurple
@@ -566,7 +569,7 @@ fun VocabularySpeechScreen(
                     // Kili talks, so the microphone must not be listening at the same time
                     speechEngine?.stopListening()
                     isListening = false
-                    speechStatusText = "Kili is helping. Then tap the mic and try again"
+                    speechStatusText = context.getString(R.string.ui_kili_helping)
                     kili.help("vocab:${currentItem.tamil}", KiliCoach.planForWord(currentItem.tamil))
                 }
             )
@@ -574,7 +577,7 @@ fun VocabularySpeechScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = speechStatusText.ifBlank { "Tap mic to speak '${currentItem.tamil}'" },
+                text = speechStatusText.ifBlank { context.getString(R.string.ui_tap_mic_say, currentItem.tamil) },
                 fontFamily = KidsLatin,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Medium,
@@ -590,13 +593,13 @@ fun VocabularySpeechScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 KidsButton(
-                    label = "Previous",
+                    label = stringResource(R.string.ui_previous),
                     onClick = {
                         if (activeItemIndex > 0) {
                             speechEngine?.stopListening()
                             activeItemIndex--
                             isPassed = false
-                            speechStatusText = "Tap mic to speak '${currentCategory.items[activeItemIndex].tamil}'"
+                            speechStatusText = context.getString(R.string.ui_tap_mic_say, currentCategory.items[activeItemIndex].tamil)
                         }
                     },
                     enabled = activeItemIndex > 0,
@@ -609,7 +612,7 @@ fun VocabularySpeechScreen(
 
                 KidsIconButton(
                     icon = Icons.Default.Mic,
-                    contentDescription = "Microphone",
+                    contentDescription = stringResource(R.string.ui_microphone),
                     onClick = {
                         val hasPermission = ContextCompat.checkSelfPermission(
                             context,
@@ -639,13 +642,13 @@ fun VocabularySpeechScreen(
                 )
 
                 KidsButton(
-                    label = if (activeItemIndex < currentCategory.items.size - 1) "Next ➔" else "Finish",
+                    label = stringResource(if (activeItemIndex < currentCategory.items.size - 1) R.string.ui_next else R.string.ui_finish),
                     onClick = {
                         if (activeItemIndex < currentCategory.items.size - 1) {
                             speechEngine?.stopListening()
                             activeItemIndex++
                             isPassed = false
-                            speechStatusText = "Tap mic to speak '${currentCategory.items[activeItemIndex].tamil}'"
+                            speechStatusText = context.getString(R.string.ui_tap_mic_say, currentCategory.items[activeItemIndex].tamil)
                         } else {
                             val stats = score.stats()
                             missedWords = wordsLeft(currentCategory)
@@ -670,7 +673,7 @@ fun VocabularySpeechScreen(
                     isPassed = true
                     score.help()
                     wordSpoken(currentCategory, currentItem, heardByMicrophone = false)
-                    speechStatusText = "Marked as spoken correctly!"
+                    speechStatusText = context.getString(R.string.ui_marked_correct)
                     audioEngine.speakText(currentItem.tamil)
                 },
                 container = Color.White,
@@ -702,7 +705,7 @@ private fun CategoryCard(
             Text(text = category.iconEmoji, fontSize = 40.sp)
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = category.titleTamil,
+                text = if (category.id == "pack-vocabulary") stringResource(R.string.ui_menu_vocabulary) else category.titleTamil,
                 fontFamily = KidsTamil,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
@@ -711,7 +714,7 @@ private fun CategoryCard(
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "${category.items.size} words",
+                text = stringResource(R.string.ui_word_count, category.items.size),
                 fontFamily = KidsLatin,
                 fontSize = 14.sp,
                 color = BoliTextSecondaryLight
@@ -726,4 +729,24 @@ private fun CategoryCard(
             }
         }
     }
+}
+
+/** The category's name in the interface language. */
+@Composable
+private fun categoryTitle(category: VocabularyCategory): String {
+    val title = when (category.id) {
+        "numbers" -> R.string.ui_cat_numbers
+        "days" -> R.string.ui_cat_days
+        "months" -> R.string.ui_cat_months
+        "body_parts" -> R.string.ui_cat_body
+        "family" -> R.string.ui_cat_family
+        "animals" -> R.string.ui_cat_animals
+        "colors" -> R.string.ui_cat_colors
+        "flowers" -> R.string.ui_cat_flowers
+        "greetings" -> R.string.ui_cat_greetings
+        "phrases" -> R.string.ui_cat_phrases
+        "pack-vocabulary" -> R.string.ui_cat_pack
+        else -> return category.titleEnglish
+    }
+    return stringResource(title)
 }

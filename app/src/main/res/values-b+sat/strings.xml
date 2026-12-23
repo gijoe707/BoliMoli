@@ -13,18 +13,18 @@
     <string name="ui_collapse">ᱞᱟᱹᱴᱩ ᱢᱮ</string>
     <string name="ui_expand">ᱵᱟᱹᱲᱛᱤ ᱢᱮ</string>
     <string name="ui_learn_title">ᱢᱤᱫ ᱥᱟᱶ ᱥᱮᱪᱮᱫ ᱢᱮ</string>
-    <string name="ui_back">Back</string>
-    <string name="ui_open_menu">Open menu</string>
-    <string name="ui_mute_music">Mute music</string>
-    <string name="ui_unmute_music">Unmute music</string>
-    <string name="ui_daily_goal">Today</string>
-    <string name="ui_daily_goal_met">Daily goal met</string>
-    <string name="ui_minutes_of_goal">%1$d / %2$d min</string>
-    <string name="ui_stop_reading">Grouped letters, then words</string>
-    <string name="ui_stop_vocabulary">Vocabulary and speech</string>
-    <string name="ui_stop_stories">Stories to read along</string>
-    <string name="ui_stop_quiz">Speech and meaning quiz</string>
-    <string name="ui_stop_custom">Paste your own text</string>
+    <string name="ui_back">ᱛᱟᱭᱚᱢ</string>
+    <string name="ui_open_menu">ᱢᱮᱱᱩ ᱡᱷᱤᱡ ᱢᱮ</string>
+    <string name="ui_mute_music">ᱥᱮᱨᱮᱧ ᱵᱚᱸᱫ ᱢᱮ</string>
+    <string name="ui_unmute_music">ᱥᱮᱨᱮᱧ ᱪᱟᱞᱟᱣ ᱢᱮ</string>
+    <string name="ui_daily_goal">ᱛᱮᱦᱮᱧ</string>
+    <string name="ui_daily_goal_met">ᱛᱮᱦᱮᱧᱟᱜ ᱡᱚᱥ ᱯᱩᱨᱟᱹᱣ ᱮᱱᱟ</string>
+    <string name="ui_minutes_of_goal">%1$d / %2$d ᱴᱤᱯᱤᱡ</string>
+    <string name="ui_stop_reading">ᱪᱤᱠᱤ ᱜᱟᱫᱮᱞ, ᱛᱟᱭᱚᱢ ᱟᱹᱲᱟᱹ</string>
+    <string name="ui_stop_vocabulary">ᱟᱹᱲᱟᱹ ᱟᱨ ᱨᱚᱲ</string>
+    <string name="ui_stop_stories">ᱢᱤᱫ ᱥᱟᱶ ᱯᱟᱲᱦᱟᱣ ᱠᱟᱹᱦᱱᱤ</string>
+    <string name="ui_stop_quiz">ᱨᱚᱲ ᱟᱨ ᱢᱮᱱᱮᱛ ᱠᱩᱠᱞᱤ</string>
+    <string name="ui_stop_custom">ᱟᱢᱟᱜ ᱚᱞ ᱞᱟᱴᱷᱟᱣ ᱢᱮ</string>
     <string name="ui_menu_letters">ᱪᱤᱠᱤ</string>
     <string name="ui_menu_vowels">ᱥᱚᱨ</string>
     <string name="ui_menu_consonants">ᱵᱮᱧᱡᱚᱱ</string>
@@ -97,7 +97,7 @@
     <string name="ui_report_completion">ᱯᱟᱲᱦᱟᱣ ᱯᱩᱨᱟᱹᱣ</string>
     <string name="ui_report_minutes">ᱛᱮᱦᱮᱧ ᱴᱤᱯᱤᱡ</string>
     <plurals name="ui_streak_days">
-        <item quantity="one">%d day streak</item>
-        <item quantity="other">%d day streak</item>
+        <item quantity="one">ᱞᱟᱹᱜᱟᱹᱛᱟᱨ %d ᱢᱟᱦᱟᱸ</item>
+        <item quantity="other">ᱞᱟᱹᱜᱟᱹᱛᱟᱨ %d ᱢᱟᱦᱟᱸ</item>
     </plurals>
 </resources>

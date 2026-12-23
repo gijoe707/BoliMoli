@@ -105,7 +105,7 @@ fun LetterDrillPlayer(
 ) {
     if (letters.isEmpty()) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text("Nothing to read yet.", color = BoliTextSecondaryLight)
+            Text(stringResource(R.string.ui_nothing_to_read), color = BoliTextSecondaryLight)
         }
         return
     }
@@ -142,7 +142,7 @@ fun LetterDrillPlayer(
         if (granted) {
             controller.startMic()
         } else {
-            controller.showMessage("The microphone is needed to listen. You can still tap \"I said it!\"")
+            controller.showMessage(context.getString(R.string.ui_mic_needed))
         }
     }
 
@@ -203,7 +203,7 @@ fun LetterDrillPlayer(
                             )
                             KidsIconButton(
                                 icon = Icons.AutoMirrored.Filled.VolumeUp,
-                                contentDescription = "Hear this letter",
+                                contentDescription = stringResource(R.string.ui_tap_to_hear),
                                 onClick = { controller.speakLetter(current) }
                             )
                         }
@@ -237,7 +237,7 @@ fun LetterDrillPlayer(
                         if (hint != null) {
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = "Say it like  $hint",
+                                text = stringResource(R.string.ui_say_like, hint),
                                 color = BoliPurple,
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Medium
@@ -342,7 +342,7 @@ fun LetterDrillPlayer(
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             Icons.Default.Mic,
-                            contentDescription = if (controller.micState == MicState.OFF) "Start listening" else "Stop listening",
+                            contentDescription = stringResource(if (controller.micState == MicState.OFF) R.string.ui_start_listening else R.string.ui_stop_listening),
                             tint = if (controller.micState == MicState.HELPING) TryAgainInk else Color.White,
                             modifier = Modifier.size(40.dp)
                         )
@@ -391,7 +391,7 @@ private fun DrillCompletionCard(
                 KiliCheer(height = 130.dp)
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = "Well done!",
+                    text = stringResource(R.string.ui_well_done),
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     color = DRILL_GREEN_TEXT
@@ -403,7 +403,7 @@ private fun DrillCompletionCard(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     KidsButton(
-                        label = "Again",
+                        label = stringResource(R.string.ui_again),
                         onClick = onAgain,
                         modifier = Modifier.weight(1f),
                         container = Color.White,

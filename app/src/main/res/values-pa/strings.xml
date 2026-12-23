@@ -13,18 +13,18 @@
     <string name="ui_collapse">ਸਮੇਟੋ</string>
     <string name="ui_expand">ਫੈਲਾਓ</string>
     <string name="ui_learn_title">ਰਲ ਕੇ ਸਿੱਖੋ</string>
-    <string name="ui_back">Back</string>
-    <string name="ui_open_menu">Open menu</string>
-    <string name="ui_mute_music">Mute music</string>
-    <string name="ui_unmute_music">Unmute music</string>
-    <string name="ui_daily_goal">Today</string>
-    <string name="ui_daily_goal_met">Daily goal met</string>
-    <string name="ui_minutes_of_goal">%1$d / %2$d min</string>
-    <string name="ui_stop_reading">Grouped letters, then words</string>
-    <string name="ui_stop_vocabulary">Vocabulary and speech</string>
-    <string name="ui_stop_stories">Stories to read along</string>
-    <string name="ui_stop_quiz">Speech and meaning quiz</string>
-    <string name="ui_stop_custom">Paste your own text</string>
+    <string name="ui_back">ਵਾਪਸ</string>
+    <string name="ui_open_menu">ਮੀਨੂ ਖੋਲ੍ਹੋ</string>
+    <string name="ui_mute_music">ਸੰਗੀਤ ਬੰਦ ਕਰੋ</string>
+    <string name="ui_unmute_music">ਸੰਗੀਤ ਚਲਾਓ</string>
+    <string name="ui_daily_goal">ਅੱਜ</string>
+    <string name="ui_daily_goal_met">ਅੱਜ ਦਾ ਟੀਚਾ ਪੂਰਾ</string>
+    <string name="ui_minutes_of_goal">%1$d / %2$d ਮਿੰਟ</string>
+    <string name="ui_stop_reading">ਅੱਖਰਾਂ ਦੇ ਸਮੂਹ, ਫਿਰ ਸ਼ਬਦ</string>
+    <string name="ui_stop_vocabulary">ਸ਼ਬਦ ਅਤੇ ਉਚਾਰਨ</string>
+    <string name="ui_stop_stories">ਨਾਲ ਪੜ੍ਹਨ ਵਾਲੀਆਂ ਕਹਾਣੀਆਂ</string>
+    <string name="ui_stop_quiz">ਉਚਾਰਨ ਅਤੇ ਅਰਥ ਕੁਇਜ਼</string>
+    <string name="ui_stop_custom">ਆਪਣੀ ਲਿਖਤ ਪੇਸਟ ਕਰੋ</string>
     <string name="ui_menu_letters">ਅੱਖਰ</string>
     <string name="ui_menu_vowels">ਸਵਰ</string>
     <string name="ui_menu_consonants">ਵਿਅੰਜਨ</string>
@@ -97,7 +97,7 @@
     <string name="ui_report_completion">ਪਾਠ ਪੂਰਾ</string>
     <string name="ui_report_minutes">ਅੱਜ ਦੇ ਮਿੰਟ</string>
     <plurals name="ui_streak_days">
-        <item quantity="one">%d day streak</item>
-        <item quantity="other">%d day streak</item>
+        <item quantity="one">ਲਗਾਤਾਰ %d ਦਿਨ</item>
+        <item quantity="other">ਲਗਾਤਾਰ %d ਦਿਨ</item>
     </plurals>
 </resources>

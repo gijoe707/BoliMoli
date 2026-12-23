@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -31,6 +30,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.progress.ItemProgress
@@ -53,7 +54,6 @@ import com.openpaperlabs.bolimoli.ui.theme.KidsPathIconInset
 import com.openpaperlabs.bolimoli.ui.theme.KidsPathIconSize
 import com.openpaperlabs.bolimoli.ui.theme.KidsPathNode
 import com.openpaperlabs.bolimoli.ui.theme.KidsProgressTrack
-import com.openpaperlabs.bolimoli.ui.theme.KidsRibbon
 import com.openpaperlabs.bolimoli.ui.theme.RoadCream
 import com.openpaperlabs.bolimoli.ui.theme.RoadEdge
 import com.openpaperlabs.bolimoli.ui.theme.SuccessLip
@@ -63,11 +63,11 @@ import com.openpaperlabs.bolimoli.ui.theme.StreakLip
 
 private data class PathStop(
     val icon: StopIcon,
-    val title: String,
+    val scriptName: String,
     val subtitle: String,
     val progress: ItemProgress,
     val onClick: () -> Unit,
-    val titleFont: FontFamily
+    val scriptFont: FontFamily
 )
 
 private data class MapLand(
@@ -94,8 +94,8 @@ fun LearningPathScreen(
     sampleWord: String? = null,
     sampleStory: String? = null,
     learningLanguageTitle: String = "தமிழ் கற்போம்",
-    vowelCountLabel: String = "Vowels - 12 sounds + ஃ",
-    consonantCountLabel: String = "Consonants - 18 letters x 13 sounds each",
+    vowelCountLabel: String = "Vowels",
+    consonantCountLabel: String = "Consonants",
     onOpenVowels: () -> Unit,
     onOpenConsonants: () -> Unit,
     onStartReadAloud: () -> Unit,
@@ -254,25 +254,14 @@ private fun WindingMap(lands: List<MapLand>) {
         }
         Column(Modifier.fillMaxWidth().padding(bottom = 48.dp)) {
             var seen = 0
-            lands.forEachIndexed { landIndex, land ->
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(top = 12.dp, bottom = 4.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    KidsRibbon(
-                        title = land.title,
-                        modifier = Modifier
-                            .widthIn(max = 320.dp)
-                            .testTag("map_ribbon_$landIndex")
-                    )
-                }
-                land.stops.forEach { stop ->
+            lands.forEach { land ->
+                land.stops.forEachIndexed { stopInLand, stop ->
                     val index = seen
                     seen += 1
                     MapStop(
                         stop = stop,
+                        // Two stops in one land are numbered, so no two bubbles share a title
+                        title = if (land.stops.size > 1) "${land.title} ${stopInLand + 1}" else land.title,
                         index = index,
                         bouncing = index == nextUp,
                         onIconPlaced = { center -> centers[index] = center - mapOrigin.value }
@@ -285,8 +274,17 @@ private fun WindingMap(lands: List<MapLand>) {
 
 /** The bubbles alternate left and right, with the icon on the outer side, so the road winds between them. */
 @Composable
-private fun MapStop(stop: PathStop, index: Int, bouncing: Boolean, onIconPlaced: (Offset) -> Unit) {
+private fun MapStop(
+    stop: PathStop,
+    title: String,
+    index: Int,
+    bouncing: Boolean,
+    onIconPlaced: (Offset) -> Unit
+) {
     val iconAtEnd = index % 2 == 1
+    val doneText = stringResource(R.string.ui_done)
+    // Urdu, Kashmiri and Sindhi mirror the bubbles, so the road has to mirror too
+    val iconOnRight = iconAtEnd != (LocalLayoutDirection.current == LayoutDirection.Rtl)
     val iconFromEdge = with(LocalDensity.current) { (KidsPathIconInset + KidsPathIconSize / 2).toPx() }
     Box(
         modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
@@ -297,23 +295,24 @@ private fun MapStop(stop: PathStop, index: Int, bouncing: Boolean, onIconPlaced:
             Modifier
                 .fillMaxWidth(0.86f)
                 .onGloballyPositioned { coords ->
-                    val x = if (iconAtEnd) coords.size.width - iconFromEdge else iconFromEdge
+                    val x = if (iconOnRight) coords.size.width - iconFromEdge else iconFromEdge
                     onIconPlaced(coords.positionInRoot() + Offset(x, coords.size.height / 2f))
                 }
         ) {
             KidsPathNode(
                 icon = stop.icon,
-                title = stop.title,
+                title = title,
+                scriptName = stop.scriptName,
                 subtitle = stop.subtitle,
                 done = stop.progress.done,
                 stars = stop.progress.stars,
                 bouncing = bouncing,
                 onClick = stop.onClick,
-                titleFont = stop.titleFont,
+                scriptFont = stop.scriptFont,
                 iconAtEnd = iconAtEnd,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .semantics { if (stop.progress.done) stateDescription = "Done" }
+                    .semantics { if (stop.progress.done) stateDescription = doneText }
                     .testTag("map_stop_$index")
             )
         }

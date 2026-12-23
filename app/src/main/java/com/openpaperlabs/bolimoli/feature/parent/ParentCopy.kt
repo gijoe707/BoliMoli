@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.ui.nav.needsInterfaceLine
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -83,16 +84,18 @@ fun ParentLines(
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
-        Text(
-            text = stringResource(label.interfaceRes()),
-            modifier = if (centered) Modifier.fillMaxWidth() else Modifier,
-            fontFamily = KidsTamil,
-            fontSize = 12.sp,
-            color = subtitleColor,
-            textAlign = if (centered) TextAlign.Center else titleAlign,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
-        )
+        if (needsInterfaceLine()) {
+            Text(
+                text = stringResource(label.interfaceRes()),
+                modifier = if (centered) Modifier.fillMaxWidth() else Modifier,
+                fontFamily = KidsTamil,
+                fontSize = 12.sp,
+                color = subtitleColor,
+                textAlign = if (centered) TextAlign.Center else titleAlign,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
     }
 }
 

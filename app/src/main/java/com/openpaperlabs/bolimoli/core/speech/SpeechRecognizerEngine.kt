@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.core.speech
 
+import com.openpaperlabs.bolimoli.R
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -51,7 +52,7 @@ class SpeechRecognizerEngine(
                 setRecognitionListener(this@SpeechRecognizerEngine)
             }
         } else {
-            onStateChanged(SpeechState.Error("Speech recognition not available on this device/emulator. Use self-check mode."))
+            onStateChanged(SpeechState.Error(context.getString(R.string.ui_speech_unavailable)))
         }
     }
 
@@ -85,7 +86,7 @@ class SpeechRecognizerEngine(
             isListening = true
             onStateChanged(SpeechState.Listening)
         } catch (e: Exception) {
-            onStateChanged(SpeechState.Error(e.message ?: "Failed to start microphone"))
+            onStateChanged(SpeechState.Error(context.getString(R.string.ui_mic_unavailable)))
         }
     }
 
@@ -119,13 +120,13 @@ class SpeechRecognizerEngine(
     override fun onError(error: Int) {
         isListening = false
         val message = when (error) {
-            SpeechRecognizer.ERROR_NO_MATCH -> "No speech recognized. Please speak clearly or tap 'I Said It!'"
-            SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "Speech timeout. Please try again."
-            SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "Microphone permission required."
-            SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> "Mic busy. Retrying..."
-            SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> "Network issue. Use self-check mode below."
-            SpeechRecognizer.ERROR_CLIENT -> "Speech recognizer client error. Use self-check mode."
-            else -> "Speech error ($error). Use self-check mode below."
+            SpeechRecognizer.ERROR_NO_MATCH -> context.getString(R.string.ui_speech_none)
+            SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> context.getString(R.string.ui_speech_none)
+            SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> context.getString(R.string.ui_mic_permission)
+            SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> context.getString(R.string.ui_mic_unavailable)
+            SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> context.getString(R.string.ui_speech_network)
+            SpeechRecognizer.ERROR_CLIENT -> context.getString(R.string.ui_speech_error, error)
+            else -> context.getString(R.string.ui_speech_error, error)
         }
         onStateChanged(SpeechState.Error(message))
     }

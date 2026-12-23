@@ -17,18 +17,18 @@
   Roles: vowels = land 1, consonants = land 2, blending = land 3, script/tracing = land 4, home = hub.
 -->
 <resources>
-    <string name="land_vowels_name">Vowel Grove</string>
-    <string name="land_vowels_tagline">Wake the sleepy animals with your voice</string>
+    <string name="land_vowels_name">سرن جو باغ</string>
+    <string name="land_vowels_tagline">پنهنجي آواز سان سُتل جانورن کي جاڳايو</string>
 
-    <string name="land_consonants_name">Echo Forest</string>
-    <string name="land_consonants_tagline">Say the clear sounds back</string>
+    <string name="land_consonants_name">پڙاڏي جو ٻيلو</string>
+    <string name="land_consonants_tagline">صاف آوازون ورجايو</string>
 
-    <string name="land_blending_name">Joining Island</string>
-    <string name="land_blending_tagline">Join a consonant and a vowel</string>
+    <string name="land_blending_name">ڳنڍڻ جو ٻيٽ</string>
+    <string name="land_blending_tagline">وينجن ۽ سر ڳنڍيو</string>
 
-    <string name="land_script_name">Letter Porch</string>
-    <string name="land_script_tagline">Hear it, tap it, trace it</string>
+    <string name="land_script_name">اکرن جو ورانڊو</string>
+    <string name="land_script_tagline">ٻڌو، ڇهو، لکو</string>
 
-    <string name="land_home_name">Boli &amp; Moli’s Playground</string>
-    <string name="land_home_tagline">Everyday words, streaks and stickers</string>
+    <string name="land_home_name">Boli &amp; Moli جو راند جو ميدان</string>
+    <string name="land_home_tagline">روز جا لفظ، لڳاتار ڏينهن ۽ اسٽيڪر</string>
 </resources>

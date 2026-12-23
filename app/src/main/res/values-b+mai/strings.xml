@@ -13,18 +13,18 @@
     <string name="ui_collapse">समेटू</string>
     <string name="ui_expand">फैलाउ</string>
     <string name="ui_learn_title">एक संग सीखू</string>
-    <string name="ui_back">Back</string>
-    <string name="ui_open_menu">Open menu</string>
-    <string name="ui_mute_music">Mute music</string>
-    <string name="ui_unmute_music">Unmute music</string>
-    <string name="ui_daily_goal">Today</string>
-    <string name="ui_daily_goal_met">Daily goal met</string>
-    <string name="ui_minutes_of_goal">%1$d / %2$d min</string>
-    <string name="ui_stop_reading">Grouped letters, then words</string>
-    <string name="ui_stop_vocabulary">Vocabulary and speech</string>
-    <string name="ui_stop_stories">Stories to read along</string>
-    <string name="ui_stop_quiz">Speech and meaning quiz</string>
-    <string name="ui_stop_custom">Paste your own text</string>
+    <string name="ui_back">पाछू</string>
+    <string name="ui_open_menu">मेनू खोलू</string>
+    <string name="ui_mute_music">संगीत बंद करू</string>
+    <string name="ui_unmute_music">संगीत चलाउ</string>
+    <string name="ui_daily_goal">आइ</string>
+    <string name="ui_daily_goal_met">आइक लक्ष्य पूरा</string>
+    <string name="ui_minutes_of_goal">%1$d / %2$d मिनट</string>
+    <string name="ui_stop_reading">अक्षरक समूह, तखन शब्द</string>
+    <string name="ui_stop_vocabulary">शब्द आ उच्चारण</string>
+    <string name="ui_stop_stories">संग पढ़बाक कथा</string>
+    <string name="ui_stop_quiz">उच्चारण आ अर्थक प्रश्न</string>
+    <string name="ui_stop_custom">अपन पाठ साटू</string>
     <string name="ui_menu_letters">अक्षर</string>
     <string name="ui_menu_vowels">स्वर</string>
     <string name="ui_menu_consonants">व्यंजन</string>
@@ -97,7 +97,7 @@
     <string name="ui_report_completion">पाठ पूरा</string>
     <string name="ui_report_minutes">आइ के मिनट</string>
     <plurals name="ui_streak_days">
-        <item quantity="one">%d day streak</item>
-        <item quantity="other">%d day streak</item>
+        <item quantity="one">लगातार %d दिन</item>
+        <item quantity="other">लगातार %d दिन</item>
     </plurals>
 </resources>

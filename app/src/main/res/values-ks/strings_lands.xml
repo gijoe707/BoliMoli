@@ -17,18 +17,18 @@
   Roles: vowels = land 1, consonants = land 2, blending = land 3, script/tracing = land 4, home = hub.
 -->
 <resources>
-    <string name="land_vowels_name">Vowel Grove</string>
-    <string name="land_vowels_tagline">Wake the sleepy animals with your voice</string>
+    <string name="land_vowels_name">سَوَرن ہُنٛد باغ</string>
+    <string name="land_vowels_tagline">پَننہِ آوازِ سٟتۍ شۄنٛگِتھ جانوَر بیدار کٔرِو</string>
 
-    <string name="land_consonants_name">Echo Forest</string>
-    <string name="land_consonants_tagline">Say the clear sounds back</string>
+    <string name="land_consonants_name">گوٗنج ہُنٛد جَنٛگُل</string>
+    <string name="land_consonants_tagline">صاف آواز دوبارٕ وَنِو</string>
 
-    <string name="land_blending_name">Joining Island</string>
-    <string name="land_blending_tagline">Join a consonant and a vowel</string>
+    <string name="land_blending_name">رَلاونُک جزیٖرٕ</string>
+    <string name="land_blending_tagline">وینجَن تہٕ سَوَر رَلٲیو</string>
 
-    <string name="land_script_name">Letter Porch</string>
-    <string name="land_script_tagline">Hear it, tap it, trace it</string>
+    <string name="land_script_name">اکھرن ہُنٛد دالان</string>
+    <string name="land_script_tagline">بوزِو، اَتھہٕ لٲگِو، لیکھِو</string>
 
-    <string name="land_home_name">Boli &amp; Moli’s Playground</string>
-    <string name="land_home_tagline">Everyday words, streaks and stickers</string>
+    <string name="land_home_name">Boli &amp; Moli سُنٛد گِنٛدنُک میدان</string>
+    <string name="land_home_tagline">پرٛتھ دۄہٕکۍ لَفٕظ، دۄہ تہٕ سٹیکر</string>
 </resources>

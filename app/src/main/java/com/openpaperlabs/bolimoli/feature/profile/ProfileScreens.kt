@@ -101,7 +101,7 @@ fun ProfileSelectScreen(
                         textAlign = TextAlign.Center
                     )
                     Text(
-                        text = "Who is learning today?",
+                        text = stringResource(R.string.ui_who_learning),
                         fontFamily = KidsLatin,
                         fontWeight = FontWeight.Bold,
                         fontSize = 18.sp,
@@ -124,7 +124,7 @@ fun ProfileSelectScreen(
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = "Create a profile so each child's stars, streak and progress are saved separately.",
+                            text = stringResource(R.string.ui_create_profile_hint),
                             fontFamily = KidsLatin,
                             fontSize = 16.sp,
                             color = BoliTextSecondaryLight,
@@ -132,7 +132,7 @@ fun ProfileSelectScreen(
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         KidsButton(
-                            label = "Create profile",
+                            label = stringResource(R.string.ui_create_profile),
                             onClick = { showCreate = true },
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -160,7 +160,7 @@ fun ProfileSelectScreen(
             if (onCancel != null) {
                 Spacer(modifier = Modifier.height(8.dp))
                 KidsButton(
-                    label = "Back",
+                    label = stringResource(R.string.ui_back),
                     onClick = onCancel,
                     container = androidx.compose.ui.graphics.Color.White,
                     lip = StageLip,

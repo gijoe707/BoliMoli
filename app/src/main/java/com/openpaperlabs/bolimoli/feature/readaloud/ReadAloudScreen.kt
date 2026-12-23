@@ -1,5 +1,8 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.ui.nav.needsInterfaceLine
+import com.openpaperlabs.bolimoli.R
+import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
@@ -19,6 +22,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -131,6 +136,7 @@ val STORIES_LIBRARY = listOf(
     )
 )
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ReadAloudScreen(
     onBack: () -> Unit,
@@ -175,15 +181,17 @@ fun ReadAloudScreen(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 selectedStory?.let { Text(text = it.titleTamil, style = BoliText.tamilTitle) }
-                Text(
-                    text = when {
-                        selectedStory != null -> selectedStory!!.titleEnglish
-                        stories == null -> "Select a story for Grade 1 - 3 practice"
-                        else -> "Select a story to read aloud"
-                    },
-                    fontSize = 14.sp,
-                    color = BoliTextSecondaryLight
-                )
+                if (selectedStory == null || needsInterfaceLine()) {
+                    Text(
+                        text = when {
+                            selectedStory != null -> storyTitle(selectedStory!!)
+                            stories == null -> stringResource(R.string.ui_story_pick_grade)
+                            else -> stringResource(R.string.ui_story_pick)
+                        },
+                        fontSize = 14.sp,
+                        color = BoliTextSecondaryLight
+                    )
+                }
             }
         }
 
@@ -192,16 +200,17 @@ fun ReadAloudScreen(
         if (selectedStory == null) {
             if (reviewStatus != "approved") {
                 Text(
-                    text = "Draft language content; native-speaker review is still needed.",
+                    text = stringResource(R.string.ui_draft),
                     fontSize = 14.sp,
                     color = BoliTextSecondaryLight
                 )
                 Spacer(modifier = Modifier.height(8.dp))
             }
             // Grade Filter Chips
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 val grades = listOf("All", "Grade 1", "Grade 2", "Grade 3")
                 grades.forEach { grade ->
@@ -212,7 +221,7 @@ fun ReadAloudScreen(
                         modifier = Modifier.clickable { gradeFilter = grade }
                     ) {
                         Text(
-                            text = grade,
+                            text = gradeLabel(grade),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = if (isSelected) Color.White else BoliPurpleDark,
@@ -230,7 +239,7 @@ fun ReadAloudScreen(
 
             if (filteredStories.isEmpty()) {
                 Text(
-                    text = "Stories are not available in this language pack yet.",
+                    text = stringResource(R.string.ui_no_content),
                     color = BoliTextSecondaryLight,
                     modifier = Modifier.padding(vertical = 24.dp)
                 )
@@ -316,7 +325,7 @@ private fun StoryCard(
                         color = BoliChipIdle
                     ) {
                         Text(
-                            text = story.gradeLevel,
+                            text = gradeLabel(story.gradeLevel),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = BoliTextSecondaryLight,
@@ -324,7 +333,7 @@ private fun StoryCard(
                         )
                     }
                     Text(
-                        text = "${story.sentences.size} sentences",
+                        text = stringResource(R.string.ui_sentence_count, story.sentences.size),
                         fontSize = 14.sp,
                         color = BoliTextSecondaryLight
                     )
@@ -339,17 +348,19 @@ private fun StoryCard(
                     color = BoliTextPrimaryLight
                 )
 
-                Text(
-                    text = story.titleEnglish,
-                    fontSize = 14.sp,
-                    color = BoliTextSecondaryLight,
-                    fontWeight = FontWeight.Bold
-                )
+                if (needsInterfaceLine()) {
+                    Text(
+                        text = storyTitle(story),
+                        fontSize = 14.sp,
+                        color = BoliTextSecondaryLight,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
 
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
-                    text = story.description,
+                    text = storyAbout(story),
                     fontSize = 14.sp,
                     color = BoliTextSecondaryLight
                 )
@@ -364,4 +375,31 @@ private fun StoryCard(
             }
         }
     }
+}
+
+/** "All" and "Grade 2" are the filter keys; this is what the child sees. */
+@Composable
+private fun gradeLabel(grade: String): String =
+    if (grade == "All") stringResource(R.string.ui_filter_all)
+    else stringResource(R.string.ui_grade, grade.removePrefix("Grade "))
+
+/** The story's name in the interface language. */
+@Composable
+private fun storyTitle(story: ReadAloudStory): String = when (story.id) {
+    "story_crow_pitcher" -> stringResource(R.string.ui_story_crow_pitcher)
+    "story_hare_tortoise" -> stringResource(R.string.ui_story_hare_tortoise)
+    "story_lion_mouse" -> stringResource(R.string.ui_story_lion_mouse)
+    "story_fox_grapes" -> stringResource(R.string.ui_story_fox_grapes)
+    "story_clever_crow" -> stringResource(R.string.ui_story_clever_crow)
+    else -> if (story.titleEnglish == story.gradeLevel) gradeLabel(story.gradeLevel) else story.titleEnglish
+}
+
+@Composable
+private fun storyAbout(story: ReadAloudStory): String = when (story.id) {
+    "story_crow_pitcher" -> stringResource(R.string.ui_story_crow_pitcher_about)
+    "story_hare_tortoise" -> stringResource(R.string.ui_story_hare_tortoise_about)
+    "story_lion_mouse" -> stringResource(R.string.ui_story_lion_mouse_about)
+    "story_fox_grapes" -> stringResource(R.string.ui_story_fox_grapes_about)
+    "story_clever_crow" -> stringResource(R.string.ui_story_clever_crow_about)
+    else -> story.description
 }

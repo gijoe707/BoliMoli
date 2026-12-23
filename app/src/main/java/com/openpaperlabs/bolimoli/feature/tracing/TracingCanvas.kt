@@ -1,5 +1,8 @@
 package com.openpaperlabs.bolimoli.feature.tracing
 
+import com.openpaperlabs.bolimoli.R
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.ui.theme.BoliGuideBase
 import com.openpaperlabs.bolimoli.ui.theme.BoliGuideLine
 import com.openpaperlabs.bolimoli.ui.theme.BoliGuideMid
@@ -182,6 +185,7 @@ fun TracingCanvas(
     var currentPath by remember { mutableStateOf<List<Offset>>(emptyList()) }
     var isVerified by remember { mutableStateOf(false) }
     var hintVisible by remember { mutableStateOf(false) }
+    val context = LocalContext.current
     var validationError by remember { mutableStateOf<String?>(null) }
     var canvasSize by remember { mutableStateOf(Size.Zero) }
 
@@ -200,14 +204,14 @@ fun TracingCanvas(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Trace me",
+                    text = stringResource(R.string.ui_trace_me),
                     fontFamily = KidsLatin,
                     fontWeight = FontWeight.Bold,
                     fontSize = 20.sp,
                     color = BoliTextPrimaryLight
                 )
                 Text(
-                    text = if (showTemplate) "Trace over the dashed guide outline" else "Write on your own without a template guide",
+                    text = stringResource(if (showTemplate) R.string.ui_trace_over else R.string.ui_trace_free),
                     fontSize = 14.sp,
                     color = BoliTextSecondaryLight
                 )
@@ -215,7 +219,7 @@ fun TracingCanvas(
 
             if (!showTemplate) {
                 KidsButton(
-                    label = if (hintVisible) "Hide Hint" else "Show Hint",
+                    label = stringResource(if (hintVisible) R.string.ui_hide_hint else R.string.ui_show_hint),
                     onClick = { hintVisible = !hintVisible },
                     modifier = Modifier
                         .padding(start = 8.dp)
@@ -367,7 +371,7 @@ fun TracingCanvas(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             KidsButton(
-                label = "Clear",
+                label = stringResource(R.string.ui_clear),
                 onClick = {
                     userPaths.clear()
                     currentPath = emptyList()
@@ -381,7 +385,7 @@ fun TracingCanvas(
             )
 
             KidsButton(
-                label = "Check",
+                label = stringResource(R.string.ui_check),
                 onClick = {
                     val allStrokes = userPaths + listOfNotNull(currentPath.takeIf { it.isNotEmpty() })
                     val result = evaluateTracing(
@@ -398,13 +402,13 @@ fun TracingCanvas(
                             onTraceCompleted()
                         }
                         TracingResult.TOO_SHORT -> {
-                            validationError = "Please trace more of the letter before checking!"
+                            validationError = context.getString(R.string.ui_trace_more)
                         }
                         TracingResult.TOO_MUCH_OUTSIDE -> {
-                            validationError = "Too far outside! Stay along the letter outline."
+                            validationError = context.getString(R.string.ui_trace_outside)
                         }
                         TracingResult.INCOMPLETE_COVERAGE -> {
-                            validationError = "Keep going! Cover more of the letter outline to finish."
+                            validationError = context.getString(R.string.ui_trace_cover)
                         }
                     }
                 },

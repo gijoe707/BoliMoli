@@ -13,18 +13,18 @@
     <string name="ui_collapse">સંકોચો</string>
     <string name="ui_expand">વિસ્તારો</string>
     <string name="ui_learn_title">સાથે શીખીએ</string>
-    <string name="ui_back">Back</string>
-    <string name="ui_open_menu">Open menu</string>
-    <string name="ui_mute_music">Mute music</string>
-    <string name="ui_unmute_music">Unmute music</string>
-    <string name="ui_daily_goal">Today</string>
-    <string name="ui_daily_goal_met">Daily goal met</string>
-    <string name="ui_minutes_of_goal">%1$d / %2$d min</string>
-    <string name="ui_stop_reading">Grouped letters, then words</string>
-    <string name="ui_stop_vocabulary">Vocabulary and speech</string>
-    <string name="ui_stop_stories">Stories to read along</string>
-    <string name="ui_stop_quiz">Speech and meaning quiz</string>
-    <string name="ui_stop_custom">Paste your own text</string>
+    <string name="ui_back">પાછા</string>
+    <string name="ui_open_menu">મેનૂ ખોલો</string>
+    <string name="ui_mute_music">સંગીત બંધ કરો</string>
+    <string name="ui_unmute_music">સંગીત ચાલુ કરો</string>
+    <string name="ui_daily_goal">આજે</string>
+    <string name="ui_daily_goal_met">આજનું લક્ષ્ય પૂરું</string>
+    <string name="ui_minutes_of_goal">%1$d / %2$d મિનિટ</string>
+    <string name="ui_stop_reading">અક્ષરજૂથ, પછી શબ્દો</string>
+    <string name="ui_stop_vocabulary">શબ્દો અને ઉચ્ચાર</string>
+    <string name="ui_stop_stories">સાથે વાંચવાની વાર્તાઓ</string>
+    <string name="ui_stop_quiz">ઉચ્ચાર અને અર્થની ક્વિઝ</string>
+    <string name="ui_stop_custom">તમારું લખાણ પેસ્ટ કરો</string>
     <string name="ui_menu_letters">અક્ષરો</string>
     <string name="ui_menu_vowels">સ્વર</string>
     <string name="ui_menu_consonants">વ્યંજન</string>
@@ -97,7 +97,7 @@
     <string name="ui_report_completion">પાઠ પૂર્ણ</string>
     <string name="ui_report_minutes">આજની મિનિટ</string>
     <plurals name="ui_streak_days">
-        <item quantity="one">%d day streak</item>
-        <item quantity="other">%d day streak</item>
+        <item quantity="one">સળંગ %d દિવસ</item>
+        <item quantity="other">સળંગ %d દિવસ</item>
     </plurals>
 </resources>

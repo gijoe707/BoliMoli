@@ -122,7 +122,7 @@ fun LetterSoundReviewDialog(
     }
 
     var isListening by remember { mutableStateOf(false) }
-    var speechStatusText by remember { mutableStateOf("Tap mic to speak '$currentLetter'") }
+    var speechStatusText by remember { mutableStateOf(context.getString(R.string.ui_tap_mic_say, currentLetter)) }
 
     val speechEngine = remember {
         SpeechRecognizerEngine(
@@ -133,11 +133,11 @@ fun LetterSoundReviewDialog(
             when (speechState) {
                 is SpeechState.Listening -> {
                     isListening = true
-                    speechStatusText = "Listening... Say '$currentLetter' now"
+                    speechStatusText = context.getString(R.string.ui_listening_say, currentLetter)
                 }
                 is SpeechState.Processing -> {
                     isListening = false
-                    speechStatusText = "Evaluating speech..."
+                    speechStatusText = context.getString(R.string.ui_checking)
                 }
                 is SpeechState.Recognized -> {
                     isListening = false
@@ -150,10 +150,10 @@ fun LetterSoundReviewDialog(
                         if (!passedLetters.contains(currentLetter)) {
                             passedLetters.add(currentLetter)
                         }
-                        speechStatusText = "Correct! Recognized: '$currentLetter'"
+                        speechStatusText = context.getString(R.string.ui_recognized, currentLetter)
                         audioEngine.speakText("சரியாக சொன்னாய்!")
                     } else {
-                        speechStatusText = "Heard '${speechState.topMatch}'. Try again!"
+                        speechStatusText = context.getString(R.string.ui_heard_retry, speechState.topMatch)
                     }
                 }
                 is SpeechState.Error -> {
@@ -180,7 +180,7 @@ fun LetterSoundReviewDialog(
         if (isGranted) {
             speechEngine.startListening()
         } else {
-            speechStatusText = "Microphone permission required for speech test."
+            speechStatusText = context.getString(R.string.ui_mic_permission)
         }
     }
 
@@ -202,19 +202,19 @@ fun LetterSoundReviewDialog(
             ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = "Letter Sound Review",
+                        text = stringResource(R.string.ui_sound_review),
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold,
                         color = BoliTextPrimaryLight
                     )
                     Text(
-                        text = "${distinctLetters.size} distinct letters in your text",
+                        text = stringResource(R.string.ui_distinct_letters, distinctLetters.size),
                         fontSize = 14.sp,
                         color = BoliTextSecondaryLight
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     KidsButton(
-                        label = "Skip & Read ➔",
+                        label = stringResource(R.string.ui_skip_read),
                         onClick = onStartReading,
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -254,7 +254,7 @@ fun LetterSoundReviewDialog(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "Speech Test 1-by-1",
+                                text = stringResource(R.string.ui_speech_test),
                                 fontSize = 14.sp,
                                 fontWeight = if (is1by1) FontWeight.Bold else FontWeight.Medium,
                                 color = if (is1by1) Color.White else BoliTextSecondaryLight
@@ -286,7 +286,7 @@ fun LetterSoundReviewDialog(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "Letters Grid",
+                                text = stringResource(R.string.ui_letters_grid),
                                 fontSize = 14.sp,
                                 fontWeight = if (isGrid) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isGrid) Color.White else BoliTextSecondaryLight
@@ -327,7 +327,7 @@ fun LetterSoundReviewDialog(
                                         color = BoliPurple
                                     ) {
                                         Text(
-                                            text = "Letter ${currentIndex + 1} of ${distinctLetters.size}",
+                                            text = stringResource(R.string.ui_letter_n_of, currentIndex + 1, distinctLetters.size),
                                             fontSize = 14.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = Color.White,
@@ -338,7 +338,7 @@ fun LetterSoundReviewDialog(
                                         Spacer(modifier = Modifier.width(8.dp))
                                         Icon(
                                             Icons.Default.CheckCircle,
-                                            contentDescription = "Passed",
+                                            contentDescription = stringResource(R.string.ui_done),
                                             tint = BoliSuccessInk
                                         )
                                     }
@@ -368,12 +368,12 @@ fun LetterSoundReviewDialog(
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
                                         Icons.AutoMirrored.Filled.VolumeUp,
-                                        contentDescription = "Hear sound",
+                                        contentDescription = null,
                                         tint = BoliPurple
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
-                                        text = "Tap to hear sound",
+                                        text = stringResource(R.string.ui_tap_to_hear),
                                         fontSize = 14.sp,
                                         color = BoliPurple
                                     )
@@ -385,7 +385,7 @@ fun LetterSoundReviewDialog(
                                 if (unitId != null && onOpenLesson != null) {
                                     Spacer(modifier = Modifier.height(12.dp))
                                     KidsButton(
-                                        label = "Full Practice Lesson",
+                                        label = stringResource(R.string.ui_full_lesson),
                                         onClick = {
                                             speechEngine.stopListening()
                                             onDismiss()
@@ -419,12 +419,12 @@ fun LetterSoundReviewDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             KidsButton(
-                                label = "Previous",
+                                label = stringResource(R.string.ui_previous),
                                 onClick = {
                                     if (currentIndex > 0) {
                                         speechEngine.stopListening()
                                         currentIndex--
-                                        speechStatusText = "Tap mic to speak '${distinctLetters[currentIndex]}'"
+                                        speechStatusText = context.getString(R.string.ui_tap_mic_say, distinctLetters[currentIndex])
                                     }
                                 },
                                 enabled = currentIndex > 0,
@@ -463,7 +463,7 @@ fun LetterSoundReviewDialog(
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         Icons.Default.Mic,
-                                        contentDescription = "Microphone",
+                                        contentDescription = stringResource(R.string.ui_microphone),
                                         tint = Color.White,
                                         modifier = Modifier.size(36.dp)
                                     )
@@ -471,12 +471,12 @@ fun LetterSoundReviewDialog(
                             }
 
                             KidsButton(
-                                label = if (currentIndex < distinctLetters.size - 1) "Next ➔" else "Start Reading",
+                                label = stringResource(if (currentIndex < distinctLetters.size - 1) R.string.ui_next else R.string.ui_start_reading),
                                 onClick = {
                                     if (currentIndex < distinctLetters.size - 1) {
                                         speechEngine.stopListening()
                                         currentIndex++
-                                        speechStatusText = "Tap mic to speak '${distinctLetters[currentIndex]}'"
+                                        speechStatusText = context.getString(R.string.ui_tap_mic_say, distinctLetters[currentIndex])
                                     } else {
                                         onStartReading()
                                     }
@@ -494,7 +494,7 @@ fun LetterSoundReviewDialog(
                                 if (!passedLetters.contains(currentLetter)) {
                                     passedLetters.add(currentLetter)
                                 }
-                                speechStatusText = "Marked as correct!"
+                                speechStatusText = context.getString(R.string.ui_marked_correct)
                                 audioEngine.speakText(currentLetter)
                             },
                             modifier = Modifier.align(Alignment.CenterHorizontally),
@@ -507,7 +507,7 @@ fun LetterSoundReviewDialog(
                     ReviewMode.LETTERS_GRID -> {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Touch any letter to hear its sound or practise it:",
+                                text = stringResource(R.string.ui_touch_letter),
                                 fontSize = 14.sp,
                                 color = BoliTextSecondaryLight,
                                 modifier = Modifier.fillMaxWidth()
@@ -567,7 +567,7 @@ fun LetterSoundReviewDialog(
                             Spacer(modifier = Modifier.height(12.dp))
 
                             KidsButton(
-                                label = "Start Reading Now ➔",
+                                label = stringResource(R.string.ui_start_reading),
                                 onClick = onStartReading,
                                 modifier = Modifier.fillMaxWidth()
                             )
