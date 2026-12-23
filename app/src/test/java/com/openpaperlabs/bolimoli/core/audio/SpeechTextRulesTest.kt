@@ -10,6 +10,21 @@ class SpeechTextRulesTest {
     }
 
     @Test
+    fun wordsAndSyllablesEndingInPulliGetNoPrefix() {
+        for (text in listOf("மரம்", "பால்", "கல்", "இட்", "அம்", "எண்கள்", "மிகச் சிறப்பு")) {
+            assertEquals(text, SpeechTextRules.forSpeech(text, "இ", "\u0BCD"))
+            assertEquals(text, SpeechTextRules.forSpeech(text, "இ", null))
+        }
+    }
+
+    @Test
+    fun everyMeiLetterAloneKeepsThePrefix() {
+        for (stem in "கஙசஞடணதநபமயரலவழளறன") {
+            assertEquals("இ$stem\u0BCD", SpeechTextRules.forSpeech("$stem\u0BCD", "இ", "\u0BCD"))
+        }
+    }
+
+    @Test
     fun normalTamilTextIsUnchanged() {
         assertEquals("அம்மா", SpeechTextRules.forSpeech("அம்மா", "இ", "\u0BCD"))
     }
