@@ -9,7 +9,7 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliError
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleDark
-import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessInk
 import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.KidsButton
@@ -77,6 +77,7 @@ import com.openpaperlabs.bolimoli.core.speech.SpeechState
 import com.openpaperlabs.bolimoli.core.text.TamilLetterType
 import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
 import com.openpaperlabs.bolimoli.core.text.TamilTransliteration
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
 
 enum class ReviewMode {
     SPEECH_TEST_1BY1,
@@ -201,14 +202,14 @@ fun LetterSoundReviewDialog(
             ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = "Letter Sound Review 🎯",
-                        fontSize = 22.sp,
+                        text = "Letter Sound Review",
+                        fontSize = 24.sp,
                         fontWeight = FontWeight.Bold,
-                        color = BoliPurple
+                        color = BoliTextPrimaryLight
                     )
                     Text(
                         text = "${distinctLetters.size} distinct letters in your text",
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                         color = BoliTextSecondaryLight
                     )
                     Spacer(modifier = Modifier.height(12.dp))
@@ -254,7 +255,7 @@ fun LetterSoundReviewDialog(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = "Speech Test 1-by-1",
-                                fontSize = 13.sp,
+                                fontSize = 14.sp,
                                 fontWeight = if (is1by1) FontWeight.Bold else FontWeight.Medium,
                                 color = if (is1by1) Color.White else BoliTextSecondaryLight
                             )
@@ -286,7 +287,7 @@ fun LetterSoundReviewDialog(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = "Letters Grid",
-                                fontSize = 13.sp,
+                                fontSize = 14.sp,
                                 fontWeight = if (isGrid) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isGrid) Color.White else BoliTextSecondaryLight
                             )
@@ -327,7 +328,7 @@ fun LetterSoundReviewDialog(
                                     ) {
                                         Text(
                                             text = "Letter ${currentIndex + 1} of ${distinctLetters.size}",
-                                            fontSize = 13.sp,
+                                            fontSize = 14.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = Color.White,
                                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
@@ -338,7 +339,7 @@ fun LetterSoundReviewDialog(
                                         Icon(
                                             Icons.Default.CheckCircle,
                                             contentDescription = "Passed",
-                                            tint = BoliSuccess
+                                            tint = BoliSuccessInk
                                         )
                                     }
                                 }
@@ -349,7 +350,7 @@ fun LetterSoundReviewDialog(
                                     text = currentLetter,
                                     fontSize = 72.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (isCurrentPassed) BoliSuccess else BoliPurpleDark
+                                    color = if (isCurrentPassed) BoliSuccessInk else BoliPurpleDark
                                 )
 
                                 if (currentTransliteration.isNotBlank()) {
@@ -384,7 +385,7 @@ fun LetterSoundReviewDialog(
                                 if (unitId != null && onOpenLesson != null) {
                                     Spacer(modifier = Modifier.height(12.dp))
                                     KidsButton(
-                                        label = "Full Practice Lesson 🎯",
+                                        label = "Full Practice Lesson",
                                         onClick = {
                                             speechEngine.stopListening()
                                             onDismiss()
@@ -402,7 +403,7 @@ fun LetterSoundReviewDialog(
 
                         Text(
                             text = speechStatusText,
-                            fontSize = 15.sp,
+                            fontSize = 16.sp,
                             fontWeight = FontWeight.Medium,
                             color = BoliTextSecondaryLight,
                             textAlign = TextAlign.Center,
@@ -453,7 +454,7 @@ fun LetterSoundReviewDialog(
                                     },
                                 shape = CircleShape,
                                 color = when {
-                                    isCurrentPassed -> BoliSuccess
+                                    isCurrentPassed -> BoliSuccessInk
                                     isListening -> BoliError
                                     else -> BoliPurple
                                 },
@@ -547,14 +548,14 @@ fun LetterSoundReviewDialog(
                                         ) {
                                             Text(
                                                 text = letter,
-                                                fontSize = 26.sp,
+                                                fontSize = 24.sp,
                                                 fontWeight = FontWeight.Bold,
-                                                color = if (isPassed) BoliSuccess else BoliPurpleDark
+                                                color = if (isPassed) BoliSuccessInk else BoliPurpleDark
                                             )
                                             if (translit.isNotBlank()) {
                                                 Text(
                                                     text = translit,
-                                                    fontSize = 11.sp,
+                                                    fontSize = 14.sp,
                                                     color = BoliPurple
                                                 )
                                             }

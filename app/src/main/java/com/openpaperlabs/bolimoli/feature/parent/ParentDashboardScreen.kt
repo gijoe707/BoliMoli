@@ -9,18 +9,16 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliMastered
 import com.openpaperlabs.bolimoli.ui.theme.BoliMutedBar
 import com.openpaperlabs.bolimoli.ui.theme.BoliNeedsPractice
 import com.openpaperlabs.bolimoli.ui.theme.BoliNotStarted
-import com.openpaperlabs.bolimoli.ui.theme.BoliOutlineLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliParentCanvas
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleDark
 import com.openpaperlabs.bolimoli.ui.theme.BoliStreakContainer
-import com.openpaperlabs.bolimoli.ui.theme.BoliStreakOrange
-import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessInk
 import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessTrack
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
-import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliTrack
 import com.openpaperlabs.bolimoli.ui.theme.BoliUyirmeiText
 import android.content.Intent
@@ -76,7 +74,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -94,6 +91,8 @@ import com.openpaperlabs.bolimoli.feature.mascot.KiliMascot
 import com.openpaperlabs.bolimoli.feature.mascot.KiliMood
 import com.openpaperlabs.bolimoli.ui.nav.InterfaceLanguageOption
 import com.openpaperlabs.bolimoli.ui.nav.interfaceLanguageOptions
+import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
+import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
 
 @Composable
 fun ParentDashboardScreen(
@@ -176,14 +175,14 @@ fun ParentDashboardScreen(
                             text = learningLine(MenuLabel.PARENT_DASHBOARD),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
-                            fontFamily = FontFamily.Default,
+                            fontFamily = KidsTamil,
                             color = BoliPurple
                         )
                         Text(
                             text = stringResource(R.string.ui_parent_dashboard),
                             fontSize = 12.sp,
-                            fontFamily = FontFamily.Default,
-                            color = BoliOutlineLight
+                            fontFamily = KidsTamil,
+                            color = BoliTextSecondaryLight
                         )
                     }
                     Spacer(modifier = Modifier.width(8.dp))
@@ -268,7 +267,7 @@ fun ParentDashboardScreen(
                                 Text(
                                     text = streakLabel,
                                     fontWeight = FontWeight.Bold,
-                                    color = BoliStreakOrange,
+                                    color = BoliTextPrimaryLight,
                                     fontSize = 13.sp
                                 )
                             }
@@ -346,21 +345,21 @@ fun ParentDashboardScreen(
                             ) {
                                 ParentLines(
                                     ParentLabel.LETTERS_LEARNED,
-                                    titleColor = BoliSuccess,
+                                    titleColor = BoliSuccessInk,
                                     titleSize = 13.sp,
-                                    subtitleColor = BoliSuccess
+                                    subtitleColor = BoliSuccessInk
                                 )
                                 Icon(
                                     Icons.Filled.CheckCircle,
                                     contentDescription = stringResource(R.string.ui_filter_mastered),
-                                    tint = BoliSuccess,
+                                    tint = BoliSuccessInk,
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
                                 text = "$totalMastered / $totalUnits",
-                                fontSize = 22.sp,
+                                fontSize = 24.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = BoliUyirmeiText
                             )
@@ -370,7 +369,7 @@ fun ParentDashboardScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(6.dp),
-                                color = BoliSuccess,
+                                color = BoliSuccessInk,
                                 trackColor = BoliSuccessTrack
                             )
                         }
@@ -405,7 +404,7 @@ fun ParentDashboardScreen(
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
                                 text = stringResource(R.string.ui_sound_count, weakSounds.size),
-                                fontSize = 22.sp,
+                                fontSize = 24.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = BoliDangerDark
                             )
@@ -442,7 +441,7 @@ fun ParentDashboardScreen(
                                         dailyGoalMinutes
                                     ),
                                     fontSize = 13.sp,
-                                    fontFamily = FontFamily.Default,
+                                    fontFamily = KidsTamil,
                                     color = BoliPurple,
                                     fontWeight = FontWeight.Medium
                                 )
@@ -454,7 +453,7 @@ fun ParentDashboardScreen(
                                 Text(
                                     text = stringResource(R.string.ui_percent_complete, completionPercent),
                                     fontSize = 12.sp,
-                                    fontFamily = FontFamily.Default,
+                                    fontFamily = KidsTamil,
                                     fontWeight = FontWeight.Bold,
                                     color = BoliPurpleDark,
                                     modifier = Modifier.padding(
@@ -491,7 +490,7 @@ fun ParentDashboardScreen(
                                     if (mins > 0) {
                                         Text(
                                             text = "${mins}m",
-                                            fontSize = 10.sp,
+                                            fontSize = 12.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = BoliTextSecondaryLight
                                         )
@@ -512,11 +511,9 @@ fun ParentDashboardScreen(
                                     Text(
                                         text = day,
                                         fontSize = 12.sp,
-                                        fontFamily = FontFamily.Default,
+                                        fontFamily = KidsTamil,
                                         fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
-                                        color = if (isToday) BoliPurple else Color(
-                                            0xFF79747E
-                                        )
+                                        color = if (isToday) BoliPurple else BoliTextSecondaryLight
                                     )
                                 }
                             }
@@ -536,7 +533,7 @@ fun ParentDashboardScreen(
                         Text(
                             text = stringResource(R.string.ui_weak_sounds_hint),
                             fontSize = 12.sp,
-                            fontFamily = FontFamily.Default,
+                            fontFamily = KidsTamil,
                             color = BoliTextSecondaryLight
                         )
 
@@ -546,8 +543,8 @@ fun ParentDashboardScreen(
                             Text(
                                 stringResource(R.string.ui_all_mastered),
                                 fontSize = 14.sp,
-                                fontFamily = FontFamily.Default,
-                                color = BoliSuccess,
+                                fontFamily = KidsTamil,
+                                color = BoliSuccessInk,
                                 fontWeight = FontWeight.Bold
                             )
                         } else {
@@ -591,15 +588,15 @@ fun ParentDashboardScreen(
                                                             R.string.ui_sound_label,
                                                             item.transliteration
                                                         ),
-                                                        fontSize = 15.sp,
-                                                        fontFamily = FontFamily.Default,
+                                                        fontSize = 16.sp,
+                                                        fontFamily = KidsTamil,
                                                         fontWeight = FontWeight.Bold,
                                                         color = BoliTextPrimaryLight
                                                     )
                                                     Text(
                                                         text = stringResource(R.string.ui_status_needs_practice),
                                                         fontSize = 12.sp,
-                                                        fontFamily = FontFamily.Default,
+                                                        fontFamily = KidsTamil,
                                                         color = BoliDanger,
                                                         fontWeight = FontWeight.Medium
                                                     )
@@ -616,15 +613,15 @@ fun ParentDashboardScreen(
                                                     Text(
                                                         learningLine(MenuLabel.PRACTICE),
                                                         fontSize = 13.sp,
-                                                        fontFamily = FontFamily.Default,
+                                                        fontFamily = KidsTamil,
                                                         fontWeight = FontWeight.Bold,
                                                         maxLines = 1,
                                                         overflow = TextOverflow.Ellipsis
                                                     )
                                                     Text(
                                                         stringResource(R.string.ui_practice),
-                                                        fontSize = 11.sp,
-                                                        fontFamily = FontFamily.Default,
+                                                        fontSize = 12.sp,
+                                                        fontFamily = KidsTamil,
                                                         maxLines = 1,
                                                         overflow = TextOverflow.Ellipsis
                                                     )
@@ -663,7 +660,7 @@ fun ParentDashboardScreen(
                                         Text(
                                             masteryFilterLabel(filter),
                                             fontSize = 12.sp,
-                                            fontFamily = FontFamily.Default
+                                            fontFamily = KidsTamil
                                         )
                                     }
                                 )
@@ -715,7 +712,7 @@ fun ParentDashboardScreen(
                                             ) {
                                                 Text(
                                                     text = item.letter,
-                                                    fontSize = 15.sp,
+                                                    fontSize = 16.sp,
                                                     fontWeight = FontWeight.Bold,
                                                     color = textClr
                                                 )
@@ -743,7 +740,7 @@ fun ParentDashboardScreen(
                         Text(
                             text = stringResource(R.string.ui_daily_goal_hint),
                             fontSize = 12.sp,
-                            fontFamily = FontFamily.Default,
+                            fontFamily = KidsTamil,
                             color = BoliTextSecondaryLight
                         )
                         Spacer(modifier = Modifier.height(12.dp))
@@ -759,12 +756,8 @@ fun ParentDashboardScreen(
                                     modifier = Modifier.weight(1f),
                                     shape = RoundedCornerShape(12.dp),
                                     colors = ButtonDefaults.buttonColors(
-                                        containerColor = if (isSelected) BoliPurple else Color(
-                                            0xFFF3EDF7
-                                        ),
-                                        contentColor = if (isSelected) Color.White else Color(
-                                            0xFF1D1B20
-                                        )
+                                        containerColor = if (isSelected) BoliPurple else BoliChipIdle,
+                                        contentColor = if (isSelected) Color.White else BoliTextPrimaryLight
                                     )
                                 ) {
                                     Text(
@@ -797,7 +790,7 @@ fun ParentDashboardScreen(
                             Text(
                                 text = stringResource(R.string.ui_background_music_hint),
                                 fontSize = 12.sp,
-                                fontFamily = FontFamily.Default,
+                                fontFamily = KidsTamil,
                                 color = BoliTextSecondaryLight
                             )
                         }
@@ -830,7 +823,7 @@ fun ParentDashboardScreen(
             onDismissRequest = { showReportExportDialog = false },
             title = { ParentLines(ParentLabel.EXPORT) },
             text = {
-                Text(reportText, fontSize = 13.sp, fontFamily = FontFamily.Default)
+                Text(reportText, fontSize = 13.sp, fontFamily = KidsTamil)
             },
             confirmButton = {
                 Button(onClick = {
@@ -887,7 +880,7 @@ private fun ParentLanguageDropdown(
             title,
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
-            fontFamily = FontFamily.Default
+            fontFamily = KidsTamil
         )
         Box {
             OutlinedButton(
@@ -897,7 +890,7 @@ private fun ParentLanguageDropdown(
                 Text(
                     selectedName,
                     modifier = Modifier.weight(1f),
-                    fontFamily = FontFamily.Default
+                    fontFamily = KidsTamil
                 )
                 Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null)
             }
@@ -907,7 +900,7 @@ private fun ParentLanguageDropdown(
             ) {
                 options.forEach { option ->
                     DropdownMenuItem(
-                        text = { Text(option.name, fontFamily = FontFamily.Default) },
+                        text = { Text(option.name, fontFamily = KidsTamil) },
                         onClick = {
                             expanded = false
                             onSelect(option.tag)

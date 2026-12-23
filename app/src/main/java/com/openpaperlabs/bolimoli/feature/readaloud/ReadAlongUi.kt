@@ -6,15 +6,13 @@ import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
 import com.openpaperlabs.bolimoli.ui.nav.learningLine
 import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
 import com.openpaperlabs.bolimoli.ui.theme.BoliError
-import com.openpaperlabs.bolimoli.ui.theme.BoliMutedBar
-import com.openpaperlabs.bolimoli.ui.theme.BoliOutlineLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleDark
 import com.openpaperlabs.bolimoli.ui.theme.BoliStarInk
-import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessInk
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
-import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliTrack
 import com.openpaperlabs.bolimoli.ui.theme.Art
 import com.openpaperlabs.bolimoli.ui.theme.KidsButton
@@ -95,13 +93,15 @@ import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
+import com.openpaperlabs.bolimoli.ui.theme.TryAgainAmber
+import com.openpaperlabs.bolimoli.ui.theme.TryAgainInk
 
 /** The previous sentence stays on screen this long, so the burst around its last word can finish. */
 private const val SENTENCE_SWITCH_DELAY_MS = 1000L
 private const val COMPLETION_DELAY_MS = 1100L
 private const val BURST_DURATION_MS = 800f
 
-private val GREEN_TEXT = BoliSuccess
+private val GREEN_TEXT = BoliSuccessInk
 private val GREEN_BACKGROUND = Art.cFFE3F5E5
 private val YELLOW_BACKGROUND = Art.cFFFFEE58
 private val YELLOW_TEXT = BoliStarInk
@@ -256,7 +256,7 @@ fun ReadAlongPlayer(
                     ) {
                         Text(
                             text = if (sentences.size <= 3) "All ${sentences.size} Sentences" else "Sentences ${startSentenceIndex + 1}-${endSentenceIndex + 1} of ${sentences.size}",
-                            color = BoliOutlineLight,
+                            color = BoliTextSecondaryLight,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -311,8 +311,8 @@ fun ReadAlongPlayer(
                                 if (s.englishTranslation.isNotBlank()) {
                                     Text(
                                         text = "• ${s.englishTranslation}",
-                                        color = BoliOutlineLight,
-                                        fontSize = 13.sp
+                                        color = BoliTextSecondaryLight,
+                                        fontSize = 14.sp
                                     )
                                 }
                             }
@@ -350,7 +350,7 @@ fun ReadAlongPlayer(
             val micColor = when (controller.micState) {
                 MicState.OFF -> BoliPurple
                 MicState.LISTENING -> BoliError
-                MicState.HELPING -> Art.cFFF9A825
+                MicState.HELPING -> TryAgainAmber
             }
             Surface(
                 modifier = Modifier
@@ -375,7 +375,7 @@ fun ReadAlongPlayer(
                     Icon(
                         Icons.Default.Mic,
                         contentDescription = if (controller.micState == MicState.OFF) "Start listening" else "Stop listening",
-                        tint = Color.White,
+                        tint = if (controller.micState == MicState.HELPING) TryAgainInk else Color.White,
                         modifier = Modifier.size(40.dp)
                     )
                 }
@@ -457,7 +457,7 @@ private fun WordBreakdownDialog(
                             Text(
                                 text = transliteration,
                                 fontSize = 16.sp,
-                                color = BoliOutlineLight
+                                color = BoliTextSecondaryLight
                             )
                         }
                     }
@@ -478,13 +478,13 @@ private fun WordBreakdownDialog(
                 }
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = Art.cFFFFF9C4
+                    color = BoliChipIdle
                 ) {
                     Text(
                         text = attemptText,
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = Art.cFF5D4037,
+                        color = BoliTextSecondaryLight,
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                     )
                 }
@@ -515,7 +515,7 @@ private fun WordBreakdownDialog(
                         ) {
                             Text(
                                 text = label,
-                                fontSize = 13.sp,
+                                fontSize = 14.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isSelected) Color.White else BoliTextSecondaryLight,
                                 textAlign = TextAlign.Center,
@@ -563,7 +563,7 @@ private fun WordBreakdownDialog(
                                         if (g.transliteration.isNotBlank()) {
                                             Text(
                                                 text = g.transliteration,
-                                                fontSize = 12.sp,
+                                                fontSize = 14.sp,
                                                 color = BoliPurple
                                             )
                                         }
@@ -578,8 +578,8 @@ private fun WordBreakdownDialog(
                                                 }
                                             ) {
                                                 Text(
-                                                    text = "Practice 🎯",
-                                                    fontSize = 11.sp,
+                                                    text = "Practice",
+                                                    fontSize = 14.sp,
                                                     fontWeight = FontWeight.Bold,
                                                     color = Color.White,
                                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -608,15 +608,15 @@ private fun WordBreakdownDialog(
                             syllables.forEach { syl ->
                                 Surface(
                                     shape = RoundedCornerShape(16.dp),
-                                    color = BoliMutedBar,
+                                    color = BoliPurpleContainer,
                                     shadowElevation = 2.dp,
                                     modifier = Modifier.clickable { onPlayPart(syl) }
                                 ) {
                                     Text(
                                         text = syl,
-                                        fontSize = 26.sp,
+                                        fontSize = 24.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = Art.cFF381E72,
+                                        color = BoliPurpleDark,
                                         modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
                                     )
                                 }
@@ -645,7 +645,7 @@ private fun WordBreakdownDialog(
                     BreakdownMode.FULL_WORD -> {
                         Surface(
                             shape = RoundedCornerShape(20.dp),
-                            color = Art.cFFE8DEF8,
+                            color = BoliPurpleContainer,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable { onPlayPart(state.word) }
@@ -656,9 +656,9 @@ private fun WordBreakdownDialog(
                             ) {
                                 Text(
                                     text = state.word,
-                                    fontSize = 36.sp,
+                                    fontSize = 32.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Art.cFF1D192B
+                                    color = BoliPurpleDark
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -796,7 +796,7 @@ private fun ReadAlongWordChip(
         }
         status == WordStatus.SKIPPED -> {
             background = Color.Transparent
-            textColor = BoliOutlineLight
+            textColor = BoliTextSecondaryLight
         }
         isDemo || isNext -> {
             background = BoliPurpleContainer

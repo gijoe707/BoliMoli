@@ -1,14 +1,11 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
 import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
-import com.openpaperlabs.bolimoli.ui.theme.BoliOutlineLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleDark
-import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
-import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
-import com.openpaperlabs.bolimoli.ui.theme.Art
 import com.openpaperlabs.bolimoli.ui.nav.NestedBackHandler
 import com.openpaperlabs.bolimoli.ui.theme.KidsStage
 import com.openpaperlabs.bolimoli.ui.theme.KidsDoneTick
@@ -50,6 +47,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openpaperlabs.bolimoli.ui.theme.BoliText
 
 val STORIES_LIBRARY = listOf(
     ReadAloudStory(
@@ -170,28 +168,20 @@ fun ReadAloudScreen(
             .kidsSky()
             .padding(16.dp)
     ) {
+        // The top bar already names the screen, so only an open story needs a title
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = when {
-                        selectedStory != null -> selectedStory!!.titleTamil
-                        stories == null -> "தமிழ் கதைகள் (Tamil Stories)"
-                        else -> "$languageName stories"
-                    },
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = BoliPurple
-                )
+                selectedStory?.let { Text(text = it.titleTamil, style = BoliText.tamilTitle) }
                 Text(
                     text = when {
                         selectedStory != null -> selectedStory!!.titleEnglish
                         stories == null -> "Select a story for Grade 1 - 3 practice"
                         else -> "Select a story to read aloud"
                     },
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                     color = BoliTextSecondaryLight
                 )
             }
@@ -203,8 +193,8 @@ fun ReadAloudScreen(
             if (reviewStatus != "approved") {
                 Text(
                     text = "Draft language content; native-speaker review is still needed.",
-                    fontSize = 12.sp,
-                    color = BoliOutlineLight
+                    fontSize = 14.sp,
+                    color = BoliTextSecondaryLight
                 )
                 Spacer(modifier = Modifier.height(8.dp))
             }
@@ -223,7 +213,7 @@ fun ReadAloudScreen(
                     ) {
                         Text(
                             text = grade,
-                            fontSize = 13.sp,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = if (isSelected) Color.White else BoliPurpleDark,
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
@@ -294,12 +284,6 @@ private fun StoryCard(
     progress: ItemProgress,
     onClick: () -> Unit
 ) {
-    val gradeColor = when (story.gradeLevel) {
-        "Grade 1" -> BoliSuccess
-        "Grade 2" -> Art.cFF1565C0
-        else -> BoliPurple
-    }
-
     KidsStage(
         modifier = Modifier
             .fillMaxWidth()
@@ -329,20 +313,20 @@ private fun StoryCard(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = gradeColor.copy(alpha = 0.12f)
+                        color = BoliChipIdle
                     ) {
                         Text(
                             text = story.gradeLevel,
-                            fontSize = 11.sp,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
-                            color = gradeColor,
+                            color = BoliTextSecondaryLight,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                         )
                     }
                     Text(
                         text = "${story.sentences.size} sentences",
-                        fontSize = 12.sp,
-                        color = BoliOutlineLight
+                        fontSize = 14.sp,
+                        color = BoliTextSecondaryLight
                     )
                 }
 
@@ -358,15 +342,15 @@ private fun StoryCard(
                 Text(
                     text = story.titleEnglish,
                     fontSize = 14.sp,
-                    color = BoliPurple,
-                    fontWeight = FontWeight.Medium
+                    color = BoliTextSecondaryLight,
+                    fontWeight = FontWeight.Bold
                 )
 
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
                     text = story.description,
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                     color = BoliTextSecondaryLight
                 )
 

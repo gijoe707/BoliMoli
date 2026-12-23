@@ -34,7 +34,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.profile.ChildProfile
 import com.openpaperlabs.bolimoli.feature.parent.ParentLabel
@@ -50,7 +49,6 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleLip
 import com.openpaperlabs.bolimoli.ui.theme.BoliStarGold
 import com.openpaperlabs.bolimoli.ui.theme.BoliStarInk
-import com.openpaperlabs.bolimoli.ui.theme.BoliStreakOrange
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.KidsButton
@@ -64,6 +62,9 @@ import com.openpaperlabs.bolimoli.ui.theme.StageLip
 import com.openpaperlabs.bolimoli.ui.theme.StarLip
 import com.openpaperlabs.bolimoli.ui.theme.StreakLip
 import com.openpaperlabs.bolimoli.ui.theme.kidsSky
+import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
+import com.openpaperlabs.bolimoli.ui.theme.FlameIcon
+import com.openpaperlabs.bolimoli.ui.theme.kidsFieldColors
 
 @Composable
 fun ProfileSelectScreen(
@@ -90,7 +91,7 @@ fun ProfileSelectScreen(
         ) {
             KiliMascot(mood = KiliMood.IDLE, modifier = Modifier.height(140.dp))
             KidsCard {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
                         text = "யார் கற்கிறார்கள்?",
                         fontFamily = KidsTamil,
@@ -118,8 +119,8 @@ fun ProfileSelectScreen(
                             text = "வரவேற்கிறோம்!",
                             fontFamily = KidsTamil,
                             fontWeight = FontWeight.Bold,
-                            fontSize = 22.sp,
-                            color = BoliPurple
+                            fontSize = 24.sp,
+                            color = BoliTextPrimaryLight
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
@@ -201,13 +202,13 @@ private fun ProfileCard(
                 Box(
                     Modifier
                         .size(96.dp)
-                        .background(StarLip, CircleShape)
+                        .background(StageLip, CircleShape)
                 )
                 Box(
                     Modifier
                         .size(88.dp)
                         .clip(CircleShape)
-                        .background(BoliStarGold),
+                        .background(BoliPurpleContainer),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(profile.avatar, fontSize = 44.sp)
@@ -226,11 +227,12 @@ private fun ProfileCard(
             Spacer(modifier = Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 KidsChip(
-                    emoji = "\uD83D\uDD25",
+                    emoji = "",
                     label = "$streak",
-                    container = BoliStreakOrange,
-                    lip = StreakLip,
-                    contentColor = androidx.compose.ui.graphics.Color.White
+                    container = androidx.compose.ui.graphics.Color.White,
+                    lip = StageLip,
+                    contentColor = BoliTextPrimaryLight,
+                    leading = { FlameIcon(tint = StreakLip, modifier = Modifier.size(16.dp)) }
                 )
                 KidsChip(
                     emoji = "★",
@@ -271,7 +273,7 @@ fun ProfileEditorDialog(
                     label = {
                         Text(
                             stringResource(R.string.ui_child_name),
-                            fontFamily = FontFamily.Default
+                            fontFamily = KidsTamil
                         )
                     },
                     isError = error == ProfileLogic.NameError.DUPLICATE,
@@ -279,16 +281,17 @@ fun ProfileEditorDialog(
                         if (error == ProfileLogic.NameError.DUPLICATE) {
                             Text(
                                 stringResource(R.string.ui_name_used),
-                                fontFamily = FontFamily.Default
+                                fontFamily = KidsTamil
                             )
                         }
                     },
+                    colors = kidsFieldColors(),
                     modifier = Modifier.fillMaxWidth()
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         stringResource(R.string.ui_picture),
-                        fontFamily = FontFamily.Default,
+                        fontFamily = KidsTamil,
                         fontSize = 16.sp,
                         color = BoliTextSecondaryLight
                     )
@@ -297,7 +300,7 @@ fun ProfileEditorDialog(
                             rowAvatars.forEach { emoji ->
                                 val selected = emoji == avatar
                                 KidsDepth(
-                                    container = if (selected) BoliPurpleContainer else StageLip,
+                                    container = if (selected) BoliPurpleContainer else BoliChipIdle,
                                     lip = if (selected) BoliPurpleLip else StageLip,
                                     circleSize = 56.dp,
                                     lipThickness = 5.dp,

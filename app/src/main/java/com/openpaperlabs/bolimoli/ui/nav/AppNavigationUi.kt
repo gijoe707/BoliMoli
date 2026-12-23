@@ -6,6 +6,7 @@ import android.content.res.Configuration
 import android.content.res.Resources
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -50,8 +51,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
@@ -61,7 +62,6 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliStarGold
 import com.openpaperlabs.bolimoli.ui.theme.BoliStarInk
-import com.openpaperlabs.bolimoli.ui.theme.BoliStreakOrange
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
 import com.openpaperlabs.bolimoli.ui.theme.KidsChip
 import com.openpaperlabs.bolimoli.ui.theme.KidsIconButton
@@ -69,6 +69,10 @@ import com.openpaperlabs.bolimoli.ui.theme.StageLip
 import com.openpaperlabs.bolimoli.ui.theme.StarLip
 import com.openpaperlabs.bolimoli.ui.theme.StreakLip
 import java.util.Locale
+import com.openpaperlabs.bolimoli.ui.theme.BoliText
+import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
+import com.openpaperlabs.bolimoli.ui.theme.KidsTamilDisplay
+import com.openpaperlabs.bolimoli.ui.theme.StopGlyph
 
 data class InterfaceLanguageOption(val tag: String, val name: String)
 
@@ -206,20 +210,16 @@ fun AppTopBar(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    fontFamily = FontFamily.Default,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    color = BoliTextPrimaryLight,
-                    maxLines = 1
+                    style = BoliText.heading.copy(fontFamily = KidsTamilDisplay),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
                 if (subtitle != null) {
                     Text(
                         text = subtitle,
-                        fontFamily = FontFamily.Default,
-                        fontWeight = FontWeight.Medium,
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1
+                        style = BoliText.caption,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }
@@ -231,12 +231,12 @@ fun AppTopBar(
             KidsChip(
                 emoji = "",
                 label = "$streakDays",
-                container = BoliStreakOrange,
-                lip = StreakLip,
-                contentColor = Color.White,
+                container = Color.White,
+                lip = StageLip,
+                contentColor = BoliTextPrimaryLight,
                 leading = {
                     com.openpaperlabs.bolimoli.ui.theme.FlameIcon(
-                        tint = Color.White,
+                        tint = StreakLip,
                         modifier = Modifier.size(16.dp)
                     )
                 }
@@ -259,7 +259,7 @@ fun AppTopBar(
             )
         }
 
-        Spacer(modifier = Modifier.weight(1f))
+        if (title == null) Spacer(modifier = Modifier.weight(1f))
 
         if (showMute) {
             KidsIconButton(
@@ -305,9 +305,9 @@ fun AppDrawerContent(
         ) {
             Text(
                 text = stringResource(R.string.ui_learn_title),
-                fontSize = 22.sp,
+                fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Default,
+                fontFamily = KidsTamil,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
             )
@@ -324,12 +324,12 @@ fun AppDrawerContent(
                         Column {
                             Text(
                                 stringResource(R.string.ui_learning_language),
-                                fontFamily = FontFamily.Default
+                                fontFamily = KidsTamil
                             )
                             Text(
                                 learningLanguageName,
-                                fontSize = 12.sp,
-                                fontFamily = FontFamily.Default,
+                                fontSize = 14.sp,
+                                fontFamily = KidsTamil,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -343,12 +343,12 @@ fun AppDrawerContent(
                         Column {
                             Text(
                                 stringResource(R.string.ui_interface_language),
-                                fontFamily = FontFamily.Default
+                                fontFamily = KidsTamil
                             )
                             Text(
                                 interfaceLanguageName(interfaceLanguageTag),
-                                fontSize = 12.sp,
-                                fontFamily = FontFamily.Default,
+                                fontSize = 14.sp,
+                                fontFamily = KidsTamil,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -360,6 +360,7 @@ fun AppDrawerContent(
             }
 
             NavigationDrawerItem(
+                icon = { DestinationIcon(AppMenu.home, learningLanguageId) },
                 label = {
                     DestinationLabel(
                         AppMenu.learningLabel(learningLanguageId, AppMenu.home.label),
@@ -374,7 +375,6 @@ fun AppDrawerContent(
             AppMenu.sections.forEach { section ->
                 val expanded = expandedId == section.id
                 SectionHeader(
-                    icon = section.icon,
                     titleLearning = AppMenu.learningLabel(learningLanguageId, section.label),
                     titleInterface = stringResource(section.titleRes),
                     expanded = expanded,
@@ -384,6 +384,7 @@ fun AppDrawerContent(
                     Column {
                         section.items.forEach { item ->
                             NavigationDrawerItem(
+                                icon = { DestinationIcon(item, learningLanguageId) },
                                 label = {
                                     DestinationLabel(
                                         AppMenu.learningLabel(learningLanguageId, item.label),
@@ -393,7 +394,7 @@ fun AppDrawerContent(
                                 selected = highlighted == item.screen,
                                 onClick = { onNavigate(item.screen) },
                                 modifier = Modifier
-                                    .padding(start = 32.dp, end = 12.dp)
+                                    .padding(horizontal = 12.dp)
                                     .heightIn(min = 56.dp)
                             )
                         }
@@ -458,7 +459,6 @@ fun InterfaceLanguageDialog(
 
 @Composable
 private fun SectionHeader(
-    icon: String,
     titleLearning: String,
     titleInterface: String,
     expanded: Boolean,
@@ -471,20 +471,18 @@ private fun SectionHeader(
             .padding(horizontal = 24.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(icon, fontSize = 20.sp)
-        Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 titleLearning,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Default,
+                fontFamily = KidsTamil,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 titleInterface,
-                fontSize = 12.sp,
-                fontFamily = FontFamily.Default,
+                fontSize = 14.sp,
+                fontFamily = KidsTamil,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
@@ -500,13 +498,20 @@ private fun SectionHeader(
 }
 
 @Composable
+private fun DestinationIcon(destination: MenuDestination, learningLanguageId: String) {
+    Box(Modifier.size(32.dp), contentAlignment = Alignment.Center) {
+        StopGlyph(AppMenu.iconFor(destination.screen, learningLanguageId), tint = BoliPurple, size = 26.dp)
+    }
+}
+
+@Composable
 private fun DestinationLabel(titleLearning: String, titleInterface: String) {
     Column {
-        Text(titleLearning, fontSize = 15.sp, fontWeight = FontWeight.Medium, fontFamily = FontFamily.Default)
+        Text(titleLearning, fontSize = 16.sp, fontWeight = FontWeight.Medium, fontFamily = KidsTamil)
         Text(
             titleInterface,
-            fontSize = 12.sp,
-            fontFamily = FontFamily.Default,
+            fontSize = 14.sp,
+            fontFamily = KidsTamil,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }

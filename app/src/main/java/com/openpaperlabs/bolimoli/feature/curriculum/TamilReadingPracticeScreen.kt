@@ -47,9 +47,6 @@ import com.openpaperlabs.bolimoli.ui.theme.KidsLatin
 import com.openpaperlabs.bolimoli.ui.theme.KidsStage
 import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
 import com.openpaperlabs.bolimoli.ui.theme.kidsSky
-import com.openpaperlabs.bolimoli.ui.theme.StageLip
-import com.openpaperlabs.bolimoli.ui.theme.StarIcon
-import com.openpaperlabs.bolimoli.ui.theme.StarLip
 import com.openpaperlabs.bolimoli.core.progress.ActivityKeys
 import com.openpaperlabs.bolimoli.core.progress.PathProgress
 import com.openpaperlabs.bolimoli.core.progress.ProgressState
@@ -59,6 +56,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import com.openpaperlabs.bolimoli.ui.theme.KidsStarRow
 
 /** The made-up words of a group are shown this many to a row (a row is one "sentence" of the read-along reader). */
 private const val WORDS_PER_ROW = 6
@@ -114,13 +112,6 @@ fun TamilReadingPracticeScreen(
     ) {
         if (selectedGroup == null) {
             Text(
-                text = if (languageId == "ta") "வாசிப்புப் பயிற்சி  ·  Reading practice" else "Reading practice",
-                fontFamily = if (languageId == "ta") KidsTamil else KidsLatin,
-                fontWeight = FontWeight.Bold,
-                fontSize = 26.sp,
-                color = BoliPurple
-            )
-            Text(
                 text = if (languageId == "ta") "முதலில் எழுத்துகள், பிறகு அவற்றால் உருவாகும் சொற்கள்"
                 else "Practise letters and words in the selected learning language.",
                 fontFamily = KidsLatin,
@@ -136,7 +127,7 @@ fun TamilReadingPracticeScreen(
                         "This language-pack content is draft material and needs native-speaker review."
                     },
                     fontFamily = KidsLatin,
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                     color = BoliTextSecondaryLight
                 )
                 Spacer(Modifier.height(8.dp))
@@ -212,7 +203,7 @@ fun TamilReadingPracticeScreen(
                 fontFamily = if (languageId == "ta") KidsTamil else KidsLatin,
                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,
-                color = BoliPurple
+                color = BoliTextPrimaryLight
             )
             Spacer(Modifier.height(8.dp))
 
@@ -240,7 +231,7 @@ fun TamilReadingPracticeScreen(
                             Text(
                                 text = "கையெழுத்து வரிசை எடுத்துக்காட்டு  ·  Handwritten joining example",
                                 fontFamily = KidsTamil,
-                                fontSize = 12.sp,
+                                fontSize = 14.sp,
                                 textAlign = TextAlign.Center,
                                 color = BoliTextSecondaryLight
                             )
@@ -268,11 +259,9 @@ private fun StarsLine(label: String, stars: Int) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = "$label: $stars of 3 stars" }
     ) {
-        Text(label, fontFamily = KidsLatin, fontSize = 12.sp, color = BoliTextSecondaryLight)
+        Text(label, fontFamily = KidsLatin, fontSize = 14.sp, color = BoliTextSecondaryLight)
         Spacer(Modifier.width(6.dp))
-        repeat(3) {
-            StarIcon(tint = if (it < stars) StarLip else StageLip, modifier = Modifier.size(16.dp))
-        }
+        KidsStarRow(stars, starSize = 16.dp)
     }
 }
 
@@ -322,13 +311,13 @@ private fun GroupCard(
             Text(
                 group.letters.joinToString("  "),
                 fontFamily = KidsTamil,
-                fontSize = 21.sp,
+                fontSize = 20.sp,
                 color = BoliPurple
             )
             Text(
                 text = "${group.letters.size} letters  ·  ${group.words.size} words",
                 fontFamily = KidsLatin,
-                fontSize = 12.sp,
+                fontSize = 14.sp,
                 color = BoliTextSecondaryLight
             )
             Spacer(Modifier.height(6.dp))

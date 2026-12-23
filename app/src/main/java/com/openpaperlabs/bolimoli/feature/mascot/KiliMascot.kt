@@ -52,11 +52,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
-import com.openpaperlabs.bolimoli.ui.theme.BoliOutlineLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleDark
 import com.openpaperlabs.bolimoli.ui.theme.BoliStarGold
 import com.openpaperlabs.bolimoli.ui.theme.BoliStarInk
-import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessInk
 import com.openpaperlabs.bolimoli.ui.theme.KidsCard
 import com.openpaperlabs.bolimoli.ui.theme.StageLip
 import kotlinx.coroutines.delay
@@ -334,9 +334,9 @@ fun KiliBubble(speech: KiliSpeech?, note: String?, modifier: Modifier = Modifier
             if (speech != null) {
                 Text(
                     text = speech.caption,
-                    fontSize = 11.sp,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
-                    color = BoliOutlineLight
+                    color = BoliTextSecondaryLight
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 FlowRow(
@@ -351,7 +351,7 @@ fun KiliBubble(speech: KiliSpeech?, note: String?, modifier: Modifier = Modifier
                         ) {
                             Text(
                                 text = part,
-                                fontSize = if (active) 26.sp else 22.sp,
+                                fontSize = if (active) 24.sp else 24.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = if (active) BoliStarInk else BoliPurpleDark,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
@@ -364,7 +364,7 @@ fun KiliBubble(speech: KiliSpeech?, note: String?, modifier: Modifier = Modifier
                     text = note,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
-                    color = BoliSuccess
+                    color = BoliSuccessInk
                 )
             }
         }

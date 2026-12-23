@@ -1,8 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
-import com.openpaperlabs.bolimoli.ui.theme.BoliOutlineLight
-import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.KidsButton
 import com.openpaperlabs.bolimoli.ui.theme.KidsDoneTick
 import com.openpaperlabs.bolimoli.ui.theme.KidsStarRow
@@ -45,6 +44,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
+import com.openpaperlabs.bolimoli.ui.theme.kidsFieldColors
 
 /**
  * Paste any text, then read it aloud with the same hands-free read-along as the built-in story.
@@ -95,18 +96,9 @@ fun CustomTextReaderScreen(
             .kidsSky()
             .padding(16.dp)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "Read Your Own Text",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = BoliPurple,
-                modifier = Modifier.weight(1f)
-            )
-            if (isReading) {
+        // The top bar already names the screen
+        if (isReading) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 KidsIconButton(
                     icon = Icons.Default.Edit,
                     contentDescription = "Edit text",
@@ -116,9 +108,8 @@ fun CustomTextReaderScreen(
                     }
                 )
             }
+            Spacer(modifier = Modifier.height(16.dp))
         }
-
-        Spacer(modifier = Modifier.height(16.dp))
 
         if (isReading) {
             ReadAlongPlayer(
@@ -152,7 +143,7 @@ fun CustomTextReaderScreen(
                 Text(
                     text = "Paste or type the text you want to practise. The app listens while you read it aloud.",
                     color = BoliTextSecondaryLight,
-                    fontSize = 15.sp
+                    fontSize = 16.sp
                 )
 
                 val ownText = PathProgress.ownText(progress)
@@ -175,9 +166,10 @@ fun CustomTextReaderScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 220.dp),
-                    textStyle = TextStyle(fontSize = 20.sp),
-                    placeholder = { Text("Paste your text here") },
-                    shape = RoundedCornerShape(16.dp)
+                    textStyle = TextStyle(fontFamily = KidsTamil, fontSize = 20.sp, lineHeight = 30.sp),
+                    placeholder = { Text("Paste your text here", fontSize = 20.sp) },
+                    shape = RoundedCornerShape(16.dp),
+                    colors = kidsFieldColors()
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -229,7 +221,7 @@ fun CustomTextReaderScreen(
                         "$wordCount words in ${draftSentences.size} " +
                             if (draftSentences.size == 1) "part" else "parts"
                     },
-                    color = BoliOutlineLight,
+                    color = BoliTextSecondaryLight,
                     fontSize = 14.sp
                 )
 

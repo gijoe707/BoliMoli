@@ -55,6 +55,31 @@ import com.openpaperlabs.bolimoli.core.mascot.KiliCoach
 import com.openpaperlabs.bolimoli.feature.mascot.KiliCheer
 import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperRow
 import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperState
+import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
+import com.openpaperlabs.bolimoli.ui.theme.BoliDangerDark
+import com.openpaperlabs.bolimoli.ui.theme.BoliError
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleDark
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleLip
+import com.openpaperlabs.bolimoli.ui.theme.BoliStarGold
+import com.openpaperlabs.bolimoli.ui.theme.BoliStarInk
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessInk
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
+import com.openpaperlabs.bolimoli.ui.theme.KidsAnswer
+import com.openpaperlabs.bolimoli.ui.theme.KidsButton
+import com.openpaperlabs.bolimoli.ui.theme.KidsChip
+import com.openpaperlabs.bolimoli.ui.theme.KidsChoiceTile
+import com.openpaperlabs.bolimoli.ui.theme.KidsDoneTick
+import com.openpaperlabs.bolimoli.ui.theme.KidsIconButton
+import com.openpaperlabs.bolimoli.ui.theme.KidsLatin
+import com.openpaperlabs.bolimoli.ui.theme.KidsProgressTrack
+import com.openpaperlabs.bolimoli.ui.theme.KidsStage
+import com.openpaperlabs.bolimoli.ui.theme.KidsStarCoin
+import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
+import com.openpaperlabs.bolimoli.ui.theme.StageLip
+import com.openpaperlabs.bolimoli.ui.theme.StarLip
+import com.openpaperlabs.bolimoli.ui.theme.SuccessInkLip
 
 /**
  * Single Activity / Screen for testing word knowledge in ONE continuous test session.
@@ -256,16 +281,9 @@ fun TestYourKnowledgeScreen(
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = if (usesTamilContent) "அறிவு சோதனை" else "Test Your Knowledge",
-                            fontFamily = if (usesTamilContent) KidsTamil else KidsLatin,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 22.sp,
-                            color = BoliPurple
-                        )
-                        Text(
                             text = "Continuous Random Word Challenge",
                             fontFamily = KidsLatin,
-                            fontSize = 12.sp,
+                            fontSize = 14.sp,
                             color = BoliTextSecondaryLight
                         )
                     }
@@ -308,7 +326,7 @@ fun TestYourKnowledgeScreen(
                                 "Level ${currentWord.difficultyLevel}"
                             },
                             fontFamily = KidsLatin,
-                            fontSize = 12.sp,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = BoliPurpleDark
                         )
@@ -337,7 +355,7 @@ fun TestYourKnowledgeScreen(
                         Text(
                             text = if (usesTamilContent) "சோதனை நிறைவு பெற்றது!" else "Test complete!",
                             fontFamily = if (usesTamilContent) KidsTamil else KidsLatin,
-                            fontSize = 22.sp,
+                            fontSize = 24.sp,
                             fontWeight = FontWeight.Bold,
                             color = BoliPurpleDark,
                             textAlign = TextAlign.Center
@@ -401,7 +419,7 @@ fun TestYourKnowledgeScreen(
                                 Text(
                                     text = currentWord.wordTamil,
                                     fontFamily = KidsTamil,
-                                    fontSize = 36.sp,
+                                    fontSize = 32.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = BoliTextPrimaryLight
                                 )
@@ -440,13 +458,13 @@ fun TestYourKnowledgeScreen(
                                     fontFamily = if (usesTamilContent) KidsTamil else KidsLatin,
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (speechPassed) BoliSuccess else BoliTextPrimaryLight
+                                    color = if (speechPassed) BoliSuccessInk else BoliTextPrimaryLight
                                 )
                                 if (speechPassed) {
                                     Icon(
                                         Icons.Filled.CheckCircle,
                                         contentDescription = "Passed",
-                                        tint = BoliSuccess
+                                        tint = BoliSuccessInk
                                     )
                                 }
                             }
@@ -487,11 +505,11 @@ fun TestYourKnowledgeScreen(
                                             speechEngine?.startListening()
                                         }
                                     },
-                                    container = if (speechState is SpeechState.Listening) BoliListening
-                                    else if (speechPassed) BoliSuccess
+                                    container = if (speechState is SpeechState.Listening) BoliError
+                                    else if (speechPassed) BoliSuccessInk
                                     else BoliPurple,
-                                    lip = if (speechState is SpeechState.Listening) BoliError
-                                    else if (speechPassed) SuccessLip
+                                    lip = if (speechState is SpeechState.Listening) BoliDangerDark
+                                    else if (speechPassed) SuccessInkLip
                                     else BoliPurpleLip,
                                     iconTint = Color.White
                                 )
@@ -524,9 +542,9 @@ fun TestYourKnowledgeScreen(
                             Text(
                                 text = statusText,
                                 fontFamily = KidsLatin,
-                                fontSize = 13.sp,
+                                fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium,
-                                color = if (speechPassed) BoliSuccess else BoliPurple,
+                                color = if (speechPassed) BoliSuccessInk else BoliPurple,
                                 textAlign = TextAlign.Center,
                                 modifier = Modifier.fillMaxWidth()
                             )
@@ -567,13 +585,13 @@ fun TestYourKnowledgeScreen(
                                     fontFamily = if (usesTamilContent) KidsTamil else KidsLatin,
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (meaningPassed) BoliSuccess else BoliTextPrimaryLight
+                                    color = if (meaningPassed) BoliSuccessInk else BoliTextPrimaryLight
                                 )
                                 if (meaningPassed) {
                                     Icon(
                                         Icons.Filled.CheckCircle,
                                         contentDescription = "Passed",
-                                        tint = BoliSuccess
+                                        tint = BoliSuccessInk
                                     )
                                 }
                             }
@@ -587,7 +605,7 @@ fun TestYourKnowledgeScreen(
                                     "Choose the meaning of '${currentWord.wordTamil}':"
                                 },
                                 fontFamily = if (usesTamilContent) KidsTamil else KidsLatin,
-                                fontSize = 15.sp,
+                                fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = BoliTextPrimaryLight
                             )
@@ -646,9 +664,7 @@ fun TestYourKnowledgeScreen(
                                 if (currentWordIndex < testWords.lastIndex) "Next Word ➔" else "Finish Test"
                             },
                             onClick = { advanceToNextWord() },
-                            modifier = Modifier.fillMaxWidth(),
-                            container = BoliSuccess,
-                            lip = SuccessLip
+                            modifier = Modifier.fillMaxWidth()
                         )
                     }
 

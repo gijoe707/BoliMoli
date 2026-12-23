@@ -1,7 +1,5 @@
 package com.openpaperlabs.bolimoli.feature.tracing
 
-import com.openpaperlabs.bolimoli.ui.theme.Art
-import com.openpaperlabs.bolimoli.ui.theme.BoliError
 import com.openpaperlabs.bolimoli.ui.theme.BoliGuideBase
 import com.openpaperlabs.bolimoli.ui.theme.BoliGuideLine
 import com.openpaperlabs.bolimoli.ui.theme.BoliGuideMid
@@ -19,6 +17,7 @@ import android.graphics.Path as AndroidPath
 import android.graphics.RectF
 import android.graphics.Region
 import android.graphics.Typeface
+import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -58,6 +57,9 @@ import androidx.compose.ui.unit.sp
 import com.openpaperlabs.bolimoli.core.curriculum.NormalizedPoint
 import kotlin.math.hypot
 import kotlin.math.min
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
+import com.openpaperlabs.bolimoli.ui.theme.TryAgainContainer
+import com.openpaperlabs.bolimoli.ui.theme.TryAgainInk
 
 private enum class TracingResult {
     SUCCESS,
@@ -329,13 +331,13 @@ fun TracingCanvas(
                             .align(Alignment.TopEnd)
                             .padding(12.dp),
                         shape = RoundedCornerShape(12.dp),
-                        color = Art.cFFE8DEF8,
+                        color = BoliPurpleContainer,
                         border = androidx.compose.foundation.BorderStroke(1.dp, BoliPurple)
                     ) {
                         Text(
                             text = letterText,
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                            fontSize = 22.sp,
+                            fontSize = 24.sp,
                             fontWeight = FontWeight.Bold,
                             color = BoliPurple
                         )
@@ -348,9 +350,12 @@ fun TracingCanvas(
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = validationError!!,
-                color = BoliError,
+                color = TryAgainInk,
                 fontSize = 14.sp,
-                fontWeight = FontWeight.Medium
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .background(TryAgainContainer, RoundedCornerShape(12.dp))
+                    .padding(horizontal = 12.dp, vertical = 6.dp)
             )
         }
 

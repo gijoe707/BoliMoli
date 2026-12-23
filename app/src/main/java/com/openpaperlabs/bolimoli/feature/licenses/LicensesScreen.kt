@@ -90,13 +90,7 @@ fun LicensesScreen(
     ) {
         Column {
             Text(
-                text = "உரிமங்கள்",
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold,
-                color = BoliPurple
-            )
-            Text(
-                text = "Licenses - tap an item to read it",
+                text = "Tap an item to read it",
                 fontSize = 13.sp,
                 color = BoliTextSecondaryLight
             )
@@ -147,7 +141,7 @@ private fun LicenseCard(license: LicenseItem) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = license.title,
-                        fontSize = 17.sp,
+                        fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
                         color = BoliTextPrimaryLight
                     )

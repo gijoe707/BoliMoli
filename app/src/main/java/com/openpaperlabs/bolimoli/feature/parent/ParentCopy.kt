@@ -9,7 +9,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -19,6 +18,7 @@ import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.ui.nav.LocalLearningLanguageId
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
+import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
 
 /** Short parent-page labels. The top line follows the learning language. */
 enum class ParentLabel {
@@ -75,7 +75,7 @@ fun ParentLines(
         Text(
             text = parentLearning(label),
             modifier = if (centered) Modifier.fillMaxWidth() else Modifier,
-            fontFamily = FontFamily.Default,
+            fontFamily = KidsTamil,
             fontWeight = FontWeight.Bold,
             fontSize = titleSize,
             color = titleColor,
@@ -86,7 +86,7 @@ fun ParentLines(
         Text(
             text = stringResource(label.interfaceRes()),
             modifier = if (centered) Modifier.fillMaxWidth() else Modifier,
-            fontFamily = FontFamily.Default,
+            fontFamily = KidsTamil,
             fontSize = 12.sp,
             color = subtitleColor,
             textAlign = if (centered) TextAlign.Center else titleAlign,

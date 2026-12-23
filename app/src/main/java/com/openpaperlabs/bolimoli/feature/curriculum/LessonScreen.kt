@@ -1,26 +1,18 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
 import com.openpaperlabs.bolimoli.ui.nav.learningLine
-import com.openpaperlabs.bolimoli.ui.theme.BoliBackgroundLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
 import com.openpaperlabs.bolimoli.ui.theme.BoliError
-import com.openpaperlabs.bolimoli.ui.theme.BoliErrorContainer
-import com.openpaperlabs.bolimoli.ui.theme.BoliOutlineLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleDark
-import com.openpaperlabs.bolimoli.ui.theme.BoliStreakContainer
-import com.openpaperlabs.bolimoli.ui.theme.BoliStreakOrange
-import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessInk
 import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
-import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
-import com.openpaperlabs.bolimoli.ui.theme.BoliTrack
-import com.openpaperlabs.bolimoli.ui.theme.Art
 import com.openpaperlabs.bolimoli.ui.theme.KidsAnswer
 import com.openpaperlabs.bolimoli.ui.theme.KidsButton
 import com.openpaperlabs.bolimoli.ui.theme.KidsChip
@@ -486,9 +478,9 @@ fun LessonCompletionView(
         Text(
             text = "Lesson complete",
             fontFamily = KidsLatin,
-            fontSize = 34.sp,
+            fontSize = 32.sp,
             fontWeight = FontWeight.Bold,
-            color = BoliPurple
+            color = BoliTextPrimaryLight
         )
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -503,7 +495,7 @@ fun LessonCompletionView(
             text = "$starsGained ${if (starsGained == 1) "Star" else "Stars"} earned",
             fontFamily = KidsLatin,
             fontWeight = FontWeight.Bold,
-            fontSize = 22.sp,
+            fontSize = 24.sp,
             color = BoliTextPrimaryLight
         )
 
@@ -555,13 +547,13 @@ fun PrecursorSoundView(
     ) {
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = BoliStreakContainer
+            color = Color.White
         ) {
             Text(
                 text = "Precursor Phonics Sound",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
-                color = BoliStreakOrange,
+                color = BoliTextSecondaryLight,
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
             )
         }
@@ -633,7 +625,7 @@ fun SingleLetterMeaningView(
                 text = "ஓரெழுத்து ஒருமொழி (Single-Letter Word)",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
-                color = BoliSuccess,
+                color = BoliSuccessInk,
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
             )
         }
@@ -790,7 +782,7 @@ fun VocabularyWordSpeechView(
     ) {
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = Art.cFFE3F2FD
+            color = Color.White
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
@@ -798,16 +790,16 @@ fun VocabularyWordSpeechView(
             ) {
                 Text(
                     text = learningLine(MenuLabel.VOCABULARY),
-                    fontFamily = FontFamily.Default,
+                    fontFamily = KidsTamil,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Art.cFF1565C0
+                    color = BoliTextSecondaryLight
                 )
                 Text(
                     text = stringResource(R.string.ui_menu_vocabulary),
-                    fontFamily = FontFamily.Default,
-                    fontSize = 11.sp,
-                    color = Art.cFF1565C0
+                    fontFamily = KidsTamil,
+                    fontSize = 14.sp,
+                    color = BoliTextSecondaryLight
                 )
             }
         }
@@ -844,7 +836,7 @@ fun VocabularyWordSpeechView(
                     text = targetWordText,
                     fontSize = 54.sp,
                     fontWeight = FontWeight.Bold,
-                    color = if (isPassed) BoliSuccess else BoliTextPrimaryLight
+                    color = if (isPassed) BoliSuccessInk else BoliTextPrimaryLight
                 )
 
                 if (word != null && word.syllables.isNotEmpty()) {
@@ -900,7 +892,7 @@ fun VocabularyWordSpeechView(
                 },
             shape = CircleShape,
             color = when {
-                isPassed -> BoliSuccess
+                isPassed -> BoliSuccessInk
                 isListening -> BoliError
                 else -> BoliPurple
             },
@@ -1178,7 +1170,7 @@ fun SayLetterView(
                         text = exercise.targetUnit.text,
                         fontSize = 96.sp,
                         fontWeight = FontWeight.Bold,
-                        color = if (isPassed) BoliSuccess else BoliPurpleDark
+                        color = if (isPassed) BoliSuccessInk else BoliPurpleDark
                     )
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
@@ -1211,8 +1203,8 @@ fun SayLetterView(
             } else {
                 "Getting the sound check ready (saying a word works too)"
             },
-            fontSize = 12.sp,
-            color = BoliOutlineLight
+            fontSize = 14.sp,
+            color = BoliTextSecondaryLight
         )
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -1228,7 +1220,7 @@ fun SayLetterView(
                 .clickable { onMicTap() },
             shape = CircleShape,
             color = when {
-                isPassed -> BoliSuccess
+                isPassed -> BoliSuccessInk
                 isListening -> BoliError
                 else -> BoliPurple
             },

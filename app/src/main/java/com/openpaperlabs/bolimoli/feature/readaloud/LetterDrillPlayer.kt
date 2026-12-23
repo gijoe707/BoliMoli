@@ -6,14 +6,13 @@ import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
 import com.openpaperlabs.bolimoli.ui.nav.learningLine
 import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
 import com.openpaperlabs.bolimoli.ui.theme.BoliError
-import com.openpaperlabs.bolimoli.ui.theme.BoliOutlineLight
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleDark
 import com.openpaperlabs.bolimoli.ui.theme.BoliStarInk
-import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessInk
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
-import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliTrack
 import com.openpaperlabs.bolimoli.ui.theme.Art
 import com.openpaperlabs.bolimoli.ui.theme.KidsButton
@@ -74,10 +73,13 @@ import com.openpaperlabs.bolimoli.core.audio.AppAudioEngine
 import com.openpaperlabs.bolimoli.feature.mascot.KiliCheer
 import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperRow
 import kotlinx.coroutines.delay
+import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
+import com.openpaperlabs.bolimoli.ui.theme.TryAgainAmber
+import com.openpaperlabs.bolimoli.ui.theme.TryAgainInk
 
 private const val DRILL_COMPLETION_DELAY_MS = 1000L
 
-private val DRILL_GREEN_TEXT = BoliSuccess
+private val DRILL_GREEN_TEXT = BoliSuccessInk
 private val DRILL_GREEN_BACKGROUND = Art.cFFE3F5E5
 private val DRILL_YELLOW_BACKGROUND = Art.cFFFFEE58
 private val DRILL_YELLOW_TEXT = BoliStarInk
@@ -195,7 +197,7 @@ fun LetterDrillPlayer(
                         ) {
                             Text(
                                 text = "${current + 1} / ${letters.size}",
-                                color = BoliOutlineLight,
+                                color = BoliTextSecondaryLight,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -219,6 +221,7 @@ fun LetterDrillPlayer(
                         ) {
                             Text(
                                 text = letters[current],
+                                fontFamily = KidsTamil,
                                 fontSize = 64.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = when (currentStatus) {
@@ -261,7 +264,7 @@ fun LetterDrillPlayer(
                                 val foreground = when (status) {
                                     WordStatus.WRONG -> DRILL_YELLOW_TEXT
                                     WordStatus.CORRECT -> DRILL_GREEN_TEXT
-                                    WordStatus.SKIPPED -> BoliOutlineLight
+                                    WordStatus.SKIPPED -> BoliTextSecondaryLight
                                     else -> if (isNext) BoliPurpleDark else BoliTextPrimaryLight
                                 }
                                 Surface(
@@ -271,7 +274,7 @@ fun LetterDrillPlayer(
                                 ) {
                                     Text(
                                         text = letter,
-                                        fontSize = 22.sp,
+                                        fontSize = 24.sp,
                                         fontWeight = if (status == WordStatus.CORRECT || status == WordStatus.WRONG) {
                                             FontWeight.Bold
                                         } else {
@@ -315,7 +318,7 @@ fun LetterDrillPlayer(
                 val micColor = when (controller.micState) {
                     MicState.OFF -> BoliPurple
                     MicState.LISTENING -> BoliError
-                    MicState.HELPING -> Art.cFFF9A825
+                    MicState.HELPING -> TryAgainAmber
                 }
                 Surface(
                     modifier = Modifier
@@ -340,7 +343,7 @@ fun LetterDrillPlayer(
                         Icon(
                             Icons.Default.Mic,
                             contentDescription = if (controller.micState == MicState.OFF) "Start listening" else "Stop listening",
-                            tint = Color.White,
+                            tint = if (controller.micState == MicState.HELPING) TryAgainInk else Color.White,
                             modifier = Modifier.size(40.dp)
                         )
                     }

@@ -3,6 +3,7 @@ package com.openpaperlabs.bolimoli.ui.nav
 import androidx.annotation.StringRes
 import com.openpaperlabs.bolimoli.AppScreen
 import com.openpaperlabs.bolimoli.R
+import com.openpaperlabs.bolimoli.ui.theme.StopIcon
 
 /** Which menu row this is. The learning-language line is chosen from this key. */
 enum class MenuLabel {
@@ -22,7 +23,6 @@ data class MenuDestination(
 /** An accordion group in the hamburger menu. */
 data class MenuSection(
     val id: String,
-    val icon: String,
     val label: MenuLabel,
     @StringRes val titleRes: Int,
     val items: List<MenuDestination>
@@ -34,14 +34,14 @@ object AppMenu {
 
     val sections: List<MenuSection> = listOf(
         MenuSection(
-            id = "letters", icon = "🔤", label = MenuLabel.LETTERS, titleRes = R.string.ui_menu_letters,
+            id = "letters", label = MenuLabel.LETTERS, titleRes = R.string.ui_menu_letters,
             items = listOf(
                 MenuDestination(AppScreen.VOWELS, MenuLabel.VOWELS, R.string.ui_menu_vowels),
                 MenuDestination(AppScreen.CONSONANTS, MenuLabel.CONSONANTS, R.string.ui_menu_consonants)
             )
         ),
         MenuSection(
-            id = "practice", icon = "🎯", label = MenuLabel.PRACTICE, titleRes = R.string.ui_practice,
+            id = "practice", label = MenuLabel.PRACTICE, titleRes = R.string.ui_practice,
             items = listOf(
                 MenuDestination(AppScreen.VOCABULARY_SPEECH, MenuLabel.VOCABULARY, R.string.ui_menu_vocabulary),
                 MenuDestination(AppScreen.TAMIL_READING_PRACTICE, MenuLabel.GROUPED_READING, R.string.ui_menu_grouped_reading),
@@ -49,20 +49,43 @@ object AppMenu {
             )
         ),
         MenuSection(
-            id = "reading", icon = "📖", label = MenuLabel.READING, titleRes = R.string.ui_menu_reading,
+            id = "reading", label = MenuLabel.READING, titleRes = R.string.ui_menu_reading,
             items = listOf(
                 MenuDestination(AppScreen.READ_ALOUD, MenuLabel.STORIES, R.string.ui_menu_stories),
                 MenuDestination(AppScreen.CUSTOM_READER, MenuLabel.CUSTOM, R.string.ui_menu_custom)
             )
         ),
         MenuSection(
-            id = "parents", icon = "🛡️", label = MenuLabel.PARENTS, titleRes = R.string.ui_menu_parents,
+            id = "parents", label = MenuLabel.PARENTS, titleRes = R.string.ui_menu_parents,
             items = listOf(
                 MenuDestination(AppScreen.PARENT_DASHBOARD, MenuLabel.PARENT_DASHBOARD, R.string.ui_parent_dashboard),
                 MenuDestination(AppScreen.PROFILE_SELECT, MenuLabel.SWITCH_PROFILE, R.string.ui_switch_profile),
                 MenuDestination(AppScreen.LICENSES, MenuLabel.LICENSES, R.string.ui_menu_licenses)
             )
         )
+    )
+
+    /** The same picture as on the home path. Vowels and consonants show a real letter of the learning language. */
+    fun iconFor(screen: AppScreen, languageId: String): StopIcon {
+        val (vowel, consonant) = SCRIPT_LETTERS[languageId] ?: SCRIPT_LETTERS.getValue("ta")
+        return when (screen) {
+            AppScreen.VOWELS -> StopIcon.Letter(vowel)
+            AppScreen.CONSONANTS -> StopIcon.Letter(consonant)
+            AppScreen.TAMIL_READING_PRACTICE -> StopIcon.Reading
+            AppScreen.VOCABULARY_SPEECH -> StopIcon.Vocabulary
+            AppScreen.READ_ALOUD -> StopIcon.Stories
+            AppScreen.TEST_KNOWLEDGE -> StopIcon.Quiz
+            AppScreen.CUSTOM_READER -> StopIcon.OwnText
+            AppScreen.PARENT_DASHBOARD -> StopIcon.ParentDashboard
+            AppScreen.PROFILE_SELECT -> StopIcon.Profiles
+            AppScreen.LICENSES -> StopIcon.Licenses
+            else -> StopIcon.Home
+        }
+    }
+
+    private val SCRIPT_LETTERS = mapOf(
+        "ta" to ("அ" to "க"), "hi" to ("अ" to "क"), "te" to ("అ" to "క"),
+        "kn" to ("ಅ" to "ಕ"), "ml" to ("അ" to "ക")
     )
 
     /** Every screen the menu can open. */

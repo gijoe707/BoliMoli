@@ -27,7 +27,7 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliError
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleDark
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleLip
-import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessInk
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.KidsButton
 import com.openpaperlabs.bolimoli.ui.theme.KidsDoneTick
@@ -41,10 +41,8 @@ import com.openpaperlabs.bolimoli.ui.theme.KidsLatin
 import com.openpaperlabs.bolimoli.ui.theme.KidsStage
 import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
 import com.openpaperlabs.bolimoli.ui.theme.StageLip
-import com.openpaperlabs.bolimoli.ui.theme.SuccessLip
 import com.openpaperlabs.bolimoli.ui.theme.kidsSky
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
 import com.openpaperlabs.bolimoli.ui.nav.NestedBackHandler
@@ -76,10 +74,10 @@ import com.openpaperlabs.bolimoli.feature.readaloud.EarnedStars
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadingStats
 import com.openpaperlabs.bolimoli.feature.readaloud.StatsRecorder
 import com.openpaperlabs.bolimoli.feature.readaloud.StoryStars
-import com.openpaperlabs.bolimoli.ui.theme.StarIcon
-import com.openpaperlabs.bolimoli.ui.theme.StarLip
 import android.os.SystemClock
 import androidx.compose.foundation.layout.size
+import com.openpaperlabs.bolimoli.ui.theme.BoliText
+import com.openpaperlabs.bolimoli.ui.theme.SuccessInkLip
 
 data class VocabularyCategory(
     val id: String,
@@ -401,29 +399,24 @@ fun VocabularySpeechScreen(
             .kidsSky()
             .padding(16.dp)
     ) {
-        // Top Header
-        Row(
+        // The top bar already names the screen, so only an open category needs a title
+        if (currentCategory != null) Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = currentCategory?.titleTamil ?: learningLine(MenuLabel.VOCABULARY),
-                    fontFamily = FontFamily.Default,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 22.sp,
-                    color = BoliPurple
+                    text = currentCategory.titleTamil,
+                    style = BoliText.tamilTitle
                 )
                 Text(
-                    text = currentCategory?.titleEnglish ?: stringResource(R.string.ui_menu_vocabulary),
-                    fontFamily = FontFamily.Default,
-                    fontSize = 13.sp,
-                    color = BoliTextSecondaryLight
+                    text = currentCategory.titleEnglish,
+                    style = BoliText.caption
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        if (currentCategory != null) Spacer(modifier = Modifier.height(16.dp))
 
         if (currentCategory == null) {
             // Category Grid Hub
@@ -461,7 +454,7 @@ fun VocabularySpeechScreen(
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     val stats = result!!
                     if (missedWords == 0) {
-                        Text("Well done!", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = BoliSuccess)
+                        Text("Well done!", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = BoliSuccessInk)
                         EarnedStars(currentCategory.items.size, stats, earned = if (saidThisRun.size == currentCategory.items.size) {
                             categoryStars(currentCategory)
                         } else {
@@ -505,7 +498,7 @@ fun VocabularySpeechScreen(
                         Text(
                             text = "${currentItem.emoji} Item ${activeItemIndex + 1} of ${currentCategory.items.size}",
                             fontFamily = KidsLatin,
-                            fontSize = 13.sp,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = BoliPurple
                         )
@@ -525,7 +518,7 @@ fun VocabularySpeechScreen(
                         fontWeight = FontWeight.Bold,
                         fontFamily = KidsTamil,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                        color = if (isPassed) BoliSuccess else BoliPurpleDark
+                        color = if (isPassed) BoliSuccessInk else BoliPurpleDark
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -557,7 +550,7 @@ fun VocabularySpeechScreen(
                         Text(
                             "Tap to hear pronunciation",
                             fontFamily = KidsLatin,
-                            fontSize = 15.sp,
+                            fontSize = 16.sp,
                             color = BoliPurple
                         )
                     }
@@ -583,7 +576,7 @@ fun VocabularySpeechScreen(
             Text(
                 text = speechStatusText.ifBlank { "Tap mic to speak '${currentItem.tamil}'" },
                 fontFamily = KidsLatin,
-                fontSize = 15.sp,
+                fontSize = 16.sp,
                 fontWeight = FontWeight.Medium,
                 color = BoliTextSecondaryLight,
                 modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -633,12 +626,12 @@ fun VocabularySpeechScreen(
                         }
                     },
                     container = when {
-                        isPassed -> BoliSuccess
+                        isPassed -> BoliSuccessInk
                         isListening -> BoliError
                         else -> BoliPurple
                     },
                     lip = when {
-                        isPassed -> SuccessLip
+                        isPassed -> SuccessInkLip
                         isListening -> BoliDangerDark
                         else -> BoliPurpleLip
                     },
@@ -663,8 +656,6 @@ fun VocabularySpeechScreen(
                             }
                         }
                     },
-                    container = if (isPassed) BoliSuccess else BoliPurple,
-                    lip = if (isPassed) SuccessLip else BoliPurpleLip,
                     fillWidth = true,
                     modifier = Modifier.weight(1f)
                 )
@@ -722,7 +713,7 @@ private fun CategoryCard(
             Text(
                 text = "${category.items.size} words",
                 fontFamily = KidsLatin,
-                fontSize = 12.sp,
+                fontSize = 14.sp,
                 color = BoliTextSecondaryLight
             )
             Spacer(modifier = Modifier.height(6.dp))

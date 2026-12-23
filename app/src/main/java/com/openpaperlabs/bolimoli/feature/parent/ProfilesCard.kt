@@ -5,7 +5,7 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliError
 import com.openpaperlabs.bolimoli.ui.theme.BoliNeutralTile
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
-import com.openpaperlabs.bolimoli.ui.theme.BoliSuccess
+import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessInk
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import androidx.compose.foundation.layout.Arrangement
@@ -44,7 +44,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -52,6 +51,7 @@ import androidx.compose.ui.unit.sp
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.profile.ChildProfile
 import com.openpaperlabs.bolimoli.feature.profile.ProfileEditorDialog
+import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
 
 /**
  * Parent section card for managing child profiles: create, edit, delete, and switch.
@@ -82,7 +82,7 @@ fun ProfilesCard(
             Text(
                 text = stringResource(R.string.ui_profiles_hint),
                 fontSize = 12.sp,
-                fontFamily = FontFamily.Default,
+                fontFamily = KidsTamil,
                 color = BoliTextSecondaryLight
             )
 
@@ -108,14 +108,14 @@ fun ProfilesCard(
                                 color = BoliPurpleContainer
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
-                                    Text(profile.avatar, fontSize = 22.sp)
+                                    Text(profile.avatar, fontSize = 24.sp)
                                 }
                             }
                             Spacer(modifier = Modifier.width(12.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = profile.name,
-                                    fontSize = 15.sp,
+                                    fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = BoliTextPrimaryLight,
                                     maxLines = 1,
@@ -125,8 +125,8 @@ fun ProfilesCard(
                                     Text(
                                         text = stringResource(R.string.ui_active_now),
                                         fontSize = 12.sp,
-                                        fontFamily = FontFamily.Default,
-                                        color = BoliSuccess,
+                                        fontFamily = KidsTamil,
+                                        color = BoliSuccessInk,
                                         fontWeight = FontWeight.Medium
                                     )
                                 }
@@ -216,12 +216,12 @@ fun ProfilesCard(
                 Column {
                     Text(
                         "${parentLearning(ParentLabel.DELETE)} ${profile.name}?",
-                        fontFamily = FontFamily.Default,
+                        fontFamily = KidsTamil,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
                         stringResource(R.string.ui_delete_named, profile.name),
-                        fontFamily = FontFamily.Default,
+                        fontFamily = KidsTamil,
                         fontSize = 12.sp
                     )
                 }
@@ -230,7 +230,7 @@ fun ProfilesCard(
                 Text(
                     stringResource(R.string.ui_delete_profile_body, profile.name),
                     fontSize = 14.sp,
-                    fontFamily = FontFamily.Default
+                    fontFamily = KidsTamil
                 )
             },
             confirmButton = {

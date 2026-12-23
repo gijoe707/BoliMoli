@@ -40,18 +40,13 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliConsonantContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliConsonantLip
 import com.openpaperlabs.bolimoli.ui.theme.BoliConsonantText
 import com.openpaperlabs.bolimoli.ui.theme.BoliText
-import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
-import com.openpaperlabs.bolimoli.ui.theme.KidsCard
-import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliUyirmeiContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliUyirmeiLip
 import com.openpaperlabs.bolimoli.ui.theme.BoliUyirmeiText
 import com.openpaperlabs.bolimoli.ui.theme.BoliVowelContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliVowelLip
 import com.openpaperlabs.bolimoli.ui.theme.BoliVowelText
-import com.openpaperlabs.bolimoli.ui.theme.KidsLatin
 import com.openpaperlabs.bolimoli.ui.theme.KidsLetterTile
-import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
 import com.openpaperlabs.bolimoli.ui.theme.kidsSky
 
 private const val GRID_COLUMNS = 4
@@ -75,9 +70,6 @@ fun VowelsScreen(
         ?: CurriculumRepository.VOWEL_UNITS
     val nextUp = nextUnitId(progress, if (packUnits == null) vowels + CurriculumRepository.UNIT_AYTHAM else vowels)
     GridPage(
-        titleTamil = learningLine(MenuLabel.VOWELS),
-        subtitle = stringResource(R.string.ui_menu_vowels),
-        onBack = onBack,
         modifier = modifier
     ) {
         items(vowels, key = { it.id }) { unit ->
@@ -124,9 +116,6 @@ fun ConsonantsScreen(
     val nextUnit = consonants?.let { nextUnitId(progress, it) }
     val nextFamily = PathProgress.nextUp(familyProgress)
     GridPage(
-        titleTamil = learningLine(MenuLabel.CONSONANTS),
-        subtitle = stringResource(R.string.ui_menu_consonants),
-        onBack = onBack,
         modifier = modifier
     ) {
         if (consonants != null) {
@@ -173,13 +162,10 @@ fun ConsonantFamilyScreen(
     val nextUp = nextUnitId(progress, ordered)
 
     GridPage(
-        titleTamil = "${family.mei.text}  ·  ${learningLine(MenuLabel.CONSONANTS)}",
-        subtitle = stringResource(R.string.ui_menu_consonants),
-        onBack = onBack,
         modifier = modifier
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
-            SectionLabel(titleTamil = "மெய்", subtitle = "Consonant with pulli")
+            SectionLabel(titleTamil = "${family.mei.text}  ·  மெய்", subtitle = "Consonant with pulli")
         }
         item(key = family.mei.id) {
             UnitTile(
@@ -212,9 +198,6 @@ private fun nextUnitId(progress: ProgressState, units: List<PhonicsUnit>): Strin
 
 @Composable
 private fun GridPage(
-    titleTamil: String,
-    subtitle: String,
-    onBack: () -> Unit,
     modifier: Modifier = Modifier,
     content: androidx.compose.foundation.lazy.grid.LazyGridScope.() -> Unit
 ) {
@@ -225,13 +208,6 @@ private fun GridPage(
             .kidsSky()
             .padding(16.dp)
     ) {
-        KidsCard(modifier = Modifier.fillMaxWidth()) {
-            Text(text = titleTamil, style = BoliText.tamilDisplay)
-            Text(text = subtitle, style = BoliText.caption)
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
         LazyVerticalGrid(
             columns = GridCells.Fixed(if (wide) 6 else GRID_COLUMNS),
             // Room for the marks on the rim of the first and last row
@@ -249,16 +225,11 @@ private fun SectionLabel(titleTamil: String, subtitle: String) {
     Column(modifier = Modifier.padding(top = 6.dp)) {
         Text(
             text = titleTamil,
-            fontFamily = KidsTamil,
-            fontWeight = FontWeight.Bold,
-            fontSize = 22.sp,
-            color = BoliTextPrimaryLight
+            style = BoliText.tamilTitle
         )
         Text(
             text = subtitle,
-            fontFamily = KidsLatin,
-            fontSize = 15.sp,
-            color = BoliTextSecondaryLight
+            style = BoliText.caption
         )
     }
 }

@@ -69,7 +69,7 @@ fun WordPracticeCard(
             WordIllustration(key = word.illustration, modifier = Modifier.size(88.dp))
             Text(
                 text = word.wordTamil,
-                fontSize = 17.sp,
+                fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 fontFamily = KidsTamil,
                 color = BoliPurpleDark,
@@ -78,7 +78,7 @@ fun WordPracticeCard(
             )
             Text(
                 text = word.wordEnglish,
-                fontSize = 12.sp,
+                fontSize = 14.sp,
                 fontFamily = KidsLatin,
                 color = BoliTextSecondaryLight,
                 textAlign = TextAlign.Center

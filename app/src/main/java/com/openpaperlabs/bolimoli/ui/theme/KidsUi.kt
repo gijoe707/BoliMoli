@@ -29,13 +29,16 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -46,14 +49,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.inset
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -136,17 +140,21 @@ fun Modifier.kidsShake(trigger: Int): Modifier {
     return graphicsLayer { translationX = shift.value * density }
 }
 
-private fun DrawScope.drawGloss(shape: Shape) {
+/** Most the gloss may lighten a face. White labels on [BoliPurple] stay above 4.5:1 up to about 0.15. */
+internal const val GLOSS_ALPHA = 0.12f
+
+/** Goes behind the content, so it never washes out a label. */
+private fun DrawScope.drawGloss(shape: Shape, rim: Color = Color.White.copy(alpha = 0.55f)) {
     drawRect(
         brush = Brush.verticalGradient(
-            0f to Color.White.copy(alpha = 0.38f),
+            0f to Color.White.copy(alpha = GLOSS_ALPHA),
             0.45f to Color.Transparent
         )
     )
     val outline = shape.createOutline(size, layoutDirection, this)
     drawOutline(
         outline = outline,
-        color = Color.White.copy(alpha = 0.55f),
+        color = rim,
         style = Stroke(width = 2.dp.toPx())
     )
 }
@@ -199,6 +207,8 @@ fun KidsDepth(
     }
     val faceColor = if (enabled) container else DisabledFace
     val edge = if (enabled) lip else DisabledLip
+    // A white button on a white card needs an edge all the way round, not only the lip below
+    val rim = if (onClick != null && faceColor.luminance() > 0.7f) edge else Color.White.copy(alpha = 0.55f)
     val drawnShape = if (circleSize != null) CircleShape else shape
     val fillsParent = circleSize != null || square || expand
     val clickMod = if (onClick != null) {
@@ -218,7 +228,9 @@ fun KidsDepth(
             .then(if (square) Modifier.aspectRatio(1f) else Modifier)
             .then(if (expand) Modifier.fillMaxSize() else Modifier)
             .graphicsLayer { scaleX = scale; scaleY = scale }
-            .then(clickMod)
+            .then(clickMod),
+        // A width given by the caller also reaches the face, so the face always covers its lip
+        propagateMinConstraints = true
     ) {
         Box(Modifier.matchParentSize().clip(drawnShape).background(edge))
         Box(
@@ -237,10 +249,7 @@ fun KidsDepth(
                 .offset(y = press)
                 .clip(drawnShape)
                 .background(faceColor)
-                .drawWithContent {
-                    drawContent()
-                    drawGloss(drawnShape)
-                }
+                .drawBehind { drawGloss(drawnShape, rim) }
                 .padding(contentPadding),
             contentAlignment = Alignment.Center,
             content = content
@@ -295,9 +304,7 @@ fun KidsButton(
                 Text(
                     text = label,
                     color = if (enabled) contentColor else DisabledInk,
-                    fontFamily = FontFamily.Default,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp,
+                    style = BoliText.button.copy(fontFamily = KidsTamil, fontSize = 16.sp, lineHeight = 24.sp),
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -305,9 +312,7 @@ fun KidsButton(
                 Text(
                     text = subtitle,
                     color = if (enabled) contentColor else DisabledInk,
-                    fontFamily = FontFamily.Default,
-                    fontWeight = FontWeight.Medium,
-                    fontSize = 12.sp,
+                    style = BoliText.caption,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -474,13 +479,27 @@ fun KidsProgressTrack(
                 .height(16.dp)
                 .clip(shape)
                 .background(fill)
-                .drawWithContent {
-                    drawContent()
-                    drawGloss(shape)
-                }
+                .drawBehind { drawGloss(shape) }
         )
     }
 }
+
+/** A text box must stay readable on the sky, so it has its own white background and a dark edge. */
+@Composable
+fun kidsFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
+    focusedContainerColor = Color.White,
+    unfocusedContainerColor = Color.White,
+    errorContainerColor = Color.White,
+    focusedTextColor = BoliTextPrimaryLight,
+    unfocusedTextColor = BoliTextPrimaryLight,
+    focusedPlaceholderColor = BoliTextSecondaryLight,
+    unfocusedPlaceholderColor = BoliTextSecondaryLight,
+    focusedLabelColor = BoliPurple,
+    unfocusedLabelColor = BoliTextSecondaryLight,
+    focusedBorderColor = BoliPurple,
+    unfocusedBorderColor = BoliFieldBorder,
+    cursorColor = BoliPurple
+)
 
 enum class KidsAnswer { Idle, Correct, Wrong }
 
@@ -524,7 +543,7 @@ fun KidsChoiceTile(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             if (state == KidsAnswer.Correct) {
-                CheckIcon(tint = SuccessLip, modifier = Modifier.size(22.dp))
+                CheckIcon(tint = BoliSuccessInk, modifier = Modifier.size(22.dp))
                 Box(Modifier.size(8.dp))
             } else if (state == KidsAnswer.Wrong) {
                 RetryIcon(tint = TryAgainInk, modifier = Modifier.size(22.dp))
@@ -564,13 +583,16 @@ fun KidsLetterTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // The widest letters, such as ஔ, step down until they fit the tile
+    var letterSize by remember(letter) { mutableStateOf(BoliText.learningTile.fontSize) }
     Box(modifier.kidsBob(bobbing)) {
         KidsDepth(
             container = face,
             lip = lip,
             onClick = onClick,
             shape = RoundedCornerShape(24.dp),
-            square = true,
+            // As tall as its content, so the sound under the letter is never cut on a narrow phone or with large text
+            fillWidth = true,
             modifier = Modifier.fillMaxWidth(),
             minHeight = 0.dp,
             contentPadding = PaddingValues(6.dp)
@@ -581,7 +603,7 @@ fun KidsLetterTile(
             ) {
                 Box(
                     modifier = Modifier
-                        .height(48.dp)
+                        .heightIn(min = 48.dp)
                         .fillMaxWidth()
                         .drawBehind {
                             drawCircle(Color.White.copy(alpha = 0.7f), radius = size.height * 0.62f)
@@ -591,17 +613,17 @@ fun KidsLetterTile(
                     Text(
                         text = letter,
                         style = BoliText.learningTile,
+                        fontSize = letterSize,
                         color = ink,
                         maxLines = 1,
                         softWrap = false,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
+                        onTextLayout = { if (it.didOverflowWidth && letterSize > 20.sp) letterSize *= 0.9f }
                     )
                 }
                 Text(
                     text = phonics,
-                    fontSize = 13.sp,
-                    fontFamily = KidsTamil,
-                    color = BoliTextSecondaryLight,
+                    style = BoliText.caption.copy(fontFamily = KidsTamil),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -631,7 +653,7 @@ fun KidsLetterTile(
  */
 @Composable
 fun KidsPathNode(
-    icon: String,
+    icon: StopIcon,
     title: String,
     subtitle: String,
     done: Boolean,
@@ -639,7 +661,7 @@ fun KidsPathNode(
     bouncing: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    iconFont: FontFamily = KidsTamil,
+    titleFont: FontFamily = KidsTamil,
     iconAtEnd: Boolean = false
 ) {
     KidsDepth(
@@ -657,7 +679,7 @@ fun KidsPathNode(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            if (!iconAtEnd) PathIcon(icon, iconFont, done)
+            if (!iconAtEnd) PathIcon(icon, titleFont, done)
             Column(
                 modifier = Modifier
                     .weight(1f)
@@ -665,7 +687,7 @@ fun KidsPathNode(
             ) {
                 Text(
                     text = title,
-                    style = BoliText.tamilTitle.copy(fontFamily = iconFont),
+                    style = BoliText.tamilTitle.copy(fontFamily = titleFont),
                     color = BoliTextPrimaryLight,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -674,14 +696,23 @@ fun KidsPathNode(
                     text = subtitle,
                     style = BoliText.caption,
                     color = BoliTextPrimaryLight,
-                    maxLines = 2,
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis
                 )
                 if (done && stars > 0) {
-                    KidsStarRow(stars, starSize = 18.dp, filled = BoliStarGoldContainer, empty = SuccessLip)
+                    // On its own dark pill: gold is not readable straight on the green bubble
+                    KidsStarRow(
+                        stars,
+                        Modifier
+                            .padding(top = 4.dp)
+                            .background(BoliSuccessInk, CircleShape)
+                            .padding(horizontal = 8.dp, vertical = 3.dp),
+                        starSize = 16.dp,
+                        onDark = true
+                    )
                 }
             }
-            if (iconAtEnd) PathIcon(icon, iconFont, done)
+            if (iconAtEnd) PathIcon(icon, titleFont, done)
         }
     }
 }
@@ -691,23 +722,14 @@ val KidsPathIconSize = 64.dp
 val KidsPathIconInset = 10.dp
 
 @Composable
-private fun PathIcon(icon: String, font: FontFamily, done: Boolean) {
+private fun PathIcon(icon: StopIcon, font: FontFamily, done: Boolean) {
     Box(
         modifier = Modifier
             .size(KidsPathIconSize)
-            .background(if (done) SuccessLip else BoliPurple, CircleShape),
+            .background(if (done) BoliSuccessInk else BoliPurple, CircleShape),
         contentAlignment = Alignment.Center
     ) {
-        Text(
-            text = icon,
-            color = Color.White,
-            fontSize = if (icon.length > 2) 15.sp else 28.sp,
-            fontWeight = FontWeight.Bold,
-            fontFamily = font,
-            maxLines = 1,
-            softWrap = false,
-            textAlign = TextAlign.Center
-        )
+        StopGlyph(icon, tint = Color.White, size = 34.dp, font = font)
     }
 }
 
@@ -717,7 +739,7 @@ fun KidsDoneTick(modifier: Modifier = Modifier, size: Dp = 24.dp) {
     Box(
         modifier = modifier
             .size(size)
-            .background(BoliSuccess, CircleShape)
+            .background(BoliSuccessInk, CircleShape)
             .semantics { contentDescription = "Done" },
         contentAlignment = Alignment.Center
     ) {
@@ -731,22 +753,42 @@ fun KidsStarRow(
     stars: Int,
     modifier: Modifier = Modifier,
     starSize: Dp = 18.dp,
-    filled: Color = StarLip,
-    empty: Color = StageLip
+    onDark: Boolean = false
 ) {
     Row(
         modifier = modifier.semantics { contentDescription = "$stars of 3 stars" },
         horizontalArrangement = Arrangement.spacedBy(starSize / 6)
     ) {
-        repeat(3) { StarIcon(tint = if (it < stars) filled else empty, modifier = Modifier.size(starSize)) }
+        repeat(3) { ScoreStar(filled = it < stars, onDark = onDark, modifier = Modifier.size(starSize)) }
     }
 }
 
+/** An earned star is solid gold, a missing one is only an outline, so they differ without colour too. */
 @Composable
-fun KidsRibbon(title: String, tint: Color, modifier: Modifier = Modifier) {
+private fun ScoreStar(filled: Boolean, onDark: Boolean, modifier: Modifier = Modifier) {
+    androidx.compose.foundation.Canvas(modifier) {
+        val line = size.minDimension * 0.09f
+        inset(line / 2f) {
+            val star = starPath(size.minDimension)
+            if (filled) drawPath(star, BoliStarGold)
+            if (!filled || !onDark) {
+                val edge = when {
+                    filled -> StarEdge
+                    onDark -> BoliSuccessContainer
+                    else -> BoliFieldBorder
+                }
+                drawPath(star, edge, style = Stroke(width = line, join = StrokeJoin.Round))
+            }
+        }
+    }
+}
+
+/** Name of a part of the path. One neutral look, so it never competes with the stops. */
+@Composable
+fun KidsRibbon(title: String, modifier: Modifier = Modifier) {
     KidsDepth(
-        container = lerp(Color.White, tint, 0.14f),
-        lip = tint,
+        container = BoliChipIdle,
+        lip = StageLip,
         modifier = modifier,
         shape = RoundedCornerShape(percent = 50),
         lipThickness = 5.dp,
@@ -755,8 +797,8 @@ fun KidsRibbon(title: String, tint: Color, modifier: Modifier = Modifier) {
     ) {
         Text(
             text = title,
-            style = BoliText.heading,
-            color = BoliTextPrimaryLight,
+            style = BoliText.button,
+            color = BoliTextSecondaryLight,
             textAlign = TextAlign.Center,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis

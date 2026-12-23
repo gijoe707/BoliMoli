@@ -1,34 +1,36 @@
 package com.openpaperlabs.bolimoli.ui.theme
 
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 
 private val LightColorScheme = lightColorScheme(
     primary = BoliPurple,
     onPrimary = BoliSurfaceLight,
     primaryContainer = BoliPurpleContainer,
     onPrimaryContainer = BoliPurpleDark,
-    secondary = WorldBlue,
+    secondary = BoliPurple,
     onSecondary = BoliSurfaceLight,
-    secondaryContainer = BoliConsonantContainer,
-    onSecondaryContainer = BoliConsonantText,
-    tertiary = BoliStreakOrange,
+    secondaryContainer = BoliPurpleContainer,
+    onSecondaryContainer = BoliPurpleDark,
+    tertiary = BoliPurple,
     onTertiary = BoliSurfaceLight,
-    tertiaryContainer = BoliStreakContainer,
-    onTertiaryContainer = StreakLip,
+    tertiaryContainer = BoliPurpleContainer,
+    onTertiaryContainer = BoliPurpleDark,
     background = SkyBottom,
     onBackground = BoliTextPrimaryLight,
     surface = BoliSurfaceLight,
     onSurface = BoliTextPrimaryLight,
     surfaceVariant = BoliChipIdle,
     onSurfaceVariant = BoliTextSecondaryLight,
-    outline = StageLip,
-    error = TryAgainAmber,
-    errorContainer = TryAgainContainer,
-    onError = TryAgainInk,
-    onErrorContainer = TryAgainInk
+    outline = BoliFieldBorder,
+    error = BoliError,
+    errorContainer = BoliErrorContainer,
+    onError = BoliSurfaceLight,
+    onErrorContainer = BoliDangerDark
 )
 
 private val DarkColorScheme = darkColorScheme(
@@ -63,7 +65,8 @@ fun BoliMoliTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+        typography = Typography
+    ) {
+        CompositionLocalProvider(LocalContentColor provides colorScheme.onBackground, content = content)
+    }
 }
