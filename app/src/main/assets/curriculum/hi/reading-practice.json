@@ -1,26 +1,188 @@
 {
   "schemaVersion": 1,
   "reviewStatus": "draft",
-  "groups": [
+  "sections": [
     {
-      "id": "hi:letters",
-      "title": "अक्षर",
-      "items": [
-        "अ",
-        "आ",
-        "इ",
-        "ई",
-        "उ",
-        "ऊ"
-      ]
-    },
-    {
-      "id": "hi:combinations",
-      "title": "दो अक्षर",
-      "items": [
-        "कम",
-        "नदी",
-        "फल"
+      "id": "hi:reading",
+      "titleTamil": "पढ़ने का अभ्यास",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "hi:letters",
+          "titleTamil": "समूह १",
+          "titleEnglish": "Group 1",
+          "grade": 1,
+          "letters": "अ ब क म",
+          "words": "अब कम मक बक"
+        },
+        {
+          "id": "hi:combinations",
+          "titleTamil": "समूह २",
+          "titleEnglish": "Group 2",
+          "grade": 1,
+          "letters": "घ र ज ल",
+          "words": "घर जल अज रब"
+        },
+        {
+          "id": "hi:group_3",
+          "titleTamil": "समूह ३",
+          "titleEnglish": "Group 3",
+          "grade": 1,
+          "letters": "न च प त",
+          "words": "नल पल तन चल"
+        },
+        {
+          "id": "hi:group_4",
+          "titleTamil": "समूह ४",
+          "titleEnglish": "Group 4",
+          "grade": 1,
+          "letters": "स ट ड व",
+          "words": "बस रस वन डर"
+        },
+        {
+          "id": "hi:group_5",
+          "titleTamil": "समूह ५",
+          "titleEnglish": "Group 5",
+          "grade": 1,
+          "letters": "फ ख ग द",
+          "words": "फल खत गज दस"
+        },
+        {
+          "id": "hi:group_6",
+          "titleTamil": "समूह ६",
+          "titleEnglish": "Group 6",
+          "grade": 1,
+          "letters": "ह थ ध श",
+          "words": "हल रथ धन शक"
+        },
+        {
+          "id": "hi:group_7",
+          "titleTamil": "समूह ७",
+          "titleEnglish": "Group 7",
+          "grade": 1,
+          "letters": "य भ छ ण",
+          "words": "भय छत जय गण"
+        },
+        {
+          "id": "hi:group_8",
+          "titleTamil": "तीन अक्षर",
+          "titleEnglish": "Group 8",
+          "grade": 1,
+          "letters": "क म ल न",
+          "words": "कमल नहर मटर शहद सड़क महल कलम बतख"
+        },
+        {
+          "id": "hi:group_9",
+          "titleTamil": "आ की मात्रा",
+          "titleEnglish": "Group 9",
+          "grade": 2,
+          "letters": "ा क न म",
+          "words": "आम काम नाम माला बाजा राजा"
+        },
+        {
+          "id": "hi:group_10",
+          "titleTamil": "इ की मात्रा",
+          "titleEnglish": "Group 10",
+          "grade": 2,
+          "letters": "ि द न त",
+          "words": "दिन तिल किला सितार गिलास"
+        },
+        {
+          "id": "hi:group_11",
+          "titleTamil": "ई की मात्रा",
+          "titleEnglish": "Group 11",
+          "grade": 2,
+          "letters": "ी प न ख",
+          "words": "पानी खीरा नदी चीनी दीदी"
+        },
+        {
+          "id": "hi:group_12",
+          "titleTamil": "उ और ऊ की मात्रा",
+          "titleEnglish": "Group 12",
+          "grade": 2,
+          "letters": "ु ू ग फ",
+          "words": "गुड़ पुल फूल झूला आलू"
+        },
+        {
+          "id": "hi:group_13",
+          "titleTamil": "ए और ऐ की मात्रा",
+          "titleEnglish": "Group 13",
+          "grade": 2,
+          "letters": "े ै श प",
+          "words": "शेर पेड़ केला पैसा थैला"
+        },
+        {
+          "id": "hi:group_14",
+          "titleTamil": "ओ और औ की मात्रा",
+          "titleEnglish": "Group 14",
+          "grade": 2,
+          "letters": "ो ौ म र",
+          "words": "मोर तोता रोटी कौआ नौका"
+        },
+        {
+          "id": "hi:group_15",
+          "titleTamil": "बिंदु और चंद्रबिंदु",
+          "titleEnglish": "Group 15",
+          "grade": 2,
+          "letters": "ं ँ अ च",
+          "words": "अंगूर पंखा बंदर चाँद आँख"
+        },
+        {
+          "id": "hi:group_16",
+          "titleTamil": "दो मात्राएँ",
+          "titleEnglish": "Group 16",
+          "grade": 2,
+          "letters": "ा ी ो ू",
+          "words": "गाड़ी टोपी जूता पूड़ी घोड़ा"
+        },
+        {
+          "id": "hi:group_17",
+          "titleTamil": "दोहरे अक्षर",
+          "titleEnglish": "Group 17",
+          "grade": 3,
+          "letters": "क्क च्च त्त ल्ल",
+          "words": "पक्का बच्चा पत्ता बिल्ली कुत्ता गन्ना"
+        },
+        {
+          "id": "hi:group_18",
+          "titleTamil": "आधे अक्षर",
+          "titleEnglish": "Group 18",
+          "grade": 3,
+          "letters": "स् न् म् प्",
+          "words": "नमस्ते अच्छा सच्चा प्यास स्कूल मक्खन"
+        },
+        {
+          "id": "hi:group_19",
+          "titleTamil": "र के रूप",
+          "titleEnglish": "Group 19",
+          "grade": 3,
+          "letters": "्र र् ट्र",
+          "words": "प्रेम ट्रक ग्राम धर्म कर्म सूर्य"
+        },
+        {
+          "id": "hi:group_20",
+          "titleTamil": "संयुक्त अक्षर",
+          "titleEnglish": "Group 20",
+          "grade": 3,
+          "letters": "क्ष त्र ज्ञ श्र",
+          "words": "क्षमा पक्षी पत्र मित्र ज्ञान श्रम"
+        },
+        {
+          "id": "hi:group_21",
+          "titleTamil": "लंबे शब्द",
+          "titleEnglish": "Group 21",
+          "grade": 3,
+          "letters": "म ल न र",
+          "words": "मधुमक्खी इंद्रधनुष पुस्तकालय रेलगाड़ी मगरमच्छ विद्यालय"
+        },
+        {
+          "id": "hi:group_22",
+          "titleTamil": "मिलती ध्वनियाँ",
+          "titleEnglish": "Group 22",
+          "grade": 3,
+          "letters": "ड ड़ श ष",
+          "words": "डर पेड़ शहर षट्कोण दान धान बात भात"
+        }
       ]
     }
   ]

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "ଅ",
+    "consonant": "କ"
+  },
+  "stops": {
+    "vowels": "ସ୍ୱର",
+    "consonants": "ବ୍ୟଞ୍ଜନ",
+    "reading": "ପଠନ",
+    "vocabulary": "ଶବ୍ଦ",
+    "stories": "ଗପ",
+    "quiz": "ପରୀକ୍ଷା",
+    "own_text": "ମୋ ଲେଖା"
+  },
+  "menu": {
+    "home": "ମୂଳ ପୃଷ୍ଠା",
+    "letters": "ଅକ୍ଷର",
+    "vowels": "ସ୍ୱରବର୍ଣ୍ଣ",
+    "consonants": "ବ୍ୟଞ୍ଜନବର୍ଣ୍ଣ",
+    "practice": "ଅଭ୍ୟାସ",
+    "vocabulary": "ଶବ୍ଦ ଓ ଉଚ୍ଚାରଣ",
+    "grouped_reading": "ଦଳଗତ ପଠନ",
+    "quiz": "ଜ୍ଞାନ ପରୀକ୍ଷା",
+    "reading": "ପଠନ",
+    "stories": "ଗପ ପଢ଼ିବା",
+    "custom": "ନିଜ ଲେଖା ପଢ଼",
+    "parents": "ଅଭିଭାବକ ଓ ସୂଚନା",
+    "parent_dashboard": "ଅଭିଭାବକ ବିଭାଗ",
+    "switch_profile": "ପ୍ରୋଫାଇଲ୍ ବଦଳାଅ",
+    "licenses": "ଲାଇସେନ୍ସ",
+    "lesson": "ପାଠ",
+    "continue": "ଆଗକୁ ଯାଅ",
+    "said_it": "ମୁଁ କହିଲି",
+    "practise_words": "ଶବ୍ଦ ଅଭ୍ୟାସ"
+  },
+  "parent": {
+    "profiles": "ପ୍ରୋଫାଇଲ୍",
+    "add": "ଯୋଡ଼ନ୍ତୁ",
+    "switch": "ବଦଳାନ୍ତୁ",
+    "delete": "ହଟାନ୍ତୁ",
+    "cancel": "ବାତିଲ୍",
+    "letters_learned": "ଶିଖିଥିବା ଅକ୍ଷର",
+    "needs_attention": "ଧ୍ୟାନ ଦିଅନ୍ତୁ",
+    "today_practice": "ଆଜିର ଅଭ୍ୟାସ",
+    "weak_sounds": "ଦୁର୍ବଳ ଧ୍ୱନି",
+    "mastery_map": "ଦକ୍ଷତା ମାନଚିତ୍ର",
+    "daily_goal": "ଦୈନିକ ଲକ୍ଷ୍ୟ",
+    "music": "ପୃଷ୍ଠ ସଙ୍ଗୀତ",
+    "export": "ରିପୋର୍ଟ ପଠାନ୍ତୁ",
+    "share": "ବାଣ୍ଟନ୍ତୁ",
+    "close": "ବନ୍ଦ କରନ୍ତୁ",
+    "active_profile": "ସକ୍ରିୟ ପ୍ରୋଫାଇଲ୍",
+    "new_profile": "ନୂଆ ପ୍ରୋଫାଇଲ୍",
+    "edit_profile": "ପ୍ରୋଫାଇଲ୍ ସମ୍ପାଦନା",
+    "save": "ସଞ୍ଚୟ କରନ୍ତୁ"
+  },
+  "categories": {
+    "numbers": "ସଂଖ୍ୟା",
+    "days": "ସପ୍ତାହର ଦିନ",
+    "months": "ମାସ",
+    "body_parts": "ଶରୀରର ଅଙ୍ଗ",
+    "family": "ପରିବାର",
+    "animals": "ପଶୁ ଓ ପକ୍ଷୀ",
+    "colors": "ରଙ୍ଗ",
+    "flowers": "ଫୁଲ",
+    "greetings": "ଅଭିବାଦନ",
+    "phrases": "ପ୍ରବାଦ",
+    "food": "ଖାଦ୍ୟ",
+    "fruits_vegetables": "ଫଳ ଓ ପରିବା",
+    "home": "ଘରେ",
+    "school": "ବିଦ୍ୟାଳୟରେ",
+    "nature": "ପ୍ରକୃତି",
+    "vehicles": "ଯାନବାହନ",
+    "actions": "କାମ ଶବ୍ଦ",
+    "describing": "ଗୁଣ ଶବ୍ଦ",
+    "opposites": "ବିପରୀତ ଶବ୍ଦ"
+  },
+  "sections": {
+    "consonant": "ବ୍ୟଞ୍ଜନ",
+    "syllables": "ଫଳା ଓ ମାତ୍ରା",
+    "special": "ବିଶେଷ ଅକ୍ଷର"
+  },
+  "spoken": {
+    "praise": "ବହୁତ ଭଲ!",
+    "said_right": "ବହୁତ ଭଲ!",
+    "correct": "ଠିକ୍!",
+    "accepted": "ଉଚ୍ଚାରଣ ଠିକ୍ ହେଲା!",
+    "try_again": "ପୁଣି ଚେଷ୍ଟା କର",
+    "test_done": "ପରୀକ୍ଷା ସରିଲା!"
+  }
+}

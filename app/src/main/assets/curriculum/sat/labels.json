@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "ᱚ",
+    "consonant": "ᱛ"
+  },
+  "stops": {
+    "vowels": "ᱨᱟᱦᱟ ᱟᱲᱟᱝ",
+    "consonants": "ᱠᱮᱪᱮᱫ ᱟᱲᱟᱝ",
+    "reading": "ᱯᱟᱲᱦᱟᱣ",
+    "vocabulary": "ᱟᱹᱲᱟᱹ",
+    "stories": "ᱠᱟᱹᱦᱱᱤ",
+    "quiz": "ᱵᱤᱱᱤᱰ",
+    "own_text": "ᱤᱧᱟᱜ ᱚᱞ"
+  },
+  "menu": {
+    "home": "ᱚᱲᱟᱜ",
+    "letters": "ᱪᱤᱠᱤ",
+    "vowels": "ᱨᱟᱦᱟ ᱟᱲᱟᱝ",
+    "consonants": "ᱠᱮᱪᱮᱫ ᱟᱲᱟᱝ",
+    "practice": "ᱨᱮᱭᱟᱡ",
+    "vocabulary": "ᱟᱹᱲᱟᱹ ᱟᱨ ᱥᱟᱰᱮ",
+    "grouped_reading": "ᱜᱟᱫᱮᱞ ᱯᱟᱲᱦᱟᱣ",
+    "quiz": "ᱵᱤᱱᱤᱰ",
+    "reading": "ᱯᱟᱲᱦᱟᱣ",
+    "stories": "ᱠᱟᱹᱦᱱᱤ ᱯᱟᱲᱦᱟᱣ",
+    "custom": "ᱟᱯᱱᱟᱜ ᱚᱞ ᱯᱟᱲᱦᱟᱣ ᱢᱮ",
+    "parents": "ᱟᱭᱳ ᱵᱟᱵᱟ",
+    "parent_dashboard": "ᱟᱭᱳ ᱵᱟᱵᱟ ᱦᱟᱹᱴᱤᱧ",
+    "switch_profile": "ᱯᱨᱚᱯᱷᱟᱭᱤᱞ ᱵᱚᱫᱚᱞ",
+    "licenses": "ᱞᱟᱭᱥᱮᱱᱥ",
+    "lesson": "ᱯᱟᱴᱷ",
+    "continue": "ᱞᱟᱦᱟᱜ ᱢᱮ",
+    "said_it": "ᱤᱧ ᱢᱮᱱ ᱠᱮᱫᱟ",
+    "practise_words": "ᱟᱹᱲᱟᱹ ᱨᱮᱭᱟᱡ"
+  },
+  "parent": {
+    "profiles": "ᱯᱨᱚᱯᱷᱟᱭᱤᱞ",
+    "add": "ᱥᱮᱞᱮᱫ",
+    "switch": "ᱵᱚᱫᱚᱞ",
+    "delete": "ᱜᱤᱰᱤ",
+    "cancel": "ᱵᱟᱹᱜᱤ",
+    "letters_learned": "ᱪᱮᱫ ᱠᱟᱫ ᱪᱤᱠᱤ",
+    "needs_attention": "ᱫᱷᱭᱟᱱ ᱮᱢ ᱢᱮ",
+    "today_practice": "ᱛᱮᱦᱮᱧᱟᱜ ᱨᱮᱭᱟᱡ",
+    "weak_sounds": "ᱠᱮᱴᱮᱡ ᱥᱟᱰᱮ",
+    "mastery_map": "ᱪᱮᱫ ᱦᱚᱨ",
+    "daily_goal": "ᱫᱤᱱᱟᱹᱢ ᱡᱚᱥ",
+    "music": "ᱥᱮᱨᱮᱧ ᱥᱟᱰᱮ",
+    "export": "ᱨᱤᱯᱚᱴ ᱠᱩᱞ",
+    "share": "ᱦᱟᱹᱴᱤᱧ",
+    "close": "ᱵᱚᱸᱫ",
+    "active_profile": "ᱱᱤᱛᱚᱜᱟᱜ ᱯᱨᱚᱯᱷᱟᱭᱤᱞ",
+    "new_profile": "ᱱᱟᱶᱟ ᱯᱨᱚᱯᱷᱟᱭᱤᱞ",
+    "edit_profile": "ᱯᱨᱚᱯᱷᱟᱭᱤᱞ ᱥᱟᱯᱲᱟᱣ",
+    "save": "ᱥᱟᱺᱪᱟᱣ"
+  },
+  "categories": {
+    "numbers": "ᱮᱞᱠᱷᱟ",
+    "days": "ᱦᱟᱯᱛᱟ ᱢᱟᱦᱟᱸ",
+    "months": "ᱪᱟᱸᱫᱚ",
+    "body_parts": "ᱦᱚᱲᱢᱚ",
+    "family": "ᱜᱷᱟᱨᱚᱸᱡᱽ",
+    "animals": "ᱡᱟᱱᱣᱟᱨ ᱟᱨ ᱪᱮᱬᱮ",
+    "colors": "ᱨᱚᱝ",
+    "flowers": "ᱵᱟᱦᱟ",
+    "greetings": "ᱡᱚᱦᱟᱨ",
+    "phrases": "ᱵᱷᱮᱱᱛᱟ ᱠᱟᱛᱷᱟ",
+    "food": "ᱡᱚᱢᱟᱜ",
+    "fruits_vegetables": "ᱡᱚ ᱟᱨ ᱩᱛᱩ",
+    "home": "ᱚᱲᱟᱜ ᱨᱮ",
+    "school": "ᱟᱥᱲᱟ ᱨᱮ",
+    "nature": "ᱥᱤᱨᱡᱚᱱ",
+    "vehicles": "ᱜᱟᱹᱰᱤ",
+    "actions": "ᱠᱟᱹᱢᱤ ᱟᱹᱲᱟᱹ",
+    "describing": "ᱜᱩᱱ ᱟᱹᱲᱟᱹ",
+    "opposites": "ᱩᱞᱴᱟᱹ ᱟᱹᱲᱟᱹ"
+  },
+  "sections": {
+    "consonant": "ᱠᱮᱪᱮᱫ ᱟᱲᱟᱝ",
+    "syllables": "ᱨᱟᱦᱟ ᱥᱟᱶ",
+    "special": "ᱵᱷᱮᱜᱟᱨ ᱪᱤᱠᱤ"
+  },
+  "spoken": {
+    "praise": "ᱟᱹᱰᱤ ᱵᱮᱥ!",
+    "said_right": "ᱟᱹᱰᱤ ᱵᱮᱥ!",
+    "correct": "ᱴᱷᱤᱠ!",
+    "accepted": "ᱴᱷᱤᱠ ᱜᱮᱭᱟ!",
+    "try_again": "ᱟᱨᱦᱚᱸ ᱠᱩᱨᱩᱢᱩᱴᱩᱭ ᱢᱮ",
+    "test_done": "ᱵᱤᱱᱤᱰ ᱪᱟᱵᱟ ᱮᱱᱟ!"
+  }
+}

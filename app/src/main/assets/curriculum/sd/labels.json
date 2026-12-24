@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "آ",
+    "consonant": "ب"
+  },
+  "stops": {
+    "vowels": "سر",
+    "consonants": "حرف",
+    "reading": "پڙهڻ",
+    "vocabulary": "لفظ",
+    "stories": "ڪهاڻيون",
+    "quiz": "امتحان",
+    "own_text": "منهنجي لکت"
+  },
+  "menu": {
+    "home": "گهر",
+    "letters": "اکر",
+    "vowels": "سر",
+    "consonants": "وينجن",
+    "practice": "مشق",
+    "vocabulary": "لفظ ۽ اچار",
+    "grouped_reading": "گڏجي پڙهڻ",
+    "quiz": "ڄاڻ جو امتحان",
+    "reading": "پڙهڻ",
+    "stories": "ڪهاڻي پڙهڻ",
+    "custom": "پنهنجي لکت پڙهو",
+    "parents": "والدين ۽ معلومات",
+    "parent_dashboard": "والدين جو حصو",
+    "switch_profile": "پروفائل بدلايو",
+    "licenses": "لائسنس",
+    "lesson": "سبق",
+    "continue": "اڳتي هلو",
+    "said_it": "مون چيو",
+    "practise_words": "لفظن جي مشق"
+  },
+  "parent": {
+    "profiles": "پروفائل",
+    "add": "شامل ڪريو",
+    "switch": "بدلايو",
+    "delete": "مٽايو",
+    "cancel": "رد ڪريو",
+    "letters_learned": "سکيل اکر",
+    "needs_attention": "ڌيان ڏيو",
+    "today_practice": "اڄ جي مشق",
+    "weak_sounds": "ڪمزور آواز",
+    "mastery_map": "مهارت جو نقشو",
+    "daily_goal": "روز جو مقصد",
+    "music": "پس منظر موسيقي",
+    "export": "رپورٽ موڪليو",
+    "share": "ونڊيو",
+    "close": "بند ڪريو",
+    "active_profile": "هاڻوڪو پروفائل",
+    "new_profile": "نئون پروفائل",
+    "edit_profile": "پروفائل ۾ ترميم",
+    "save": "محفوظ ڪريو"
+  },
+  "categories": {
+    "numbers": "ڳڻپ",
+    "days": "هفتي جا ڏينهن",
+    "months": "مهينا",
+    "body_parts": "بدن جا عضوا",
+    "family": "ڪٽنب",
+    "animals": "جانور ۽ پکي",
+    "colors": "رنگ",
+    "flowers": "گل",
+    "greetings": "ادب آداب",
+    "phrases": "چوڻيون",
+    "food": "کاڌو",
+    "fruits_vegetables": "ميوا ۽ ڀاڄيون",
+    "home": "گهر ۾",
+    "school": "اسڪول ۾",
+    "nature": "قدرت",
+    "vehicles": "سواريون",
+    "actions": "ڪم جا لفظ",
+    "describing": "وصف جا لفظ",
+    "opposites": "ضد لفظ"
+  },
+  "sections": {
+    "consonant": "وينجن",
+    "syllables": "سرن سان",
+    "special": "خاص اکر"
+  },
+  "spoken": {
+    "praise": "ڏاڍو سٺو!",
+    "said_right": "ڏاڍو سٺو!",
+    "correct": "صحيح!",
+    "accepted": "اچار ٺيڪ هو!",
+    "try_again": "ٻيهر ڪوشش ڪريو",
+    "test_done": "امتحان ختم ٿيو!"
+  }
+}

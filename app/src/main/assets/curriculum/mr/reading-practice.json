@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "sections": [
+    {
+      "id": "mr:reading",
+      "titleTamil": "गटांनुसार वाचन",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "mr:group_1",
+          "titleTamil": "गट १",
+          "titleEnglish": "Group 1",
+          "grade": 1,
+          "letters": "अ ब क म",
+          "words": "अब कम मक बक"
+        },
+        {
+          "id": "mr:group_2",
+          "titleTamil": "गट २",
+          "titleEnglish": "Group 2",
+          "grade": 1,
+          "letters": "घ र ज ल",
+          "words": "घर जर जल रब"
+        },
+        {
+          "id": "mr:group_3",
+          "titleTamil": "गट ३",
+          "titleEnglish": "Group 3",
+          "grade": 1,
+          "letters": "न च प त",
+          "words": "नळ पत तन चल"
+        },
+        {
+          "id": "mr:group_4",
+          "titleTamil": "गट ४",
+          "titleEnglish": "Group 4",
+          "grade": 1,
+          "letters": "स ट व ड",
+          "words": "बस रस वन डर"
+        },
+        {
+          "id": "mr:group_5",
+          "titleTamil": "गट ५",
+          "titleEnglish": "Group 5",
+          "grade": 1,
+          "letters": "फ ग द ख",
+          "words": "फळ गज दहन खत"
+        },
+        {
+          "id": "mr:group_6",
+          "titleTamil": "गट ६",
+          "titleEnglish": "Group 6",
+          "grade": 1,
+          "letters": "ह थ ध श",
+          "words": "हळद रथ धन शर"
+        },
+        {
+          "id": "mr:group_7",
+          "titleTamil": "गट ७",
+          "titleEnglish": "Group 7",
+          "grade": 1,
+          "letters": "य भ छ ण",
+          "words": "भय छत जय गण"
+        },
+        {
+          "id": "mr:group_8",
+          "titleTamil": "तीन अक्षरे",
+          "titleEnglish": "Group 8",
+          "grade": 1,
+          "letters": "क म ळ न",
+          "words": "कमळ बदक मगर शहर रबर जहर"
+        },
+        {
+          "id": "mr:group_9",
+          "titleTamil": "आकार",
+          "titleEnglish": "Group 9",
+          "grade": 2,
+          "letters": "ा क न म",
+          "words": "काम नाक माळा राजा आजा"
+        },
+        {
+          "id": "mr:group_10",
+          "titleTamil": "इकार",
+          "titleEnglish": "Group 10",
+          "grade": 2,
+          "letters": "ि द न त",
+          "words": "दिवस किल्ला विहीर चिमणी"
+        },
+        {
+          "id": "mr:group_11",
+          "titleTamil": "ईकार",
+          "titleEnglish": "Group 11",
+          "grade": 2,
+          "letters": "ी प न ख",
+          "words": "पाणी खीर नदी आजी ताई"
+        },
+        {
+          "id": "mr:group_12",
+          "titleTamil": "उकार आणि ऊकार",
+          "titleEnglish": "Group 12",
+          "grade": 2,
+          "letters": "ु ू ग फ",
+          "words": "गुलाब पुरी फूल झाडू"
+        },
+        {
+          "id": "mr:group_13",
+          "titleTamil": "एकार आणि ऐकार",
+          "titleEnglish": "Group 13",
+          "grade": 2,
+          "letters": "े ै श प",
+          "words": "शेत पेरू केळे पैसा"
+        },
+        {
+          "id": "mr:group_14",
+          "titleTamil": "ओकार आणि औकार",
+          "titleEnglish": "Group 14",
+          "grade": 2,
+          "letters": "ो ौ म र",
+          "words": "मोर पोपट रोप नौका"
+        },
+        {
+          "id": "mr:group_15",
+          "titleTamil": "अनुस्वार",
+          "titleEnglish": "Group 15",
+          "grade": 2,
+          "letters": "ं अ च",
+          "words": "आंबा चंद्र घंटा सिंह"
+        },
+        {
+          "id": "mr:group_16",
+          "titleTamil": "दोन चिन्हे",
+          "titleEnglish": "Group 16",
+          "grade": 2,
+          "letters": "ा ी ो ू",
+          "words": "गाडी टोपी होडी घोडा"
+        },
+        {
+          "id": "mr:group_17",
+          "titleTamil": "जोडाक्षरे १",
+          "titleEnglish": "Group 17",
+          "grade": 3,
+          "letters": "क्क च्च त्त ल्ल",
+          "words": "पक्का गच्ची पत्ता किल्ला गल्ली"
+        },
+        {
+          "id": "mr:group_18",
+          "titleTamil": "जोडाक्षरे २",
+          "titleEnglish": "Group 18",
+          "grade": 3,
+          "letters": "स्त न्म प्य श्व",
+          "words": "पुस्तक जन्म प्यास विश्व"
+        },
+        {
+          "id": "mr:group_19",
+          "titleTamil": "रफार आणि रकार",
+          "titleEnglish": "Group 19",
+          "grade": 3,
+          "letters": "्र र्",
+          "words": "प्रेम ग्रंथ सूर्य वर्ष प्राणी"
+        },
+        {
+          "id": "mr:group_20",
+          "titleTamil": "विशेष जोडाक्षरे",
+          "titleEnglish": "Group 20",
+          "grade": 3,
+          "letters": "क्ष ज्ञ त्र श्र",
+          "words": "क्षमा ज्ञान मित्र पत्र श्रम"
+        },
+        {
+          "id": "mr:group_21",
+          "titleTamil": "मोठे शब्द",
+          "titleEnglish": "Group 21",
+          "grade": 3,
+          "letters": "म ध प क",
+          "words": "मधमाशी इंद्रधनुष्य ग्रंथालय फुलपाखरू"
+        },
+        {
+          "id": "mr:group_22",
+          "titleTamil": "सारखे ध्वनी",
+          "titleEnglish": "Group 22",
+          "grade": 3,
+          "letters": "ळ ल ण न श ष",
+          "words": "कळ कला बाण दान शंख षट्कोन"
+        }
+      ]
+    }
+  ]
+}

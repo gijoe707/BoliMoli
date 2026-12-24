@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "or",
+  "nativeName": "ଓଡ଼ିଆ",
+  "englishName": "Odia",
+  "script": "Oriya",
+  "direction": "ltr",
+  "ttsLocale": "or-IN",
+  "sttLocale": "or-IN",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "virama": "୍",
+    "loneConsonantCarrier": null,
+    "shortLongTwins": []
+  },
+  "unitCount": 358,
+  "complete": true
+}

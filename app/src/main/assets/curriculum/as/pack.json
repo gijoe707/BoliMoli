@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "as",
+  "nativeName": "অসমীয়া",
+  "englishName": "Assamese",
+  "script": "Assamese",
+  "direction": "ltr",
+  "ttsLocale": "as-IN",
+  "sttLocale": "as-IN",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "virama": "্",
+    "loneConsonantCarrier": null,
+    "shortLongTwins": []
+  },
+  "unitCount": 349,
+  "complete": true
+}

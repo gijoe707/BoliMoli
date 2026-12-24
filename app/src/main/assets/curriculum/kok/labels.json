@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "अ",
+    "consonant": "क"
+  },
+  "stops": {
+    "vowels": "स्वर",
+    "consonants": "व्यंजनां",
+    "reading": "वाचप",
+    "vocabulary": "उतरां",
+    "stories": "काणयो",
+    "quiz": "परीक्षा",
+    "own_text": "म्हजें बरप"
+  },
+  "menu": {
+    "home": "घर",
+    "letters": "अक्षरां",
+    "vowels": "स्वर",
+    "consonants": "व्यंजनां",
+    "practice": "अभ्यास",
+    "vocabulary": "उतरां आनी उच्चार",
+    "grouped_reading": "पंगड वाचप",
+    "quiz": "गिन्यान परीक्षा",
+    "reading": "वाचप",
+    "stories": "काणी वाचप",
+    "custom": "आपलें बरप वाच",
+    "parents": "पालक आनी म्हायती",
+    "parent_dashboard": "पालकांचो विभाग",
+    "switch_profile": "प्रोफायल बदलचें",
+    "licenses": "परवाने",
+    "lesson": "पाठ",
+    "continue": "फुडें वच",
+    "said_it": "हांवें म्हणलें",
+    "practise_words": "उतरांचो अभ्यास"
+  },
+  "parent": {
+    "profiles": "प्रोफायल",
+    "add": "जोडचें",
+    "switch": "बदलचें",
+    "delete": "काडचें",
+    "cancel": "रद्द करचें",
+    "letters_learned": "शिकिल्लीं अक्षरां",
+    "needs_attention": "लक्ष दिवचें",
+    "today_practice": "आयचो अभ्यास",
+    "weak_sounds": "कमजोर उच्चार",
+    "mastery_map": "प्रगतीचो नकाशो",
+    "daily_goal": "दिसाळें ध्येय",
+    "music": "फाटलें संगीत",
+    "export": "अहवाल धाडचो",
+    "share": "वांटचें",
+    "close": "बंद करचें",
+    "active_profile": "सद्याचें प्रोफायल",
+    "new_profile": "नवें प्रोफायल",
+    "edit_profile": "प्रोफायल बदल",
+    "save": "सांबाळचें"
+  },
+  "categories": {
+    "numbers": "आंकडे",
+    "days": "सप्तकाचे दीस",
+    "months": "म्हयने",
+    "body_parts": "कुडीचे भाग",
+    "family": "कुटुंब",
+    "animals": "जनावरां आनी सुकणीं",
+    "colors": "रंग",
+    "flowers": "फुलां",
+    "greetings": "नमस्कार",
+    "phrases": "म्हणी",
+    "food": "खाणां",
+    "fruits_vegetables": "फळां आनी भाजी",
+    "home": "घरांत",
+    "school": "शाळेंत",
+    "nature": "सैम",
+    "vehicles": "वाहनां",
+    "actions": "क्रिया उतरां",
+    "describing": "गुण उतरां",
+    "opposites": "विरुद्ध उतरां"
+  },
+  "sections": {
+    "consonant": "व्यंजनां",
+    "syllables": "बाराखडी",
+    "special": "खाशेलीं अक्षरां"
+  },
+  "spoken": {
+    "praise": "खूब बरें!",
+    "said_right": "खूब बरें!",
+    "correct": "बरोबर!",
+    "accepted": "उच्चार बरो जालो!",
+    "try_again": "परत यत्न कर",
+    "test_done": "परीक्षा सोंपली!"
+  }
+}

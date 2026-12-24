@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "sections": [
+    {
+      "id": "mni:reading",
+      "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯄꯥꯕ",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "mni:group_1",
+          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯱",
+          "titleEnglish": "Group 1",
+          "grade": 1,
+          "letters": "ꯀ ꯃ ꯅ ꯉ",
+          "words": "ꯃꯃꯥ ꯉꯥ ꯅꯥ ꯀꯩ"
+        },
+        {
+          "id": "mni:group_2",
+          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯲",
+          "titleEnglish": "Group 2",
+          "grade": 1,
+          "letters": "ꯄ ꯂ ꯁ ꯇ",
+          "words": "ꯄꯥ ꯂꯩ ꯁꯟ ꯇꯥ"
+        },
+        {
+          "id": "mni:group_3",
+          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯳",
+          "titleEnglish": "Group 3",
+          "grade": 1,
+          "letters": "ꯌ ꯍ ꯈ ꯊ",
+          "words": "ꯌꯥ ꯍꯤ ꯈꯨꯠ ꯊꯥ"
+        },
+        {
+          "id": "mni:group_4",
+          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯴",
+          "titleEnglish": "Group 4",
+          "grade": 1,
+          "letters": "ꯆ ꯋ ꯔ ꯕ",
+          "words": "ꯆꯤꯡ ꯆꯥꯛ ꯋꯥꯔꯤ ꯎꯔꯥ"
+        },
+        {
+          "id": "mni:group_5",
+          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯵",
+          "titleEnglish": "Group 5",
+          "grade": 1,
+          "letters": "ꯑ ꯏ ꯎ",
+          "words": "ꯑꯃꯥ ꯏꯁꯤꯡ ꯎ"
+        },
+        {
+          "id": "mni:group_6",
+          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯶",
+          "titleEnglish": "Group 6",
+          "grade": 1,
+          "letters": "ꯒ ꯖ ꯗ",
+          "words": "ꯁꯒꯣꯜ ꯁꯖꯤ ꯖꯒꯣꯏ"
+        },
+        {
+          "id": "mni:group_7",
+          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯷",
+          "titleEnglish": "Group 7",
+          "grade": 1,
+          "letters": "ꯛ ꯜ ꯝ",
+          "words": "ꯀꯣꯛ ꯌꯨꯝ ꯊꯨꯝ"
+        },
+        {
+          "id": "mni:group_8",
+          "titleTamil": "ꯃꯌꯦꯛ ꯑꯍꯨꯝ",
+          "titleEnglish": "Group 8",
+          "grade": 1,
+          "letters": "ꯃ ꯅ ꯂ",
+          "words": "ꯅꯨꯃꯤꯠ ꯍꯨꯏ ꯁꯥꯃꯨ"
+        },
+        {
+          "id": "mni:group_9",
+          "titleTamil": "ꯥ",
+          "titleEnglish": "Group 9",
+          "grade": 2,
+          "letters": "ꯥ ꯀ ꯃ ꯁ",
+          "words": "ꯃꯥꯏ ꯆꯥꯛ ꯁꯥꯃꯨ"
+        },
+        {
+          "id": "mni:group_10",
+          "titleTamil": "ꯤ",
+          "titleEnglish": "Group 10",
+          "grade": 2,
+          "letters": "ꯤ ꯃ ꯆ ꯍ",
+          "words": "ꯃꯤ ꯆꯤꯡ ꯍꯤ"
+        },
+        {
+          "id": "mni:group_11",
+          "titleTamil": "ꯨ",
+          "titleEnglish": "Group 11",
+          "grade": 2,
+          "letters": "ꯨ ꯌ ꯄ ꯅ",
+          "words": "ꯌꯨꯝ ꯄꯨꯛ ꯅꯨꯡ"
+        },
+        {
+          "id": "mni:group_12",
+          "titleTamil": "ꯦ",
+          "titleEnglish": "Group 12",
+          "grade": 2,
+          "letters": "ꯦ ꯂ ꯌ ꯆ",
+          "words": "ꯂꯦꯞꯄ ꯌꯦꯟ ꯆꯦꯡ"
+        },
+        {
+          "id": "mni:group_13",
+          "titleTamil": "ꯣ",
+          "titleEnglish": "Group 13",
+          "grade": 2,
+          "letters": "ꯣ ꯀ ꯌ ꯈ",
+          "words": "ꯀꯣꯛ ꯌꯣꯡ ꯈꯣꯡ"
+        },
+        {
+          "id": "mni:group_14",
+          "titleTamil": "ꯩ",
+          "titleEnglish": "Group 14",
+          "grade": 2,
+          "letters": "ꯩ ꯀ ꯂ ꯃ",
+          "words": "ꯀꯩ ꯂꯩ ꯃꯩ"
+        },
+        {
+          "id": "mni:group_15",
+          "titleTamil": "ꯪ",
+          "titleEnglish": "Group 15",
+          "grade": 2,
+          "letters": "ꯪ ꯂ ꯌ",
+          "words": "ꯃꯔꯨ ꯁꯤꯡ"
+        },
+        {
+          "id": "mni:group_16",
+          "titleTamil": "ꯃꯇꯦꯛ ꯑꯅꯤ",
+          "titleEnglish": "Group 16",
+          "grade": 2,
+          "letters": "ꯥ ꯤ ꯨ",
+          "words": "ꯂꯥꯏꯔꯤꯛ ꯅꯨꯄꯤ ꯎꯆꯤ"
+        },
+        {
+          "id": "mni:group_17",
+          "titleTamil": "ꯛ ꯟ ꯠ",
+          "titleEnglish": "Group 17",
+          "grade": 3,
+          "letters": "ꯛ ꯟ ꯠ",
+          "words": "ꯆꯥꯛ ꯁꯟ ꯃꯤꯠ"
+        },
+        {
+          "id": "mni:group_18",
+          "titleTamil": "ꯞ ꯝ",
+          "titleEnglish": "Group 18",
+          "grade": 3,
+          "letters": "ꯞ ꯝ ꯔ",
+          "words": "ꯀꯞꯄ ꯐꯝꯕ ꯃꯔꯨꯞ"
+        },
+        {
+          "id": "mni:group_19",
+          "titleTamil": "꯭",
+          "titleEnglish": "Group 19",
+          "grade": 3,
+          "letters": "꯭ ꯀ ꯁ",
+          "words": "ꯀ꯭ꯋꯥꯛ ꯁ꯭ꯀꯨꯜ ꯄꯨꯈ꯭ꯔꯤ"
+        },
+        {
+          "id": "mni:group_20",
+          "titleTamil": "ꯁꯥꯡꯕ ꯋꯥꯍꯩ",
+          "titleEnglish": "Group 20",
+          "grade": 3,
+          "letters": "ꯊ ꯃ ꯆ",
+          "words": "ꯊꯋꯥꯟꯃꯤꯆꯥꯛ ꯂꯩꯕꯥꯛꯄꯣꯛꯄ ꯍꯤꯌꯥꯡꯒꯩ"
+        },
+        {
+          "id": "mni:group_21",
+          "titleTamil": "ꯃꯥꯟꯅꯕ ꯈꯣꯟꯊꯣꯛ",
+          "titleEnglish": "Group 21",
+          "grade": 3,
+          "letters": "ꯇ ꯊ ꯗ",
+          "words": "ꯇꯥ ꯊꯥ ꯇꯔꯥ ꯊꯥꯡ"
+        },
+        {
+          "id": "mni:group_22",
+          "titleTamil": "ꯀ ꯈ ꯒ",
+          "titleEnglish": "Group 22",
+          "grade": 3,
+          "letters": "ꯀ ꯈ ꯒ",
+          "words": "ꯀꯣꯛ ꯈꯣꯡ ꯁꯒꯣꯜ"
+        }
+      ]
+    }
+  ]
+}

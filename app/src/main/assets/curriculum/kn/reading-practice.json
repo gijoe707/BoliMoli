@@ -1,23 +1,188 @@
 {
   "schemaVersion": 1,
   "reviewStatus": "draft",
-  "groups": [
+  "sections": [
     {
-      "id": "kn:letters",
-      "title": "ಅಕ್ಷರಗಳು",
-      "items": [
-        "ಅ",
-        "ಆ",
-        "ಇ",
-        "ಈ",
-        "ಉ",
-        "ಊ",
-        "ಋ",
-        "ಎ",
-        "ಏ",
-        "ಐ",
-        "ಒ",
-        "ಓ"
+      "id": "kn:reading",
+      "titleTamil": "ಓದುವ ಅಭ್ಯಾಸ",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "kn:letters",
+          "titleTamil": "ಗುಂಪು ೧",
+          "titleEnglish": "Group 1",
+          "grade": 1,
+          "letters": "ಅ ರ ಸ ನ",
+          "words": "ಅರಸ ಸರ ನರ ರಸ"
+        },
+        {
+          "id": "kn:group_2",
+          "titleTamil": "ಗುಂಪು ೨",
+          "titleEnglish": "Group 2",
+          "grade": 1,
+          "letters": "ಮ ಲ ಕ ವ",
+          "words": "ಮರ ಕಮಲ ವನ ಕರ"
+        },
+        {
+          "id": "kn:group_3",
+          "titleTamil": "ಗುಂಪು ೩",
+          "titleEnglish": "Group 3",
+          "grade": 1,
+          "letters": "ಗ ದ ಪ ಟ",
+          "words": "ಗದ ಪದ ಪಟ ದಡ"
+        },
+        {
+          "id": "kn:group_4",
+          "titleTamil": "ಗುಂಪು ೪",
+          "titleEnglish": "Group 4",
+          "grade": 1,
+          "letters": "ಬ ತ ಜ ಹ",
+          "words": "ಬಸ ತಟ ಜನ ಹಣ"
+        },
+        {
+          "id": "kn:group_5",
+          "titleTamil": "ಗುಂಪು ೫",
+          "titleEnglish": "Group 5",
+          "grade": 1,
+          "letters": "ಚ ಯ ಶ ಳ",
+          "words": "ಚಮಚ ಜಯ ಶರ ದಳ"
+        },
+        {
+          "id": "kn:group_6",
+          "titleTamil": "ಗುಂಪು ೬",
+          "titleEnglish": "Group 6",
+          "grade": 1,
+          "letters": "ಇ ಉ ಎ ಒ",
+          "words": "ಇವ ಉದಯ ಎರಡ ಒಡವ"
+        },
+        {
+          "id": "kn:group_7",
+          "titleTamil": "ಗುಂಪು ೭",
+          "titleEnglish": "Group 7",
+          "grade": 1,
+          "letters": "ಆ ಈ ಊ ಏ",
+          "words": "ಆಟ ಈಗ ಊಟ ಏಣಿ"
+        },
+        {
+          "id": "kn:group_8",
+          "titleTamil": "ಮೂರು ಅಕ್ಷರ",
+          "titleEnglish": "Group 8",
+          "grade": 1,
+          "letters": "ಕ ಪ ನ ರ",
+          "words": "ನಗರ ಕದನ ಪವನ ಸಮರ ಗಗನ ಮನನ"
+        },
+        {
+          "id": "kn:group_9",
+          "titleTamil": "ಆ ಕಾಗುಣಿತ",
+          "titleEnglish": "Group 9",
+          "grade": 2,
+          "letters": "ಾ ಕ ತ ಮ",
+          "words": "ಕಾಗೆ ತಾತ ಮಾವ ರಾಗಿ ಹಾಲು"
+        },
+        {
+          "id": "kn:group_10",
+          "titleTamil": "ಇ ಈ ಕಾಗುಣಿತ",
+          "titleEnglish": "Group 10",
+          "grade": 2,
+          "letters": "ಿ ೀ ನ ಗ",
+          "words": "ಗಿಳಿ ನದಿ ನೀರು ದೀಪ ಬೀಜ"
+        },
+        {
+          "id": "kn:group_11",
+          "titleTamil": "ಉ ಊ ಕಾಗುಣಿತ",
+          "titleEnglish": "Group 11",
+          "grade": 2,
+          "letters": "ು ೂ ಹ ಮ",
+          "words": "ಹುಲಿ ಕುರಿ ಮೂಗು ಹೂವು ಗೂಬೆ"
+        },
+        {
+          "id": "kn:group_12",
+          "titleTamil": "ಎ ಏ ಕಾಗುಣಿತ",
+          "titleEnglish": "Group 12",
+          "grade": 2,
+          "letters": "ೆ ೇ ಮ ಬ",
+          "words": "ಮೆಣಸು ಬೆರಳು ಮೇಕೆ ತೇರು ಸೇಬು"
+        },
+        {
+          "id": "kn:group_13",
+          "titleTamil": "ಒ ಓ ಕಾಗುಣಿತ",
+          "titleEnglish": "Group 13",
+          "grade": 2,
+          "letters": "ೊ ೋ ಕ ಟ",
+          "words": "ಕೊಡೆ ಮೊಲ ಕೋತಿ ತೋಟ ದೋಣಿ"
+        },
+        {
+          "id": "kn:group_14",
+          "titleTamil": "ಐ ಔ ಕಾಗುಣಿತ",
+          "titleEnglish": "Group 14",
+          "grade": 2,
+          "letters": "ೈ ೌ ಪ ಮ",
+          "words": "ಕೈ ಮೈದಾನ ಪೈರು ಔಷಧ ಗೌರವ"
+        },
+        {
+          "id": "kn:group_15",
+          "titleTamil": "ಸೊನ್ನೆ",
+          "titleEnglish": "Group 15",
+          "grade": 2,
+          "letters": "ಂ ಅ ರ",
+          "words": "ಅಂಗಡಿ ರಂಗ ಚೆಂಡು ಕಂಬ ಗಂಟೆ"
+        },
+        {
+          "id": "kn:group_16",
+          "titleTamil": "ಎರಡು ಕಾಗುಣಿತ",
+          "titleEnglish": "Group 16",
+          "grade": 2,
+          "letters": "ಾ ಿ ು ೆ",
+          "words": "ಗಾಳಿಪಟ ಬಾವುಟ ಚಿಲುಮೆ ಕಿಟಕಿ"
+        },
+        {
+          "id": "kn:group_17",
+          "titleTamil": "ಒಂದೇ ಒತ್ತಕ್ಷರ",
+          "titleEnglish": "Group 17",
+          "grade": 3,
+          "letters": "ಕ್ಕ ಪ್ಪ ಟ್ಟ ನ್ನ",
+          "words": "ಅಕ್ಕ ಅಪ್ಪ ಬೆಕ್ಕು ಅನ್ನ ರೊಟ್ಟಿ"
+        },
+        {
+          "id": "kn:group_18",
+          "titleTamil": "ಬೇರೆ ಒತ್ತಕ್ಷರ",
+          "titleEnglish": "Group 18",
+          "grade": 3,
+          "letters": "ಸ್ತ ಕ್ತ ರ್ಯ ಕ್ಷ",
+          "words": "ಪುಸ್ತಕ ಭಕ್ತಿ ಸೂರ್ಯ ಅಕ್ಷರ ಪಕ್ಷಿ"
+        },
+        {
+          "id": "kn:group_19",
+          "titleTamil": "ರ ಒತ್ತು",
+          "titleEnglish": "Group 19",
+          "grade": 3,
+          "letters": "್ರ ರ್",
+          "words": "ಚಕ್ರ ಗ್ರಾಮ ಪ್ರಾಣಿ ಕರ್ನಾಟಕ ವರ್ಷ"
+        },
+        {
+          "id": "kn:group_20",
+          "titleTamil": "ಉದ್ದ ಪದಗಳು",
+          "titleEnglish": "Group 20",
+          "grade": 3,
+          "letters": "ಕ ಮ ನ ಬ",
+          "words": "ಕಾಮನಬಿಲ್ಲು ಗ್ರಂಥಾಲಯ ಜೇನುತುಪ್ಪ ತೆಂಗಿನಕಾಯಿ"
+        },
+        {
+          "id": "kn:group_21",
+          "titleTamil": "ಮಹಾಪ್ರಾಣ",
+          "titleEnglish": "Group 21",
+          "grade": 3,
+          "letters": "ಖ ಘ ಧ ಭ",
+          "words": "ಶಂಖ ಮೇಘ ಧನ ಭಯ ರಥ"
+        },
+        {
+          "id": "kn:group_22",
+          "titleTamil": "ಹೋಲುವ ಧ್ವನಿಗಳು",
+          "titleEnglish": "Group 22",
+          "grade": 3,
+          "letters": "ಲ ಳ ನ ಣ",
+          "words": "ಕಲ ಕಳ ಮನ ಹಣ ಬಲ ಬಳೆ"
+        }
       ]
     }
   ]

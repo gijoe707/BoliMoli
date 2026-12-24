@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "sections": [
+    {
+      "id": "ur:reading",
+      "titleTamil": "مل کر پڑھنا",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "ur:group_1",
+          "titleTamil": "گروپ ۱",
+          "titleEnglish": "Group 1",
+          "grade": 1,
+          "letters": "ا ب ج د",
+          "words": "اب جب دب دادا"
+        },
+        {
+          "id": "ur:group_2",
+          "titleTamil": "گروپ ۲",
+          "titleEnglish": "Group 2",
+          "grade": 1,
+          "letters": "ر س ک م",
+          "words": "رس کم سر مر"
+        },
+        {
+          "id": "ur:group_3",
+          "titleTamil": "گروپ ۳",
+          "titleEnglish": "Group 3",
+          "grade": 1,
+          "letters": "ت ل ن پ",
+          "words": "تل نل پل تن"
+        },
+        {
+          "id": "ur:group_4",
+          "titleTamil": "گروپ ۴",
+          "titleEnglish": "Group 4",
+          "grade": 1,
+          "letters": "گ ھ چ",
+          "words": "گھر گم چل چھت"
+        },
+        {
+          "id": "ur:group_5",
+          "titleTamil": "گروپ ۵",
+          "titleEnglish": "Group 5",
+          "grade": 1,
+          "letters": "ف ق ز ش",
+          "words": "فن قد زر شب"
+        },
+        {
+          "id": "ur:group_6",
+          "titleTamil": "گروپ ۶",
+          "titleEnglish": "Group 6",
+          "grade": 1,
+          "letters": "ٹ ڈ ڑ و",
+          "words": "ٹب ڈر جڑ وہ"
+        },
+        {
+          "id": "ur:group_7",
+          "titleTamil": "گروپ ۷",
+          "titleEnglish": "Group 7",
+          "grade": 1,
+          "letters": "خ غ ح ع",
+          "words": "خط غم حق عید"
+        },
+        {
+          "id": "ur:group_8",
+          "titleTamil": "تین حرف",
+          "titleEnglish": "Group 8",
+          "grade": 1,
+          "letters": "ک ل م ن",
+          "words": "قلم نمک کمر سبق گرم"
+        },
+        {
+          "id": "ur:group_9",
+          "titleTamil": "زبر",
+          "titleEnglish": "Group 9",
+          "grade": 2,
+          "letters": "َ ب ک ل",
+          "words": "بَس کَل جَب سَب"
+        },
+        {
+          "id": "ur:group_10",
+          "titleTamil": "زیر",
+          "titleEnglish": "Group 10",
+          "grade": 2,
+          "letters": "ِ د ل م",
+          "words": "دِل مِل جِن سِر"
+        },
+        {
+          "id": "ur:group_11",
+          "titleTamil": "پیش",
+          "titleEnglish": "Group 11",
+          "grade": 2,
+          "letters": "ُ پ ل م",
+          "words": "پُل مُڑ گُل دُم"
+        },
+        {
+          "id": "ur:group_12",
+          "titleTamil": "الف کی آواز",
+          "titleEnglish": "Group 12",
+          "grade": 2,
+          "letters": "ا ک ن م",
+          "words": "کام نام آم دادا"
+        },
+        {
+          "id": "ur:group_13",
+          "titleTamil": "واو کی آواز",
+          "titleEnglish": "Group 13",
+          "grade": 2,
+          "letters": "و ر س د",
+          "words": "دور نور سو روز"
+        },
+        {
+          "id": "ur:group_14",
+          "titleTamil": "چھوٹی ی",
+          "titleEnglish": "Group 14",
+          "grade": 2,
+          "letters": "ی ت ن ر",
+          "words": "تین نیل ریل تیر"
+        },
+        {
+          "id": "ur:group_15",
+          "titleTamil": "بڑی ے",
+          "titleEnglish": "Group 15",
+          "grade": 2,
+          "letters": "ے س ب م",
+          "words": "سے میرے تیرے سیب"
+        },
+        {
+          "id": "ur:group_16",
+          "titleTamil": "دو آوازیں",
+          "titleEnglish": "Group 16",
+          "grade": 2,
+          "letters": "ا و ی ے",
+          "words": "پانی روٹی مالی سونے"
+        },
+        {
+          "id": "ur:group_17",
+          "titleTamil": "تشدید",
+          "titleEnglish": "Group 17",
+          "grade": 3,
+          "letters": "ّ ب ل ت",
+          "words": "اَبّا بلّی پتّا چکّی"
+        },
+        {
+          "id": "ur:group_18",
+          "titleTamil": "نون غنہ",
+          "titleEnglish": "Group 18",
+          "grade": 3,
+          "letters": "ں م ہ",
+          "words": "ماں میں ہاں وہاں"
+        },
+        {
+          "id": "ur:group_19",
+          "titleTamil": "دو چشمی ھ",
+          "titleEnglish": "Group 19",
+          "grade": 3,
+          "letters": "ھ ب پ ک",
+          "words": "بھالو پھول کھیت دھوپ"
+        },
+        {
+          "id": "ur:group_20",
+          "titleTamil": "ملتی آوازیں",
+          "titleEnglish": "Group 20",
+          "grade": 3,
+          "letters": "س ص ث",
+          "words": "سیب صابن ثمر سال صاف"
+        },
+        {
+          "id": "ur:group_21",
+          "titleTamil": "ملتی آوازیں ۲",
+          "titleEnglish": "Group 21",
+          "grade": 3,
+          "letters": "ز ذ ض ظ",
+          "words": "زبان ذرا ضد ظالم"
+        },
+        {
+          "id": "ur:group_22",
+          "titleTamil": "لمبے الفاظ",
+          "titleEnglish": "Group 22",
+          "grade": 3,
+          "letters": "ک ت خ ن",
+          "words": "کبوتر خرگوش سمندر مگرمچھ آسمان"
+        }
+      ]
+    }
+  ]
+}

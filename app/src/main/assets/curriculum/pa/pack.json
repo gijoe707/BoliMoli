@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "pa",
+  "nativeName": "ਪੰਜਾਬੀ",
+  "englishName": "Punjabi",
+  "script": "Gurmukhi",
+  "direction": "ltr",
+  "ttsLocale": "pa-IN",
+  "sttLocale": "pa-IN",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "virama": "੍",
+    "loneConsonantCarrier": null,
+    "shortLongTwins": []
+  },
+  "unitCount": 346,
+  "complete": true
+}

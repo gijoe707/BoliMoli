@@ -1,0 +1,3134 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "or:v_b05",
+      "text": "ଅ",
+      "kind": "VOWEL",
+      "transliteration": "a",
+      "difficulty": 1
+    },
+    {
+      "id": "or:v_b06",
+      "text": "ଆ",
+      "kind": "VOWEL",
+      "transliteration": "aa",
+      "difficulty": 1
+    },
+    {
+      "id": "or:v_b07",
+      "text": "ଇ",
+      "kind": "VOWEL",
+      "transliteration": "i",
+      "difficulty": 1
+    },
+    {
+      "id": "or:v_b08",
+      "text": "ଈ",
+      "kind": "VOWEL",
+      "transliteration": "ii",
+      "difficulty": 1
+    },
+    {
+      "id": "or:v_b09",
+      "text": "ଉ",
+      "kind": "VOWEL",
+      "transliteration": "u",
+      "difficulty": 1
+    },
+    {
+      "id": "or:v_b0a",
+      "text": "ଊ",
+      "kind": "VOWEL",
+      "transliteration": "uu",
+      "difficulty": 1
+    },
+    {
+      "id": "or:v_b0b",
+      "text": "ଋ",
+      "kind": "VOWEL",
+      "transliteration": "ru",
+      "difficulty": 1
+    },
+    {
+      "id": "or:v_b0f",
+      "text": "ଏ",
+      "kind": "VOWEL",
+      "transliteration": "e",
+      "difficulty": 1
+    },
+    {
+      "id": "or:v_b10",
+      "text": "ଐ",
+      "kind": "VOWEL",
+      "transliteration": "ai",
+      "difficulty": 1
+    },
+    {
+      "id": "or:v_b13",
+      "text": "ଓ",
+      "kind": "VOWEL",
+      "transliteration": "o",
+      "difficulty": 1
+    },
+    {
+      "id": "or:v_b14",
+      "text": "ଔ",
+      "kind": "VOWEL",
+      "transliteration": "au",
+      "difficulty": 1
+    },
+    {
+      "id": "or:x_b02",
+      "text": "ଂ",
+      "kind": "SPECIAL",
+      "transliteration": "ng",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "or:x_b03",
+      "text": "ଃ",
+      "kind": "SPECIAL",
+      "transliteration": "h",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "or:x_b01",
+      "text": "ଁ",
+      "kind": "SPECIAL",
+      "transliteration": "n",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "or:c_b15",
+      "text": "କ",
+      "kind": "CONSONANT",
+      "transliteration": "ka",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b15_b3e",
+      "text": "କା",
+      "kind": "SYLLABLE",
+      "transliteration": "kaa",
+      "difficulty": 2,
+      "base": "or:c_b15",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b15_b3f",
+      "text": "କି",
+      "kind": "SYLLABLE",
+      "transliteration": "ki",
+      "difficulty": 2,
+      "base": "or:c_b15",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b15_b40",
+      "text": "କୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "kii",
+      "difficulty": 2,
+      "base": "or:c_b15",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b15_b41",
+      "text": "କୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "ku",
+      "difficulty": 2,
+      "base": "or:c_b15",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b15_b42",
+      "text": "କୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "kuu",
+      "difficulty": 2,
+      "base": "or:c_b15",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b15_b47",
+      "text": "କେ",
+      "kind": "SYLLABLE",
+      "transliteration": "ke",
+      "difficulty": 2,
+      "base": "or:c_b15",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b15_b48",
+      "text": "କୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "kai",
+      "difficulty": 2,
+      "base": "or:c_b15",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b15_b4b",
+      "text": "କୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "ko",
+      "difficulty": 2,
+      "base": "or:c_b15",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b15_b4c",
+      "text": "କୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "kau",
+      "difficulty": 2,
+      "base": "or:c_b15",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b16",
+      "text": "ଖ",
+      "kind": "CONSONANT",
+      "transliteration": "kha",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b16_b3e",
+      "text": "ଖା",
+      "kind": "SYLLABLE",
+      "transliteration": "khaa",
+      "difficulty": 2,
+      "base": "or:c_b16",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b16_b3f",
+      "text": "ଖି",
+      "kind": "SYLLABLE",
+      "transliteration": "khi",
+      "difficulty": 2,
+      "base": "or:c_b16",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b16_b40",
+      "text": "ଖୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "khii",
+      "difficulty": 2,
+      "base": "or:c_b16",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b16_b41",
+      "text": "ଖୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "khu",
+      "difficulty": 2,
+      "base": "or:c_b16",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b16_b42",
+      "text": "ଖୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "khuu",
+      "difficulty": 2,
+      "base": "or:c_b16",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b16_b47",
+      "text": "ଖେ",
+      "kind": "SYLLABLE",
+      "transliteration": "khe",
+      "difficulty": 2,
+      "base": "or:c_b16",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b16_b48",
+      "text": "ଖୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "khai",
+      "difficulty": 2,
+      "base": "or:c_b16",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b16_b4b",
+      "text": "ଖୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "kho",
+      "difficulty": 2,
+      "base": "or:c_b16",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b16_b4c",
+      "text": "ଖୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "khau",
+      "difficulty": 2,
+      "base": "or:c_b16",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b17",
+      "text": "ଗ",
+      "kind": "CONSONANT",
+      "transliteration": "ga",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b17_b3e",
+      "text": "ଗା",
+      "kind": "SYLLABLE",
+      "transliteration": "gaa",
+      "difficulty": 2,
+      "base": "or:c_b17",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b17_b3f",
+      "text": "ଗି",
+      "kind": "SYLLABLE",
+      "transliteration": "gi",
+      "difficulty": 2,
+      "base": "or:c_b17",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b17_b40",
+      "text": "ଗୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "gii",
+      "difficulty": 2,
+      "base": "or:c_b17",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b17_b41",
+      "text": "ଗୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "gu",
+      "difficulty": 2,
+      "base": "or:c_b17",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b17_b42",
+      "text": "ଗୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "guu",
+      "difficulty": 2,
+      "base": "or:c_b17",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b17_b47",
+      "text": "ଗେ",
+      "kind": "SYLLABLE",
+      "transliteration": "ge",
+      "difficulty": 2,
+      "base": "or:c_b17",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b17_b48",
+      "text": "ଗୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "gai",
+      "difficulty": 2,
+      "base": "or:c_b17",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b17_b4b",
+      "text": "ଗୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "go",
+      "difficulty": 2,
+      "base": "or:c_b17",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b17_b4c",
+      "text": "ଗୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "gau",
+      "difficulty": 2,
+      "base": "or:c_b17",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b18",
+      "text": "ଘ",
+      "kind": "CONSONANT",
+      "transliteration": "gha",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b18_b3e",
+      "text": "ଘା",
+      "kind": "SYLLABLE",
+      "transliteration": "ghaa",
+      "difficulty": 2,
+      "base": "or:c_b18",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b18_b3f",
+      "text": "ଘି",
+      "kind": "SYLLABLE",
+      "transliteration": "ghi",
+      "difficulty": 2,
+      "base": "or:c_b18",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b18_b40",
+      "text": "ଘୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "ghii",
+      "difficulty": 2,
+      "base": "or:c_b18",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b18_b41",
+      "text": "ଘୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "ghu",
+      "difficulty": 2,
+      "base": "or:c_b18",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b18_b42",
+      "text": "ଘୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "ghuu",
+      "difficulty": 2,
+      "base": "or:c_b18",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b18_b47",
+      "text": "ଘେ",
+      "kind": "SYLLABLE",
+      "transliteration": "ghe",
+      "difficulty": 2,
+      "base": "or:c_b18",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b18_b48",
+      "text": "ଘୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "ghai",
+      "difficulty": 2,
+      "base": "or:c_b18",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b18_b4b",
+      "text": "ଘୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "gho",
+      "difficulty": 2,
+      "base": "or:c_b18",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b18_b4c",
+      "text": "ଘୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "ghau",
+      "difficulty": 2,
+      "base": "or:c_b18",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b19",
+      "text": "ଙ",
+      "kind": "CONSONANT",
+      "transliteration": "nga",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "or:c_b1a",
+      "text": "ଚ",
+      "kind": "CONSONANT",
+      "transliteration": "cha",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b1a_b3e",
+      "text": "ଚା",
+      "kind": "SYLLABLE",
+      "transliteration": "chaa",
+      "difficulty": 2,
+      "base": "or:c_b1a",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b1a_b3f",
+      "text": "ଚି",
+      "kind": "SYLLABLE",
+      "transliteration": "chi",
+      "difficulty": 2,
+      "base": "or:c_b1a",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b1a_b40",
+      "text": "ଚୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "chii",
+      "difficulty": 2,
+      "base": "or:c_b1a",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b1a_b41",
+      "text": "ଚୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "chu",
+      "difficulty": 2,
+      "base": "or:c_b1a",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b1a_b42",
+      "text": "ଚୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "chuu",
+      "difficulty": 2,
+      "base": "or:c_b1a",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b1a_b47",
+      "text": "ଚେ",
+      "kind": "SYLLABLE",
+      "transliteration": "che",
+      "difficulty": 2,
+      "base": "or:c_b1a",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b1a_b48",
+      "text": "ଚୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "chai",
+      "difficulty": 2,
+      "base": "or:c_b1a",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b1a_b4b",
+      "text": "ଚୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "cho",
+      "difficulty": 2,
+      "base": "or:c_b1a",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b1a_b4c",
+      "text": "ଚୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "chau",
+      "difficulty": 2,
+      "base": "or:c_b1a",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b1b",
+      "text": "ଛ",
+      "kind": "CONSONANT",
+      "transliteration": "chha",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b1b_b3e",
+      "text": "ଛା",
+      "kind": "SYLLABLE",
+      "transliteration": "chhaa",
+      "difficulty": 2,
+      "base": "or:c_b1b",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b1b_b3f",
+      "text": "ଛି",
+      "kind": "SYLLABLE",
+      "transliteration": "chhi",
+      "difficulty": 2,
+      "base": "or:c_b1b",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b1b_b40",
+      "text": "ଛୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "chhii",
+      "difficulty": 2,
+      "base": "or:c_b1b",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b1b_b41",
+      "text": "ଛୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "chhu",
+      "difficulty": 2,
+      "base": "or:c_b1b",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b1b_b42",
+      "text": "ଛୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "chhuu",
+      "difficulty": 2,
+      "base": "or:c_b1b",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b1b_b47",
+      "text": "ଛେ",
+      "kind": "SYLLABLE",
+      "transliteration": "chhe",
+      "difficulty": 2,
+      "base": "or:c_b1b",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b1b_b48",
+      "text": "ଛୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "chhai",
+      "difficulty": 2,
+      "base": "or:c_b1b",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b1b_b4b",
+      "text": "ଛୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "chho",
+      "difficulty": 2,
+      "base": "or:c_b1b",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b1b_b4c",
+      "text": "ଛୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "chhau",
+      "difficulty": 2,
+      "base": "or:c_b1b",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b1c",
+      "text": "ଜ",
+      "kind": "CONSONANT",
+      "transliteration": "ja",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b1c_b3e",
+      "text": "ଜା",
+      "kind": "SYLLABLE",
+      "transliteration": "jaa",
+      "difficulty": 2,
+      "base": "or:c_b1c",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b1c_b3f",
+      "text": "ଜି",
+      "kind": "SYLLABLE",
+      "transliteration": "ji",
+      "difficulty": 2,
+      "base": "or:c_b1c",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b1c_b40",
+      "text": "ଜୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "jii",
+      "difficulty": 2,
+      "base": "or:c_b1c",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b1c_b41",
+      "text": "ଜୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "ju",
+      "difficulty": 2,
+      "base": "or:c_b1c",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b1c_b42",
+      "text": "ଜୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "juu",
+      "difficulty": 2,
+      "base": "or:c_b1c",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b1c_b47",
+      "text": "ଜେ",
+      "kind": "SYLLABLE",
+      "transliteration": "je",
+      "difficulty": 2,
+      "base": "or:c_b1c",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b1c_b48",
+      "text": "ଜୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "jai",
+      "difficulty": 2,
+      "base": "or:c_b1c",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b1c_b4b",
+      "text": "ଜୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "jo",
+      "difficulty": 2,
+      "base": "or:c_b1c",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b1c_b4c",
+      "text": "ଜୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "jau",
+      "difficulty": 2,
+      "base": "or:c_b1c",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b1d",
+      "text": "ଝ",
+      "kind": "CONSONANT",
+      "transliteration": "jha",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b1d_b3e",
+      "text": "ଝା",
+      "kind": "SYLLABLE",
+      "transliteration": "jhaa",
+      "difficulty": 2,
+      "base": "or:c_b1d",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b1d_b3f",
+      "text": "ଝି",
+      "kind": "SYLLABLE",
+      "transliteration": "jhi",
+      "difficulty": 2,
+      "base": "or:c_b1d",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b1d_b40",
+      "text": "ଝୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "jhii",
+      "difficulty": 2,
+      "base": "or:c_b1d",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b1d_b41",
+      "text": "ଝୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "jhu",
+      "difficulty": 2,
+      "base": "or:c_b1d",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b1d_b42",
+      "text": "ଝୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "jhuu",
+      "difficulty": 2,
+      "base": "or:c_b1d",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b1d_b47",
+      "text": "ଝେ",
+      "kind": "SYLLABLE",
+      "transliteration": "jhe",
+      "difficulty": 2,
+      "base": "or:c_b1d",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b1d_b48",
+      "text": "ଝୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "jhai",
+      "difficulty": 2,
+      "base": "or:c_b1d",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b1d_b4b",
+      "text": "ଝୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "jho",
+      "difficulty": 2,
+      "base": "or:c_b1d",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b1d_b4c",
+      "text": "ଝୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "jhau",
+      "difficulty": 2,
+      "base": "or:c_b1d",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b1e",
+      "text": "ଞ",
+      "kind": "CONSONANT",
+      "transliteration": "nya",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "or:c_b1f",
+      "text": "ଟ",
+      "kind": "CONSONANT",
+      "transliteration": "Ta",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b1f_b3e",
+      "text": "ଟା",
+      "kind": "SYLLABLE",
+      "transliteration": "Taa",
+      "difficulty": 2,
+      "base": "or:c_b1f",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b1f_b3f",
+      "text": "ଟି",
+      "kind": "SYLLABLE",
+      "transliteration": "Ti",
+      "difficulty": 2,
+      "base": "or:c_b1f",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b1f_b40",
+      "text": "ଟୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "Tii",
+      "difficulty": 2,
+      "base": "or:c_b1f",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b1f_b41",
+      "text": "ଟୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "Tu",
+      "difficulty": 2,
+      "base": "or:c_b1f",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b1f_b42",
+      "text": "ଟୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "Tuu",
+      "difficulty": 2,
+      "base": "or:c_b1f",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b1f_b47",
+      "text": "ଟେ",
+      "kind": "SYLLABLE",
+      "transliteration": "Te",
+      "difficulty": 2,
+      "base": "or:c_b1f",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b1f_b48",
+      "text": "ଟୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "Tai",
+      "difficulty": 2,
+      "base": "or:c_b1f",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b1f_b4b",
+      "text": "ଟୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "To",
+      "difficulty": 2,
+      "base": "or:c_b1f",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b1f_b4c",
+      "text": "ଟୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "Tau",
+      "difficulty": 2,
+      "base": "or:c_b1f",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b20",
+      "text": "ଠ",
+      "kind": "CONSONANT",
+      "transliteration": "Tha",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b20_b3e",
+      "text": "ଠା",
+      "kind": "SYLLABLE",
+      "transliteration": "Thaa",
+      "difficulty": 2,
+      "base": "or:c_b20",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b20_b3f",
+      "text": "ଠି",
+      "kind": "SYLLABLE",
+      "transliteration": "Thi",
+      "difficulty": 2,
+      "base": "or:c_b20",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b20_b40",
+      "text": "ଠୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "Thii",
+      "difficulty": 2,
+      "base": "or:c_b20",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b20_b41",
+      "text": "ଠୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "Thu",
+      "difficulty": 2,
+      "base": "or:c_b20",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b20_b42",
+      "text": "ଠୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "Thuu",
+      "difficulty": 2,
+      "base": "or:c_b20",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b20_b47",
+      "text": "ଠେ",
+      "kind": "SYLLABLE",
+      "transliteration": "The",
+      "difficulty": 2,
+      "base": "or:c_b20",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b20_b48",
+      "text": "ଠୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "Thai",
+      "difficulty": 2,
+      "base": "or:c_b20",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b20_b4b",
+      "text": "ଠୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "Tho",
+      "difficulty": 2,
+      "base": "or:c_b20",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b20_b4c",
+      "text": "ଠୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "Thau",
+      "difficulty": 2,
+      "base": "or:c_b20",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b21",
+      "text": "ଡ",
+      "kind": "CONSONANT",
+      "transliteration": "Da",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b21_b3e",
+      "text": "ଡା",
+      "kind": "SYLLABLE",
+      "transliteration": "Daa",
+      "difficulty": 2,
+      "base": "or:c_b21",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b21_b3f",
+      "text": "ଡି",
+      "kind": "SYLLABLE",
+      "transliteration": "Di",
+      "difficulty": 2,
+      "base": "or:c_b21",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b21_b40",
+      "text": "ଡୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "Dii",
+      "difficulty": 2,
+      "base": "or:c_b21",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b21_b41",
+      "text": "ଡୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "Du",
+      "difficulty": 2,
+      "base": "or:c_b21",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b21_b42",
+      "text": "ଡୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "Duu",
+      "difficulty": 2,
+      "base": "or:c_b21",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b21_b47",
+      "text": "ଡେ",
+      "kind": "SYLLABLE",
+      "transliteration": "De",
+      "difficulty": 2,
+      "base": "or:c_b21",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b21_b48",
+      "text": "ଡୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "Dai",
+      "difficulty": 2,
+      "base": "or:c_b21",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b21_b4b",
+      "text": "ଡୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "Do",
+      "difficulty": 2,
+      "base": "or:c_b21",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b21_b4c",
+      "text": "ଡୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "Dau",
+      "difficulty": 2,
+      "base": "or:c_b21",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b22",
+      "text": "ଢ",
+      "kind": "CONSONANT",
+      "transliteration": "Dha",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b22_b3e",
+      "text": "ଢା",
+      "kind": "SYLLABLE",
+      "transliteration": "Dhaa",
+      "difficulty": 2,
+      "base": "or:c_b22",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b22_b3f",
+      "text": "ଢି",
+      "kind": "SYLLABLE",
+      "transliteration": "Dhi",
+      "difficulty": 2,
+      "base": "or:c_b22",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b22_b40",
+      "text": "ଢୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "Dhii",
+      "difficulty": 2,
+      "base": "or:c_b22",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b22_b41",
+      "text": "ଢୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "Dhu",
+      "difficulty": 2,
+      "base": "or:c_b22",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b22_b42",
+      "text": "ଢୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "Dhuu",
+      "difficulty": 2,
+      "base": "or:c_b22",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b22_b47",
+      "text": "ଢେ",
+      "kind": "SYLLABLE",
+      "transliteration": "Dhe",
+      "difficulty": 2,
+      "base": "or:c_b22",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b22_b48",
+      "text": "ଢୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "Dhai",
+      "difficulty": 2,
+      "base": "or:c_b22",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b22_b4b",
+      "text": "ଢୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "Dho",
+      "difficulty": 2,
+      "base": "or:c_b22",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b22_b4c",
+      "text": "ଢୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "Dhau",
+      "difficulty": 2,
+      "base": "or:c_b22",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b23",
+      "text": "ଣ",
+      "kind": "CONSONANT",
+      "transliteration": "Na",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "or:s_b23_b3e",
+      "text": "ଣା",
+      "kind": "SYLLABLE",
+      "transliteration": "Naa",
+      "difficulty": 2,
+      "base": "or:c_b23",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b23_b3f",
+      "text": "ଣି",
+      "kind": "SYLLABLE",
+      "transliteration": "Ni",
+      "difficulty": 2,
+      "base": "or:c_b23",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b23_b40",
+      "text": "ଣୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "Nii",
+      "difficulty": 2,
+      "base": "or:c_b23",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b23_b41",
+      "text": "ଣୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "Nu",
+      "difficulty": 2,
+      "base": "or:c_b23",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b23_b42",
+      "text": "ଣୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "Nuu",
+      "difficulty": 2,
+      "base": "or:c_b23",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b23_b47",
+      "text": "ଣେ",
+      "kind": "SYLLABLE",
+      "transliteration": "Ne",
+      "difficulty": 2,
+      "base": "or:c_b23",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b23_b48",
+      "text": "ଣୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "Nai",
+      "difficulty": 2,
+      "base": "or:c_b23",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b23_b4b",
+      "text": "ଣୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "No",
+      "difficulty": 2,
+      "base": "or:c_b23",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b23_b4c",
+      "text": "ଣୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "Nau",
+      "difficulty": 2,
+      "base": "or:c_b23",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b24",
+      "text": "ତ",
+      "kind": "CONSONANT",
+      "transliteration": "ta",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b24_b3e",
+      "text": "ତା",
+      "kind": "SYLLABLE",
+      "transliteration": "taa",
+      "difficulty": 2,
+      "base": "or:c_b24",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b24_b3f",
+      "text": "ତି",
+      "kind": "SYLLABLE",
+      "transliteration": "ti",
+      "difficulty": 2,
+      "base": "or:c_b24",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b24_b40",
+      "text": "ତୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "tii",
+      "difficulty": 2,
+      "base": "or:c_b24",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b24_b41",
+      "text": "ତୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "tu",
+      "difficulty": 2,
+      "base": "or:c_b24",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b24_b42",
+      "text": "ତୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "tuu",
+      "difficulty": 2,
+      "base": "or:c_b24",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b24_b47",
+      "text": "ତେ",
+      "kind": "SYLLABLE",
+      "transliteration": "te",
+      "difficulty": 2,
+      "base": "or:c_b24",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b24_b48",
+      "text": "ତୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "tai",
+      "difficulty": 2,
+      "base": "or:c_b24",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b24_b4b",
+      "text": "ତୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "to",
+      "difficulty": 2,
+      "base": "or:c_b24",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b24_b4c",
+      "text": "ତୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "tau",
+      "difficulty": 2,
+      "base": "or:c_b24",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b25",
+      "text": "ଥ",
+      "kind": "CONSONANT",
+      "transliteration": "tha",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b25_b3e",
+      "text": "ଥା",
+      "kind": "SYLLABLE",
+      "transliteration": "thaa",
+      "difficulty": 2,
+      "base": "or:c_b25",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b25_b3f",
+      "text": "ଥି",
+      "kind": "SYLLABLE",
+      "transliteration": "thi",
+      "difficulty": 2,
+      "base": "or:c_b25",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b25_b40",
+      "text": "ଥୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "thii",
+      "difficulty": 2,
+      "base": "or:c_b25",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b25_b41",
+      "text": "ଥୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "thu",
+      "difficulty": 2,
+      "base": "or:c_b25",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b25_b42",
+      "text": "ଥୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "thuu",
+      "difficulty": 2,
+      "base": "or:c_b25",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b25_b47",
+      "text": "ଥେ",
+      "kind": "SYLLABLE",
+      "transliteration": "the",
+      "difficulty": 2,
+      "base": "or:c_b25",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b25_b48",
+      "text": "ଥୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "thai",
+      "difficulty": 2,
+      "base": "or:c_b25",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b25_b4b",
+      "text": "ଥୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "tho",
+      "difficulty": 2,
+      "base": "or:c_b25",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b25_b4c",
+      "text": "ଥୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "thau",
+      "difficulty": 2,
+      "base": "or:c_b25",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b26",
+      "text": "ଦ",
+      "kind": "CONSONANT",
+      "transliteration": "da",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b26_b3e",
+      "text": "ଦା",
+      "kind": "SYLLABLE",
+      "transliteration": "daa",
+      "difficulty": 2,
+      "base": "or:c_b26",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b26_b3f",
+      "text": "ଦି",
+      "kind": "SYLLABLE",
+      "transliteration": "di",
+      "difficulty": 2,
+      "base": "or:c_b26",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b26_b40",
+      "text": "ଦୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "dii",
+      "difficulty": 2,
+      "base": "or:c_b26",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b26_b41",
+      "text": "ଦୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "du",
+      "difficulty": 2,
+      "base": "or:c_b26",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b26_b42",
+      "text": "ଦୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "duu",
+      "difficulty": 2,
+      "base": "or:c_b26",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b26_b47",
+      "text": "ଦେ",
+      "kind": "SYLLABLE",
+      "transliteration": "de",
+      "difficulty": 2,
+      "base": "or:c_b26",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b26_b48",
+      "text": "ଦୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "dai",
+      "difficulty": 2,
+      "base": "or:c_b26",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b26_b4b",
+      "text": "ଦୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "do",
+      "difficulty": 2,
+      "base": "or:c_b26",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b26_b4c",
+      "text": "ଦୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "dau",
+      "difficulty": 2,
+      "base": "or:c_b26",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b27",
+      "text": "ଧ",
+      "kind": "CONSONANT",
+      "transliteration": "dha",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b27_b3e",
+      "text": "ଧା",
+      "kind": "SYLLABLE",
+      "transliteration": "dhaa",
+      "difficulty": 2,
+      "base": "or:c_b27",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b27_b3f",
+      "text": "ଧି",
+      "kind": "SYLLABLE",
+      "transliteration": "dhi",
+      "difficulty": 2,
+      "base": "or:c_b27",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b27_b40",
+      "text": "ଧୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "dhii",
+      "difficulty": 2,
+      "base": "or:c_b27",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b27_b41",
+      "text": "ଧୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "dhu",
+      "difficulty": 2,
+      "base": "or:c_b27",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b27_b42",
+      "text": "ଧୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "dhuu",
+      "difficulty": 2,
+      "base": "or:c_b27",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b27_b47",
+      "text": "ଧେ",
+      "kind": "SYLLABLE",
+      "transliteration": "dhe",
+      "difficulty": 2,
+      "base": "or:c_b27",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b27_b48",
+      "text": "ଧୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "dhai",
+      "difficulty": 2,
+      "base": "or:c_b27",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b27_b4b",
+      "text": "ଧୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "dho",
+      "difficulty": 2,
+      "base": "or:c_b27",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b27_b4c",
+      "text": "ଧୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "dhau",
+      "difficulty": 2,
+      "base": "or:c_b27",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b28",
+      "text": "ନ",
+      "kind": "CONSONANT",
+      "transliteration": "na",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b28_b3e",
+      "text": "ନା",
+      "kind": "SYLLABLE",
+      "transliteration": "naa",
+      "difficulty": 2,
+      "base": "or:c_b28",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b28_b3f",
+      "text": "ନି",
+      "kind": "SYLLABLE",
+      "transliteration": "ni",
+      "difficulty": 2,
+      "base": "or:c_b28",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b28_b40",
+      "text": "ନୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "nii",
+      "difficulty": 2,
+      "base": "or:c_b28",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b28_b41",
+      "text": "ନୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "nu",
+      "difficulty": 2,
+      "base": "or:c_b28",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b28_b42",
+      "text": "ନୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "nuu",
+      "difficulty": 2,
+      "base": "or:c_b28",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b28_b47",
+      "text": "ନେ",
+      "kind": "SYLLABLE",
+      "transliteration": "ne",
+      "difficulty": 2,
+      "base": "or:c_b28",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b28_b48",
+      "text": "ନୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "nai",
+      "difficulty": 2,
+      "base": "or:c_b28",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b28_b4b",
+      "text": "ନୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "no",
+      "difficulty": 2,
+      "base": "or:c_b28",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b28_b4c",
+      "text": "ନୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "nau",
+      "difficulty": 2,
+      "base": "or:c_b28",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b2a",
+      "text": "ପ",
+      "kind": "CONSONANT",
+      "transliteration": "pa",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b2a_b3e",
+      "text": "ପା",
+      "kind": "SYLLABLE",
+      "transliteration": "paa",
+      "difficulty": 2,
+      "base": "or:c_b2a",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b2a_b3f",
+      "text": "ପି",
+      "kind": "SYLLABLE",
+      "transliteration": "pi",
+      "difficulty": 2,
+      "base": "or:c_b2a",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b2a_b40",
+      "text": "ପୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "pii",
+      "difficulty": 2,
+      "base": "or:c_b2a",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b2a_b41",
+      "text": "ପୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "pu",
+      "difficulty": 2,
+      "base": "or:c_b2a",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b2a_b42",
+      "text": "ପୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "puu",
+      "difficulty": 2,
+      "base": "or:c_b2a",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b2a_b47",
+      "text": "ପେ",
+      "kind": "SYLLABLE",
+      "transliteration": "pe",
+      "difficulty": 2,
+      "base": "or:c_b2a",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b2a_b48",
+      "text": "ପୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "pai",
+      "difficulty": 2,
+      "base": "or:c_b2a",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b2a_b4b",
+      "text": "ପୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "po",
+      "difficulty": 2,
+      "base": "or:c_b2a",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b2a_b4c",
+      "text": "ପୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "pau",
+      "difficulty": 2,
+      "base": "or:c_b2a",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b2b",
+      "text": "ଫ",
+      "kind": "CONSONANT",
+      "transliteration": "pha",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b2b_b3e",
+      "text": "ଫା",
+      "kind": "SYLLABLE",
+      "transliteration": "phaa",
+      "difficulty": 2,
+      "base": "or:c_b2b",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b2b_b3f",
+      "text": "ଫି",
+      "kind": "SYLLABLE",
+      "transliteration": "phi",
+      "difficulty": 2,
+      "base": "or:c_b2b",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b2b_b40",
+      "text": "ଫୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "phii",
+      "difficulty": 2,
+      "base": "or:c_b2b",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b2b_b41",
+      "text": "ଫୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "phu",
+      "difficulty": 2,
+      "base": "or:c_b2b",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b2b_b42",
+      "text": "ଫୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "phuu",
+      "difficulty": 2,
+      "base": "or:c_b2b",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b2b_b47",
+      "text": "ଫେ",
+      "kind": "SYLLABLE",
+      "transliteration": "phe",
+      "difficulty": 2,
+      "base": "or:c_b2b",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b2b_b48",
+      "text": "ଫୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "phai",
+      "difficulty": 2,
+      "base": "or:c_b2b",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b2b_b4b",
+      "text": "ଫୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "pho",
+      "difficulty": 2,
+      "base": "or:c_b2b",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b2b_b4c",
+      "text": "ଫୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "phau",
+      "difficulty": 2,
+      "base": "or:c_b2b",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b2c",
+      "text": "ବ",
+      "kind": "CONSONANT",
+      "transliteration": "ba",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b2c_b3e",
+      "text": "ବା",
+      "kind": "SYLLABLE",
+      "transliteration": "baa",
+      "difficulty": 2,
+      "base": "or:c_b2c",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b2c_b3f",
+      "text": "ବି",
+      "kind": "SYLLABLE",
+      "transliteration": "bi",
+      "difficulty": 2,
+      "base": "or:c_b2c",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b2c_b40",
+      "text": "ବୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "bii",
+      "difficulty": 2,
+      "base": "or:c_b2c",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b2c_b41",
+      "text": "ବୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "bu",
+      "difficulty": 2,
+      "base": "or:c_b2c",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b2c_b42",
+      "text": "ବୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "buu",
+      "difficulty": 2,
+      "base": "or:c_b2c",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b2c_b47",
+      "text": "ବେ",
+      "kind": "SYLLABLE",
+      "transliteration": "be",
+      "difficulty": 2,
+      "base": "or:c_b2c",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b2c_b48",
+      "text": "ବୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "bai",
+      "difficulty": 2,
+      "base": "or:c_b2c",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b2c_b4b",
+      "text": "ବୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "bo",
+      "difficulty": 2,
+      "base": "or:c_b2c",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b2c_b4c",
+      "text": "ବୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "bau",
+      "difficulty": 2,
+      "base": "or:c_b2c",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b2d",
+      "text": "ଭ",
+      "kind": "CONSONANT",
+      "transliteration": "bha",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b2d_b3e",
+      "text": "ଭା",
+      "kind": "SYLLABLE",
+      "transliteration": "bhaa",
+      "difficulty": 2,
+      "base": "or:c_b2d",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b2d_b3f",
+      "text": "ଭି",
+      "kind": "SYLLABLE",
+      "transliteration": "bhi",
+      "difficulty": 2,
+      "base": "or:c_b2d",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b2d_b40",
+      "text": "ଭୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "bhii",
+      "difficulty": 2,
+      "base": "or:c_b2d",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b2d_b41",
+      "text": "ଭୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "bhu",
+      "difficulty": 2,
+      "base": "or:c_b2d",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b2d_b42",
+      "text": "ଭୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "bhuu",
+      "difficulty": 2,
+      "base": "or:c_b2d",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b2d_b47",
+      "text": "ଭେ",
+      "kind": "SYLLABLE",
+      "transliteration": "bhe",
+      "difficulty": 2,
+      "base": "or:c_b2d",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b2d_b48",
+      "text": "ଭୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "bhai",
+      "difficulty": 2,
+      "base": "or:c_b2d",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b2d_b4b",
+      "text": "ଭୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "bho",
+      "difficulty": 2,
+      "base": "or:c_b2d",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b2d_b4c",
+      "text": "ଭୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "bhau",
+      "difficulty": 2,
+      "base": "or:c_b2d",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b2e",
+      "text": "ମ",
+      "kind": "CONSONANT",
+      "transliteration": "ma",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b2e_b3e",
+      "text": "ମା",
+      "kind": "SYLLABLE",
+      "transliteration": "maa",
+      "difficulty": 2,
+      "base": "or:c_b2e",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b2e_b3f",
+      "text": "ମି",
+      "kind": "SYLLABLE",
+      "transliteration": "mi",
+      "difficulty": 2,
+      "base": "or:c_b2e",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b2e_b40",
+      "text": "ମୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "mii",
+      "difficulty": 2,
+      "base": "or:c_b2e",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b2e_b41",
+      "text": "ମୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "mu",
+      "difficulty": 2,
+      "base": "or:c_b2e",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b2e_b42",
+      "text": "ମୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "muu",
+      "difficulty": 2,
+      "base": "or:c_b2e",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b2e_b47",
+      "text": "ମେ",
+      "kind": "SYLLABLE",
+      "transliteration": "me",
+      "difficulty": 2,
+      "base": "or:c_b2e",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b2e_b48",
+      "text": "ମୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "mai",
+      "difficulty": 2,
+      "base": "or:c_b2e",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b2e_b4b",
+      "text": "ମୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "mo",
+      "difficulty": 2,
+      "base": "or:c_b2e",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b2e_b4c",
+      "text": "ମୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "mau",
+      "difficulty": 2,
+      "base": "or:c_b2e",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b2f",
+      "text": "ଯ",
+      "kind": "CONSONANT",
+      "transliteration": "ja",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b2f_b3e",
+      "text": "ଯା",
+      "kind": "SYLLABLE",
+      "transliteration": "jaa",
+      "difficulty": 2,
+      "base": "or:c_b2f",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b2f_b3f",
+      "text": "ଯି",
+      "kind": "SYLLABLE",
+      "transliteration": "ji",
+      "difficulty": 2,
+      "base": "or:c_b2f",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b2f_b40",
+      "text": "ଯୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "jii",
+      "difficulty": 2,
+      "base": "or:c_b2f",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b2f_b41",
+      "text": "ଯୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "ju",
+      "difficulty": 2,
+      "base": "or:c_b2f",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b2f_b42",
+      "text": "ଯୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "juu",
+      "difficulty": 2,
+      "base": "or:c_b2f",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b2f_b47",
+      "text": "ଯେ",
+      "kind": "SYLLABLE",
+      "transliteration": "je",
+      "difficulty": 2,
+      "base": "or:c_b2f",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b2f_b48",
+      "text": "ଯୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "jai",
+      "difficulty": 2,
+      "base": "or:c_b2f",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b2f_b4b",
+      "text": "ଯୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "jo",
+      "difficulty": 2,
+      "base": "or:c_b2f",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b2f_b4c",
+      "text": "ଯୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "jau",
+      "difficulty": 2,
+      "base": "or:c_b2f",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b5f",
+      "text": "ୟ",
+      "kind": "CONSONANT",
+      "transliteration": "ya",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "or:s_b5f_b3e",
+      "text": "ୟା",
+      "kind": "SYLLABLE",
+      "transliteration": "yaa",
+      "difficulty": 2,
+      "base": "or:c_b5f",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b5f_b3f",
+      "text": "ୟି",
+      "kind": "SYLLABLE",
+      "transliteration": "yi",
+      "difficulty": 2,
+      "base": "or:c_b5f",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b5f_b40",
+      "text": "ୟୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "yii",
+      "difficulty": 2,
+      "base": "or:c_b5f",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b5f_b41",
+      "text": "ୟୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "yu",
+      "difficulty": 2,
+      "base": "or:c_b5f",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b5f_b42",
+      "text": "ୟୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "yuu",
+      "difficulty": 2,
+      "base": "or:c_b5f",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b5f_b47",
+      "text": "ୟେ",
+      "kind": "SYLLABLE",
+      "transliteration": "ye",
+      "difficulty": 2,
+      "base": "or:c_b5f",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b5f_b48",
+      "text": "ୟୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "yai",
+      "difficulty": 2,
+      "base": "or:c_b5f",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b5f_b4b",
+      "text": "ୟୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "yo",
+      "difficulty": 2,
+      "base": "or:c_b5f",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b5f_b4c",
+      "text": "ୟୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "yau",
+      "difficulty": 2,
+      "base": "or:c_b5f",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b30",
+      "text": "ର",
+      "kind": "CONSONANT",
+      "transliteration": "ra",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b30_b3e",
+      "text": "ରା",
+      "kind": "SYLLABLE",
+      "transliteration": "raa",
+      "difficulty": 2,
+      "base": "or:c_b30",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b30_b3f",
+      "text": "ରି",
+      "kind": "SYLLABLE",
+      "transliteration": "ri",
+      "difficulty": 2,
+      "base": "or:c_b30",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b30_b40",
+      "text": "ରୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "rii",
+      "difficulty": 2,
+      "base": "or:c_b30",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b30_b41",
+      "text": "ରୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "ru",
+      "difficulty": 2,
+      "base": "or:c_b30",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b30_b42",
+      "text": "ରୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "ruu",
+      "difficulty": 2,
+      "base": "or:c_b30",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b30_b47",
+      "text": "ରେ",
+      "kind": "SYLLABLE",
+      "transliteration": "re",
+      "difficulty": 2,
+      "base": "or:c_b30",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b30_b48",
+      "text": "ରୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "rai",
+      "difficulty": 2,
+      "base": "or:c_b30",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b30_b4b",
+      "text": "ରୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "ro",
+      "difficulty": 2,
+      "base": "or:c_b30",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b30_b4c",
+      "text": "ରୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "rau",
+      "difficulty": 2,
+      "base": "or:c_b30",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b32",
+      "text": "ଲ",
+      "kind": "CONSONANT",
+      "transliteration": "la",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b32_b3e",
+      "text": "ଲା",
+      "kind": "SYLLABLE",
+      "transliteration": "laa",
+      "difficulty": 2,
+      "base": "or:c_b32",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b32_b3f",
+      "text": "ଲି",
+      "kind": "SYLLABLE",
+      "transliteration": "li",
+      "difficulty": 2,
+      "base": "or:c_b32",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b32_b40",
+      "text": "ଲୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "lii",
+      "difficulty": 2,
+      "base": "or:c_b32",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b32_b41",
+      "text": "ଲୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "lu",
+      "difficulty": 2,
+      "base": "or:c_b32",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b32_b42",
+      "text": "ଲୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "luu",
+      "difficulty": 2,
+      "base": "or:c_b32",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b32_b47",
+      "text": "ଲେ",
+      "kind": "SYLLABLE",
+      "transliteration": "le",
+      "difficulty": 2,
+      "base": "or:c_b32",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b32_b48",
+      "text": "ଲୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "lai",
+      "difficulty": 2,
+      "base": "or:c_b32",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b32_b4b",
+      "text": "ଲୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "lo",
+      "difficulty": 2,
+      "base": "or:c_b32",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b32_b4c",
+      "text": "ଲୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "lau",
+      "difficulty": 2,
+      "base": "or:c_b32",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b33",
+      "text": "ଳ",
+      "kind": "CONSONANT",
+      "transliteration": "La",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "or:s_b33_b3e",
+      "text": "ଳା",
+      "kind": "SYLLABLE",
+      "transliteration": "Laa",
+      "difficulty": 2,
+      "base": "or:c_b33",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b33_b3f",
+      "text": "ଳି",
+      "kind": "SYLLABLE",
+      "transliteration": "Li",
+      "difficulty": 2,
+      "base": "or:c_b33",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b33_b40",
+      "text": "ଳୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "Lii",
+      "difficulty": 2,
+      "base": "or:c_b33",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b33_b41",
+      "text": "ଳୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "Lu",
+      "difficulty": 2,
+      "base": "or:c_b33",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b33_b42",
+      "text": "ଳୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "Luu",
+      "difficulty": 2,
+      "base": "or:c_b33",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b33_b47",
+      "text": "ଳେ",
+      "kind": "SYLLABLE",
+      "transliteration": "Le",
+      "difficulty": 2,
+      "base": "or:c_b33",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b33_b48",
+      "text": "ଳୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "Lai",
+      "difficulty": 2,
+      "base": "or:c_b33",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b33_b4b",
+      "text": "ଳୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "Lo",
+      "difficulty": 2,
+      "base": "or:c_b33",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b33_b4c",
+      "text": "ଳୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "Lau",
+      "difficulty": 2,
+      "base": "or:c_b33",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b71",
+      "text": "ୱ",
+      "kind": "CONSONANT",
+      "transliteration": "wa",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "or:s_b71_b3e",
+      "text": "ୱା",
+      "kind": "SYLLABLE",
+      "transliteration": "waa",
+      "difficulty": 2,
+      "base": "or:c_b71",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b71_b3f",
+      "text": "ୱି",
+      "kind": "SYLLABLE",
+      "transliteration": "wi",
+      "difficulty": 2,
+      "base": "or:c_b71",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b71_b40",
+      "text": "ୱୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "wii",
+      "difficulty": 2,
+      "base": "or:c_b71",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b71_b41",
+      "text": "ୱୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "wu",
+      "difficulty": 2,
+      "base": "or:c_b71",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b71_b42",
+      "text": "ୱୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "wuu",
+      "difficulty": 2,
+      "base": "or:c_b71",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b71_b47",
+      "text": "ୱେ",
+      "kind": "SYLLABLE",
+      "transliteration": "we",
+      "difficulty": 2,
+      "base": "or:c_b71",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b71_b48",
+      "text": "ୱୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "wai",
+      "difficulty": 2,
+      "base": "or:c_b71",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b71_b4b",
+      "text": "ୱୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "wo",
+      "difficulty": 2,
+      "base": "or:c_b71",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b71_b4c",
+      "text": "ୱୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "wau",
+      "difficulty": 2,
+      "base": "or:c_b71",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b36",
+      "text": "ଶ",
+      "kind": "CONSONANT",
+      "transliteration": "sha",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b36_b3e",
+      "text": "ଶା",
+      "kind": "SYLLABLE",
+      "transliteration": "shaa",
+      "difficulty": 2,
+      "base": "or:c_b36",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b36_b3f",
+      "text": "ଶି",
+      "kind": "SYLLABLE",
+      "transliteration": "shi",
+      "difficulty": 2,
+      "base": "or:c_b36",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b36_b40",
+      "text": "ଶୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "shii",
+      "difficulty": 2,
+      "base": "or:c_b36",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b36_b41",
+      "text": "ଶୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "shu",
+      "difficulty": 2,
+      "base": "or:c_b36",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b36_b42",
+      "text": "ଶୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "shuu",
+      "difficulty": 2,
+      "base": "or:c_b36",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b36_b47",
+      "text": "ଶେ",
+      "kind": "SYLLABLE",
+      "transliteration": "she",
+      "difficulty": 2,
+      "base": "or:c_b36",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b36_b48",
+      "text": "ଶୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "shai",
+      "difficulty": 2,
+      "base": "or:c_b36",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b36_b4b",
+      "text": "ଶୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "sho",
+      "difficulty": 2,
+      "base": "or:c_b36",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b36_b4c",
+      "text": "ଶୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "shau",
+      "difficulty": 2,
+      "base": "or:c_b36",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b37",
+      "text": "ଷ",
+      "kind": "CONSONANT",
+      "transliteration": "Sha",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b37_b3e",
+      "text": "ଷା",
+      "kind": "SYLLABLE",
+      "transliteration": "Shaa",
+      "difficulty": 2,
+      "base": "or:c_b37",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b37_b3f",
+      "text": "ଷି",
+      "kind": "SYLLABLE",
+      "transliteration": "Shi",
+      "difficulty": 2,
+      "base": "or:c_b37",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b37_b40",
+      "text": "ଷୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "Shii",
+      "difficulty": 2,
+      "base": "or:c_b37",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b37_b41",
+      "text": "ଷୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "Shu",
+      "difficulty": 2,
+      "base": "or:c_b37",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b37_b42",
+      "text": "ଷୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "Shuu",
+      "difficulty": 2,
+      "base": "or:c_b37",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b37_b47",
+      "text": "ଷେ",
+      "kind": "SYLLABLE",
+      "transliteration": "She",
+      "difficulty": 2,
+      "base": "or:c_b37",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b37_b48",
+      "text": "ଷୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "Shai",
+      "difficulty": 2,
+      "base": "or:c_b37",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b37_b4b",
+      "text": "ଷୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "Sho",
+      "difficulty": 2,
+      "base": "or:c_b37",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b37_b4c",
+      "text": "ଷୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "Shau",
+      "difficulty": 2,
+      "base": "or:c_b37",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b38",
+      "text": "ସ",
+      "kind": "CONSONANT",
+      "transliteration": "sa",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b38_b3e",
+      "text": "ସା",
+      "kind": "SYLLABLE",
+      "transliteration": "saa",
+      "difficulty": 2,
+      "base": "or:c_b38",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b38_b3f",
+      "text": "ସି",
+      "kind": "SYLLABLE",
+      "transliteration": "si",
+      "difficulty": 2,
+      "base": "or:c_b38",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b38_b40",
+      "text": "ସୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "sii",
+      "difficulty": 2,
+      "base": "or:c_b38",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b38_b41",
+      "text": "ସୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "su",
+      "difficulty": 2,
+      "base": "or:c_b38",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b38_b42",
+      "text": "ସୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "suu",
+      "difficulty": 2,
+      "base": "or:c_b38",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b38_b47",
+      "text": "ସେ",
+      "kind": "SYLLABLE",
+      "transliteration": "se",
+      "difficulty": 2,
+      "base": "or:c_b38",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b38_b48",
+      "text": "ସୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "sai",
+      "difficulty": 2,
+      "base": "or:c_b38",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b38_b4b",
+      "text": "ସୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "so",
+      "difficulty": 2,
+      "base": "or:c_b38",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b38_b4c",
+      "text": "ସୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "sau",
+      "difficulty": 2,
+      "base": "or:c_b38",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b39",
+      "text": "ହ",
+      "kind": "CONSONANT",
+      "transliteration": "ha",
+      "difficulty": 1
+    },
+    {
+      "id": "or:s_b39_b3e",
+      "text": "ହା",
+      "kind": "SYLLABLE",
+      "transliteration": "haa",
+      "difficulty": 2,
+      "base": "or:c_b39",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b39_b3f",
+      "text": "ହି",
+      "kind": "SYLLABLE",
+      "transliteration": "hi",
+      "difficulty": 2,
+      "base": "or:c_b39",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b39_b40",
+      "text": "ହୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "hii",
+      "difficulty": 2,
+      "base": "or:c_b39",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b39_b41",
+      "text": "ହୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "hu",
+      "difficulty": 2,
+      "base": "or:c_b39",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b39_b42",
+      "text": "ହୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "huu",
+      "difficulty": 2,
+      "base": "or:c_b39",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b39_b47",
+      "text": "ହେ",
+      "kind": "SYLLABLE",
+      "transliteration": "he",
+      "difficulty": 2,
+      "base": "or:c_b39",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b39_b48",
+      "text": "ହୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "hai",
+      "difficulty": 2,
+      "base": "or:c_b39",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b39_b4b",
+      "text": "ହୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "ho",
+      "difficulty": 2,
+      "base": "or:c_b39",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b39_b4c",
+      "text": "ହୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "hau",
+      "difficulty": 2,
+      "base": "or:c_b39",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b15_b4d_b37",
+      "text": "କ୍ଷ",
+      "kind": "CONSONANT",
+      "transliteration": "khya",
+      "difficulty": 1
+    },
+    {
+      "id": "or:c_b21_b3c",
+      "text": "ଡ଼",
+      "kind": "CONSONANT",
+      "transliteration": "Ra",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "or:s_b21_b3c_b3e",
+      "text": "ଡ଼ା",
+      "kind": "SYLLABLE",
+      "transliteration": "Raa",
+      "difficulty": 2,
+      "base": "or:c_b21_b3c",
+      "vowel": "or:v_b06"
+    },
+    {
+      "id": "or:s_b21_b3c_b3f",
+      "text": "ଡ଼ି",
+      "kind": "SYLLABLE",
+      "transliteration": "Ri",
+      "difficulty": 2,
+      "base": "or:c_b21_b3c",
+      "vowel": "or:v_b07"
+    },
+    {
+      "id": "or:s_b21_b3c_b40",
+      "text": "ଡ଼ୀ",
+      "kind": "SYLLABLE",
+      "transliteration": "Rii",
+      "difficulty": 2,
+      "base": "or:c_b21_b3c",
+      "vowel": "or:v_b08"
+    },
+    {
+      "id": "or:s_b21_b3c_b41",
+      "text": "ଡ଼ୁ",
+      "kind": "SYLLABLE",
+      "transliteration": "Ru",
+      "difficulty": 2,
+      "base": "or:c_b21_b3c",
+      "vowel": "or:v_b09"
+    },
+    {
+      "id": "or:s_b21_b3c_b42",
+      "text": "ଡ଼ୂ",
+      "kind": "SYLLABLE",
+      "transliteration": "Ruu",
+      "difficulty": 2,
+      "base": "or:c_b21_b3c",
+      "vowel": "or:v_b0a"
+    },
+    {
+      "id": "or:s_b21_b3c_b47",
+      "text": "ଡ଼େ",
+      "kind": "SYLLABLE",
+      "transliteration": "Re",
+      "difficulty": 2,
+      "base": "or:c_b21_b3c",
+      "vowel": "or:v_b0f"
+    },
+    {
+      "id": "or:s_b21_b3c_b48",
+      "text": "ଡ଼ୈ",
+      "kind": "SYLLABLE",
+      "transliteration": "Rai",
+      "difficulty": 2,
+      "base": "or:c_b21_b3c",
+      "vowel": "or:v_b10"
+    },
+    {
+      "id": "or:s_b21_b3c_b4b",
+      "text": "ଡ଼ୋ",
+      "kind": "SYLLABLE",
+      "transliteration": "Ro",
+      "difficulty": 2,
+      "base": "or:c_b21_b3c",
+      "vowel": "or:v_b13"
+    },
+    {
+      "id": "or:s_b21_b3c_b4c",
+      "text": "ଡ଼ୌ",
+      "kind": "SYLLABLE",
+      "transliteration": "Rau",
+      "difficulty": 2,
+      "base": "or:c_b21_b3c",
+      "vowel": "or:v_b14"
+    },
+    {
+      "id": "or:c_b22_b3c",
+      "text": "ଢ଼",
+      "kind": "CONSONANT",
+      "transliteration": "Rha",
+      "difficulty": 1,
+      "containsOnly": true
+    }
+  ]
+}

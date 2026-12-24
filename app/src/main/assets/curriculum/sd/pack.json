@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "sd",
+  "nativeName": "سنڌي",
+  "englishName": "Sindhi",
+  "script": "Perso-Arabic",
+  "direction": "rtl",
+  "ttsLocale": "sd-IN",
+  "sttLocale": "sd-IN",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "virama": null,
+    "loneConsonantCarrier": null,
+    "shortLongTwins": []
+  },
+  "unitCount": 539,
+  "complete": true
+}

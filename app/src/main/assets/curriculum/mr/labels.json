@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "अ",
+    "consonant": "क"
+  },
+  "stops": {
+    "vowels": "स्वर",
+    "consonants": "व्यंजने",
+    "reading": "वाचन",
+    "vocabulary": "शब्द",
+    "stories": "गोष्टी",
+    "quiz": "चाचणी",
+    "own_text": "माझा मजकूर"
+  },
+  "menu": {
+    "home": "मुख्य पान",
+    "letters": "अक्षरे",
+    "vowels": "स्वर",
+    "consonants": "व्यंजने",
+    "practice": "सराव",
+    "vocabulary": "शब्द आणि उच्चार",
+    "grouped_reading": "गटांनुसार वाचन",
+    "quiz": "ज्ञान चाचणी",
+    "reading": "वाचन",
+    "stories": "गोष्ट वाचन",
+    "custom": "स्वतःचा मजकूर वाचा",
+    "parents": "पालक आणि माहिती",
+    "parent_dashboard": "पालक विभाग",
+    "switch_profile": "प्रोफाइल बदला",
+    "licenses": "परवाने",
+    "lesson": "पाठ",
+    "continue": "पुढे चला",
+    "said_it": "मी म्हटले",
+    "practise_words": "शब्द सराव"
+  },
+  "parent": {
+    "profiles": "प्रोफाइल",
+    "add": "जोडा",
+    "switch": "बदला",
+    "delete": "काढा",
+    "cancel": "रद्द करा",
+    "letters_learned": "शिकलेली अक्षरे",
+    "needs_attention": "लक्ष द्या",
+    "today_practice": "आजचा सराव",
+    "weak_sounds": "कमकुवत ध्वनी",
+    "mastery_map": "प्रावीण्य नकाशा",
+    "daily_goal": "रोजचे ध्येय",
+    "music": "पार्श्वसंगीत",
+    "export": "अहवाल पाठवा",
+    "share": "सामायिक करा",
+    "close": "बंद करा",
+    "active_profile": "सध्याचे प्रोफाइल",
+    "new_profile": "नवीन प्रोफाइल",
+    "edit_profile": "प्रोफाइल संपादन",
+    "save": "जतन करा"
+  },
+  "categories": {
+    "numbers": "संख्या",
+    "days": "आठवड्याचे दिवस",
+    "months": "महिने",
+    "body_parts": "शरीराचे अवयव",
+    "family": "कुटुंब",
+    "animals": "प्राणी आणि पक्षी",
+    "colors": "रंग",
+    "flowers": "फुले",
+    "greetings": "अभिवादन",
+    "phrases": "म्हणी",
+    "food": "अन्न",
+    "fruits_vegetables": "फळे आणि भाज्या",
+    "home": "घरात",
+    "school": "शाळेत",
+    "nature": "निसर्ग",
+    "vehicles": "वाहने",
+    "actions": "क्रियांचे शब्द",
+    "describing": "गुणांचे शब्द",
+    "opposites": "विरुद्ध शब्द"
+  },
+  "sections": {
+    "consonant": "व्यंजन",
+    "syllables": "बाराखडी",
+    "special": "विशेष अक्षरे"
+  },
+  "spoken": {
+    "praise": "खूप छान!",
+    "said_right": "खूप छान!",
+    "correct": "बरोबर!",
+    "accepted": "उच्चार बरोबर आहे!",
+    "try_again": "पुन्हा प्रयत्न कर",
+    "test_done": "चाचणी पूर्ण झाली!"
+  }
+}

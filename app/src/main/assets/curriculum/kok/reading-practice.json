@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "sections": [
+    {
+      "id": "kok:reading",
+      "titleTamil": "पंगड वाचप",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "kok:group_1",
+          "titleTamil": "पंगड १",
+          "titleEnglish": "Group 1",
+          "grade": 1,
+          "letters": "अ क म र",
+          "words": "कर मर घर बरें"
+        },
+        {
+          "id": "kok:group_2",
+          "titleTamil": "पंगड २",
+          "titleEnglish": "Group 2",
+          "grade": 1,
+          "letters": "घ ज ल ब",
+          "words": "जड जल बस लस"
+        },
+        {
+          "id": "kok:group_3",
+          "titleTamil": "पंगड ३",
+          "titleEnglish": "Group 3",
+          "grade": 1,
+          "letters": "न च प त",
+          "words": "नळ पळ तण चल"
+        },
+        {
+          "id": "kok:group_4",
+          "titleTamil": "पंगड ४",
+          "titleEnglish": "Group 4",
+          "grade": 1,
+          "letters": "स ट ड व",
+          "words": "वय रस सण वर"
+        },
+        {
+          "id": "kok:group_5",
+          "titleTamil": "पंगड ५",
+          "titleEnglish": "Group 5",
+          "grade": 1,
+          "letters": "ख ग द फ",
+          "words": "खण गज दर फळ"
+        },
+        {
+          "id": "kok:group_6",
+          "titleTamil": "पंगड ६",
+          "titleEnglish": "Group 6",
+          "grade": 1,
+          "letters": "ह थ ध श",
+          "words": "हय थर धर शण"
+        },
+        {
+          "id": "kok:group_7",
+          "titleTamil": "पंगड ७",
+          "titleEnglish": "Group 7",
+          "grade": 1,
+          "letters": "ळ ण भ य",
+          "words": "कमळ नळ भय यम"
+        },
+        {
+          "id": "kok:group_8",
+          "titleTamil": "तीन अक्षरां",
+          "titleEnglish": "Group 8",
+          "grade": 1,
+          "letters": "क म न र",
+          "words": "कमल नगर शहर मगर"
+        },
+        {
+          "id": "kok:group_9",
+          "titleTamil": "आकार",
+          "titleEnglish": "Group 9",
+          "grade": 2,
+          "letters": "ा क म र",
+          "words": "काम माका राजा काका"
+        },
+        {
+          "id": "kok:group_10",
+          "titleTamil": "इकार ईकार",
+          "titleEnglish": "Group 10",
+          "grade": 2,
+          "letters": "ि ी द न",
+          "words": "दिवो किर दीस नदी"
+        },
+        {
+          "id": "kok:group_11",
+          "titleTamil": "उकार ऊकार",
+          "titleEnglish": "Group 11",
+          "grade": 2,
+          "letters": "ु ू प ल",
+          "words": "फूल पूल गूळ दुदी"
+        },
+        {
+          "id": "kok:group_12",
+          "titleTamil": "एकार ऐकार",
+          "titleEnglish": "Group 12",
+          "grade": 2,
+          "letters": "े ै श व",
+          "words": "शेत देव केळें पैसो"
+        },
+        {
+          "id": "kok:group_13",
+          "titleTamil": "ओकार औकार",
+          "titleEnglish": "Group 13",
+          "grade": 2,
+          "letters": "ो ौ म र",
+          "words": "मोर घोडो तोंड रोजा"
+        },
+        {
+          "id": "kok:group_14",
+          "titleTamil": "अनुस्वार",
+          "titleEnglish": "Group 14",
+          "grade": 2,
+          "letters": "ं आ ब च",
+          "words": "आंबो दांत कांदो पांय"
+        },
+        {
+          "id": "kok:group_15",
+          "titleTamil": "दोन मात्रा",
+          "titleEnglish": "Group 15",
+          "grade": 2,
+          "letters": "ा ी ो ू",
+          "words": "गाडी पारवो आजी माती"
+        },
+        {
+          "id": "kok:group_16",
+          "titleTamil": "तीन अक्षरां",
+          "titleEnglish": "Group 16",
+          "grade": 2,
+          "letters": "ा ि ु ो",
+          "words": "माकड सुणें पिसोळें कावळो"
+        },
+        {
+          "id": "kok:group_17",
+          "titleTamil": "दुपेट अक्षरां",
+          "titleEnglish": "Group 17",
+          "grade": 3,
+          "letters": "त्त च्च ल्ल क्क",
+          "words": "सत्ता बच्चो किल्लो पक्को"
+        },
+        {
+          "id": "kok:group_18",
+          "titleTamil": "अर्दीं अक्षरां",
+          "titleEnglish": "Group 18",
+          "grade": 3,
+          "letters": "स्त न्म प्य श्व",
+          "words": "नमस्कार जन्म प्यार विश्व"
+        },
+        {
+          "id": "kok:group_19",
+          "titleTamil": "रकाराचे रूप",
+          "titleEnglish": "Group 19",
+          "grade": 3,
+          "letters": "्र र्",
+          "words": "प्रेम ग्राम सूर्य धर्म"
+        },
+        {
+          "id": "kok:group_20",
+          "titleTamil": "जोडाक्षरां",
+          "titleEnglish": "Group 20",
+          "grade": 3,
+          "letters": "क्ष ज्ञ त्र श्र",
+          "words": "क्षमा ज्ञान मित्र श्रम"
+        },
+        {
+          "id": "kok:group_21",
+          "titleTamil": "लांब उतरां",
+          "titleEnglish": "Group 21",
+          "grade": 3,
+          "letters": "म ल य ह",
+          "words": "म्होंवामूस इंद्रधोणू ग्रंथालय"
+        },
+        {
+          "id": "kok:group_22",
+          "titleTamil": "सारके उच्चार",
+          "titleEnglish": "Group 22",
+          "grade": 3,
+          "letters": "न ण ल ळ स श",
+          "words": "मन कण वल वळ सण शण"
+        },
+        {
+          "id": "kok:group_23",
+          "titleTamil": "च आनी ज",
+          "titleEnglish": "Group 23",
+          "grade": 3,
+          "letters": "च ज झ",
+          "words": "चल जल झर चानी"
+        }
+      ]
+    }
+  ]
+}

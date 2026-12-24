@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "sections": [
+    {
+      "id": "sa:reading",
+      "titleTamil": "सामूहिकपठनम्",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "sa:group_1",
+          "titleTamil": "गणः १",
+          "titleEnglish": "Group 1",
+          "grade": 1,
+          "letters": "अ ज क म",
+          "words": "अज अक जल मम"
+        },
+        {
+          "id": "sa:group_2",
+          "titleTamil": "गणः २",
+          "titleEnglish": "Group 2",
+          "grade": 1,
+          "letters": "न व र थ",
+          "words": "नव वन रथ नर"
+        },
+        {
+          "id": "sa:group_3",
+          "titleTamil": "गणः ३",
+          "titleEnglish": "Group 3",
+          "grade": 1,
+          "letters": "ग ज घ ट",
+          "words": "गज घट जन तव"
+        },
+        {
+          "id": "sa:group_4",
+          "titleTamil": "गणः ४",
+          "titleEnglish": "Group 4",
+          "grade": 1,
+          "letters": "प फ ल स",
+          "words": "फल पद सम बल"
+        },
+        {
+          "id": "sa:group_5",
+          "titleTamil": "गणः ५",
+          "titleEnglish": "Group 5",
+          "grade": 1,
+          "letters": "द श ध म",
+          "words": "दश धन शम मन"
+        },
+        {
+          "id": "sa:group_6",
+          "titleTamil": "गणः ६",
+          "titleEnglish": "Group 6",
+          "grade": 1,
+          "letters": "ख स च र",
+          "words": "खग सर चर नख"
+        },
+        {
+          "id": "sa:group_7",
+          "titleTamil": "गणः ७",
+          "titleEnglish": "Group 7",
+          "grade": 1,
+          "letters": "ष ट भ ह",
+          "words": "षट् भय हर बक"
+        },
+        {
+          "id": "sa:group_8",
+          "titleTamil": "त्र्यक्षराणि",
+          "titleEnglish": "Group 8",
+          "grade": 1,
+          "letters": "म ल क न",
+          "words": "कमल नयन भवन पवन मकर"
+        },
+        {
+          "id": "sa:group_9",
+          "titleTamil": "आकारः",
+          "titleEnglish": "Group 9",
+          "grade": 2,
+          "letters": "ा क ल म",
+          "words": "काक माला बाला राजा"
+        },
+        {
+          "id": "sa:group_10",
+          "titleTamil": "इकार ईकारौ",
+          "titleEnglish": "Group 10",
+          "grade": 2,
+          "letters": "ि ी न द",
+          "words": "गिरि नदी कपि दीप"
+        },
+        {
+          "id": "sa:group_11",
+          "titleTamil": "उकार ऊकारौ",
+          "titleEnglish": "Group 11",
+          "grade": 2,
+          "letters": "ु ू म ख",
+          "words": "गुरु मुख सूप मधु"
+        },
+        {
+          "id": "sa:group_12",
+          "titleTamil": "ऋकारः",
+          "titleEnglish": "Group 12",
+          "grade": 2,
+          "letters": "ृ क व त",
+          "words": "कृप वृक मृग तृण"
+        },
+        {
+          "id": "sa:group_13",
+          "titleTamil": "एकार ऐकारौ",
+          "titleEnglish": "Group 13",
+          "grade": 2,
+          "letters": "े ै म श",
+          "words": "मेघ देव सेना वैर"
+        },
+        {
+          "id": "sa:group_14",
+          "titleTamil": "ओकार औकारौ",
+          "titleEnglish": "Group 14",
+          "grade": 2,
+          "letters": "ो ौ र क",
+          "words": "लोक रोग नौका गौर"
+        },
+        {
+          "id": "sa:group_15",
+          "titleTamil": "अनुस्वार विसर्गौ",
+          "titleEnglish": "Group 15",
+          "grade": 2,
+          "letters": "ं ः ह र",
+          "words": "हंस गजः सिंह रामः"
+        },
+        {
+          "id": "sa:group_16",
+          "titleTamil": "मात्राद्वयम्",
+          "titleEnglish": "Group 16",
+          "grade": 2,
+          "letters": "ा ि ु ो",
+          "words": "बालिका वानर कोकिल मयूर"
+        },
+        {
+          "id": "sa:group_17",
+          "titleTamil": "द्वित्वाक्षराणि",
+          "titleEnglish": "Group 17",
+          "grade": 3,
+          "letters": "क्क त्त च्च ल्ल",
+          "words": "पक्व चित्त उच्च मल्ल"
+        },
+        {
+          "id": "sa:group_18",
+          "titleTamil": "अर्धाक्षराणि",
+          "titleEnglish": "Group 18",
+          "grade": 3,
+          "letters": "स्त न्म प्य श्व",
+          "words": "हस्त जन्म प्यास अश्व"
+        },
+        {
+          "id": "sa:group_19",
+          "titleTamil": "रेफः",
+          "titleEnglish": "Group 19",
+          "grade": 3,
+          "letters": "्र र्",
+          "words": "ग्राम चक्र सूर्य धर्म कर्म"
+        },
+        {
+          "id": "sa:group_20",
+          "titleTamil": "संयुक्ताक्षराणि",
+          "titleEnglish": "Group 20",
+          "grade": 3,
+          "letters": "क्ष त्र ज्ञ श्र",
+          "words": "वृक्ष मित्र ज्ञान श्रम पक्षी"
+        },
+        {
+          "id": "sa:group_21",
+          "titleTamil": "दीर्घाः शब्दाः",
+          "titleEnglish": "Group 21",
+          "grade": 3,
+          "letters": "क ल न म",
+          "words": "पिपीलिका मण्डूकः चित्रपतङ्गः ग्रन्थालयः"
+        },
+        {
+          "id": "sa:group_22",
+          "titleTamil": "समानाः ध्वनयः",
+          "titleEnglish": "Group 22",
+          "grade": 3,
+          "letters": "न ण श ष स ब व",
+          "words": "मन गण शर षण् सर बल वन"
+        }
+      ]
+    }
+  ]
+}

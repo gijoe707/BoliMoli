@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "gu",
+  "nativeName": "ગુજરાતી",
+  "englishName": "Gujarati",
+  "script": "Gujarati",
+  "direction": "ltr",
+  "ttsLocale": "gu-IN",
+  "sttLocale": "gu-IN",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "virama": "્",
+    "loneConsonantCarrier": null,
+    "shortLongTwins": []
+  },
+  "unitCount": 337,
+  "complete": true
+}

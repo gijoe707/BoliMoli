@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "ne",
+  "nativeName": "नेपाली",
+  "englishName": "Nepali",
+  "script": "Devanagari",
+  "direction": "ltr",
+  "ttsLocale": "ne-NP",
+  "sttLocale": "ne-NP",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "virama": "्",
+    "loneConsonantCarrier": null,
+    "shortLongTwins": []
+  },
+  "unitCount": 328,
+  "complete": true
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "अ",
+    "consonant": "क"
+  },
+  "stops": {
+    "vowels": "स्वर",
+    "consonants": "व्यंजन",
+    "reading": "पढ़ना",
+    "vocabulary": "शब्द",
+    "stories": "क्हानियां",
+    "quiz": "परीक्षा",
+    "own_text": "मेरा लेख"
+  },
+  "menu": {
+    "home": "घर",
+    "letters": "अक्खर",
+    "vowels": "स्वर",
+    "consonants": "व्यंजन",
+    "practice": "अभ्यास",
+    "vocabulary": "शब्द ते उच्चारण",
+    "grouped_reading": "टोली च पढ़ना",
+    "quiz": "ज्ञान परीक्षा",
+    "reading": "पढ़ना",
+    "stories": "क्हानी पढ़ना",
+    "custom": "अपना लेख पढ़ो",
+    "parents": "माऊ बब्ब ते जानकारी",
+    "parent_dashboard": "माऊ बब्ब दा हिस्सा",
+    "switch_profile": "प्रोफाइल बदलो",
+    "licenses": "लाइसेंस",
+    "lesson": "पाठ",
+    "continue": "अग्गें बधो",
+    "said_it": "मैं आखेआ",
+    "practise_words": "शब्दें दा अभ्यास"
+  },
+  "parent": {
+    "profiles": "प्रोफाइल",
+    "add": "जोड़ो",
+    "switch": "बदलो",
+    "delete": "मटाओ",
+    "cancel": "रद्द करो",
+    "letters_learned": "सिक्खे दे अक्खर",
+    "needs_attention": "ध्यान देओ",
+    "today_practice": "अज्ज दा अभ्यास",
+    "weak_sounds": "कमजोर अवाजां",
+    "mastery_map": "महारत दा नक्शा",
+    "daily_goal": "रोज दा लक्ष्य",
+    "music": "पिच्छे दा संगीत",
+    "export": "रिपोर्ट भेजो",
+    "share": "सांझा करो",
+    "close": "बंद करो",
+    "active_profile": "हून दा प्रोफाइल",
+    "new_profile": "नमां प्रोफाइल",
+    "edit_profile": "प्रोफाइल बदलो",
+    "save": "सांभो"
+  },
+  "categories": {
+    "numbers": "गिनती",
+    "days": "हफ्ते दे दिन",
+    "months": "म्हीने",
+    "body_parts": "शरीर दे अंग",
+    "family": "परोआर",
+    "animals": "जानवर ते पंछी",
+    "colors": "रंग",
+    "flowers": "फुल्ल",
+    "greetings": "नमस्कार",
+    "phrases": "खुआन",
+    "food": "खाना",
+    "fruits_vegetables": "फल ते सब्जी",
+    "home": "घरै च",
+    "school": "स्कूलै च",
+    "nature": "कुदरत",
+    "vehicles": "गड्डियां",
+    "actions": "कम्मै दे शब्द",
+    "describing": "गुणें दे शब्द",
+    "opposites": "उलटे शब्द"
+  },
+  "sections": {
+    "consonant": "व्यंजन",
+    "syllables": "मात्रा कन्नै",
+    "special": "खास अक्खर"
+  },
+  "spoken": {
+    "praise": "बड़ा शैल!",
+    "said_right": "बड़ा शैल!",
+    "correct": "ठीक!",
+    "accepted": "उच्चारण ठीक हा!",
+    "try_again": "फ्ही कोशश करो",
+    "test_done": "परीक्षा मुक्की गेई!"
+  }
+}

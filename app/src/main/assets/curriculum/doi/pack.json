@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "doi",
+  "nativeName": "डोगरी",
+  "englishName": "Dogri",
+  "script": "Devanagari",
+  "direction": "ltr",
+  "ttsLocale": "doi-IN",
+  "sttLocale": "doi-IN",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "virama": "्",
+    "loneConsonantCarrier": null,
+    "shortLongTwins": []
+  },
+  "unitCount": 335,
+  "complete": true,
+  "shortfalls": {
+    "stories.2": 2,
+    "stories.3": 1
+  }
+}

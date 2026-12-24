@@ -13,7 +13,11 @@ class PackValidatorTest {
     @Test
     fun allBundledLanguagePacksAreAvailableByDefault() {
         assertEquals(LanguageRegistry.installed.keys.toList(), LanguageIds.learningOrder)
-        assertEquals(listOf("ta", "hi", "te", "kn", "ml"), LanguageIds.learningOrder)
+        assertEquals(
+            listOf("ta", "hi", "te", "kn", "ml", "bn", "mr", "gu", "pa", "or", "as", "ne", "ur", "sa", "kok", "mai",
+                "sd", "sat", "mni", "ks", "brx", "doi"),
+            LanguageIds.learningOrder
+        )
     }
 
     @Test

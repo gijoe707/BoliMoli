@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "sections": [
+    {
+      "id": "bn:reading",
+      "titleTamil": "দলে দলে পড়া",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "bn:group_1",
+          "titleTamil": "দল ১",
+          "titleEnglish": "Group 1",
+          "grade": 1,
+          "letters": "অ ব ক ল",
+          "words": "কল বল অলক"
+        },
+        {
+          "id": "bn:group_2",
+          "titleTamil": "দল ২",
+          "titleEnglish": "Group 2",
+          "grade": 1,
+          "letters": "ম ন র স",
+          "words": "মন রস নর সর"
+        },
+        {
+          "id": "bn:group_3",
+          "titleTamil": "দল ৩",
+          "titleEnglish": "Group 3",
+          "grade": 1,
+          "letters": "জ ল ট প",
+          "words": "জল পট টব লস"
+        },
+        {
+          "id": "bn:group_4",
+          "titleTamil": "দল ৪",
+          "titleEnglish": "Group 4",
+          "grade": 1,
+          "letters": "ফ ঘ দ শ",
+          "words": "ফল ঘর দশ শর"
+        },
+        {
+          "id": "bn:group_5",
+          "titleTamil": "দল ৫",
+          "titleEnglish": "Group 5",
+          "grade": 1,
+          "letters": "ত থ গ ড",
+          "words": "তট রথ গজ ডর"
+        },
+        {
+          "id": "bn:group_6",
+          "titleTamil": "দল ৬",
+          "titleEnglish": "Group 6",
+          "grade": 1,
+          "letters": "চ ছ ধ য়",
+          "words": "চল ছল ধন নয়"
+        },
+        {
+          "id": "bn:group_7",
+          "titleTamil": "দল ৭",
+          "titleEnglish": "Group 7",
+          "grade": 1,
+          "letters": "আ ই উ এ",
+          "words": "আম ইট উট এক"
+        },
+        {
+          "id": "bn:group_8",
+          "titleTamil": "তিন অক্ষর",
+          "titleEnglish": "Group 8",
+          "grade": 1,
+          "letters": "ক ম ল স",
+          "words": "কমল সকল গরম শহর বরফ নরম"
+        },
+        {
+          "id": "bn:group_9",
+          "titleTamil": "আ-কার",
+          "titleEnglish": "Group 9",
+          "grade": 2,
+          "letters": "া ক ম ত",
+          "words": "কাকা মামা পাতা রাজা তারা"
+        },
+        {
+          "id": "bn:group_10",
+          "titleTamil": "ই-কার ও ঈ-কার",
+          "titleEnglish": "Group 10",
+          "grade": 2,
+          "letters": "ি ী দ ন",
+          "words": "দিদি তিন নদী পাখি শীত"
+        },
+        {
+          "id": "bn:group_11",
+          "titleTamil": "উ-কার ও ঊ-কার",
+          "titleEnglish": "Group 11",
+          "grade": 2,
+          "letters": "ু ূ প ল",
+          "words": "পুল ফুল চুল ঝুড়ি দূর"
+        },
+        {
+          "id": "bn:group_12",
+          "titleTamil": "এ-কার ও ঐ-কার",
+          "titleEnglish": "Group 12",
+          "grade": 2,
+          "letters": "ে ৈ ম ত",
+          "words": "মেঘ ছেলে তেল বৈশাখ দৈ"
+        },
+        {
+          "id": "bn:group_13",
+          "titleTamil": "ও-কার ও ঔ-কার",
+          "titleEnglish": "Group 13",
+          "grade": 2,
+          "letters": "ো ৌ ট ন",
+          "words": "টোপি মোরগ গোল নৌকা মৌচাক"
+        },
+        {
+          "id": "bn:group_14",
+          "titleTamil": "ং ঃ ঁ",
+          "titleEnglish": "Group 14",
+          "grade": 2,
+          "letters": "ং ঁ অ ব",
+          "words": "রং বাংলা চাঁদ হাঁস পাঁচ"
+        },
+        {
+          "id": "bn:group_15",
+          "titleTamil": "দুই চিহ্ন",
+          "titleEnglish": "Group 15",
+          "grade": 2,
+          "letters": "া ি ু ে",
+          "words": "বাড়ি মাটি খুশি বেলুন"
+        },
+        {
+          "id": "bn:group_16",
+          "titleTamil": "তিন অক্ষরের শব্দ",
+          "titleEnglish": "Group 16",
+          "grade": 2,
+          "letters": "া ো ী",
+          "words": "গোলাপ জানালা কলসী মিঠাই"
+        },
+        {
+          "id": "bn:group_17",
+          "titleTamil": "দ্বিত্ব বর্ণ",
+          "titleEnglish": "Group 17",
+          "grade": 3,
+          "letters": "ক্ক চ্চ ল্ল ন্ন",
+          "words": "পাক্কা বাচ্চা বিল্লি রান্না আব্বা"
+        },
+        {
+          "id": "bn:group_18",
+          "titleTamil": "যুক্তবর্ণ",
+          "titleEnglish": "Group 18",
+          "grade": 3,
+          "letters": "স্ত ন্ধ ঙ্গ ষ্ট",
+          "words": "রাস্তা বন্ধু সঙ্গে মিষ্টি বৃষ্টি"
+        },
+        {
+          "id": "bn:group_19",
+          "titleTamil": "র-ফলা ও রেফ",
+          "titleEnglish": "Group 19",
+          "grade": 3,
+          "letters": "্র র্",
+          "words": "গ্রাম প্রাণী চক্র সূর্য বর্ষা"
+        },
+        {
+          "id": "bn:group_20",
+          "titleTamil": "য-ফলা",
+          "titleEnglish": "Group 20",
+          "grade": 3,
+          "letters": "্য স",
+          "words": "ব্যাঙ ন্যায় বাক্য ধন্যবাদ"
+        },
+        {
+          "id": "bn:group_21",
+          "titleTamil": "লম্বা শব্দ",
+          "titleEnglish": "Group 21",
+          "grade": 3,
+          "letters": "ম জ ন প",
+          "words": "মৌমাছি প্রজাপতি গ্রন্থাগার কাঠবিড়ালি"
+        },
+        {
+          "id": "bn:group_22",
+          "titleTamil": "মিলের ধ্বনি",
+          "titleEnglish": "Group 22",
+          "grade": 3,
+          "letters": "ন ণ শ ষ স",
+          "words": "মন বাণী শীত ষাট সাত"
+        }
+      ]
+    }
+  ]
+}

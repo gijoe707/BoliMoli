@@ -1,0 +1,1585 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "mni:v_abd1",
+      "text": "ꯑ",
+      "kind": "VOWEL",
+      "transliteration": "a",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:v_abd1_abe5",
+      "text": "ꯑꯥ",
+      "kind": "VOWEL",
+      "transliteration": "aa",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "mni:v_abcf",
+      "text": "ꯏ",
+      "kind": "VOWEL",
+      "transliteration": "i",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:v_abce",
+      "text": "ꯎ",
+      "kind": "VOWEL",
+      "transliteration": "u",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:v_abd1_abe6",
+      "text": "ꯑꯦ",
+      "kind": "VOWEL",
+      "transliteration": "e",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:v_abd1_abe3",
+      "text": "ꯑꯣ",
+      "kind": "VOWEL",
+      "transliteration": "o",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:v_abd1_abe9",
+      "text": "ꯑꯩ",
+      "kind": "VOWEL",
+      "transliteration": "ei",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:v_abd1_abe7",
+      "text": "ꯑꯧ",
+      "kind": "VOWEL",
+      "transliteration": "ou",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "mni:x_abea",
+      "text": "ꯪ",
+      "kind": "SPECIAL",
+      "transliteration": "ng",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "mni:x_abec",
+      "text": "꯬",
+      "kind": "SPECIAL",
+      "transliteration": ":",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "mni:x_abed",
+      "text": "꯭",
+      "kind": "SPECIAL",
+      "transliteration": "-",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "mni:x_abe2",
+      "text": "ꯢ",
+      "kind": "SPECIAL",
+      "transliteration": "i",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "mni:c_abc0",
+      "text": "ꯀ",
+      "kind": "CONSONANT",
+      "transliteration": "ka",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abc0_abe5",
+      "text": "ꯀꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "kaa",
+      "difficulty": 2,
+      "base": "mni:c_abc0",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abc0_abe4",
+      "text": "ꯀꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "ki",
+      "difficulty": 2,
+      "base": "mni:c_abc0",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abc0_abe8",
+      "text": "ꯀꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "ku",
+      "difficulty": 2,
+      "base": "mni:c_abc0",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abc0_abe6",
+      "text": "ꯀꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "ke",
+      "difficulty": 2,
+      "base": "mni:c_abc0",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abc0_abe3",
+      "text": "ꯀꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "ko",
+      "difficulty": 2,
+      "base": "mni:c_abc0",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abc0_abe9",
+      "text": "ꯀꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "kei",
+      "difficulty": 2,
+      "base": "mni:c_abc0",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abc0_abe7",
+      "text": "ꯀꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "kou",
+      "difficulty": 2,
+      "base": "mni:c_abc0",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:f_abdb",
+      "text": "ꯛ",
+      "kind": "SYLLABLE",
+      "transliteration": "k",
+      "difficulty": 2,
+      "base": "mni:c_abc0"
+    },
+    {
+      "id": "mni:c_abc1",
+      "text": "ꯁ",
+      "kind": "CONSONANT",
+      "transliteration": "sa",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abc1_abe5",
+      "text": "ꯁꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "saa",
+      "difficulty": 2,
+      "base": "mni:c_abc1",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abc1_abe4",
+      "text": "ꯁꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "si",
+      "difficulty": 2,
+      "base": "mni:c_abc1",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abc1_abe8",
+      "text": "ꯁꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "su",
+      "difficulty": 2,
+      "base": "mni:c_abc1",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abc1_abe6",
+      "text": "ꯁꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "se",
+      "difficulty": 2,
+      "base": "mni:c_abc1",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abc1_abe3",
+      "text": "ꯁꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "so",
+      "difficulty": 2,
+      "base": "mni:c_abc1",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abc1_abe9",
+      "text": "ꯁꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "sei",
+      "difficulty": 2,
+      "base": "mni:c_abc1",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abc1_abe7",
+      "text": "ꯁꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "sou",
+      "difficulty": 2,
+      "base": "mni:c_abc1",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:c_abc2",
+      "text": "ꯂ",
+      "kind": "CONSONANT",
+      "transliteration": "la",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abc2_abe5",
+      "text": "ꯂꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "laa",
+      "difficulty": 2,
+      "base": "mni:c_abc2",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abc2_abe4",
+      "text": "ꯂꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "li",
+      "difficulty": 2,
+      "base": "mni:c_abc2",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abc2_abe8",
+      "text": "ꯂꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "lu",
+      "difficulty": 2,
+      "base": "mni:c_abc2",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abc2_abe6",
+      "text": "ꯂꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "le",
+      "difficulty": 2,
+      "base": "mni:c_abc2",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abc2_abe3",
+      "text": "ꯂꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "lo",
+      "difficulty": 2,
+      "base": "mni:c_abc2",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abc2_abe9",
+      "text": "ꯂꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "lei",
+      "difficulty": 2,
+      "base": "mni:c_abc2",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abc2_abe7",
+      "text": "ꯂꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "lou",
+      "difficulty": 2,
+      "base": "mni:c_abc2",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:f_abdc",
+      "text": "ꯜ",
+      "kind": "SYLLABLE",
+      "transliteration": "l",
+      "difficulty": 2,
+      "base": "mni:c_abc2"
+    },
+    {
+      "id": "mni:c_abc3",
+      "text": "ꯃ",
+      "kind": "CONSONANT",
+      "transliteration": "ma",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abc3_abe5",
+      "text": "ꯃꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "maa",
+      "difficulty": 2,
+      "base": "mni:c_abc3",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abc3_abe4",
+      "text": "ꯃꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "mi",
+      "difficulty": 2,
+      "base": "mni:c_abc3",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abc3_abe8",
+      "text": "ꯃꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "mu",
+      "difficulty": 2,
+      "base": "mni:c_abc3",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abc3_abe6",
+      "text": "ꯃꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "me",
+      "difficulty": 2,
+      "base": "mni:c_abc3",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abc3_abe3",
+      "text": "ꯃꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "mo",
+      "difficulty": 2,
+      "base": "mni:c_abc3",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abc3_abe9",
+      "text": "ꯃꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "mei",
+      "difficulty": 2,
+      "base": "mni:c_abc3",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abc3_abe7",
+      "text": "ꯃꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "mou",
+      "difficulty": 2,
+      "base": "mni:c_abc3",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:f_abdd",
+      "text": "ꯝ",
+      "kind": "SYLLABLE",
+      "transliteration": "m",
+      "difficulty": 2,
+      "base": "mni:c_abc3"
+    },
+    {
+      "id": "mni:c_abc4",
+      "text": "ꯄ",
+      "kind": "CONSONANT",
+      "transliteration": "pa",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abc4_abe5",
+      "text": "ꯄꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "paa",
+      "difficulty": 2,
+      "base": "mni:c_abc4",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abc4_abe4",
+      "text": "ꯄꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "pi",
+      "difficulty": 2,
+      "base": "mni:c_abc4",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abc4_abe8",
+      "text": "ꯄꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "pu",
+      "difficulty": 2,
+      "base": "mni:c_abc4",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abc4_abe6",
+      "text": "ꯄꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "pe",
+      "difficulty": 2,
+      "base": "mni:c_abc4",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abc4_abe3",
+      "text": "ꯄꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "po",
+      "difficulty": 2,
+      "base": "mni:c_abc4",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abc4_abe9",
+      "text": "ꯄꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "pei",
+      "difficulty": 2,
+      "base": "mni:c_abc4",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abc4_abe7",
+      "text": "ꯄꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "pou",
+      "difficulty": 2,
+      "base": "mni:c_abc4",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:f_abde",
+      "text": "ꯞ",
+      "kind": "SYLLABLE",
+      "transliteration": "p",
+      "difficulty": 2,
+      "base": "mni:c_abc4"
+    },
+    {
+      "id": "mni:c_abc5",
+      "text": "ꯅ",
+      "kind": "CONSONANT",
+      "transliteration": "na",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abc5_abe5",
+      "text": "ꯅꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "naa",
+      "difficulty": 2,
+      "base": "mni:c_abc5",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abc5_abe4",
+      "text": "ꯅꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "ni",
+      "difficulty": 2,
+      "base": "mni:c_abc5",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abc5_abe8",
+      "text": "ꯅꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "nu",
+      "difficulty": 2,
+      "base": "mni:c_abc5",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abc5_abe6",
+      "text": "ꯅꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "ne",
+      "difficulty": 2,
+      "base": "mni:c_abc5",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abc5_abe3",
+      "text": "ꯅꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "no",
+      "difficulty": 2,
+      "base": "mni:c_abc5",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abc5_abe9",
+      "text": "ꯅꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "nei",
+      "difficulty": 2,
+      "base": "mni:c_abc5",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abc5_abe7",
+      "text": "ꯅꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "nou",
+      "difficulty": 2,
+      "base": "mni:c_abc5",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:f_abdf",
+      "text": "ꯟ",
+      "kind": "SYLLABLE",
+      "transliteration": "n",
+      "difficulty": 2,
+      "base": "mni:c_abc5"
+    },
+    {
+      "id": "mni:c_abc6",
+      "text": "ꯆ",
+      "kind": "CONSONANT",
+      "transliteration": "cha",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abc6_abe5",
+      "text": "ꯆꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "chaa",
+      "difficulty": 2,
+      "base": "mni:c_abc6",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abc6_abe4",
+      "text": "ꯆꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "chi",
+      "difficulty": 2,
+      "base": "mni:c_abc6",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abc6_abe8",
+      "text": "ꯆꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "chu",
+      "difficulty": 2,
+      "base": "mni:c_abc6",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abc6_abe6",
+      "text": "ꯆꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "che",
+      "difficulty": 2,
+      "base": "mni:c_abc6",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abc6_abe3",
+      "text": "ꯆꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "cho",
+      "difficulty": 2,
+      "base": "mni:c_abc6",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abc6_abe9",
+      "text": "ꯆꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "chei",
+      "difficulty": 2,
+      "base": "mni:c_abc6",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abc6_abe7",
+      "text": "ꯆꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "chou",
+      "difficulty": 2,
+      "base": "mni:c_abc6",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:c_abc7",
+      "text": "ꯇ",
+      "kind": "CONSONANT",
+      "transliteration": "ta",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abc7_abe5",
+      "text": "ꯇꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "taa",
+      "difficulty": 2,
+      "base": "mni:c_abc7",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abc7_abe4",
+      "text": "ꯇꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "ti",
+      "difficulty": 2,
+      "base": "mni:c_abc7",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abc7_abe8",
+      "text": "ꯇꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "tu",
+      "difficulty": 2,
+      "base": "mni:c_abc7",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abc7_abe6",
+      "text": "ꯇꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "te",
+      "difficulty": 2,
+      "base": "mni:c_abc7",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abc7_abe3",
+      "text": "ꯇꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "to",
+      "difficulty": 2,
+      "base": "mni:c_abc7",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abc7_abe9",
+      "text": "ꯇꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "tei",
+      "difficulty": 2,
+      "base": "mni:c_abc7",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abc7_abe7",
+      "text": "ꯇꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "tou",
+      "difficulty": 2,
+      "base": "mni:c_abc7",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:f_abe0",
+      "text": "ꯠ",
+      "kind": "SYLLABLE",
+      "transliteration": "t",
+      "difficulty": 2,
+      "base": "mni:c_abc7"
+    },
+    {
+      "id": "mni:c_abc8",
+      "text": "ꯈ",
+      "kind": "CONSONANT",
+      "transliteration": "kha",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abc8_abe5",
+      "text": "ꯈꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "khaa",
+      "difficulty": 2,
+      "base": "mni:c_abc8",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abc8_abe4",
+      "text": "ꯈꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "khi",
+      "difficulty": 2,
+      "base": "mni:c_abc8",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abc8_abe8",
+      "text": "ꯈꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "khu",
+      "difficulty": 2,
+      "base": "mni:c_abc8",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abc8_abe6",
+      "text": "ꯈꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "khe",
+      "difficulty": 2,
+      "base": "mni:c_abc8",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abc8_abe3",
+      "text": "ꯈꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "kho",
+      "difficulty": 2,
+      "base": "mni:c_abc8",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abc8_abe9",
+      "text": "ꯈꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "khei",
+      "difficulty": 2,
+      "base": "mni:c_abc8",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abc8_abe7",
+      "text": "ꯈꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "khou",
+      "difficulty": 2,
+      "base": "mni:c_abc8",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:c_abc9",
+      "text": "ꯉ",
+      "kind": "CONSONANT",
+      "transliteration": "nga",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abc9_abe5",
+      "text": "ꯉꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "ngaa",
+      "difficulty": 2,
+      "base": "mni:c_abc9",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abc9_abe4",
+      "text": "ꯉꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "ngi",
+      "difficulty": 2,
+      "base": "mni:c_abc9",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abc9_abe8",
+      "text": "ꯉꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "ngu",
+      "difficulty": 2,
+      "base": "mni:c_abc9",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abc9_abe6",
+      "text": "ꯉꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "nge",
+      "difficulty": 2,
+      "base": "mni:c_abc9",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abc9_abe3",
+      "text": "ꯉꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "ngo",
+      "difficulty": 2,
+      "base": "mni:c_abc9",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abc9_abe9",
+      "text": "ꯉꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "ngei",
+      "difficulty": 2,
+      "base": "mni:c_abc9",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abc9_abe7",
+      "text": "ꯉꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "ngou",
+      "difficulty": 2,
+      "base": "mni:c_abc9",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:f_abe1",
+      "text": "ꯡ",
+      "kind": "SYLLABLE",
+      "transliteration": "ng",
+      "difficulty": 2,
+      "base": "mni:c_abc9"
+    },
+    {
+      "id": "mni:c_abca",
+      "text": "ꯊ",
+      "kind": "CONSONANT",
+      "transliteration": "tha",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abca_abe5",
+      "text": "ꯊꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "thaa",
+      "difficulty": 2,
+      "base": "mni:c_abca",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abca_abe4",
+      "text": "ꯊꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "thi",
+      "difficulty": 2,
+      "base": "mni:c_abca",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abca_abe8",
+      "text": "ꯊꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "thu",
+      "difficulty": 2,
+      "base": "mni:c_abca",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abca_abe6",
+      "text": "ꯊꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "the",
+      "difficulty": 2,
+      "base": "mni:c_abca",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abca_abe3",
+      "text": "ꯊꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "tho",
+      "difficulty": 2,
+      "base": "mni:c_abca",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abca_abe9",
+      "text": "ꯊꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "thei",
+      "difficulty": 2,
+      "base": "mni:c_abca",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abca_abe7",
+      "text": "ꯊꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "thou",
+      "difficulty": 2,
+      "base": "mni:c_abca",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:c_abcb",
+      "text": "ꯋ",
+      "kind": "CONSONANT",
+      "transliteration": "wa",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abcb_abe5",
+      "text": "ꯋꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "waa",
+      "difficulty": 2,
+      "base": "mni:c_abcb",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abcb_abe4",
+      "text": "ꯋꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "wi",
+      "difficulty": 2,
+      "base": "mni:c_abcb",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abcb_abe8",
+      "text": "ꯋꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "wu",
+      "difficulty": 2,
+      "base": "mni:c_abcb",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abcb_abe6",
+      "text": "ꯋꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "we",
+      "difficulty": 2,
+      "base": "mni:c_abcb",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abcb_abe3",
+      "text": "ꯋꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "wo",
+      "difficulty": 2,
+      "base": "mni:c_abcb",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abcb_abe9",
+      "text": "ꯋꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "wei",
+      "difficulty": 2,
+      "base": "mni:c_abcb",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abcb_abe7",
+      "text": "ꯋꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "wou",
+      "difficulty": 2,
+      "base": "mni:c_abcb",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:c_abcc",
+      "text": "ꯌ",
+      "kind": "CONSONANT",
+      "transliteration": "ya",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abcc_abe5",
+      "text": "ꯌꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "yaa",
+      "difficulty": 2,
+      "base": "mni:c_abcc",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abcc_abe4",
+      "text": "ꯌꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "yi",
+      "difficulty": 2,
+      "base": "mni:c_abcc",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abcc_abe8",
+      "text": "ꯌꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "yu",
+      "difficulty": 2,
+      "base": "mni:c_abcc",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abcc_abe6",
+      "text": "ꯌꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "ye",
+      "difficulty": 2,
+      "base": "mni:c_abcc",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abcc_abe3",
+      "text": "ꯌꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "yo",
+      "difficulty": 2,
+      "base": "mni:c_abcc",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abcc_abe9",
+      "text": "ꯌꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "yei",
+      "difficulty": 2,
+      "base": "mni:c_abcc",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abcc_abe7",
+      "text": "ꯌꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "you",
+      "difficulty": 2,
+      "base": "mni:c_abcc",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:c_abcd",
+      "text": "ꯍ",
+      "kind": "CONSONANT",
+      "transliteration": "ha",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abcd_abe5",
+      "text": "ꯍꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "haa",
+      "difficulty": 2,
+      "base": "mni:c_abcd",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abcd_abe4",
+      "text": "ꯍꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "hi",
+      "difficulty": 2,
+      "base": "mni:c_abcd",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abcd_abe8",
+      "text": "ꯍꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "hu",
+      "difficulty": 2,
+      "base": "mni:c_abcd",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abcd_abe6",
+      "text": "ꯍꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "he",
+      "difficulty": 2,
+      "base": "mni:c_abcd",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abcd_abe3",
+      "text": "ꯍꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "ho",
+      "difficulty": 2,
+      "base": "mni:c_abcd",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abcd_abe9",
+      "text": "ꯍꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "hei",
+      "difficulty": 2,
+      "base": "mni:c_abcd",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abcd_abe7",
+      "text": "ꯍꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "hou",
+      "difficulty": 2,
+      "base": "mni:c_abcd",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:c_abd0",
+      "text": "ꯐ",
+      "kind": "CONSONANT",
+      "transliteration": "pha",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abd0_abe5",
+      "text": "ꯐꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "phaa",
+      "difficulty": 2,
+      "base": "mni:c_abd0",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abd0_abe4",
+      "text": "ꯐꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "phi",
+      "difficulty": 2,
+      "base": "mni:c_abd0",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abd0_abe8",
+      "text": "ꯐꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "phu",
+      "difficulty": 2,
+      "base": "mni:c_abd0",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abd0_abe6",
+      "text": "ꯐꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "phe",
+      "difficulty": 2,
+      "base": "mni:c_abd0",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abd0_abe3",
+      "text": "ꯐꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "pho",
+      "difficulty": 2,
+      "base": "mni:c_abd0",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abd0_abe9",
+      "text": "ꯐꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "phei",
+      "difficulty": 2,
+      "base": "mni:c_abd0",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abd0_abe7",
+      "text": "ꯐꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "phou",
+      "difficulty": 2,
+      "base": "mni:c_abd0",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:c_abd2",
+      "text": "ꯒ",
+      "kind": "CONSONANT",
+      "transliteration": "ga",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abd2_abe5",
+      "text": "ꯒꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "gaa",
+      "difficulty": 2,
+      "base": "mni:c_abd2",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abd2_abe4",
+      "text": "ꯒꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "gi",
+      "difficulty": 2,
+      "base": "mni:c_abd2",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abd2_abe8",
+      "text": "ꯒꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "gu",
+      "difficulty": 2,
+      "base": "mni:c_abd2",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abd2_abe6",
+      "text": "ꯒꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "ge",
+      "difficulty": 2,
+      "base": "mni:c_abd2",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abd2_abe3",
+      "text": "ꯒꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "go",
+      "difficulty": 2,
+      "base": "mni:c_abd2",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abd2_abe9",
+      "text": "ꯒꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "gei",
+      "difficulty": 2,
+      "base": "mni:c_abd2",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abd2_abe7",
+      "text": "ꯒꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "gou",
+      "difficulty": 2,
+      "base": "mni:c_abd2",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:c_abd3",
+      "text": "ꯓ",
+      "kind": "CONSONANT",
+      "transliteration": "jha",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "mni:c_abd4",
+      "text": "ꯔ",
+      "kind": "CONSONANT",
+      "transliteration": "ra",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "mni:s_abd4_abe5",
+      "text": "ꯔꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "raa",
+      "difficulty": 2,
+      "base": "mni:c_abd4",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abd4_abe4",
+      "text": "ꯔꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "ri",
+      "difficulty": 2,
+      "base": "mni:c_abd4",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abd4_abe8",
+      "text": "ꯔꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "ru",
+      "difficulty": 2,
+      "base": "mni:c_abd4",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abd4_abe6",
+      "text": "ꯔꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "re",
+      "difficulty": 2,
+      "base": "mni:c_abd4",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abd4_abe3",
+      "text": "ꯔꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "ro",
+      "difficulty": 2,
+      "base": "mni:c_abd4",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abd4_abe9",
+      "text": "ꯔꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "rei",
+      "difficulty": 2,
+      "base": "mni:c_abd4",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abd4_abe7",
+      "text": "ꯔꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "rou",
+      "difficulty": 2,
+      "base": "mni:c_abd4",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:c_abd5",
+      "text": "ꯕ",
+      "kind": "CONSONANT",
+      "transliteration": "ba",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abd5_abe5",
+      "text": "ꯕꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "baa",
+      "difficulty": 2,
+      "base": "mni:c_abd5",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abd5_abe4",
+      "text": "ꯕꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "bi",
+      "difficulty": 2,
+      "base": "mni:c_abd5",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abd5_abe8",
+      "text": "ꯕꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "bu",
+      "difficulty": 2,
+      "base": "mni:c_abd5",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abd5_abe6",
+      "text": "ꯕꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "be",
+      "difficulty": 2,
+      "base": "mni:c_abd5",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abd5_abe3",
+      "text": "ꯕꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "bo",
+      "difficulty": 2,
+      "base": "mni:c_abd5",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abd5_abe9",
+      "text": "ꯕꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "bei",
+      "difficulty": 2,
+      "base": "mni:c_abd5",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abd5_abe7",
+      "text": "ꯕꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "bou",
+      "difficulty": 2,
+      "base": "mni:c_abd5",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:c_abd6",
+      "text": "ꯖ",
+      "kind": "CONSONANT",
+      "transliteration": "ja",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_abd6_abe5",
+      "text": "ꯖꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "jaa",
+      "difficulty": 2,
+      "base": "mni:c_abd6",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abd6_abe4",
+      "text": "ꯖꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "ji",
+      "difficulty": 2,
+      "base": "mni:c_abd6",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abd6_abe8",
+      "text": "ꯖꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "ju",
+      "difficulty": 2,
+      "base": "mni:c_abd6",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abd6_abe6",
+      "text": "ꯖꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "je",
+      "difficulty": 2,
+      "base": "mni:c_abd6",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abd6_abe3",
+      "text": "ꯖꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "jo",
+      "difficulty": 2,
+      "base": "mni:c_abd6",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abd6_abe9",
+      "text": "ꯖꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "jei",
+      "difficulty": 2,
+      "base": "mni:c_abd6",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abd6_abe7",
+      "text": "ꯖꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "jou",
+      "difficulty": 2,
+      "base": "mni:c_abd6",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:c_abd7",
+      "text": "ꯗ",
+      "kind": "CONSONANT",
+      "transliteration": "da",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "mni:s_abd7_abe5",
+      "text": "ꯗꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "daa",
+      "difficulty": 2,
+      "base": "mni:c_abd7",
+      "vowel": "mni:v_abd1_abe5"
+    },
+    {
+      "id": "mni:s_abd7_abe4",
+      "text": "ꯗꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "di",
+      "difficulty": 2,
+      "base": "mni:c_abd7",
+      "vowel": "mni:v_abcf"
+    },
+    {
+      "id": "mni:s_abd7_abe8",
+      "text": "ꯗꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "du",
+      "difficulty": 2,
+      "base": "mni:c_abd7",
+      "vowel": "mni:v_abce"
+    },
+    {
+      "id": "mni:s_abd7_abe6",
+      "text": "ꯗꯦ",
+      "kind": "SYLLABLE",
+      "transliteration": "de",
+      "difficulty": 2,
+      "base": "mni:c_abd7",
+      "vowel": "mni:v_abd1_abe6"
+    },
+    {
+      "id": "mni:s_abd7_abe3",
+      "text": "ꯗꯣ",
+      "kind": "SYLLABLE",
+      "transliteration": "do",
+      "difficulty": 2,
+      "base": "mni:c_abd7",
+      "vowel": "mni:v_abd1_abe3"
+    },
+    {
+      "id": "mni:s_abd7_abe9",
+      "text": "ꯗꯩ",
+      "kind": "SYLLABLE",
+      "transliteration": "dei",
+      "difficulty": 2,
+      "base": "mni:c_abd7",
+      "vowel": "mni:v_abd1_abe9"
+    },
+    {
+      "id": "mni:s_abd7_abe7",
+      "text": "ꯗꯧ",
+      "kind": "SYLLABLE",
+      "transliteration": "dou",
+      "difficulty": 2,
+      "base": "mni:c_abd7",
+      "vowel": "mni:v_abd1_abe7"
+    },
+    {
+      "id": "mni:c_abd8",
+      "text": "ꯘ",
+      "kind": "CONSONANT",
+      "transliteration": "gha",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "mni:c_abd9",
+      "text": "ꯙ",
+      "kind": "CONSONANT",
+      "transliteration": "dha",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "mni:c_abda",
+      "text": "ꯚ",
+      "kind": "CONSONANT",
+      "transliteration": "bha",
+      "difficulty": 1,
+      "containsOnly": true
+    }
+  ]
+}

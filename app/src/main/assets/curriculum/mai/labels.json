@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "अ",
+    "consonant": "क"
+  },
+  "stops": {
+    "vowels": "स्वर",
+    "consonants": "व्यंजन",
+    "reading": "पढ़ब",
+    "vocabulary": "शब्द",
+    "stories": "खिस्सा",
+    "quiz": "परीक्षा",
+    "own_text": "हमर लेख"
+  },
+  "menu": {
+    "home": "घर",
+    "letters": "अक्षर",
+    "vowels": "स्वर",
+    "consonants": "व्यंजन",
+    "practice": "अभ्यास",
+    "vocabulary": "शब्द आ उच्चारण",
+    "grouped_reading": "समूहमे पढ़ब",
+    "quiz": "ज्ञान परीक्षा",
+    "reading": "पढ़ब",
+    "stories": "खिस्सा पढ़ब",
+    "custom": "अपन लेख पढ़ू",
+    "parents": "माय-बाप आ जानकारी",
+    "parent_dashboard": "माय-बापक भाग",
+    "switch_profile": "प्रोफाइल बदलू",
+    "licenses": "अनुमति पत्र",
+    "lesson": "पाठ",
+    "continue": "आगाँ बढ़ू",
+    "said_it": "हम कहलहुँ",
+    "practise_words": "शब्द अभ्यास"
+  },
+  "parent": {
+    "profiles": "प्रोफाइल",
+    "add": "जोड़ू",
+    "switch": "बदलू",
+    "delete": "हटाउ",
+    "cancel": "रद्द करू",
+    "letters_learned": "सीखल अक्षर",
+    "needs_attention": "ध्यान दियौ",
+    "today_practice": "आइक अभ्यास",
+    "weak_sounds": "कमजोर ध्वनि",
+    "mastery_map": "प्रगतिक नक्शा",
+    "daily_goal": "रोजक लक्ष्य",
+    "music": "पाछाँक संगीत",
+    "export": "रिपोर्ट पठाउ",
+    "share": "साझा करू",
+    "close": "बंद करू",
+    "active_profile": "अखुनका प्रोफाइल",
+    "new_profile": "नव प्रोफाइल",
+    "edit_profile": "प्रोफाइल संपादन",
+    "save": "सहेजू"
+  },
+  "categories": {
+    "numbers": "गिनती",
+    "days": "सप्ताहक दिन",
+    "months": "महीना",
+    "body_parts": "देहक अंग",
+    "family": "परिवार",
+    "animals": "जानवर आ चिड़ै",
+    "colors": "रंग",
+    "flowers": "फूल",
+    "greetings": "अभिवादन",
+    "phrases": "कहबी",
+    "food": "भोजन",
+    "fruits_vegetables": "फल आ तरकारी",
+    "home": "घरमे",
+    "school": "स्कूलमे",
+    "nature": "प्रकृति",
+    "vehicles": "सवारी",
+    "actions": "काजक शब्द",
+    "describing": "गुणक शब्द",
+    "opposites": "उनटा शब्द"
+  },
+  "sections": {
+    "consonant": "व्यंजन",
+    "syllables": "बारहखड़ी",
+    "special": "विशेष अक्षर"
+  },
+  "spoken": {
+    "praise": "बड्ड नीक!",
+    "said_right": "बड्ड नीक!",
+    "correct": "ठीक!",
+    "accepted": "उच्चारण ठीक भेल!",
+    "try_again": "फेर कोशिश करू",
+    "test_done": "परीक्षा खतम भेल!"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "آ",
+    "consonant": "ب"
+  },
+  "stops": {
+    "vowels": "واول",
+    "consonants": "حرف",
+    "reading": "پَرُن",
+    "vocabulary": "لَفظ",
+    "stories": "کَتھٕ",
+    "quiz": "اِمتِحان",
+    "own_text": "میون لیکھ"
+  },
+  "menu": {
+    "home": "گَرٕ",
+    "letters": "حرف",
+    "vowels": "واول",
+    "consonants": "کانسَننٹ",
+    "practice": "مَشق",
+    "vocabulary": "لَفظ تہٕ تَلَفُظ",
+    "grouped_reading": "رَلِتھ پَرُن",
+    "quiz": "زانکٲری اِمتِحان",
+    "reading": "پَرُن",
+    "stories": "کَتھ پَرُن",
+    "custom": "پَنُن لیکھ پَر",
+    "parents": "مول موج تہٕ معلومات",
+    "parent_dashboard": "مول موجہِ ہُنٛد حِصہٕ",
+    "switch_profile": "پروفایِل بَدلاو",
+    "licenses": "لایسَنٕس",
+    "lesson": "سَبَق",
+    "continue": "برٛونٛہہ پَک",
+    "said_it": "مےٚ ووٚن",
+    "practise_words": "لَفظَن ہُنٛد مَشق"
+  },
+  "parent": {
+    "profiles": "پروفایِل",
+    "add": "شٲمِل کٔرِو",
+    "switch": "بَدلٲوِو",
+    "delete": "مِٹٲوِو",
+    "cancel": "رَد کٔرِو",
+    "letters_learned": "ہیٚچھمٕتؠ حرف",
+    "needs_attention": "دھیان دِیِو",
+    "today_practice": "اَزُک مَشق",
+    "weak_sounds": "کَمزور آواز",
+    "mastery_map": "مہارتُک نَقشہٕ",
+    "daily_goal": "دۄہُک مقصد",
+    "music": "پَتھ موسیقی",
+    "export": "رِپورٹ سوزِو",
+    "share": "بٲگرِو",
+    "close": "بَنٛد کٔرِو",
+    "active_profile": "موٗجوٗدٕ پروفایِل",
+    "new_profile": "نۆو پروفایِل",
+    "edit_profile": "پروفایِل تَرمیٖم",
+    "save": "محفوٗظ کٔرِو"
+  },
+  "categories": {
+    "numbers": "گَنزرُن",
+    "days": "ہَفتٕکؠ دۄہ",
+    "months": "رؠتھ",
+    "body_parts": "بَدنٕکؠ حِصہٕ",
+    "family": "کَنبہٕ",
+    "animals": "جانوَر تہٕ جاناوار",
+    "colors": "رَنٛگ",
+    "flowers": "پوش",
+    "greetings": "سَلام",
+    "phrases": "کَہاوَتھ",
+    "food": "کھؠن",
+    "fruits_vegetables": "میوٕ تہٕ سَبزی",
+    "home": "گَرٕ مَنٛز",
+    "school": "سکوٗل مَنٛز",
+    "nature": "قدرت",
+    "vehicles": "سَوٲری",
+    "actions": "کامہِ ہٕنٛدؠ لَفظ",
+    "describing": "صِفَت",
+    "opposites": "اُلٹہٕ لَفظ"
+  },
+  "sections": {
+    "consonant": "کانسَننٹ",
+    "syllables": "واول سٟتؠ",
+    "special": "خاص حرف"
+  },
+  "spoken": {
+    "praise": "واریاہ جان!",
+    "said_right": "واریاہ جان!",
+    "correct": "صحیح!",
+    "accepted": "تَلَفُظ ٹھیک اوس!",
+    "try_again": "بیٚیہِ کوٗشش کَر",
+    "test_done": "اِمتِحان مۆکلیو!"
+  }
+}

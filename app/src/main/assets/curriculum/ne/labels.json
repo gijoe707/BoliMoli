@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "अ",
+    "consonant": "क"
+  },
+  "stops": {
+    "vowels": "स्वर वर्ण",
+    "consonants": "व्यञ्जन वर्ण",
+    "reading": "पठन",
+    "vocabulary": "शब्द",
+    "stories": "कथा",
+    "quiz": "परीक्षा",
+    "own_text": "मेरो लेख"
+  },
+  "menu": {
+    "home": "गृह पृष्ठ",
+    "letters": "अक्षर",
+    "vowels": "स्वर वर्ण",
+    "consonants": "व्यञ्जन वर्ण",
+    "practice": "अभ्यास",
+    "vocabulary": "शब्द र उच्चारण",
+    "grouped_reading": "समूह पठन",
+    "quiz": "ज्ञान परीक्षा",
+    "reading": "पठन",
+    "stories": "कथा पढ्ने",
+    "custom": "आफ्नो लेख पढ",
+    "parents": "अभिभावक र जानकारी",
+    "parent_dashboard": "अभिभावक भाग",
+    "switch_profile": "प्रोफाइल बदल्ने",
+    "licenses": "इजाजतपत्र",
+    "lesson": "पाठ",
+    "continue": "अगाडि बढ",
+    "said_it": "मैले भनेँ",
+    "practise_words": "शब्द अभ्यास"
+  },
+  "parent": {
+    "profiles": "प्रोफाइल",
+    "add": "थप्नुहोस्",
+    "switch": "बदल्नुहोस्",
+    "delete": "हटाउनुहोस्",
+    "cancel": "रद्द गर्नुहोस्",
+    "letters_learned": "सिकेका अक्षर",
+    "needs_attention": "ध्यान दिनुहोस्",
+    "today_practice": "आजको अभ्यास",
+    "weak_sounds": "कमजोर ध्वनि",
+    "mastery_map": "दक्षता नक्सा",
+    "daily_goal": "दैनिक लक्ष्य",
+    "music": "पृष्ठभूमि सङ्गीत",
+    "export": "प्रतिवेदन पठाउनुहोस्",
+    "share": "साझा गर्नुहोस्",
+    "close": "बन्द गर्नुहोस्",
+    "active_profile": "चालु प्रोफाइल",
+    "new_profile": "नयाँ प्रोफाइल",
+    "edit_profile": "प्रोफाइल सम्पादन",
+    "save": "सुरक्षित गर्नुहोस्"
+  },
+  "categories": {
+    "numbers": "सङ्ख्या",
+    "days": "हप्ताका दिन",
+    "months": "महिना",
+    "body_parts": "शरीरका अङ्ग",
+    "family": "परिवार",
+    "animals": "जनावर र चरा",
+    "colors": "रङ",
+    "flowers": "फूल",
+    "greetings": "अभिवादन",
+    "phrases": "उखान",
+    "food": "खानेकुरा",
+    "fruits_vegetables": "फलफूल र तरकारी",
+    "home": "घरमा",
+    "school": "विद्यालयमा",
+    "nature": "प्रकृति",
+    "vehicles": "सवारी साधन",
+    "actions": "काम जनाउने शब्द",
+    "describing": "गुण जनाउने शब्द",
+    "opposites": "विपरीत शब्द"
+  },
+  "sections": {
+    "consonant": "व्यञ्जन",
+    "syllables": "बाह्रखरी",
+    "special": "विशेष अक्षर"
+  },
+  "spoken": {
+    "praise": "धेरै राम्रो!",
+    "said_right": "धेरै राम्रो!",
+    "correct": "सही!",
+    "accepted": "उच्चारण ठीक भयो!",
+    "try_again": "फेरि प्रयास गर",
+    "test_done": "परीक्षा सकियो!"
+  }
+}

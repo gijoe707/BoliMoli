@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "brx",
+  "nativeName": "बर'",
+  "englishName": "Bodo",
+  "script": "Devanagari",
+  "direction": "ltr",
+  "ttsLocale": "brx-IN",
+  "sttLocale": "brx-IN",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "virama": "्",
+    "loneConsonantCarrier": null,
+    "shortLongTwins": []
+  },
+  "unitCount": 324,
+  "complete": true,
+  "shortfalls": {
+    "stories.2": 2,
+    "stories.3": 1
+  }
+}

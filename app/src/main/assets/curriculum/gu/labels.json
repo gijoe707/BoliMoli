@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "અ",
+    "consonant": "ક"
+  },
+  "stops": {
+    "vowels": "સ્વર",
+    "consonants": "વ્યંજન",
+    "reading": "વાંચન",
+    "vocabulary": "શબ્દ",
+    "stories": "વાર્તા",
+    "quiz": "કસોટી",
+    "own_text": "મારું લખાણ"
+  },
+  "menu": {
+    "home": "મુખ્ય પાનું",
+    "letters": "અક્ષરો",
+    "vowels": "સ્વર",
+    "consonants": "વ્યંજન",
+    "practice": "મહાવરો",
+    "vocabulary": "શબ્દ અને ઉચ્ચાર",
+    "grouped_reading": "જૂથ વાંચન",
+    "quiz": "જ્ઞાન કસોટી",
+    "reading": "વાંચન",
+    "stories": "વાર્તા વાંચન",
+    "custom": "પોતાનું લખાણ વાંચો",
+    "parents": "વાલી અને માહિતી",
+    "parent_dashboard": "વાલી વિભાગ",
+    "switch_profile": "પ્રોફાઇલ બદલો",
+    "licenses": "લાઇસન્સ",
+    "lesson": "પાઠ",
+    "continue": "આગળ વધો",
+    "said_it": "મેં કહ્યું",
+    "practise_words": "શબ્દ મહાવરો"
+  },
+  "parent": {
+    "profiles": "પ્રોફાઇલ",
+    "add": "ઉમેરો",
+    "switch": "બદલો",
+    "delete": "કાઢી નાખો",
+    "cancel": "રદ કરો",
+    "letters_learned": "શીખેલા અક્ષરો",
+    "needs_attention": "ધ્યાન આપો",
+    "today_practice": "આજનો મહાવરો",
+    "weak_sounds": "નબળા ધ્વનિ",
+    "mastery_map": "કુશળતા નકશો",
+    "daily_goal": "રોજનું લક્ષ્ય",
+    "music": "પાર્શ્વ સંગીત",
+    "export": "અહેવાલ મોકલો",
+    "share": "શેર કરો",
+    "close": "બંધ કરો",
+    "active_profile": "ચાલુ પ્રોફાઇલ",
+    "new_profile": "નવી પ્રોફાઇલ",
+    "edit_profile": "પ્રોફાઇલ સુધારો",
+    "save": "સાચવો"
+  },
+  "categories": {
+    "numbers": "સંખ્યા",
+    "days": "અઠવાડિયાના દિવસ",
+    "months": "મહિના",
+    "body_parts": "શરીરના અંગ",
+    "family": "કુટુંબ",
+    "animals": "પ્રાણી અને પક્ષી",
+    "colors": "રંગ",
+    "flowers": "ફૂલ",
+    "greetings": "અભિવાદન",
+    "phrases": "કહેવતો",
+    "food": "ખોરાક",
+    "fruits_vegetables": "ફળ અને શાક",
+    "home": "ઘરમાં",
+    "school": "શાળામાં",
+    "nature": "કુદરત",
+    "vehicles": "વાહનો",
+    "actions": "ક્રિયાના શબ્દો",
+    "describing": "ગુણના શબ્દો",
+    "opposites": "વિરોધી શબ્દો"
+  },
+  "sections": {
+    "consonant": "વ્યંજન",
+    "syllables": "બારાખડી",
+    "special": "ખાસ અક્ષરો"
+  },
+  "spoken": {
+    "praise": "ખૂબ સરસ!",
+    "said_right": "ખૂબ સરસ!",
+    "correct": "સાચું!",
+    "accepted": "ઉચ્ચાર બરાબર છે!",
+    "try_again": "ફરી પ્રયત્ન કરો",
+    "test_done": "કસોટી પૂરી થઈ!"
+  }
+}

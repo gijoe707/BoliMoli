@@ -1,0 +1,4991 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "sd:v_627_64e",
+      "text": "اَ",
+      "kind": "VOWEL",
+      "transliteration": "a",
+      "difficulty": 1
+    },
+    {
+      "id": "sd:v_622",
+      "text": "آ",
+      "kind": "VOWEL",
+      "transliteration": "aa",
+      "difficulty": 1
+    },
+    {
+      "id": "sd:v_627_650",
+      "text": "اِ",
+      "kind": "VOWEL",
+      "transliteration": "i",
+      "difficulty": 1
+    },
+    {
+      "id": "sd:v_627_650_64a",
+      "text": "اِي",
+      "kind": "VOWEL",
+      "transliteration": "ii",
+      "difficulty": 1
+    },
+    {
+      "id": "sd:v_627_64f",
+      "text": "اُ",
+      "kind": "VOWEL",
+      "transliteration": "u",
+      "difficulty": 1
+    },
+    {
+      "id": "sd:v_627_64f_648",
+      "text": "اُو",
+      "kind": "VOWEL",
+      "transliteration": "uu",
+      "difficulty": 1
+    },
+    {
+      "id": "sd:v_627_64a",
+      "text": "اي",
+      "kind": "VOWEL",
+      "transliteration": "e",
+      "difficulty": 1
+    },
+    {
+      "id": "sd:v_627_64e_64a",
+      "text": "اَي",
+      "kind": "VOWEL",
+      "transliteration": "ai",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "sd:v_627_648",
+      "text": "او",
+      "kind": "VOWEL",
+      "transliteration": "o",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "sd:v_627_64e_648",
+      "text": "اَو",
+      "kind": "VOWEL",
+      "transliteration": "au",
+      "difficulty": 1
+    },
+    {
+      "id": "sd:x_621",
+      "text": "ء",
+      "kind": "SPECIAL",
+      "transliteration": "'",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "sd:x_6fd",
+      "text": "۽",
+      "kind": "SPECIAL",
+      "transliteration": "ain",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "sd:x_6fe",
+      "text": "۾",
+      "kind": "SPECIAL",
+      "transliteration": "men",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "sd:c_628",
+      "text": "ب",
+      "kind": "CONSONANT",
+      "transliteration": "b",
+      "difficulty": 1,
+      "sampleForms": [
+        "بـ",
+        "ـبـ",
+        "ـب"
+      ]
+    },
+    {
+      "id": "sd:s_628_64e",
+      "text": "بَ",
+      "kind": "SYLLABLE",
+      "transliteration": "ba",
+      "difficulty": 2,
+      "base": "sd:c_628",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_628_627",
+      "text": "با",
+      "kind": "SYLLABLE",
+      "transliteration": "baa",
+      "difficulty": 2,
+      "base": "sd:c_628",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_628_650",
+      "text": "بِ",
+      "kind": "SYLLABLE",
+      "transliteration": "bi",
+      "difficulty": 2,
+      "base": "sd:c_628",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_628_650_64a",
+      "text": "بِي",
+      "kind": "SYLLABLE",
+      "transliteration": "bii",
+      "difficulty": 2,
+      "base": "sd:c_628",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_628_64f",
+      "text": "بُ",
+      "kind": "SYLLABLE",
+      "transliteration": "bu",
+      "difficulty": 2,
+      "base": "sd:c_628",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_628_64f_648",
+      "text": "بُو",
+      "kind": "SYLLABLE",
+      "transliteration": "buu",
+      "difficulty": 2,
+      "base": "sd:c_628",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_628_64a",
+      "text": "بي",
+      "kind": "SYLLABLE",
+      "transliteration": "be",
+      "difficulty": 2,
+      "base": "sd:c_628",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_628_64e_64a",
+      "text": "بَي",
+      "kind": "SYLLABLE",
+      "transliteration": "bai",
+      "difficulty": 2,
+      "base": "sd:c_628",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_628_648",
+      "text": "بو",
+      "kind": "SYLLABLE",
+      "transliteration": "bo",
+      "difficulty": 2,
+      "base": "sd:c_628",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_628_64e_648",
+      "text": "بَو",
+      "kind": "SYLLABLE",
+      "transliteration": "bau",
+      "difficulty": 2,
+      "base": "sd:c_628",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_67b",
+      "text": "ٻ",
+      "kind": "CONSONANT",
+      "transliteration": "bb",
+      "difficulty": 1,
+      "sampleForms": [
+        "ٻـ",
+        "ـٻـ",
+        "ـٻ"
+      ]
+    },
+    {
+      "id": "sd:s_67b_64e",
+      "text": "ٻَ",
+      "kind": "SYLLABLE",
+      "transliteration": "bba",
+      "difficulty": 2,
+      "base": "sd:c_67b",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_67b_627",
+      "text": "ٻا",
+      "kind": "SYLLABLE",
+      "transliteration": "bbaa",
+      "difficulty": 2,
+      "base": "sd:c_67b",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_67b_650",
+      "text": "ٻِ",
+      "kind": "SYLLABLE",
+      "transliteration": "bbi",
+      "difficulty": 2,
+      "base": "sd:c_67b",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_67b_650_64a",
+      "text": "ٻِي",
+      "kind": "SYLLABLE",
+      "transliteration": "bbii",
+      "difficulty": 2,
+      "base": "sd:c_67b",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_67b_64f",
+      "text": "ٻُ",
+      "kind": "SYLLABLE",
+      "transliteration": "bbu",
+      "difficulty": 2,
+      "base": "sd:c_67b",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_67b_64f_648",
+      "text": "ٻُو",
+      "kind": "SYLLABLE",
+      "transliteration": "bbuu",
+      "difficulty": 2,
+      "base": "sd:c_67b",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_67b_64a",
+      "text": "ٻي",
+      "kind": "SYLLABLE",
+      "transliteration": "bbe",
+      "difficulty": 2,
+      "base": "sd:c_67b",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_67b_64e_64a",
+      "text": "ٻَي",
+      "kind": "SYLLABLE",
+      "transliteration": "bbai",
+      "difficulty": 2,
+      "base": "sd:c_67b",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_67b_648",
+      "text": "ٻو",
+      "kind": "SYLLABLE",
+      "transliteration": "bbo",
+      "difficulty": 2,
+      "base": "sd:c_67b",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_67b_64e_648",
+      "text": "ٻَو",
+      "kind": "SYLLABLE",
+      "transliteration": "bbau",
+      "difficulty": 2,
+      "base": "sd:c_67b",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_680",
+      "text": "ڀ",
+      "kind": "CONSONANT",
+      "transliteration": "bh",
+      "difficulty": 1,
+      "sampleForms": [
+        "ڀـ",
+        "ـڀـ",
+        "ـڀ"
+      ]
+    },
+    {
+      "id": "sd:s_680_64e",
+      "text": "ڀَ",
+      "kind": "SYLLABLE",
+      "transliteration": "bha",
+      "difficulty": 2,
+      "base": "sd:c_680",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_680_627",
+      "text": "ڀا",
+      "kind": "SYLLABLE",
+      "transliteration": "bhaa",
+      "difficulty": 2,
+      "base": "sd:c_680",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_680_650",
+      "text": "ڀِ",
+      "kind": "SYLLABLE",
+      "transliteration": "bhi",
+      "difficulty": 2,
+      "base": "sd:c_680",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_680_650_64a",
+      "text": "ڀِي",
+      "kind": "SYLLABLE",
+      "transliteration": "bhii",
+      "difficulty": 2,
+      "base": "sd:c_680",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_680_64f",
+      "text": "ڀُ",
+      "kind": "SYLLABLE",
+      "transliteration": "bhu",
+      "difficulty": 2,
+      "base": "sd:c_680",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_680_64f_648",
+      "text": "ڀُو",
+      "kind": "SYLLABLE",
+      "transliteration": "bhuu",
+      "difficulty": 2,
+      "base": "sd:c_680",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_680_64a",
+      "text": "ڀي",
+      "kind": "SYLLABLE",
+      "transliteration": "bhe",
+      "difficulty": 2,
+      "base": "sd:c_680",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_680_64e_64a",
+      "text": "ڀَي",
+      "kind": "SYLLABLE",
+      "transliteration": "bhai",
+      "difficulty": 2,
+      "base": "sd:c_680",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_680_648",
+      "text": "ڀو",
+      "kind": "SYLLABLE",
+      "transliteration": "bho",
+      "difficulty": 2,
+      "base": "sd:c_680",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_680_64e_648",
+      "text": "ڀَو",
+      "kind": "SYLLABLE",
+      "transliteration": "bhau",
+      "difficulty": 2,
+      "base": "sd:c_680",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_62a",
+      "text": "ت",
+      "kind": "CONSONANT",
+      "transliteration": "t",
+      "difficulty": 1,
+      "sampleForms": [
+        "تـ",
+        "ـتـ",
+        "ـت"
+      ]
+    },
+    {
+      "id": "sd:s_62a_64e",
+      "text": "تَ",
+      "kind": "SYLLABLE",
+      "transliteration": "ta",
+      "difficulty": 2,
+      "base": "sd:c_62a",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_62a_627",
+      "text": "تا",
+      "kind": "SYLLABLE",
+      "transliteration": "taa",
+      "difficulty": 2,
+      "base": "sd:c_62a",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_62a_650",
+      "text": "تِ",
+      "kind": "SYLLABLE",
+      "transliteration": "ti",
+      "difficulty": 2,
+      "base": "sd:c_62a",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_62a_650_64a",
+      "text": "تِي",
+      "kind": "SYLLABLE",
+      "transliteration": "tii",
+      "difficulty": 2,
+      "base": "sd:c_62a",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_62a_64f",
+      "text": "تُ",
+      "kind": "SYLLABLE",
+      "transliteration": "tu",
+      "difficulty": 2,
+      "base": "sd:c_62a",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_62a_64f_648",
+      "text": "تُو",
+      "kind": "SYLLABLE",
+      "transliteration": "tuu",
+      "difficulty": 2,
+      "base": "sd:c_62a",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_62a_64a",
+      "text": "تي",
+      "kind": "SYLLABLE",
+      "transliteration": "te",
+      "difficulty": 2,
+      "base": "sd:c_62a",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_62a_64e_64a",
+      "text": "تَي",
+      "kind": "SYLLABLE",
+      "transliteration": "tai",
+      "difficulty": 2,
+      "base": "sd:c_62a",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_62a_648",
+      "text": "تو",
+      "kind": "SYLLABLE",
+      "transliteration": "to",
+      "difficulty": 2,
+      "base": "sd:c_62a",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_62a_64e_648",
+      "text": "تَو",
+      "kind": "SYLLABLE",
+      "transliteration": "tau",
+      "difficulty": 2,
+      "base": "sd:c_62a",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_67f",
+      "text": "ٿ",
+      "kind": "CONSONANT",
+      "transliteration": "th",
+      "difficulty": 1,
+      "sampleForms": [
+        "ٿـ",
+        "ـٿـ",
+        "ـٿ"
+      ]
+    },
+    {
+      "id": "sd:s_67f_64e",
+      "text": "ٿَ",
+      "kind": "SYLLABLE",
+      "transliteration": "tha",
+      "difficulty": 2,
+      "base": "sd:c_67f",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_67f_627",
+      "text": "ٿا",
+      "kind": "SYLLABLE",
+      "transliteration": "thaa",
+      "difficulty": 2,
+      "base": "sd:c_67f",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_67f_650",
+      "text": "ٿِ",
+      "kind": "SYLLABLE",
+      "transliteration": "thi",
+      "difficulty": 2,
+      "base": "sd:c_67f",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_67f_650_64a",
+      "text": "ٿِي",
+      "kind": "SYLLABLE",
+      "transliteration": "thii",
+      "difficulty": 2,
+      "base": "sd:c_67f",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_67f_64f",
+      "text": "ٿُ",
+      "kind": "SYLLABLE",
+      "transliteration": "thu",
+      "difficulty": 2,
+      "base": "sd:c_67f",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_67f_64f_648",
+      "text": "ٿُو",
+      "kind": "SYLLABLE",
+      "transliteration": "thuu",
+      "difficulty": 2,
+      "base": "sd:c_67f",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_67f_64a",
+      "text": "ٿي",
+      "kind": "SYLLABLE",
+      "transliteration": "the",
+      "difficulty": 2,
+      "base": "sd:c_67f",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_67f_64e_64a",
+      "text": "ٿَي",
+      "kind": "SYLLABLE",
+      "transliteration": "thai",
+      "difficulty": 2,
+      "base": "sd:c_67f",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_67f_648",
+      "text": "ٿو",
+      "kind": "SYLLABLE",
+      "transliteration": "tho",
+      "difficulty": 2,
+      "base": "sd:c_67f",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_67f_64e_648",
+      "text": "ٿَو",
+      "kind": "SYLLABLE",
+      "transliteration": "thau",
+      "difficulty": 2,
+      "base": "sd:c_67f",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_67d",
+      "text": "ٽ",
+      "kind": "CONSONANT",
+      "transliteration": "T",
+      "difficulty": 1,
+      "sampleForms": [
+        "ٽـ",
+        "ـٽـ",
+        "ـٽ"
+      ]
+    },
+    {
+      "id": "sd:s_67d_64e",
+      "text": "ٽَ",
+      "kind": "SYLLABLE",
+      "transliteration": "Ta",
+      "difficulty": 2,
+      "base": "sd:c_67d",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_67d_627",
+      "text": "ٽا",
+      "kind": "SYLLABLE",
+      "transliteration": "Taa",
+      "difficulty": 2,
+      "base": "sd:c_67d",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_67d_650",
+      "text": "ٽِ",
+      "kind": "SYLLABLE",
+      "transliteration": "Ti",
+      "difficulty": 2,
+      "base": "sd:c_67d",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_67d_650_64a",
+      "text": "ٽِي",
+      "kind": "SYLLABLE",
+      "transliteration": "Tii",
+      "difficulty": 2,
+      "base": "sd:c_67d",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_67d_64f",
+      "text": "ٽُ",
+      "kind": "SYLLABLE",
+      "transliteration": "Tu",
+      "difficulty": 2,
+      "base": "sd:c_67d",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_67d_64f_648",
+      "text": "ٽُو",
+      "kind": "SYLLABLE",
+      "transliteration": "Tuu",
+      "difficulty": 2,
+      "base": "sd:c_67d",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_67d_64a",
+      "text": "ٽي",
+      "kind": "SYLLABLE",
+      "transliteration": "Te",
+      "difficulty": 2,
+      "base": "sd:c_67d",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_67d_64e_64a",
+      "text": "ٽَي",
+      "kind": "SYLLABLE",
+      "transliteration": "Tai",
+      "difficulty": 2,
+      "base": "sd:c_67d",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_67d_648",
+      "text": "ٽو",
+      "kind": "SYLLABLE",
+      "transliteration": "To",
+      "difficulty": 2,
+      "base": "sd:c_67d",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_67d_64e_648",
+      "text": "ٽَو",
+      "kind": "SYLLABLE",
+      "transliteration": "Tau",
+      "difficulty": 2,
+      "base": "sd:c_67d",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_67a",
+      "text": "ٺ",
+      "kind": "CONSONANT",
+      "transliteration": "Th",
+      "difficulty": 1,
+      "sampleForms": [
+        "ٺـ",
+        "ـٺـ",
+        "ـٺ"
+      ],
+      "containsOnly": true
+    },
+    {
+      "id": "sd:s_67a_64e",
+      "text": "ٺَ",
+      "kind": "SYLLABLE",
+      "transliteration": "Tha",
+      "difficulty": 2,
+      "base": "sd:c_67a",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_67a_627",
+      "text": "ٺا",
+      "kind": "SYLLABLE",
+      "transliteration": "Thaa",
+      "difficulty": 2,
+      "base": "sd:c_67a",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_67a_650",
+      "text": "ٺِ",
+      "kind": "SYLLABLE",
+      "transliteration": "Thi",
+      "difficulty": 2,
+      "base": "sd:c_67a",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_67a_650_64a",
+      "text": "ٺِي",
+      "kind": "SYLLABLE",
+      "transliteration": "Thii",
+      "difficulty": 2,
+      "base": "sd:c_67a",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_67a_64f",
+      "text": "ٺُ",
+      "kind": "SYLLABLE",
+      "transliteration": "Thu",
+      "difficulty": 2,
+      "base": "sd:c_67a",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_67a_64f_648",
+      "text": "ٺُو",
+      "kind": "SYLLABLE",
+      "transliteration": "Thuu",
+      "difficulty": 2,
+      "base": "sd:c_67a",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_67a_64a",
+      "text": "ٺي",
+      "kind": "SYLLABLE",
+      "transliteration": "The",
+      "difficulty": 2,
+      "base": "sd:c_67a",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_67a_64e_64a",
+      "text": "ٺَي",
+      "kind": "SYLLABLE",
+      "transliteration": "Thai",
+      "difficulty": 2,
+      "base": "sd:c_67a",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_67a_648",
+      "text": "ٺو",
+      "kind": "SYLLABLE",
+      "transliteration": "Tho",
+      "difficulty": 2,
+      "base": "sd:c_67a",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_67a_64e_648",
+      "text": "ٺَو",
+      "kind": "SYLLABLE",
+      "transliteration": "Thau",
+      "difficulty": 2,
+      "base": "sd:c_67a",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_62b",
+      "text": "ث",
+      "kind": "CONSONANT",
+      "transliteration": "s",
+      "difficulty": 1,
+      "sampleForms": [
+        "ثـ",
+        "ـثـ",
+        "ـث"
+      ]
+    },
+    {
+      "id": "sd:s_62b_64e",
+      "text": "ثَ",
+      "kind": "SYLLABLE",
+      "transliteration": "sa",
+      "difficulty": 2,
+      "base": "sd:c_62b",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_62b_627",
+      "text": "ثا",
+      "kind": "SYLLABLE",
+      "transliteration": "saa",
+      "difficulty": 2,
+      "base": "sd:c_62b",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_62b_650",
+      "text": "ثِ",
+      "kind": "SYLLABLE",
+      "transliteration": "si",
+      "difficulty": 2,
+      "base": "sd:c_62b",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_62b_650_64a",
+      "text": "ثِي",
+      "kind": "SYLLABLE",
+      "transliteration": "sii",
+      "difficulty": 2,
+      "base": "sd:c_62b",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_62b_64f",
+      "text": "ثُ",
+      "kind": "SYLLABLE",
+      "transliteration": "su",
+      "difficulty": 2,
+      "base": "sd:c_62b",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_62b_64f_648",
+      "text": "ثُو",
+      "kind": "SYLLABLE",
+      "transliteration": "suu",
+      "difficulty": 2,
+      "base": "sd:c_62b",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_62b_64a",
+      "text": "ثي",
+      "kind": "SYLLABLE",
+      "transliteration": "se",
+      "difficulty": 2,
+      "base": "sd:c_62b",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_62b_64e_64a",
+      "text": "ثَي",
+      "kind": "SYLLABLE",
+      "transliteration": "sai",
+      "difficulty": 2,
+      "base": "sd:c_62b",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_62b_648",
+      "text": "ثو",
+      "kind": "SYLLABLE",
+      "transliteration": "so",
+      "difficulty": 2,
+      "base": "sd:c_62b",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_62b_64e_648",
+      "text": "ثَو",
+      "kind": "SYLLABLE",
+      "transliteration": "sau",
+      "difficulty": 2,
+      "base": "sd:c_62b",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_67e",
+      "text": "پ",
+      "kind": "CONSONANT",
+      "transliteration": "p",
+      "difficulty": 1,
+      "sampleForms": [
+        "پـ",
+        "ـپـ",
+        "ـپ"
+      ]
+    },
+    {
+      "id": "sd:s_67e_64e",
+      "text": "پَ",
+      "kind": "SYLLABLE",
+      "transliteration": "pa",
+      "difficulty": 2,
+      "base": "sd:c_67e",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_67e_627",
+      "text": "پا",
+      "kind": "SYLLABLE",
+      "transliteration": "paa",
+      "difficulty": 2,
+      "base": "sd:c_67e",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_67e_650",
+      "text": "پِ",
+      "kind": "SYLLABLE",
+      "transliteration": "pi",
+      "difficulty": 2,
+      "base": "sd:c_67e",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_67e_650_64a",
+      "text": "پِي",
+      "kind": "SYLLABLE",
+      "transliteration": "pii",
+      "difficulty": 2,
+      "base": "sd:c_67e",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_67e_64f",
+      "text": "پُ",
+      "kind": "SYLLABLE",
+      "transliteration": "pu",
+      "difficulty": 2,
+      "base": "sd:c_67e",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_67e_64f_648",
+      "text": "پُو",
+      "kind": "SYLLABLE",
+      "transliteration": "puu",
+      "difficulty": 2,
+      "base": "sd:c_67e",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_67e_64a",
+      "text": "پي",
+      "kind": "SYLLABLE",
+      "transliteration": "pe",
+      "difficulty": 2,
+      "base": "sd:c_67e",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_67e_64e_64a",
+      "text": "پَي",
+      "kind": "SYLLABLE",
+      "transliteration": "pai",
+      "difficulty": 2,
+      "base": "sd:c_67e",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_67e_648",
+      "text": "پو",
+      "kind": "SYLLABLE",
+      "transliteration": "po",
+      "difficulty": 2,
+      "base": "sd:c_67e",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_67e_64e_648",
+      "text": "پَو",
+      "kind": "SYLLABLE",
+      "transliteration": "pau",
+      "difficulty": 2,
+      "base": "sd:c_67e",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_62c",
+      "text": "ج",
+      "kind": "CONSONANT",
+      "transliteration": "j",
+      "difficulty": 1,
+      "sampleForms": [
+        "جـ",
+        "ـجـ",
+        "ـج"
+      ]
+    },
+    {
+      "id": "sd:s_62c_64e",
+      "text": "جَ",
+      "kind": "SYLLABLE",
+      "transliteration": "ja",
+      "difficulty": 2,
+      "base": "sd:c_62c",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_62c_627",
+      "text": "جا",
+      "kind": "SYLLABLE",
+      "transliteration": "jaa",
+      "difficulty": 2,
+      "base": "sd:c_62c",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_62c_650",
+      "text": "جِ",
+      "kind": "SYLLABLE",
+      "transliteration": "ji",
+      "difficulty": 2,
+      "base": "sd:c_62c",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_62c_650_64a",
+      "text": "جِي",
+      "kind": "SYLLABLE",
+      "transliteration": "jii",
+      "difficulty": 2,
+      "base": "sd:c_62c",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_62c_64f",
+      "text": "جُ",
+      "kind": "SYLLABLE",
+      "transliteration": "ju",
+      "difficulty": 2,
+      "base": "sd:c_62c",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_62c_64f_648",
+      "text": "جُو",
+      "kind": "SYLLABLE",
+      "transliteration": "juu",
+      "difficulty": 2,
+      "base": "sd:c_62c",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_62c_64a",
+      "text": "جي",
+      "kind": "SYLLABLE",
+      "transliteration": "je",
+      "difficulty": 2,
+      "base": "sd:c_62c",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_62c_64e_64a",
+      "text": "جَي",
+      "kind": "SYLLABLE",
+      "transliteration": "jai",
+      "difficulty": 2,
+      "base": "sd:c_62c",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_62c_648",
+      "text": "جو",
+      "kind": "SYLLABLE",
+      "transliteration": "jo",
+      "difficulty": 2,
+      "base": "sd:c_62c",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_62c_64e_648",
+      "text": "جَو",
+      "kind": "SYLLABLE",
+      "transliteration": "jau",
+      "difficulty": 2,
+      "base": "sd:c_62c",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_684",
+      "text": "ڄ",
+      "kind": "CONSONANT",
+      "transliteration": "jj",
+      "difficulty": 1,
+      "sampleForms": [
+        "ڄـ",
+        "ـڄـ",
+        "ـڄ"
+      ]
+    },
+    {
+      "id": "sd:s_684_64e",
+      "text": "ڄَ",
+      "kind": "SYLLABLE",
+      "transliteration": "jja",
+      "difficulty": 2,
+      "base": "sd:c_684",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_684_627",
+      "text": "ڄا",
+      "kind": "SYLLABLE",
+      "transliteration": "jjaa",
+      "difficulty": 2,
+      "base": "sd:c_684",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_684_650",
+      "text": "ڄِ",
+      "kind": "SYLLABLE",
+      "transliteration": "jji",
+      "difficulty": 2,
+      "base": "sd:c_684",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_684_650_64a",
+      "text": "ڄِي",
+      "kind": "SYLLABLE",
+      "transliteration": "jjii",
+      "difficulty": 2,
+      "base": "sd:c_684",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_684_64f",
+      "text": "ڄُ",
+      "kind": "SYLLABLE",
+      "transliteration": "jju",
+      "difficulty": 2,
+      "base": "sd:c_684",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_684_64f_648",
+      "text": "ڄُو",
+      "kind": "SYLLABLE",
+      "transliteration": "jjuu",
+      "difficulty": 2,
+      "base": "sd:c_684",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_684_64a",
+      "text": "ڄي",
+      "kind": "SYLLABLE",
+      "transliteration": "jje",
+      "difficulty": 2,
+      "base": "sd:c_684",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_684_64e_64a",
+      "text": "ڄَي",
+      "kind": "SYLLABLE",
+      "transliteration": "jjai",
+      "difficulty": 2,
+      "base": "sd:c_684",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_684_648",
+      "text": "ڄو",
+      "kind": "SYLLABLE",
+      "transliteration": "jjo",
+      "difficulty": 2,
+      "base": "sd:c_684",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_684_64e_648",
+      "text": "ڄَو",
+      "kind": "SYLLABLE",
+      "transliteration": "jjau",
+      "difficulty": 2,
+      "base": "sd:c_684",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_62c_6be",
+      "text": "جھ",
+      "kind": "CONSONANT",
+      "transliteration": "jh",
+      "difficulty": 1,
+      "sampleForms": [
+        "جھـ",
+        "ـجھـ",
+        "ـجھ"
+      ]
+    },
+    {
+      "id": "sd:s_62c_6be_64e",
+      "text": "جھَ",
+      "kind": "SYLLABLE",
+      "transliteration": "jha",
+      "difficulty": 2,
+      "base": "sd:c_62c_6be",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_62c_6be_627",
+      "text": "جھا",
+      "kind": "SYLLABLE",
+      "transliteration": "jhaa",
+      "difficulty": 2,
+      "base": "sd:c_62c_6be",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_62c_6be_650",
+      "text": "جھِ",
+      "kind": "SYLLABLE",
+      "transliteration": "jhi",
+      "difficulty": 2,
+      "base": "sd:c_62c_6be",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_62c_6be_650_64a",
+      "text": "جھِي",
+      "kind": "SYLLABLE",
+      "transliteration": "jhii",
+      "difficulty": 2,
+      "base": "sd:c_62c_6be",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_62c_6be_64f",
+      "text": "جھُ",
+      "kind": "SYLLABLE",
+      "transliteration": "jhu",
+      "difficulty": 2,
+      "base": "sd:c_62c_6be",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_62c_6be_64f_648",
+      "text": "جھُو",
+      "kind": "SYLLABLE",
+      "transliteration": "jhuu",
+      "difficulty": 2,
+      "base": "sd:c_62c_6be",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_62c_6be_64a",
+      "text": "جھي",
+      "kind": "SYLLABLE",
+      "transliteration": "jhe",
+      "difficulty": 2,
+      "base": "sd:c_62c_6be",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_62c_6be_64e_64a",
+      "text": "جھَي",
+      "kind": "SYLLABLE",
+      "transliteration": "jhai",
+      "difficulty": 2,
+      "base": "sd:c_62c_6be",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_62c_6be_648",
+      "text": "جھو",
+      "kind": "SYLLABLE",
+      "transliteration": "jho",
+      "difficulty": 2,
+      "base": "sd:c_62c_6be",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_62c_6be_64e_648",
+      "text": "جھَو",
+      "kind": "SYLLABLE",
+      "transliteration": "jhau",
+      "difficulty": 2,
+      "base": "sd:c_62c_6be",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_683",
+      "text": "ڃ",
+      "kind": "CONSONANT",
+      "transliteration": "ny",
+      "difficulty": 1,
+      "sampleForms": [
+        "ڃـ",
+        "ـڃـ",
+        "ـڃ"
+      ],
+      "containsOnly": true
+    },
+    {
+      "id": "sd:c_686",
+      "text": "چ",
+      "kind": "CONSONANT",
+      "transliteration": "ch",
+      "difficulty": 1,
+      "sampleForms": [
+        "چـ",
+        "ـچـ",
+        "ـچ"
+      ]
+    },
+    {
+      "id": "sd:s_686_64e",
+      "text": "چَ",
+      "kind": "SYLLABLE",
+      "transliteration": "cha",
+      "difficulty": 2,
+      "base": "sd:c_686",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_686_627",
+      "text": "چا",
+      "kind": "SYLLABLE",
+      "transliteration": "chaa",
+      "difficulty": 2,
+      "base": "sd:c_686",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_686_650",
+      "text": "چِ",
+      "kind": "SYLLABLE",
+      "transliteration": "chi",
+      "difficulty": 2,
+      "base": "sd:c_686",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_686_650_64a",
+      "text": "چِي",
+      "kind": "SYLLABLE",
+      "transliteration": "chii",
+      "difficulty": 2,
+      "base": "sd:c_686",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_686_64f",
+      "text": "چُ",
+      "kind": "SYLLABLE",
+      "transliteration": "chu",
+      "difficulty": 2,
+      "base": "sd:c_686",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_686_64f_648",
+      "text": "چُو",
+      "kind": "SYLLABLE",
+      "transliteration": "chuu",
+      "difficulty": 2,
+      "base": "sd:c_686",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_686_64a",
+      "text": "چي",
+      "kind": "SYLLABLE",
+      "transliteration": "che",
+      "difficulty": 2,
+      "base": "sd:c_686",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_686_64e_64a",
+      "text": "چَي",
+      "kind": "SYLLABLE",
+      "transliteration": "chai",
+      "difficulty": 2,
+      "base": "sd:c_686",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_686_648",
+      "text": "چو",
+      "kind": "SYLLABLE",
+      "transliteration": "cho",
+      "difficulty": 2,
+      "base": "sd:c_686",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_686_64e_648",
+      "text": "چَو",
+      "kind": "SYLLABLE",
+      "transliteration": "chau",
+      "difficulty": 2,
+      "base": "sd:c_686",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_687",
+      "text": "ڇ",
+      "kind": "CONSONANT",
+      "transliteration": "chh",
+      "difficulty": 1,
+      "sampleForms": [
+        "ڇـ",
+        "ـڇـ",
+        "ـڇ"
+      ]
+    },
+    {
+      "id": "sd:s_687_64e",
+      "text": "ڇَ",
+      "kind": "SYLLABLE",
+      "transliteration": "chha",
+      "difficulty": 2,
+      "base": "sd:c_687",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_687_627",
+      "text": "ڇا",
+      "kind": "SYLLABLE",
+      "transliteration": "chhaa",
+      "difficulty": 2,
+      "base": "sd:c_687",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_687_650",
+      "text": "ڇِ",
+      "kind": "SYLLABLE",
+      "transliteration": "chhi",
+      "difficulty": 2,
+      "base": "sd:c_687",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_687_650_64a",
+      "text": "ڇِي",
+      "kind": "SYLLABLE",
+      "transliteration": "chhii",
+      "difficulty": 2,
+      "base": "sd:c_687",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_687_64f",
+      "text": "ڇُ",
+      "kind": "SYLLABLE",
+      "transliteration": "chhu",
+      "difficulty": 2,
+      "base": "sd:c_687",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_687_64f_648",
+      "text": "ڇُو",
+      "kind": "SYLLABLE",
+      "transliteration": "chhuu",
+      "difficulty": 2,
+      "base": "sd:c_687",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_687_64a",
+      "text": "ڇي",
+      "kind": "SYLLABLE",
+      "transliteration": "chhe",
+      "difficulty": 2,
+      "base": "sd:c_687",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_687_64e_64a",
+      "text": "ڇَي",
+      "kind": "SYLLABLE",
+      "transliteration": "chhai",
+      "difficulty": 2,
+      "base": "sd:c_687",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_687_648",
+      "text": "ڇو",
+      "kind": "SYLLABLE",
+      "transliteration": "chho",
+      "difficulty": 2,
+      "base": "sd:c_687",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_687_64e_648",
+      "text": "ڇَو",
+      "kind": "SYLLABLE",
+      "transliteration": "chhau",
+      "difficulty": 2,
+      "base": "sd:c_687",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_62d",
+      "text": "ح",
+      "kind": "CONSONANT",
+      "transliteration": "h",
+      "difficulty": 1,
+      "sampleForms": [
+        "حـ",
+        "ـحـ",
+        "ـح"
+      ]
+    },
+    {
+      "id": "sd:s_62d_64e",
+      "text": "حَ",
+      "kind": "SYLLABLE",
+      "transliteration": "ha",
+      "difficulty": 2,
+      "base": "sd:c_62d",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_62d_627",
+      "text": "حا",
+      "kind": "SYLLABLE",
+      "transliteration": "haa",
+      "difficulty": 2,
+      "base": "sd:c_62d",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_62d_650",
+      "text": "حِ",
+      "kind": "SYLLABLE",
+      "transliteration": "hi",
+      "difficulty": 2,
+      "base": "sd:c_62d",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_62d_650_64a",
+      "text": "حِي",
+      "kind": "SYLLABLE",
+      "transliteration": "hii",
+      "difficulty": 2,
+      "base": "sd:c_62d",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_62d_64f",
+      "text": "حُ",
+      "kind": "SYLLABLE",
+      "transliteration": "hu",
+      "difficulty": 2,
+      "base": "sd:c_62d",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_62d_64f_648",
+      "text": "حُو",
+      "kind": "SYLLABLE",
+      "transliteration": "huu",
+      "difficulty": 2,
+      "base": "sd:c_62d",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_62d_64a",
+      "text": "حي",
+      "kind": "SYLLABLE",
+      "transliteration": "he",
+      "difficulty": 2,
+      "base": "sd:c_62d",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_62d_64e_64a",
+      "text": "حَي",
+      "kind": "SYLLABLE",
+      "transliteration": "hai",
+      "difficulty": 2,
+      "base": "sd:c_62d",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_62d_648",
+      "text": "حو",
+      "kind": "SYLLABLE",
+      "transliteration": "ho",
+      "difficulty": 2,
+      "base": "sd:c_62d",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_62d_64e_648",
+      "text": "حَو",
+      "kind": "SYLLABLE",
+      "transliteration": "hau",
+      "difficulty": 2,
+      "base": "sd:c_62d",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_62e",
+      "text": "خ",
+      "kind": "CONSONANT",
+      "transliteration": "kh",
+      "difficulty": 1,
+      "sampleForms": [
+        "خـ",
+        "ـخـ",
+        "ـخ"
+      ]
+    },
+    {
+      "id": "sd:s_62e_64e",
+      "text": "خَ",
+      "kind": "SYLLABLE",
+      "transliteration": "kha",
+      "difficulty": 2,
+      "base": "sd:c_62e",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_62e_627",
+      "text": "خا",
+      "kind": "SYLLABLE",
+      "transliteration": "khaa",
+      "difficulty": 2,
+      "base": "sd:c_62e",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_62e_650",
+      "text": "خِ",
+      "kind": "SYLLABLE",
+      "transliteration": "khi",
+      "difficulty": 2,
+      "base": "sd:c_62e",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_62e_650_64a",
+      "text": "خِي",
+      "kind": "SYLLABLE",
+      "transliteration": "khii",
+      "difficulty": 2,
+      "base": "sd:c_62e",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_62e_64f",
+      "text": "خُ",
+      "kind": "SYLLABLE",
+      "transliteration": "khu",
+      "difficulty": 2,
+      "base": "sd:c_62e",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_62e_64f_648",
+      "text": "خُو",
+      "kind": "SYLLABLE",
+      "transliteration": "khuu",
+      "difficulty": 2,
+      "base": "sd:c_62e",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_62e_64a",
+      "text": "خي",
+      "kind": "SYLLABLE",
+      "transliteration": "khe",
+      "difficulty": 2,
+      "base": "sd:c_62e",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_62e_64e_64a",
+      "text": "خَي",
+      "kind": "SYLLABLE",
+      "transliteration": "khai",
+      "difficulty": 2,
+      "base": "sd:c_62e",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_62e_648",
+      "text": "خو",
+      "kind": "SYLLABLE",
+      "transliteration": "kho",
+      "difficulty": 2,
+      "base": "sd:c_62e",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_62e_64e_648",
+      "text": "خَو",
+      "kind": "SYLLABLE",
+      "transliteration": "khau",
+      "difficulty": 2,
+      "base": "sd:c_62e",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_62f",
+      "text": "د",
+      "kind": "CONSONANT",
+      "transliteration": "d",
+      "difficulty": 1,
+      "sampleForms": [
+        "د",
+        "ـد",
+        "ـد"
+      ]
+    },
+    {
+      "id": "sd:s_62f_64e",
+      "text": "دَ",
+      "kind": "SYLLABLE",
+      "transliteration": "da",
+      "difficulty": 2,
+      "base": "sd:c_62f",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_62f_627",
+      "text": "دا",
+      "kind": "SYLLABLE",
+      "transliteration": "daa",
+      "difficulty": 2,
+      "base": "sd:c_62f",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_62f_650",
+      "text": "دِ",
+      "kind": "SYLLABLE",
+      "transliteration": "di",
+      "difficulty": 2,
+      "base": "sd:c_62f",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_62f_650_64a",
+      "text": "دِي",
+      "kind": "SYLLABLE",
+      "transliteration": "dii",
+      "difficulty": 2,
+      "base": "sd:c_62f",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_62f_64f",
+      "text": "دُ",
+      "kind": "SYLLABLE",
+      "transliteration": "du",
+      "difficulty": 2,
+      "base": "sd:c_62f",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_62f_64f_648",
+      "text": "دُو",
+      "kind": "SYLLABLE",
+      "transliteration": "duu",
+      "difficulty": 2,
+      "base": "sd:c_62f",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_62f_64a",
+      "text": "دي",
+      "kind": "SYLLABLE",
+      "transliteration": "de",
+      "difficulty": 2,
+      "base": "sd:c_62f",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_62f_64e_64a",
+      "text": "دَي",
+      "kind": "SYLLABLE",
+      "transliteration": "dai",
+      "difficulty": 2,
+      "base": "sd:c_62f",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_62f_648",
+      "text": "دو",
+      "kind": "SYLLABLE",
+      "transliteration": "do",
+      "difficulty": 2,
+      "base": "sd:c_62f",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_62f_64e_648",
+      "text": "دَو",
+      "kind": "SYLLABLE",
+      "transliteration": "dau",
+      "difficulty": 2,
+      "base": "sd:c_62f",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_68c",
+      "text": "ڌ",
+      "kind": "CONSONANT",
+      "transliteration": "dh",
+      "difficulty": 1,
+      "sampleForms": [
+        "ڌ",
+        "ـڌ",
+        "ـڌ"
+      ]
+    },
+    {
+      "id": "sd:s_68c_64e",
+      "text": "ڌَ",
+      "kind": "SYLLABLE",
+      "transliteration": "dha",
+      "difficulty": 2,
+      "base": "sd:c_68c",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_68c_627",
+      "text": "ڌا",
+      "kind": "SYLLABLE",
+      "transliteration": "dhaa",
+      "difficulty": 2,
+      "base": "sd:c_68c",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_68c_650",
+      "text": "ڌِ",
+      "kind": "SYLLABLE",
+      "transliteration": "dhi",
+      "difficulty": 2,
+      "base": "sd:c_68c",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_68c_650_64a",
+      "text": "ڌِي",
+      "kind": "SYLLABLE",
+      "transliteration": "dhii",
+      "difficulty": 2,
+      "base": "sd:c_68c",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_68c_64f",
+      "text": "ڌُ",
+      "kind": "SYLLABLE",
+      "transliteration": "dhu",
+      "difficulty": 2,
+      "base": "sd:c_68c",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_68c_64f_648",
+      "text": "ڌُو",
+      "kind": "SYLLABLE",
+      "transliteration": "dhuu",
+      "difficulty": 2,
+      "base": "sd:c_68c",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_68c_64a",
+      "text": "ڌي",
+      "kind": "SYLLABLE",
+      "transliteration": "dhe",
+      "difficulty": 2,
+      "base": "sd:c_68c",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_68c_64e_64a",
+      "text": "ڌَي",
+      "kind": "SYLLABLE",
+      "transliteration": "dhai",
+      "difficulty": 2,
+      "base": "sd:c_68c",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_68c_648",
+      "text": "ڌو",
+      "kind": "SYLLABLE",
+      "transliteration": "dho",
+      "difficulty": 2,
+      "base": "sd:c_68c",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_68c_64e_648",
+      "text": "ڌَو",
+      "kind": "SYLLABLE",
+      "transliteration": "dhau",
+      "difficulty": 2,
+      "base": "sd:c_68c",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_68f",
+      "text": "ڏ",
+      "kind": "CONSONANT",
+      "transliteration": "dd",
+      "difficulty": 1,
+      "sampleForms": [
+        "ڏ",
+        "ـڏ",
+        "ـڏ"
+      ]
+    },
+    {
+      "id": "sd:s_68f_64e",
+      "text": "ڏَ",
+      "kind": "SYLLABLE",
+      "transliteration": "dda",
+      "difficulty": 2,
+      "base": "sd:c_68f",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_68f_627",
+      "text": "ڏا",
+      "kind": "SYLLABLE",
+      "transliteration": "ddaa",
+      "difficulty": 2,
+      "base": "sd:c_68f",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_68f_650",
+      "text": "ڏِ",
+      "kind": "SYLLABLE",
+      "transliteration": "ddi",
+      "difficulty": 2,
+      "base": "sd:c_68f",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_68f_650_64a",
+      "text": "ڏِي",
+      "kind": "SYLLABLE",
+      "transliteration": "ddii",
+      "difficulty": 2,
+      "base": "sd:c_68f",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_68f_64f",
+      "text": "ڏُ",
+      "kind": "SYLLABLE",
+      "transliteration": "ddu",
+      "difficulty": 2,
+      "base": "sd:c_68f",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_68f_64f_648",
+      "text": "ڏُو",
+      "kind": "SYLLABLE",
+      "transliteration": "dduu",
+      "difficulty": 2,
+      "base": "sd:c_68f",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_68f_64a",
+      "text": "ڏي",
+      "kind": "SYLLABLE",
+      "transliteration": "dde",
+      "difficulty": 2,
+      "base": "sd:c_68f",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_68f_64e_64a",
+      "text": "ڏَي",
+      "kind": "SYLLABLE",
+      "transliteration": "ddai",
+      "difficulty": 2,
+      "base": "sd:c_68f",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_68f_648",
+      "text": "ڏو",
+      "kind": "SYLLABLE",
+      "transliteration": "ddo",
+      "difficulty": 2,
+      "base": "sd:c_68f",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_68f_64e_648",
+      "text": "ڏَو",
+      "kind": "SYLLABLE",
+      "transliteration": "ddau",
+      "difficulty": 2,
+      "base": "sd:c_68f",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_68a",
+      "text": "ڊ",
+      "kind": "CONSONANT",
+      "transliteration": "D",
+      "difficulty": 1,
+      "sampleForms": [
+        "ڊ",
+        "ـڊ",
+        "ـڊ"
+      ]
+    },
+    {
+      "id": "sd:s_68a_64e",
+      "text": "ڊَ",
+      "kind": "SYLLABLE",
+      "transliteration": "Da",
+      "difficulty": 2,
+      "base": "sd:c_68a",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_68a_627",
+      "text": "ڊا",
+      "kind": "SYLLABLE",
+      "transliteration": "Daa",
+      "difficulty": 2,
+      "base": "sd:c_68a",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_68a_650",
+      "text": "ڊِ",
+      "kind": "SYLLABLE",
+      "transliteration": "Di",
+      "difficulty": 2,
+      "base": "sd:c_68a",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_68a_650_64a",
+      "text": "ڊِي",
+      "kind": "SYLLABLE",
+      "transliteration": "Dii",
+      "difficulty": 2,
+      "base": "sd:c_68a",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_68a_64f",
+      "text": "ڊُ",
+      "kind": "SYLLABLE",
+      "transliteration": "Du",
+      "difficulty": 2,
+      "base": "sd:c_68a",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_68a_64f_648",
+      "text": "ڊُو",
+      "kind": "SYLLABLE",
+      "transliteration": "Duu",
+      "difficulty": 2,
+      "base": "sd:c_68a",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_68a_64a",
+      "text": "ڊي",
+      "kind": "SYLLABLE",
+      "transliteration": "De",
+      "difficulty": 2,
+      "base": "sd:c_68a",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_68a_64e_64a",
+      "text": "ڊَي",
+      "kind": "SYLLABLE",
+      "transliteration": "Dai",
+      "difficulty": 2,
+      "base": "sd:c_68a",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_68a_648",
+      "text": "ڊو",
+      "kind": "SYLLABLE",
+      "transliteration": "Do",
+      "difficulty": 2,
+      "base": "sd:c_68a",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_68a_64e_648",
+      "text": "ڊَو",
+      "kind": "SYLLABLE",
+      "transliteration": "Dau",
+      "difficulty": 2,
+      "base": "sd:c_68a",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_68d",
+      "text": "ڍ",
+      "kind": "CONSONANT",
+      "transliteration": "Dh",
+      "difficulty": 1,
+      "sampleForms": [
+        "ڍ",
+        "ـڍ",
+        "ـڍ"
+      ]
+    },
+    {
+      "id": "sd:s_68d_64e",
+      "text": "ڍَ",
+      "kind": "SYLLABLE",
+      "transliteration": "Dha",
+      "difficulty": 2,
+      "base": "sd:c_68d",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_68d_627",
+      "text": "ڍا",
+      "kind": "SYLLABLE",
+      "transliteration": "Dhaa",
+      "difficulty": 2,
+      "base": "sd:c_68d",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_68d_650",
+      "text": "ڍِ",
+      "kind": "SYLLABLE",
+      "transliteration": "Dhi",
+      "difficulty": 2,
+      "base": "sd:c_68d",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_68d_650_64a",
+      "text": "ڍِي",
+      "kind": "SYLLABLE",
+      "transliteration": "Dhii",
+      "difficulty": 2,
+      "base": "sd:c_68d",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_68d_64f",
+      "text": "ڍُ",
+      "kind": "SYLLABLE",
+      "transliteration": "Dhu",
+      "difficulty": 2,
+      "base": "sd:c_68d",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_68d_64f_648",
+      "text": "ڍُو",
+      "kind": "SYLLABLE",
+      "transliteration": "Dhuu",
+      "difficulty": 2,
+      "base": "sd:c_68d",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_68d_64a",
+      "text": "ڍي",
+      "kind": "SYLLABLE",
+      "transliteration": "Dhe",
+      "difficulty": 2,
+      "base": "sd:c_68d",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_68d_64e_64a",
+      "text": "ڍَي",
+      "kind": "SYLLABLE",
+      "transliteration": "Dhai",
+      "difficulty": 2,
+      "base": "sd:c_68d",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_68d_648",
+      "text": "ڍو",
+      "kind": "SYLLABLE",
+      "transliteration": "Dho",
+      "difficulty": 2,
+      "base": "sd:c_68d",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_68d_64e_648",
+      "text": "ڍَو",
+      "kind": "SYLLABLE",
+      "transliteration": "Dhau",
+      "difficulty": 2,
+      "base": "sd:c_68d",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_630",
+      "text": "ذ",
+      "kind": "CONSONANT",
+      "transliteration": "z",
+      "difficulty": 1,
+      "sampleForms": [
+        "ذ",
+        "ـذ",
+        "ـذ"
+      ]
+    },
+    {
+      "id": "sd:s_630_64e",
+      "text": "ذَ",
+      "kind": "SYLLABLE",
+      "transliteration": "za",
+      "difficulty": 2,
+      "base": "sd:c_630",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_630_627",
+      "text": "ذا",
+      "kind": "SYLLABLE",
+      "transliteration": "zaa",
+      "difficulty": 2,
+      "base": "sd:c_630",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_630_650",
+      "text": "ذِ",
+      "kind": "SYLLABLE",
+      "transliteration": "zi",
+      "difficulty": 2,
+      "base": "sd:c_630",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_630_650_64a",
+      "text": "ذِي",
+      "kind": "SYLLABLE",
+      "transliteration": "zii",
+      "difficulty": 2,
+      "base": "sd:c_630",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_630_64f",
+      "text": "ذُ",
+      "kind": "SYLLABLE",
+      "transliteration": "zu",
+      "difficulty": 2,
+      "base": "sd:c_630",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_630_64f_648",
+      "text": "ذُو",
+      "kind": "SYLLABLE",
+      "transliteration": "zuu",
+      "difficulty": 2,
+      "base": "sd:c_630",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_630_64a",
+      "text": "ذي",
+      "kind": "SYLLABLE",
+      "transliteration": "ze",
+      "difficulty": 2,
+      "base": "sd:c_630",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_630_64e_64a",
+      "text": "ذَي",
+      "kind": "SYLLABLE",
+      "transliteration": "zai",
+      "difficulty": 2,
+      "base": "sd:c_630",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_630_648",
+      "text": "ذو",
+      "kind": "SYLLABLE",
+      "transliteration": "zo",
+      "difficulty": 2,
+      "base": "sd:c_630",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_630_64e_648",
+      "text": "ذَو",
+      "kind": "SYLLABLE",
+      "transliteration": "zau",
+      "difficulty": 2,
+      "base": "sd:c_630",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_631",
+      "text": "ر",
+      "kind": "CONSONANT",
+      "transliteration": "r",
+      "difficulty": 1,
+      "sampleForms": [
+        "ر",
+        "ـر",
+        "ـر"
+      ]
+    },
+    {
+      "id": "sd:s_631_64e",
+      "text": "رَ",
+      "kind": "SYLLABLE",
+      "transliteration": "ra",
+      "difficulty": 2,
+      "base": "sd:c_631",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_631_627",
+      "text": "را",
+      "kind": "SYLLABLE",
+      "transliteration": "raa",
+      "difficulty": 2,
+      "base": "sd:c_631",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_631_650",
+      "text": "رِ",
+      "kind": "SYLLABLE",
+      "transliteration": "ri",
+      "difficulty": 2,
+      "base": "sd:c_631",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_631_650_64a",
+      "text": "رِي",
+      "kind": "SYLLABLE",
+      "transliteration": "rii",
+      "difficulty": 2,
+      "base": "sd:c_631",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_631_64f",
+      "text": "رُ",
+      "kind": "SYLLABLE",
+      "transliteration": "ru",
+      "difficulty": 2,
+      "base": "sd:c_631",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_631_64f_648",
+      "text": "رُو",
+      "kind": "SYLLABLE",
+      "transliteration": "ruu",
+      "difficulty": 2,
+      "base": "sd:c_631",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_631_64a",
+      "text": "ري",
+      "kind": "SYLLABLE",
+      "transliteration": "re",
+      "difficulty": 2,
+      "base": "sd:c_631",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_631_64e_64a",
+      "text": "رَي",
+      "kind": "SYLLABLE",
+      "transliteration": "rai",
+      "difficulty": 2,
+      "base": "sd:c_631",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_631_648",
+      "text": "رو",
+      "kind": "SYLLABLE",
+      "transliteration": "ro",
+      "difficulty": 2,
+      "base": "sd:c_631",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_631_64e_648",
+      "text": "رَو",
+      "kind": "SYLLABLE",
+      "transliteration": "rau",
+      "difficulty": 2,
+      "base": "sd:c_631",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_699",
+      "text": "ڙ",
+      "kind": "CONSONANT",
+      "transliteration": "R",
+      "difficulty": 1,
+      "sampleForms": [
+        "ڙ",
+        "ـڙ",
+        "ـڙ"
+      ],
+      "containsOnly": true
+    },
+    {
+      "id": "sd:s_699_64e",
+      "text": "ڙَ",
+      "kind": "SYLLABLE",
+      "transliteration": "Ra",
+      "difficulty": 2,
+      "base": "sd:c_699",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_699_627",
+      "text": "ڙا",
+      "kind": "SYLLABLE",
+      "transliteration": "Raa",
+      "difficulty": 2,
+      "base": "sd:c_699",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_699_650",
+      "text": "ڙِ",
+      "kind": "SYLLABLE",
+      "transliteration": "Ri",
+      "difficulty": 2,
+      "base": "sd:c_699",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_699_650_64a",
+      "text": "ڙِي",
+      "kind": "SYLLABLE",
+      "transliteration": "Rii",
+      "difficulty": 2,
+      "base": "sd:c_699",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_699_64f",
+      "text": "ڙُ",
+      "kind": "SYLLABLE",
+      "transliteration": "Ru",
+      "difficulty": 2,
+      "base": "sd:c_699",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_699_64f_648",
+      "text": "ڙُو",
+      "kind": "SYLLABLE",
+      "transliteration": "Ruu",
+      "difficulty": 2,
+      "base": "sd:c_699",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_699_64a",
+      "text": "ڙي",
+      "kind": "SYLLABLE",
+      "transliteration": "Re",
+      "difficulty": 2,
+      "base": "sd:c_699",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_699_64e_64a",
+      "text": "ڙَي",
+      "kind": "SYLLABLE",
+      "transliteration": "Rai",
+      "difficulty": 2,
+      "base": "sd:c_699",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_699_648",
+      "text": "ڙو",
+      "kind": "SYLLABLE",
+      "transliteration": "Ro",
+      "difficulty": 2,
+      "base": "sd:c_699",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_699_64e_648",
+      "text": "ڙَو",
+      "kind": "SYLLABLE",
+      "transliteration": "Rau",
+      "difficulty": 2,
+      "base": "sd:c_699",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_632",
+      "text": "ز",
+      "kind": "CONSONANT",
+      "transliteration": "z",
+      "difficulty": 1,
+      "sampleForms": [
+        "ز",
+        "ـز",
+        "ـز"
+      ]
+    },
+    {
+      "id": "sd:s_632_64e",
+      "text": "زَ",
+      "kind": "SYLLABLE",
+      "transliteration": "za",
+      "difficulty": 2,
+      "base": "sd:c_632",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_632_627",
+      "text": "زا",
+      "kind": "SYLLABLE",
+      "transliteration": "zaa",
+      "difficulty": 2,
+      "base": "sd:c_632",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_632_650",
+      "text": "زِ",
+      "kind": "SYLLABLE",
+      "transliteration": "zi",
+      "difficulty": 2,
+      "base": "sd:c_632",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_632_650_64a",
+      "text": "زِي",
+      "kind": "SYLLABLE",
+      "transliteration": "zii",
+      "difficulty": 2,
+      "base": "sd:c_632",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_632_64f",
+      "text": "زُ",
+      "kind": "SYLLABLE",
+      "transliteration": "zu",
+      "difficulty": 2,
+      "base": "sd:c_632",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_632_64f_648",
+      "text": "زُو",
+      "kind": "SYLLABLE",
+      "transliteration": "zuu",
+      "difficulty": 2,
+      "base": "sd:c_632",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_632_64a",
+      "text": "زي",
+      "kind": "SYLLABLE",
+      "transliteration": "ze",
+      "difficulty": 2,
+      "base": "sd:c_632",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_632_64e_64a",
+      "text": "زَي",
+      "kind": "SYLLABLE",
+      "transliteration": "zai",
+      "difficulty": 2,
+      "base": "sd:c_632",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_632_648",
+      "text": "زو",
+      "kind": "SYLLABLE",
+      "transliteration": "zo",
+      "difficulty": 2,
+      "base": "sd:c_632",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_632_64e_648",
+      "text": "زَو",
+      "kind": "SYLLABLE",
+      "transliteration": "zau",
+      "difficulty": 2,
+      "base": "sd:c_632",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_633",
+      "text": "س",
+      "kind": "CONSONANT",
+      "transliteration": "s",
+      "difficulty": 1,
+      "sampleForms": [
+        "سـ",
+        "ـسـ",
+        "ـس"
+      ]
+    },
+    {
+      "id": "sd:s_633_64e",
+      "text": "سَ",
+      "kind": "SYLLABLE",
+      "transliteration": "sa",
+      "difficulty": 2,
+      "base": "sd:c_633",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_633_627",
+      "text": "سا",
+      "kind": "SYLLABLE",
+      "transliteration": "saa",
+      "difficulty": 2,
+      "base": "sd:c_633",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_633_650",
+      "text": "سِ",
+      "kind": "SYLLABLE",
+      "transliteration": "si",
+      "difficulty": 2,
+      "base": "sd:c_633",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_633_650_64a",
+      "text": "سِي",
+      "kind": "SYLLABLE",
+      "transliteration": "sii",
+      "difficulty": 2,
+      "base": "sd:c_633",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_633_64f",
+      "text": "سُ",
+      "kind": "SYLLABLE",
+      "transliteration": "su",
+      "difficulty": 2,
+      "base": "sd:c_633",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_633_64f_648",
+      "text": "سُو",
+      "kind": "SYLLABLE",
+      "transliteration": "suu",
+      "difficulty": 2,
+      "base": "sd:c_633",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_633_64a",
+      "text": "سي",
+      "kind": "SYLLABLE",
+      "transliteration": "se",
+      "difficulty": 2,
+      "base": "sd:c_633",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_633_64e_64a",
+      "text": "سَي",
+      "kind": "SYLLABLE",
+      "transliteration": "sai",
+      "difficulty": 2,
+      "base": "sd:c_633",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_633_648",
+      "text": "سو",
+      "kind": "SYLLABLE",
+      "transliteration": "so",
+      "difficulty": 2,
+      "base": "sd:c_633",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_633_64e_648",
+      "text": "سَو",
+      "kind": "SYLLABLE",
+      "transliteration": "sau",
+      "difficulty": 2,
+      "base": "sd:c_633",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_634",
+      "text": "ش",
+      "kind": "CONSONANT",
+      "transliteration": "sh",
+      "difficulty": 1,
+      "sampleForms": [
+        "شـ",
+        "ـشـ",
+        "ـش"
+      ]
+    },
+    {
+      "id": "sd:s_634_64e",
+      "text": "شَ",
+      "kind": "SYLLABLE",
+      "transliteration": "sha",
+      "difficulty": 2,
+      "base": "sd:c_634",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_634_627",
+      "text": "شا",
+      "kind": "SYLLABLE",
+      "transliteration": "shaa",
+      "difficulty": 2,
+      "base": "sd:c_634",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_634_650",
+      "text": "شِ",
+      "kind": "SYLLABLE",
+      "transliteration": "shi",
+      "difficulty": 2,
+      "base": "sd:c_634",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_634_650_64a",
+      "text": "شِي",
+      "kind": "SYLLABLE",
+      "transliteration": "shii",
+      "difficulty": 2,
+      "base": "sd:c_634",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_634_64f",
+      "text": "شُ",
+      "kind": "SYLLABLE",
+      "transliteration": "shu",
+      "difficulty": 2,
+      "base": "sd:c_634",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_634_64f_648",
+      "text": "شُو",
+      "kind": "SYLLABLE",
+      "transliteration": "shuu",
+      "difficulty": 2,
+      "base": "sd:c_634",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_634_64a",
+      "text": "شي",
+      "kind": "SYLLABLE",
+      "transliteration": "she",
+      "difficulty": 2,
+      "base": "sd:c_634",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_634_64e_64a",
+      "text": "شَي",
+      "kind": "SYLLABLE",
+      "transliteration": "shai",
+      "difficulty": 2,
+      "base": "sd:c_634",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_634_648",
+      "text": "شو",
+      "kind": "SYLLABLE",
+      "transliteration": "sho",
+      "difficulty": 2,
+      "base": "sd:c_634",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_634_64e_648",
+      "text": "شَو",
+      "kind": "SYLLABLE",
+      "transliteration": "shau",
+      "difficulty": 2,
+      "base": "sd:c_634",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_635",
+      "text": "ص",
+      "kind": "CONSONANT",
+      "transliteration": "s",
+      "difficulty": 1,
+      "sampleForms": [
+        "صـ",
+        "ـصـ",
+        "ـص"
+      ]
+    },
+    {
+      "id": "sd:s_635_64e",
+      "text": "صَ",
+      "kind": "SYLLABLE",
+      "transliteration": "sa",
+      "difficulty": 2,
+      "base": "sd:c_635",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_635_627",
+      "text": "صا",
+      "kind": "SYLLABLE",
+      "transliteration": "saa",
+      "difficulty": 2,
+      "base": "sd:c_635",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_635_650",
+      "text": "صِ",
+      "kind": "SYLLABLE",
+      "transliteration": "si",
+      "difficulty": 2,
+      "base": "sd:c_635",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_635_650_64a",
+      "text": "صِي",
+      "kind": "SYLLABLE",
+      "transliteration": "sii",
+      "difficulty": 2,
+      "base": "sd:c_635",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_635_64f",
+      "text": "صُ",
+      "kind": "SYLLABLE",
+      "transliteration": "su",
+      "difficulty": 2,
+      "base": "sd:c_635",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_635_64f_648",
+      "text": "صُو",
+      "kind": "SYLLABLE",
+      "transliteration": "suu",
+      "difficulty": 2,
+      "base": "sd:c_635",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_635_64a",
+      "text": "صي",
+      "kind": "SYLLABLE",
+      "transliteration": "se",
+      "difficulty": 2,
+      "base": "sd:c_635",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_635_64e_64a",
+      "text": "صَي",
+      "kind": "SYLLABLE",
+      "transliteration": "sai",
+      "difficulty": 2,
+      "base": "sd:c_635",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_635_648",
+      "text": "صو",
+      "kind": "SYLLABLE",
+      "transliteration": "so",
+      "difficulty": 2,
+      "base": "sd:c_635",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_635_64e_648",
+      "text": "صَو",
+      "kind": "SYLLABLE",
+      "transliteration": "sau",
+      "difficulty": 2,
+      "base": "sd:c_635",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_636",
+      "text": "ض",
+      "kind": "CONSONANT",
+      "transliteration": "z",
+      "difficulty": 1,
+      "sampleForms": [
+        "ضـ",
+        "ـضـ",
+        "ـض"
+      ]
+    },
+    {
+      "id": "sd:s_636_64e",
+      "text": "ضَ",
+      "kind": "SYLLABLE",
+      "transliteration": "za",
+      "difficulty": 2,
+      "base": "sd:c_636",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_636_627",
+      "text": "ضا",
+      "kind": "SYLLABLE",
+      "transliteration": "zaa",
+      "difficulty": 2,
+      "base": "sd:c_636",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_636_650",
+      "text": "ضِ",
+      "kind": "SYLLABLE",
+      "transliteration": "zi",
+      "difficulty": 2,
+      "base": "sd:c_636",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_636_650_64a",
+      "text": "ضِي",
+      "kind": "SYLLABLE",
+      "transliteration": "zii",
+      "difficulty": 2,
+      "base": "sd:c_636",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_636_64f",
+      "text": "ضُ",
+      "kind": "SYLLABLE",
+      "transliteration": "zu",
+      "difficulty": 2,
+      "base": "sd:c_636",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_636_64f_648",
+      "text": "ضُو",
+      "kind": "SYLLABLE",
+      "transliteration": "zuu",
+      "difficulty": 2,
+      "base": "sd:c_636",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_636_64a",
+      "text": "ضي",
+      "kind": "SYLLABLE",
+      "transliteration": "ze",
+      "difficulty": 2,
+      "base": "sd:c_636",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_636_64e_64a",
+      "text": "ضَي",
+      "kind": "SYLLABLE",
+      "transliteration": "zai",
+      "difficulty": 2,
+      "base": "sd:c_636",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_636_648",
+      "text": "ضو",
+      "kind": "SYLLABLE",
+      "transliteration": "zo",
+      "difficulty": 2,
+      "base": "sd:c_636",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_636_64e_648",
+      "text": "ضَو",
+      "kind": "SYLLABLE",
+      "transliteration": "zau",
+      "difficulty": 2,
+      "base": "sd:c_636",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_637",
+      "text": "ط",
+      "kind": "CONSONANT",
+      "transliteration": "t",
+      "difficulty": 1,
+      "sampleForms": [
+        "طـ",
+        "ـطـ",
+        "ـط"
+      ]
+    },
+    {
+      "id": "sd:s_637_64e",
+      "text": "طَ",
+      "kind": "SYLLABLE",
+      "transliteration": "ta",
+      "difficulty": 2,
+      "base": "sd:c_637",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_637_627",
+      "text": "طا",
+      "kind": "SYLLABLE",
+      "transliteration": "taa",
+      "difficulty": 2,
+      "base": "sd:c_637",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_637_650",
+      "text": "طِ",
+      "kind": "SYLLABLE",
+      "transliteration": "ti",
+      "difficulty": 2,
+      "base": "sd:c_637",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_637_650_64a",
+      "text": "طِي",
+      "kind": "SYLLABLE",
+      "transliteration": "tii",
+      "difficulty": 2,
+      "base": "sd:c_637",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_637_64f",
+      "text": "طُ",
+      "kind": "SYLLABLE",
+      "transliteration": "tu",
+      "difficulty": 2,
+      "base": "sd:c_637",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_637_64f_648",
+      "text": "طُو",
+      "kind": "SYLLABLE",
+      "transliteration": "tuu",
+      "difficulty": 2,
+      "base": "sd:c_637",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_637_64a",
+      "text": "طي",
+      "kind": "SYLLABLE",
+      "transliteration": "te",
+      "difficulty": 2,
+      "base": "sd:c_637",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_637_64e_64a",
+      "text": "طَي",
+      "kind": "SYLLABLE",
+      "transliteration": "tai",
+      "difficulty": 2,
+      "base": "sd:c_637",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_637_648",
+      "text": "طو",
+      "kind": "SYLLABLE",
+      "transliteration": "to",
+      "difficulty": 2,
+      "base": "sd:c_637",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_637_64e_648",
+      "text": "طَو",
+      "kind": "SYLLABLE",
+      "transliteration": "tau",
+      "difficulty": 2,
+      "base": "sd:c_637",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_638",
+      "text": "ظ",
+      "kind": "CONSONANT",
+      "transliteration": "z",
+      "difficulty": 1,
+      "sampleForms": [
+        "ظـ",
+        "ـظـ",
+        "ـظ"
+      ],
+      "containsOnly": true
+    },
+    {
+      "id": "sd:s_638_64e",
+      "text": "ظَ",
+      "kind": "SYLLABLE",
+      "transliteration": "za",
+      "difficulty": 2,
+      "base": "sd:c_638",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_638_627",
+      "text": "ظا",
+      "kind": "SYLLABLE",
+      "transliteration": "zaa",
+      "difficulty": 2,
+      "base": "sd:c_638",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_638_650",
+      "text": "ظِ",
+      "kind": "SYLLABLE",
+      "transliteration": "zi",
+      "difficulty": 2,
+      "base": "sd:c_638",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_638_650_64a",
+      "text": "ظِي",
+      "kind": "SYLLABLE",
+      "transliteration": "zii",
+      "difficulty": 2,
+      "base": "sd:c_638",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_638_64f",
+      "text": "ظُ",
+      "kind": "SYLLABLE",
+      "transliteration": "zu",
+      "difficulty": 2,
+      "base": "sd:c_638",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_638_64f_648",
+      "text": "ظُو",
+      "kind": "SYLLABLE",
+      "transliteration": "zuu",
+      "difficulty": 2,
+      "base": "sd:c_638",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_638_64a",
+      "text": "ظي",
+      "kind": "SYLLABLE",
+      "transliteration": "ze",
+      "difficulty": 2,
+      "base": "sd:c_638",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_638_64e_64a",
+      "text": "ظَي",
+      "kind": "SYLLABLE",
+      "transliteration": "zai",
+      "difficulty": 2,
+      "base": "sd:c_638",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_638_648",
+      "text": "ظو",
+      "kind": "SYLLABLE",
+      "transliteration": "zo",
+      "difficulty": 2,
+      "base": "sd:c_638",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_638_64e_648",
+      "text": "ظَو",
+      "kind": "SYLLABLE",
+      "transliteration": "zau",
+      "difficulty": 2,
+      "base": "sd:c_638",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_639",
+      "text": "ع",
+      "kind": "CONSONANT",
+      "transliteration": "'",
+      "difficulty": 1,
+      "sampleForms": [
+        "عـ",
+        "ـعـ",
+        "ـع"
+      ]
+    },
+    {
+      "id": "sd:s_639_64e",
+      "text": "عَ",
+      "kind": "SYLLABLE",
+      "transliteration": "'a",
+      "difficulty": 2,
+      "base": "sd:c_639",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_639_627",
+      "text": "عا",
+      "kind": "SYLLABLE",
+      "transliteration": "'aa",
+      "difficulty": 2,
+      "base": "sd:c_639",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_639_650",
+      "text": "عِ",
+      "kind": "SYLLABLE",
+      "transliteration": "'i",
+      "difficulty": 2,
+      "base": "sd:c_639",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_639_650_64a",
+      "text": "عِي",
+      "kind": "SYLLABLE",
+      "transliteration": "'ii",
+      "difficulty": 2,
+      "base": "sd:c_639",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_639_64f",
+      "text": "عُ",
+      "kind": "SYLLABLE",
+      "transliteration": "'u",
+      "difficulty": 2,
+      "base": "sd:c_639",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_639_64f_648",
+      "text": "عُو",
+      "kind": "SYLLABLE",
+      "transliteration": "'uu",
+      "difficulty": 2,
+      "base": "sd:c_639",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_639_64a",
+      "text": "عي",
+      "kind": "SYLLABLE",
+      "transliteration": "'e",
+      "difficulty": 2,
+      "base": "sd:c_639",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_639_64e_64a",
+      "text": "عَي",
+      "kind": "SYLLABLE",
+      "transliteration": "'ai",
+      "difficulty": 2,
+      "base": "sd:c_639",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_639_648",
+      "text": "عو",
+      "kind": "SYLLABLE",
+      "transliteration": "'o",
+      "difficulty": 2,
+      "base": "sd:c_639",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_639_64e_648",
+      "text": "عَو",
+      "kind": "SYLLABLE",
+      "transliteration": "'au",
+      "difficulty": 2,
+      "base": "sd:c_639",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_63a",
+      "text": "غ",
+      "kind": "CONSONANT",
+      "transliteration": "gh",
+      "difficulty": 1,
+      "sampleForms": [
+        "غـ",
+        "ـغـ",
+        "ـغ"
+      ]
+    },
+    {
+      "id": "sd:s_63a_64e",
+      "text": "غَ",
+      "kind": "SYLLABLE",
+      "transliteration": "gha",
+      "difficulty": 2,
+      "base": "sd:c_63a",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_63a_627",
+      "text": "غا",
+      "kind": "SYLLABLE",
+      "transliteration": "ghaa",
+      "difficulty": 2,
+      "base": "sd:c_63a",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_63a_650",
+      "text": "غِ",
+      "kind": "SYLLABLE",
+      "transliteration": "ghi",
+      "difficulty": 2,
+      "base": "sd:c_63a",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_63a_650_64a",
+      "text": "غِي",
+      "kind": "SYLLABLE",
+      "transliteration": "ghii",
+      "difficulty": 2,
+      "base": "sd:c_63a",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_63a_64f",
+      "text": "غُ",
+      "kind": "SYLLABLE",
+      "transliteration": "ghu",
+      "difficulty": 2,
+      "base": "sd:c_63a",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_63a_64f_648",
+      "text": "غُو",
+      "kind": "SYLLABLE",
+      "transliteration": "ghuu",
+      "difficulty": 2,
+      "base": "sd:c_63a",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_63a_64a",
+      "text": "غي",
+      "kind": "SYLLABLE",
+      "transliteration": "ghe",
+      "difficulty": 2,
+      "base": "sd:c_63a",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_63a_64e_64a",
+      "text": "غَي",
+      "kind": "SYLLABLE",
+      "transliteration": "ghai",
+      "difficulty": 2,
+      "base": "sd:c_63a",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_63a_648",
+      "text": "غو",
+      "kind": "SYLLABLE",
+      "transliteration": "gho",
+      "difficulty": 2,
+      "base": "sd:c_63a",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_63a_64e_648",
+      "text": "غَو",
+      "kind": "SYLLABLE",
+      "transliteration": "ghau",
+      "difficulty": 2,
+      "base": "sd:c_63a",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_641",
+      "text": "ف",
+      "kind": "CONSONANT",
+      "transliteration": "f",
+      "difficulty": 1,
+      "sampleForms": [
+        "فـ",
+        "ـفـ",
+        "ـف"
+      ]
+    },
+    {
+      "id": "sd:s_641_64e",
+      "text": "فَ",
+      "kind": "SYLLABLE",
+      "transliteration": "fa",
+      "difficulty": 2,
+      "base": "sd:c_641",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_641_627",
+      "text": "فا",
+      "kind": "SYLLABLE",
+      "transliteration": "faa",
+      "difficulty": 2,
+      "base": "sd:c_641",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_641_650",
+      "text": "فِ",
+      "kind": "SYLLABLE",
+      "transliteration": "fi",
+      "difficulty": 2,
+      "base": "sd:c_641",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_641_650_64a",
+      "text": "فِي",
+      "kind": "SYLLABLE",
+      "transliteration": "fii",
+      "difficulty": 2,
+      "base": "sd:c_641",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_641_64f",
+      "text": "فُ",
+      "kind": "SYLLABLE",
+      "transliteration": "fu",
+      "difficulty": 2,
+      "base": "sd:c_641",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_641_64f_648",
+      "text": "فُو",
+      "kind": "SYLLABLE",
+      "transliteration": "fuu",
+      "difficulty": 2,
+      "base": "sd:c_641",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_641_64a",
+      "text": "في",
+      "kind": "SYLLABLE",
+      "transliteration": "fe",
+      "difficulty": 2,
+      "base": "sd:c_641",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_641_64e_64a",
+      "text": "فَي",
+      "kind": "SYLLABLE",
+      "transliteration": "fai",
+      "difficulty": 2,
+      "base": "sd:c_641",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_641_648",
+      "text": "فو",
+      "kind": "SYLLABLE",
+      "transliteration": "fo",
+      "difficulty": 2,
+      "base": "sd:c_641",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_641_64e_648",
+      "text": "فَو",
+      "kind": "SYLLABLE",
+      "transliteration": "fau",
+      "difficulty": 2,
+      "base": "sd:c_641",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_6a6",
+      "text": "ڦ",
+      "kind": "CONSONANT",
+      "transliteration": "ph",
+      "difficulty": 1,
+      "sampleForms": [
+        "ڦـ",
+        "ـڦـ",
+        "ـڦ"
+      ]
+    },
+    {
+      "id": "sd:s_6a6_64e",
+      "text": "ڦَ",
+      "kind": "SYLLABLE",
+      "transliteration": "pha",
+      "difficulty": 2,
+      "base": "sd:c_6a6",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_6a6_627",
+      "text": "ڦا",
+      "kind": "SYLLABLE",
+      "transliteration": "phaa",
+      "difficulty": 2,
+      "base": "sd:c_6a6",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_6a6_650",
+      "text": "ڦِ",
+      "kind": "SYLLABLE",
+      "transliteration": "phi",
+      "difficulty": 2,
+      "base": "sd:c_6a6",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_6a6_650_64a",
+      "text": "ڦِي",
+      "kind": "SYLLABLE",
+      "transliteration": "phii",
+      "difficulty": 2,
+      "base": "sd:c_6a6",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_6a6_64f",
+      "text": "ڦُ",
+      "kind": "SYLLABLE",
+      "transliteration": "phu",
+      "difficulty": 2,
+      "base": "sd:c_6a6",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_6a6_64f_648",
+      "text": "ڦُو",
+      "kind": "SYLLABLE",
+      "transliteration": "phuu",
+      "difficulty": 2,
+      "base": "sd:c_6a6",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_6a6_64a",
+      "text": "ڦي",
+      "kind": "SYLLABLE",
+      "transliteration": "phe",
+      "difficulty": 2,
+      "base": "sd:c_6a6",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_6a6_64e_64a",
+      "text": "ڦَي",
+      "kind": "SYLLABLE",
+      "transliteration": "phai",
+      "difficulty": 2,
+      "base": "sd:c_6a6",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_6a6_648",
+      "text": "ڦو",
+      "kind": "SYLLABLE",
+      "transliteration": "pho",
+      "difficulty": 2,
+      "base": "sd:c_6a6",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_6a6_64e_648",
+      "text": "ڦَو",
+      "kind": "SYLLABLE",
+      "transliteration": "phau",
+      "difficulty": 2,
+      "base": "sd:c_6a6",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_642",
+      "text": "ق",
+      "kind": "CONSONANT",
+      "transliteration": "q",
+      "difficulty": 1,
+      "sampleForms": [
+        "قـ",
+        "ـقـ",
+        "ـق"
+      ]
+    },
+    {
+      "id": "sd:s_642_64e",
+      "text": "قَ",
+      "kind": "SYLLABLE",
+      "transliteration": "qa",
+      "difficulty": 2,
+      "base": "sd:c_642",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_642_627",
+      "text": "قا",
+      "kind": "SYLLABLE",
+      "transliteration": "qaa",
+      "difficulty": 2,
+      "base": "sd:c_642",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_642_650",
+      "text": "قِ",
+      "kind": "SYLLABLE",
+      "transliteration": "qi",
+      "difficulty": 2,
+      "base": "sd:c_642",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_642_650_64a",
+      "text": "قِي",
+      "kind": "SYLLABLE",
+      "transliteration": "qii",
+      "difficulty": 2,
+      "base": "sd:c_642",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_642_64f",
+      "text": "قُ",
+      "kind": "SYLLABLE",
+      "transliteration": "qu",
+      "difficulty": 2,
+      "base": "sd:c_642",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_642_64f_648",
+      "text": "قُو",
+      "kind": "SYLLABLE",
+      "transliteration": "quu",
+      "difficulty": 2,
+      "base": "sd:c_642",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_642_64a",
+      "text": "قي",
+      "kind": "SYLLABLE",
+      "transliteration": "qe",
+      "difficulty": 2,
+      "base": "sd:c_642",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_642_64e_64a",
+      "text": "قَي",
+      "kind": "SYLLABLE",
+      "transliteration": "qai",
+      "difficulty": 2,
+      "base": "sd:c_642",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_642_648",
+      "text": "قو",
+      "kind": "SYLLABLE",
+      "transliteration": "qo",
+      "difficulty": 2,
+      "base": "sd:c_642",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_642_64e_648",
+      "text": "قَو",
+      "kind": "SYLLABLE",
+      "transliteration": "qau",
+      "difficulty": 2,
+      "base": "sd:c_642",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_6aa",
+      "text": "ڪ",
+      "kind": "CONSONANT",
+      "transliteration": "k",
+      "difficulty": 1,
+      "sampleForms": [
+        "ڪـ",
+        "ـڪـ",
+        "ـڪ"
+      ]
+    },
+    {
+      "id": "sd:s_6aa_64e",
+      "text": "ڪَ",
+      "kind": "SYLLABLE",
+      "transliteration": "ka",
+      "difficulty": 2,
+      "base": "sd:c_6aa",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_6aa_627",
+      "text": "ڪا",
+      "kind": "SYLLABLE",
+      "transliteration": "kaa",
+      "difficulty": 2,
+      "base": "sd:c_6aa",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_6aa_650",
+      "text": "ڪِ",
+      "kind": "SYLLABLE",
+      "transliteration": "ki",
+      "difficulty": 2,
+      "base": "sd:c_6aa",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_6aa_650_64a",
+      "text": "ڪِي",
+      "kind": "SYLLABLE",
+      "transliteration": "kii",
+      "difficulty": 2,
+      "base": "sd:c_6aa",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_6aa_64f",
+      "text": "ڪُ",
+      "kind": "SYLLABLE",
+      "transliteration": "ku",
+      "difficulty": 2,
+      "base": "sd:c_6aa",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_6aa_64f_648",
+      "text": "ڪُو",
+      "kind": "SYLLABLE",
+      "transliteration": "kuu",
+      "difficulty": 2,
+      "base": "sd:c_6aa",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_6aa_64a",
+      "text": "ڪي",
+      "kind": "SYLLABLE",
+      "transliteration": "ke",
+      "difficulty": 2,
+      "base": "sd:c_6aa",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_6aa_64e_64a",
+      "text": "ڪَي",
+      "kind": "SYLLABLE",
+      "transliteration": "kai",
+      "difficulty": 2,
+      "base": "sd:c_6aa",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_6aa_648",
+      "text": "ڪو",
+      "kind": "SYLLABLE",
+      "transliteration": "ko",
+      "difficulty": 2,
+      "base": "sd:c_6aa",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_6aa_64e_648",
+      "text": "ڪَو",
+      "kind": "SYLLABLE",
+      "transliteration": "kau",
+      "difficulty": 2,
+      "base": "sd:c_6aa",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_6a9",
+      "text": "ک",
+      "kind": "CONSONANT",
+      "transliteration": "kh",
+      "difficulty": 1,
+      "sampleForms": [
+        "کـ",
+        "ـکـ",
+        "ـک"
+      ]
+    },
+    {
+      "id": "sd:s_6a9_64e",
+      "text": "کَ",
+      "kind": "SYLLABLE",
+      "transliteration": "kha",
+      "difficulty": 2,
+      "base": "sd:c_6a9",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_6a9_627",
+      "text": "کا",
+      "kind": "SYLLABLE",
+      "transliteration": "khaa",
+      "difficulty": 2,
+      "base": "sd:c_6a9",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_6a9_650",
+      "text": "کِ",
+      "kind": "SYLLABLE",
+      "transliteration": "khi",
+      "difficulty": 2,
+      "base": "sd:c_6a9",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_6a9_650_64a",
+      "text": "کِي",
+      "kind": "SYLLABLE",
+      "transliteration": "khii",
+      "difficulty": 2,
+      "base": "sd:c_6a9",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_6a9_64f",
+      "text": "کُ",
+      "kind": "SYLLABLE",
+      "transliteration": "khu",
+      "difficulty": 2,
+      "base": "sd:c_6a9",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_6a9_64f_648",
+      "text": "کُو",
+      "kind": "SYLLABLE",
+      "transliteration": "khuu",
+      "difficulty": 2,
+      "base": "sd:c_6a9",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_6a9_64a",
+      "text": "کي",
+      "kind": "SYLLABLE",
+      "transliteration": "khe",
+      "difficulty": 2,
+      "base": "sd:c_6a9",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_6a9_64e_64a",
+      "text": "کَي",
+      "kind": "SYLLABLE",
+      "transliteration": "khai",
+      "difficulty": 2,
+      "base": "sd:c_6a9",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_6a9_648",
+      "text": "کو",
+      "kind": "SYLLABLE",
+      "transliteration": "kho",
+      "difficulty": 2,
+      "base": "sd:c_6a9",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_6a9_64e_648",
+      "text": "کَو",
+      "kind": "SYLLABLE",
+      "transliteration": "khau",
+      "difficulty": 2,
+      "base": "sd:c_6a9",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_6af",
+      "text": "گ",
+      "kind": "CONSONANT",
+      "transliteration": "g",
+      "difficulty": 1,
+      "sampleForms": [
+        "گـ",
+        "ـگـ",
+        "ـگ"
+      ]
+    },
+    {
+      "id": "sd:s_6af_64e",
+      "text": "گَ",
+      "kind": "SYLLABLE",
+      "transliteration": "ga",
+      "difficulty": 2,
+      "base": "sd:c_6af",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_6af_627",
+      "text": "گا",
+      "kind": "SYLLABLE",
+      "transliteration": "gaa",
+      "difficulty": 2,
+      "base": "sd:c_6af",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_6af_650",
+      "text": "گِ",
+      "kind": "SYLLABLE",
+      "transliteration": "gi",
+      "difficulty": 2,
+      "base": "sd:c_6af",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_6af_650_64a",
+      "text": "گِي",
+      "kind": "SYLLABLE",
+      "transliteration": "gii",
+      "difficulty": 2,
+      "base": "sd:c_6af",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_6af_64f",
+      "text": "گُ",
+      "kind": "SYLLABLE",
+      "transliteration": "gu",
+      "difficulty": 2,
+      "base": "sd:c_6af",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_6af_64f_648",
+      "text": "گُو",
+      "kind": "SYLLABLE",
+      "transliteration": "guu",
+      "difficulty": 2,
+      "base": "sd:c_6af",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_6af_64a",
+      "text": "گي",
+      "kind": "SYLLABLE",
+      "transliteration": "ge",
+      "difficulty": 2,
+      "base": "sd:c_6af",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_6af_64e_64a",
+      "text": "گَي",
+      "kind": "SYLLABLE",
+      "transliteration": "gai",
+      "difficulty": 2,
+      "base": "sd:c_6af",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_6af_648",
+      "text": "گو",
+      "kind": "SYLLABLE",
+      "transliteration": "go",
+      "difficulty": 2,
+      "base": "sd:c_6af",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_6af_64e_648",
+      "text": "گَو",
+      "kind": "SYLLABLE",
+      "transliteration": "gau",
+      "difficulty": 2,
+      "base": "sd:c_6af",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_6b3",
+      "text": "ڳ",
+      "kind": "CONSONANT",
+      "transliteration": "gg",
+      "difficulty": 1,
+      "sampleForms": [
+        "ڳـ",
+        "ـڳـ",
+        "ـڳ"
+      ]
+    },
+    {
+      "id": "sd:s_6b3_64e",
+      "text": "ڳَ",
+      "kind": "SYLLABLE",
+      "transliteration": "gga",
+      "difficulty": 2,
+      "base": "sd:c_6b3",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_6b3_627",
+      "text": "ڳا",
+      "kind": "SYLLABLE",
+      "transliteration": "ggaa",
+      "difficulty": 2,
+      "base": "sd:c_6b3",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_6b3_650",
+      "text": "ڳِ",
+      "kind": "SYLLABLE",
+      "transliteration": "ggi",
+      "difficulty": 2,
+      "base": "sd:c_6b3",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_6b3_650_64a",
+      "text": "ڳِي",
+      "kind": "SYLLABLE",
+      "transliteration": "ggii",
+      "difficulty": 2,
+      "base": "sd:c_6b3",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_6b3_64f",
+      "text": "ڳُ",
+      "kind": "SYLLABLE",
+      "transliteration": "ggu",
+      "difficulty": 2,
+      "base": "sd:c_6b3",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_6b3_64f_648",
+      "text": "ڳُو",
+      "kind": "SYLLABLE",
+      "transliteration": "gguu",
+      "difficulty": 2,
+      "base": "sd:c_6b3",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_6b3_64a",
+      "text": "ڳي",
+      "kind": "SYLLABLE",
+      "transliteration": "gge",
+      "difficulty": 2,
+      "base": "sd:c_6b3",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_6b3_64e_64a",
+      "text": "ڳَي",
+      "kind": "SYLLABLE",
+      "transliteration": "ggai",
+      "difficulty": 2,
+      "base": "sd:c_6b3",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_6b3_648",
+      "text": "ڳو",
+      "kind": "SYLLABLE",
+      "transliteration": "ggo",
+      "difficulty": 2,
+      "base": "sd:c_6b3",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_6b3_64e_648",
+      "text": "ڳَو",
+      "kind": "SYLLABLE",
+      "transliteration": "ggau",
+      "difficulty": 2,
+      "base": "sd:c_6b3",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_6af_6be",
+      "text": "گھ",
+      "kind": "CONSONANT",
+      "transliteration": "gh",
+      "difficulty": 1,
+      "sampleForms": [
+        "گھـ",
+        "ـگھـ",
+        "ـگھ"
+      ]
+    },
+    {
+      "id": "sd:s_6af_6be_64e",
+      "text": "گھَ",
+      "kind": "SYLLABLE",
+      "transliteration": "gha",
+      "difficulty": 2,
+      "base": "sd:c_6af_6be",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_6af_6be_627",
+      "text": "گھا",
+      "kind": "SYLLABLE",
+      "transliteration": "ghaa",
+      "difficulty": 2,
+      "base": "sd:c_6af_6be",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_6af_6be_650",
+      "text": "گھِ",
+      "kind": "SYLLABLE",
+      "transliteration": "ghi",
+      "difficulty": 2,
+      "base": "sd:c_6af_6be",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_6af_6be_650_64a",
+      "text": "گھِي",
+      "kind": "SYLLABLE",
+      "transliteration": "ghii",
+      "difficulty": 2,
+      "base": "sd:c_6af_6be",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_6af_6be_64f",
+      "text": "گھُ",
+      "kind": "SYLLABLE",
+      "transliteration": "ghu",
+      "difficulty": 2,
+      "base": "sd:c_6af_6be",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_6af_6be_64f_648",
+      "text": "گھُو",
+      "kind": "SYLLABLE",
+      "transliteration": "ghuu",
+      "difficulty": 2,
+      "base": "sd:c_6af_6be",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_6af_6be_64a",
+      "text": "گھي",
+      "kind": "SYLLABLE",
+      "transliteration": "ghe",
+      "difficulty": 2,
+      "base": "sd:c_6af_6be",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_6af_6be_64e_64a",
+      "text": "گھَي",
+      "kind": "SYLLABLE",
+      "transliteration": "ghai",
+      "difficulty": 2,
+      "base": "sd:c_6af_6be",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_6af_6be_648",
+      "text": "گھو",
+      "kind": "SYLLABLE",
+      "transliteration": "gho",
+      "difficulty": 2,
+      "base": "sd:c_6af_6be",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_6af_6be_64e_648",
+      "text": "گھَو",
+      "kind": "SYLLABLE",
+      "transliteration": "ghau",
+      "difficulty": 2,
+      "base": "sd:c_6af_6be",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_6b1",
+      "text": "ڱ",
+      "kind": "CONSONANT",
+      "transliteration": "ng",
+      "difficulty": 1,
+      "sampleForms": [
+        "ڱـ",
+        "ـڱـ",
+        "ـڱ"
+      ],
+      "containsOnly": true
+    },
+    {
+      "id": "sd:c_644",
+      "text": "ل",
+      "kind": "CONSONANT",
+      "transliteration": "l",
+      "difficulty": 1,
+      "sampleForms": [
+        "لـ",
+        "ـلـ",
+        "ـل"
+      ]
+    },
+    {
+      "id": "sd:s_644_64e",
+      "text": "لَ",
+      "kind": "SYLLABLE",
+      "transliteration": "la",
+      "difficulty": 2,
+      "base": "sd:c_644",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_644_627",
+      "text": "لا",
+      "kind": "SYLLABLE",
+      "transliteration": "laa",
+      "difficulty": 2,
+      "base": "sd:c_644",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_644_650",
+      "text": "لِ",
+      "kind": "SYLLABLE",
+      "transliteration": "li",
+      "difficulty": 2,
+      "base": "sd:c_644",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_644_650_64a",
+      "text": "لِي",
+      "kind": "SYLLABLE",
+      "transliteration": "lii",
+      "difficulty": 2,
+      "base": "sd:c_644",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_644_64f",
+      "text": "لُ",
+      "kind": "SYLLABLE",
+      "transliteration": "lu",
+      "difficulty": 2,
+      "base": "sd:c_644",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_644_64f_648",
+      "text": "لُو",
+      "kind": "SYLLABLE",
+      "transliteration": "luu",
+      "difficulty": 2,
+      "base": "sd:c_644",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_644_64a",
+      "text": "لي",
+      "kind": "SYLLABLE",
+      "transliteration": "le",
+      "difficulty": 2,
+      "base": "sd:c_644",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_644_64e_64a",
+      "text": "لَي",
+      "kind": "SYLLABLE",
+      "transliteration": "lai",
+      "difficulty": 2,
+      "base": "sd:c_644",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_644_648",
+      "text": "لو",
+      "kind": "SYLLABLE",
+      "transliteration": "lo",
+      "difficulty": 2,
+      "base": "sd:c_644",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_644_64e_648",
+      "text": "لَو",
+      "kind": "SYLLABLE",
+      "transliteration": "lau",
+      "difficulty": 2,
+      "base": "sd:c_644",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_645",
+      "text": "م",
+      "kind": "CONSONANT",
+      "transliteration": "m",
+      "difficulty": 1,
+      "sampleForms": [
+        "مـ",
+        "ـمـ",
+        "ـم"
+      ]
+    },
+    {
+      "id": "sd:s_645_64e",
+      "text": "مَ",
+      "kind": "SYLLABLE",
+      "transliteration": "ma",
+      "difficulty": 2,
+      "base": "sd:c_645",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_645_627",
+      "text": "ما",
+      "kind": "SYLLABLE",
+      "transliteration": "maa",
+      "difficulty": 2,
+      "base": "sd:c_645",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_645_650",
+      "text": "مِ",
+      "kind": "SYLLABLE",
+      "transliteration": "mi",
+      "difficulty": 2,
+      "base": "sd:c_645",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_645_650_64a",
+      "text": "مِي",
+      "kind": "SYLLABLE",
+      "transliteration": "mii",
+      "difficulty": 2,
+      "base": "sd:c_645",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_645_64f",
+      "text": "مُ",
+      "kind": "SYLLABLE",
+      "transliteration": "mu",
+      "difficulty": 2,
+      "base": "sd:c_645",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_645_64f_648",
+      "text": "مُو",
+      "kind": "SYLLABLE",
+      "transliteration": "muu",
+      "difficulty": 2,
+      "base": "sd:c_645",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_645_64a",
+      "text": "مي",
+      "kind": "SYLLABLE",
+      "transliteration": "me",
+      "difficulty": 2,
+      "base": "sd:c_645",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_645_64e_64a",
+      "text": "مَي",
+      "kind": "SYLLABLE",
+      "transliteration": "mai",
+      "difficulty": 2,
+      "base": "sd:c_645",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_645_648",
+      "text": "مو",
+      "kind": "SYLLABLE",
+      "transliteration": "mo",
+      "difficulty": 2,
+      "base": "sd:c_645",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_645_64e_648",
+      "text": "مَو",
+      "kind": "SYLLABLE",
+      "transliteration": "mau",
+      "difficulty": 2,
+      "base": "sd:c_645",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_646",
+      "text": "ن",
+      "kind": "CONSONANT",
+      "transliteration": "n",
+      "difficulty": 1,
+      "sampleForms": [
+        "نـ",
+        "ـنـ",
+        "ـن"
+      ]
+    },
+    {
+      "id": "sd:s_646_64e",
+      "text": "نَ",
+      "kind": "SYLLABLE",
+      "transliteration": "na",
+      "difficulty": 2,
+      "base": "sd:c_646",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_646_627",
+      "text": "نا",
+      "kind": "SYLLABLE",
+      "transliteration": "naa",
+      "difficulty": 2,
+      "base": "sd:c_646",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_646_650",
+      "text": "نِ",
+      "kind": "SYLLABLE",
+      "transliteration": "ni",
+      "difficulty": 2,
+      "base": "sd:c_646",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_646_650_64a",
+      "text": "نِي",
+      "kind": "SYLLABLE",
+      "transliteration": "nii",
+      "difficulty": 2,
+      "base": "sd:c_646",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_646_64f",
+      "text": "نُ",
+      "kind": "SYLLABLE",
+      "transliteration": "nu",
+      "difficulty": 2,
+      "base": "sd:c_646",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_646_64f_648",
+      "text": "نُو",
+      "kind": "SYLLABLE",
+      "transliteration": "nuu",
+      "difficulty": 2,
+      "base": "sd:c_646",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_646_64a",
+      "text": "ني",
+      "kind": "SYLLABLE",
+      "transliteration": "ne",
+      "difficulty": 2,
+      "base": "sd:c_646",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_646_64e_64a",
+      "text": "نَي",
+      "kind": "SYLLABLE",
+      "transliteration": "nai",
+      "difficulty": 2,
+      "base": "sd:c_646",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_646_648",
+      "text": "نو",
+      "kind": "SYLLABLE",
+      "transliteration": "no",
+      "difficulty": 2,
+      "base": "sd:c_646",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_646_64e_648",
+      "text": "نَو",
+      "kind": "SYLLABLE",
+      "transliteration": "nau",
+      "difficulty": 2,
+      "base": "sd:c_646",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_6bb",
+      "text": "ڻ",
+      "kind": "CONSONANT",
+      "transliteration": "N",
+      "difficulty": 1,
+      "sampleForms": [
+        "ڻـ",
+        "ـڻـ",
+        "ـڻ"
+      ],
+      "containsOnly": true
+    },
+    {
+      "id": "sd:s_6bb_64e",
+      "text": "ڻَ",
+      "kind": "SYLLABLE",
+      "transliteration": "Na",
+      "difficulty": 2,
+      "base": "sd:c_6bb",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_6bb_627",
+      "text": "ڻا",
+      "kind": "SYLLABLE",
+      "transliteration": "Naa",
+      "difficulty": 2,
+      "base": "sd:c_6bb",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_6bb_650",
+      "text": "ڻِ",
+      "kind": "SYLLABLE",
+      "transliteration": "Ni",
+      "difficulty": 2,
+      "base": "sd:c_6bb",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_6bb_650_64a",
+      "text": "ڻِي",
+      "kind": "SYLLABLE",
+      "transliteration": "Nii",
+      "difficulty": 2,
+      "base": "sd:c_6bb",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_6bb_64f",
+      "text": "ڻُ",
+      "kind": "SYLLABLE",
+      "transliteration": "Nu",
+      "difficulty": 2,
+      "base": "sd:c_6bb",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_6bb_64f_648",
+      "text": "ڻُو",
+      "kind": "SYLLABLE",
+      "transliteration": "Nuu",
+      "difficulty": 2,
+      "base": "sd:c_6bb",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_6bb_64a",
+      "text": "ڻي",
+      "kind": "SYLLABLE",
+      "transliteration": "Ne",
+      "difficulty": 2,
+      "base": "sd:c_6bb",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_6bb_64e_64a",
+      "text": "ڻَي",
+      "kind": "SYLLABLE",
+      "transliteration": "Nai",
+      "difficulty": 2,
+      "base": "sd:c_6bb",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_6bb_648",
+      "text": "ڻو",
+      "kind": "SYLLABLE",
+      "transliteration": "No",
+      "difficulty": 2,
+      "base": "sd:c_6bb",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_6bb_64e_648",
+      "text": "ڻَو",
+      "kind": "SYLLABLE",
+      "transliteration": "Nau",
+      "difficulty": 2,
+      "base": "sd:c_6bb",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_648",
+      "text": "و",
+      "kind": "CONSONANT",
+      "transliteration": "w",
+      "difficulty": 1,
+      "sampleForms": [
+        "و",
+        "ـو",
+        "ـو"
+      ]
+    },
+    {
+      "id": "sd:s_648_64e",
+      "text": "وَ",
+      "kind": "SYLLABLE",
+      "transliteration": "wa",
+      "difficulty": 2,
+      "base": "sd:c_648",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_648_627",
+      "text": "وا",
+      "kind": "SYLLABLE",
+      "transliteration": "waa",
+      "difficulty": 2,
+      "base": "sd:c_648",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_648_650",
+      "text": "وِ",
+      "kind": "SYLLABLE",
+      "transliteration": "wi",
+      "difficulty": 2,
+      "base": "sd:c_648",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_648_650_64a",
+      "text": "وِي",
+      "kind": "SYLLABLE",
+      "transliteration": "wii",
+      "difficulty": 2,
+      "base": "sd:c_648",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_648_64a",
+      "text": "وي",
+      "kind": "SYLLABLE",
+      "transliteration": "we",
+      "difficulty": 2,
+      "base": "sd:c_648",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_648_64e_64a",
+      "text": "وَي",
+      "kind": "SYLLABLE",
+      "transliteration": "wai",
+      "difficulty": 2,
+      "base": "sd:c_648",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_648_648",
+      "text": "وو",
+      "kind": "SYLLABLE",
+      "transliteration": "wo",
+      "difficulty": 2,
+      "base": "sd:c_648",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_648_64e_648",
+      "text": "وَو",
+      "kind": "SYLLABLE",
+      "transliteration": "wau",
+      "difficulty": 2,
+      "base": "sd:c_648",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_647",
+      "text": "ه",
+      "kind": "CONSONANT",
+      "transliteration": "h",
+      "difficulty": 1,
+      "sampleForms": [
+        "هـ",
+        "ـهـ",
+        "ـه"
+      ]
+    },
+    {
+      "id": "sd:s_647_64e",
+      "text": "هَ",
+      "kind": "SYLLABLE",
+      "transliteration": "ha",
+      "difficulty": 2,
+      "base": "sd:c_647",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_647_627",
+      "text": "ها",
+      "kind": "SYLLABLE",
+      "transliteration": "haa",
+      "difficulty": 2,
+      "base": "sd:c_647",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_647_650",
+      "text": "هِ",
+      "kind": "SYLLABLE",
+      "transliteration": "hi",
+      "difficulty": 2,
+      "base": "sd:c_647",
+      "vowel": "sd:v_627_650"
+    },
+    {
+      "id": "sd:s_647_650_64a",
+      "text": "هِي",
+      "kind": "SYLLABLE",
+      "transliteration": "hii",
+      "difficulty": 2,
+      "base": "sd:c_647",
+      "vowel": "sd:v_627_650_64a"
+    },
+    {
+      "id": "sd:s_647_64f",
+      "text": "هُ",
+      "kind": "SYLLABLE",
+      "transliteration": "hu",
+      "difficulty": 2,
+      "base": "sd:c_647",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_647_64f_648",
+      "text": "هُو",
+      "kind": "SYLLABLE",
+      "transliteration": "huu",
+      "difficulty": 2,
+      "base": "sd:c_647",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_647_64a",
+      "text": "هي",
+      "kind": "SYLLABLE",
+      "transliteration": "he",
+      "difficulty": 2,
+      "base": "sd:c_647",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_647_64e_64a",
+      "text": "هَي",
+      "kind": "SYLLABLE",
+      "transliteration": "hai",
+      "difficulty": 2,
+      "base": "sd:c_647",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_647_648",
+      "text": "هو",
+      "kind": "SYLLABLE",
+      "transliteration": "ho",
+      "difficulty": 2,
+      "base": "sd:c_647",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_647_64e_648",
+      "text": "هَو",
+      "kind": "SYLLABLE",
+      "transliteration": "hau",
+      "difficulty": 2,
+      "base": "sd:c_647",
+      "vowel": "sd:v_627_64e_648"
+    },
+    {
+      "id": "sd:c_64a",
+      "text": "ي",
+      "kind": "CONSONANT",
+      "transliteration": "y",
+      "difficulty": 1,
+      "sampleForms": [
+        "يـ",
+        "ـيـ",
+        "ـي"
+      ]
+    },
+    {
+      "id": "sd:s_64a_64e",
+      "text": "يَ",
+      "kind": "SYLLABLE",
+      "transliteration": "ya",
+      "difficulty": 2,
+      "base": "sd:c_64a",
+      "vowel": "sd:v_627_64e"
+    },
+    {
+      "id": "sd:s_64a_627",
+      "text": "يا",
+      "kind": "SYLLABLE",
+      "transliteration": "yaa",
+      "difficulty": 2,
+      "base": "sd:c_64a",
+      "vowel": "sd:v_622"
+    },
+    {
+      "id": "sd:s_64a_64f",
+      "text": "يُ",
+      "kind": "SYLLABLE",
+      "transliteration": "yu",
+      "difficulty": 2,
+      "base": "sd:c_64a",
+      "vowel": "sd:v_627_64f"
+    },
+    {
+      "id": "sd:s_64a_64f_648",
+      "text": "يُو",
+      "kind": "SYLLABLE",
+      "transliteration": "yuu",
+      "difficulty": 2,
+      "base": "sd:c_64a",
+      "vowel": "sd:v_627_64f_648"
+    },
+    {
+      "id": "sd:s_64a_64a",
+      "text": "يي",
+      "kind": "SYLLABLE",
+      "transliteration": "ye",
+      "difficulty": 2,
+      "base": "sd:c_64a",
+      "vowel": "sd:v_627_64a"
+    },
+    {
+      "id": "sd:s_64a_64e_64a",
+      "text": "يَي",
+      "kind": "SYLLABLE",
+      "transliteration": "yai",
+      "difficulty": 2,
+      "base": "sd:c_64a",
+      "vowel": "sd:v_627_64e_64a"
+    },
+    {
+      "id": "sd:s_64a_648",
+      "text": "يو",
+      "kind": "SYLLABLE",
+      "transliteration": "yo",
+      "difficulty": 2,
+      "base": "sd:c_64a",
+      "vowel": "sd:v_627_648"
+    },
+    {
+      "id": "sd:s_64a_64e_648",
+      "text": "يَو",
+      "kind": "SYLLABLE",
+      "transliteration": "yau",
+      "difficulty": 2,
+      "base": "sd:c_64a",
+      "vowel": "sd:v_627_64e_648"
+    }
+  ]
+}

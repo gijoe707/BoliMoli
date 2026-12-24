@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "ks",
+  "nativeName": "کٲشُر",
+  "englishName": "Kashmiri",
+  "script": "Perso-Arabic",
+  "direction": "rtl",
+  "ttsLocale": "ks-IN",
+  "sttLocale": "ks-IN",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "virama": null,
+    "loneConsonantCarrier": null,
+    "shortLongTwins": []
+  },
+  "unitCount": 656,
+  "complete": true,
+  "shortfalls": {
+    "stories.1": 3,
+    "stories.2": 1,
+    "stories.3": 1
+  }
+}

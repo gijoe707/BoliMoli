@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "bn",
+  "nativeName": "বাংলা",
+  "englishName": "Bengali",
+  "script": "Bengali",
+  "direction": "ltr",
+  "ttsLocale": "bn-IN",
+  "sttLocale": "bn-IN",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "virama": "্",
+    "loneConsonantCarrier": null,
+    "shortLongTwins": []
+  },
+  "unitCount": 338,
+  "complete": true
+}

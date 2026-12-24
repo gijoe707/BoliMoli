@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "sections": [
+    {
+      "id": "sd:reading",
+      "titleTamil": "گڏجي پڙهڻ",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "sd:group_1",
+          "titleTamil": "ٽولي ۱",
+          "titleEnglish": "Group 1",
+          "grade": 1,
+          "letters": "ا ب ٻ ر",
+          "words": "اب بر رب برابر"
+        },
+        {
+          "id": "sd:group_2",
+          "titleTamil": "ٽولي ۲",
+          "titleEnglish": "Group 2",
+          "grade": 1,
+          "letters": "ت ن ڪ س",
+          "words": "تن ڪن ست سڪ"
+        },
+        {
+          "id": "sd:group_3",
+          "titleTamil": "ٽولي ۳",
+          "titleEnglish": "Group 3",
+          "grade": 1,
+          "letters": "م ل د ڏ",
+          "words": "مل دم ڏند دل"
+        },
+        {
+          "id": "sd:group_4",
+          "titleTamil": "ٽولي ۴",
+          "titleEnglish": "Group 4",
+          "grade": 1,
+          "letters": "ج ڄ چ ڇ",
+          "words": "جڳ ڄڀ چم ڇت"
+        },
+        {
+          "id": "sd:group_5",
+          "titleTamil": "ٽولي ۵",
+          "titleEnglish": "Group 5",
+          "grade": 1,
+          "letters": "گ ڳ ه ر",
+          "words": "گھر ڳڙ هر رڇ"
+        },
+        {
+          "id": "sd:group_6",
+          "titleTamil": "ٽولي ۶",
+          "titleEnglish": "Group 6",
+          "grade": 1,
+          "letters": "پ ف ڦ و",
+          "words": "پن وڻ ڦل وڏ"
+        },
+        {
+          "id": "sd:group_7",
+          "titleTamil": "ٽولي ۷",
+          "titleEnglish": "Group 7",
+          "grade": 1,
+          "letters": "ٽ ٺ ڊ ڍ",
+          "words": "اٺ ٽپ ڊپ ڍڳ"
+        },
+        {
+          "id": "sd:group_8",
+          "titleTamil": "ٽي اکر",
+          "titleEnglish": "Group 8",
+          "grade": 1,
+          "letters": "ڪ م ل ر",
+          "words": "قلم ڪمر سبق گرم نرم"
+        },
+        {
+          "id": "sd:group_9",
+          "titleTamil": "زبر",
+          "titleEnglish": "Group 9",
+          "grade": 2,
+          "letters": "َ ب س ڪ",
+          "words": "بَس سَڀ ڪَر ڏَهه"
+        },
+        {
+          "id": "sd:group_10",
+          "titleTamil": "زير",
+          "titleEnglish": "Group 10",
+          "grade": 2,
+          "letters": "ِ د ل س",
+          "words": "دِل سِج مِل هِڪ"
+        },
+        {
+          "id": "sd:group_11",
+          "titleTamil": "پيش",
+          "titleEnglish": "Group 11",
+          "grade": 2,
+          "letters": "ُ گ ل س",
+          "words": "گُل سُک رُڪ مُک"
+        },
+        {
+          "id": "sd:group_12",
+          "titleTamil": "الف جو آواز",
+          "titleEnglish": "Group 12",
+          "grade": 2,
+          "letters": "ا ک ڪ ر",
+          "words": "کاڌو ڪارو تارو واري"
+        },
+        {
+          "id": "sd:group_13",
+          "titleTamil": "واؤ جو آواز",
+          "titleEnglish": "Group 13",
+          "grade": 2,
+          "letters": "و م ر س",
+          "words": "مور سومر ڊوڙ نو"
+        },
+        {
+          "id": "sd:group_14",
+          "titleTamil": "ياء جو آواز",
+          "titleEnglish": "Group 14",
+          "grade": 2,
+          "letters": "ي ت ر ل",
+          "words": "تيل ريل ميز کير"
+        },
+        {
+          "id": "sd:group_15",
+          "titleTamil": "ٻه آواز",
+          "titleEnglish": "Group 15",
+          "grade": 2,
+          "letters": "ا و ي",
+          "words": "پاڻي ماني چاٻي ٻيڙي"
+        },
+        {
+          "id": "sd:group_16",
+          "titleTamil": "۽ ۾",
+          "titleEnglish": "Group 16",
+          "grade": 2,
+          "letters": "۽ ۾",
+          "words": "گھر ۾ امان ۽ بابا"
+        },
+        {
+          "id": "sd:group_17",
+          "titleTamil": "ٻٽا آواز",
+          "titleEnglish": "Group 17",
+          "grade": 3,
+          "letters": "ّ ب ل ت",
+          "words": "اَمّا بِلّي پَتّا"
+        },
+        {
+          "id": "sd:group_18",
+          "titleTamil": "نون ساکن",
+          "titleEnglish": "Group 18",
+          "grade": 3,
+          "letters": "ن ب ڊ ج",
+          "words": "انب چنڊ پنج ڏند"
+        },
+        {
+          "id": "sd:group_19",
+          "titleTamil": "هه جا آواز",
+          "titleEnglish": "Group 19",
+          "grade": 3,
+          "letters": "ه جھ گھ",
+          "words": "گھوڙو جھنڊو گيهه"
+        },
+        {
+          "id": "sd:group_20",
+          "titleTamil": "ٻڌڻ ۾ هڪجھڙا",
+          "titleEnglish": "Group 20",
+          "grade": 3,
+          "letters": "ب ٻ ج ڄ",
+          "words": "بس ٻج جڳ ڄڀ"
+        },
+        {
+          "id": "sd:group_21",
+          "titleTamil": "ٻڌڻ ۾ هڪجھڙا ۲",
+          "titleEnglish": "Group 21",
+          "grade": 3,
+          "letters": "د ڏ ڊ ڌ",
+          "words": "دل ڏند ڊپ ڌرتي"
+        },
+        {
+          "id": "sd:group_22",
+          "titleTamil": "ڊگھا لفظ",
+          "titleEnglish": "Group 22",
+          "grade": 3,
+          "letters": "ڪ ت ب ر",
+          "words": "ڪبوتر لائبريري ماڪوڙي انڊلٺ"
+        }
+      ]
+    }
+  ]
+}

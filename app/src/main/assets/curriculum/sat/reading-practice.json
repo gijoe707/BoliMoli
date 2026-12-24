@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "sections": [
+    {
+      "id": "sat:reading",
+      "titleTamil": "ᱜᱟᱫᱮᱞ ᱯᱟᱲᱦᱟᱣ",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "sat:group_1",
+          "titleTamil": "ᱜᱟᱫᱮᱞ ᱑",
+          "titleEnglish": "Group 1",
+          "grade": 1,
+          "letters": "ᱚ ᱛ ᱞ ᱫ",
+          "words": "ᱛᱤ ᱚᱞ ᱩᱞ ᱫᱟᱜ"
+        },
+        {
+          "id": "sat:group_2",
+          "titleTamil": "ᱜᱟᱫᱮᱞ ᱒",
+          "titleEnglish": "Group 2",
+          "grade": 1,
+          "letters": "ᱟ ᱡ ᱢ ᱠ",
+          "words": "ᱟᱨᱮ ᱡᱚ ᱡᱚᱢ ᱜᱮᱞ"
+        },
+        {
+          "id": "sat:group_3",
+          "titleTamil": "ᱜᱟᱫᱮᱞ ᱓",
+          "titleEnglish": "Group 3",
+          "grade": 1,
+          "letters": "ᱤ ᱫ ᱢ ᱵ",
+          "words": "ᱢᱤᱫ ᱵᱟᱨ ᱵᱤᱨ ᱵᱤᱧ"
+        },
+        {
+          "id": "sat:group_4",
+          "titleTamil": "ᱜᱟᱫᱮᱞ ᱔",
+          "titleEnglish": "Group 4",
+          "grade": 1,
+          "letters": "ᱩ ᱠ ᱞ ᱨ",
+          "words": "ᱠᱩᱲᱤ ᱠᱚᱲᱟ ᱩᱵ ᱩᱸᱴ"
+        },
+        {
+          "id": "sat:group_5",
+          "titleTamil": "ᱜᱟᱫᱮᱞ ᱕",
+          "titleEnglish": "Group 5",
+          "grade": 1,
+          "letters": "ᱮ ᱥ ᱱ ᱯ",
+          "words": "ᱥᱤᱢ ᱥᱮᱱ ᱯᱮ ᱮᱢ"
+        },
+        {
+          "id": "sat:group_6",
+          "titleTamil": "ᱜᱟᱫᱮᱞ ᱖",
+          "titleEnglish": "Group 6",
+          "grade": 1,
+          "letters": "ᱳ ᱵ ᱫ ᱜ",
+          "words": "ᱜᱟᱹᱭ ᱜᱟᱰᱟ ᱜᱮᱞ ᱥᱟᱭ"
+        },
+        {
+          "id": "sat:group_7",
+          "titleTamil": "ᱜᱟᱫᱮᱞ ᱗",
+          "titleEnglish": "Group 7",
+          "grade": 1,
+          "letters": "ᱦ ᱧ ᱨ ᱰ",
+          "words": "ᱦᱚᱭ ᱦᱟᱥᱟ ᱧᱩ ᱨᱟᱜ"
+        },
+        {
+          "id": "sat:group_8",
+          "titleTamil": "ᱯᱮ ᱪᱤᱠᱤ",
+          "titleEnglish": "Group 8",
+          "grade": 1,
+          "letters": "ᱜ ᱫ ᱨ ᱵ",
+          "words": "ᱫᱟᱨᱮ ᱵᱟᱦᱟ ᱥᱮᱛᱟ ᱯᱩᱥᱤ ᱥᱟᱫᱚᱢ"
+        },
+        {
+          "id": "sat:group_9",
+          "titleTamil": "ᱚ",
+          "titleEnglish": "Group 9",
+          "grade": 2,
+          "letters": "ᱚ ᱡ ᱞ ᱜ",
+          "words": "ᱡᱚ ᱞᱚᱞᱚ ᱫᱚᱱ ᱚᱛᱮ"
+        },
+        {
+          "id": "sat:group_10",
+          "titleTamil": "ᱟ",
+          "titleEnglish": "Group 10",
+          "grade": 2,
+          "letters": "ᱟ ᱵ ᱠ ᱢ",
+          "words": "ᱵᱟᱵᱟ ᱫᱟᱠᱟ ᱜᱟᱯᱟ ᱵᱟᱦᱟ"
+        },
+        {
+          "id": "sat:group_11",
+          "titleTamil": "ᱤ",
+          "titleEnglish": "Group 11",
+          "grade": 2,
+          "letters": "ᱤ ᱛ ᱥ ᱫ",
+          "words": "ᱛᱤ ᱥᱤᱢ ᱢᱤᱨᱩ ᱜᱤᱛᱤᱞ"
+        },
+        {
+          "id": "sat:group_12",
+          "titleTamil": "ᱩ",
+          "titleEnglish": "Group 12",
+          "grade": 2,
+          "letters": "ᱩ ᱯ ᱰ ᱜ",
+          "words": "ᱜᱩᱰᱩ ᱢᱩᱡ ᱛᱩᱭᱩ ᱵᱩᱨᱩ"
+        },
+        {
+          "id": "sat:group_13",
+          "titleTamil": "ᱮ",
+          "titleEnglish": "Group 13",
+          "grade": 2,
+          "letters": "ᱮ ᱥ ᱨ ᱫ",
+          "words": "ᱥᱮᱨᱢᱟ ᱨᱮᱦᱮᱫ ᱫᱮ ᱠᱷᱮᱛ"
+        },
+        {
+          "id": "sat:group_14",
+          "titleTamil": "ᱸ",
+          "titleEnglish": "Group 14",
+          "grade": 2,
+          "letters": "ᱸ ᱩ ᱟ ᱚ",
+          "words": "ᱩᱸᱴ ᱡᱟᱸᱜᱟ ᱜᱷᱟᱸᱥ ᱚᱝᱜᱩᱨ"
+        },
+        {
+          "id": "sat:group_15",
+          "titleTamil": "ᱹ",
+          "titleEnglish": "Group 15",
+          "grade": 2,
+          "letters": "ᱹ ᱟ ᱜ ᱛ",
+          "words": "ᱜᱟᱹᱭ ᱦᱟᱹᱛᱤ ᱦᱟᱹᱠᱩ ᱜᱟᱹᱰᱤ"
+        },
+        {
+          "id": "sat:group_16",
+          "titleTamil": "ᱵᱟᱨ ᱨᱟᱦᱟ",
+          "titleEnglish": "Group 16",
+          "grade": 2,
+          "letters": "ᱟ ᱤ ᱩ ᱮ",
+          "words": "ᱯᱩᱥᱤ ᱪᱮᱺᱬᱮᱹ ᱜᱟᱛᱮ"
+        },
+        {
+          "id": "sat:group_17",
+          "titleTamil": "ᱽ",
+          "titleEnglish": "Group 17",
+          "grade": 3,
+          "letters": "ᱽ ᱜ ᱡ ᱫ",
+          "words": "ᱜᱤᱫᱽᱨᱟᱹ ᱠᱟᱜᱚᱡᱽ ᱡᱟᱦᱟᱡᱽ"
+        },
+        {
+          "id": "sat:group_18",
+          "titleTamil": "ᱥᱮᱨᱢᱟ",
+          "titleEnglish": "Group 18",
+          "grade": 3,
+          "letters": "ᱥ ᱨ ᱢ",
+          "words": "ᱥᱮᱨᱢᱟ ᱨᱤᱢᱤᱞ ᱤᱯᱤᱞ ᱥᱤᱧ"
+        },
+        {
+          "id": "sat:group_19",
+          "titleTamil": "ᱵᱷ ᱟᱨ ᱫᱷ",
+          "titleEnglish": "Group 19",
+          "grade": 3,
+          "letters": "ᱵ ᱫ ᱷ",
+          "words": "ᱵᱷᱤᱛ ᱫᱷᱤᱨᱤ ᱫᱷᱟᱹᱨᱛᱤ"
+        },
+        {
+          "id": "sat:group_20",
+          "titleTamil": "ᱡᱮᱞᱮᱧ ᱟᱹᱲᱟᱹ",
+          "titleEnglish": "Group 20",
+          "grade": 3,
+          "letters": "ᱯ ᱫ ᱢ",
+          "words": "ᱯᱤᱯᱲᱤᱭᱟᱹᱝ ᱥᱮᱸᱜᱮᱞ ᱢᱮᱬᱦᱮᱫ"
+        },
+        {
+          "id": "sat:group_21",
+          "titleTamil": "ᱢᱤᱫ ᱞᱮᱠᱟ ᱥᱟᱰᱮ",
+          "titleEnglish": "Group 21",
+          "grade": 3,
+          "letters": "ᱛ ᱴ ᱫ ᱰ",
+          "words": "ᱛᱩᱭᱩ ᱰᱟᱴᱟ ᱫᱟᱠᱟ"
+        },
+        {
+          "id": "sat:group_22",
+          "titleTamil": "ᱱ ᱬ ᱧ",
+          "titleEnglish": "Group 22",
+          "grade": 3,
+          "letters": "ᱱ ᱬ ᱧ",
+          "words": "ᱱᱟᱦᱮᱞ ᱢᱚᱬᱮ ᱧᱮᱞ ᱧᱤᱫᱟᱹ"
+        }
+      ]
+    }
+  ]
+}

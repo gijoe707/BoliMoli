@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "sections": [
+    {
+      "id": "doi:reading",
+      "titleTamil": "टोली च पढ़ना",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "doi:group_1",
+          "titleTamil": "टोली १",
+          "titleEnglish": "Group 1",
+          "grade": 1,
+          "letters": "अ ब क म",
+          "words": "अब कम मकर"
+        },
+        {
+          "id": "doi:group_2",
+          "titleTamil": "टोली २",
+          "titleEnglish": "Group 2",
+          "grade": 1,
+          "letters": "घ र ज ल",
+          "words": "घर जल जग फल"
+        },
+        {
+          "id": "doi:group_3",
+          "titleTamil": "टोली ३",
+          "titleEnglish": "Group 3",
+          "grade": 1,
+          "letters": "न च प त",
+          "words": "नल पल तन चन"
+        },
+        {
+          "id": "doi:group_4",
+          "titleTamil": "टोली ४",
+          "titleEnglish": "Group 4",
+          "grade": 1,
+          "letters": "स ट ड व",
+          "words": "बस रस वन डर"
+        },
+        {
+          "id": "doi:group_5",
+          "titleTamil": "टोली ५",
+          "titleEnglish": "Group 5",
+          "grade": 1,
+          "letters": "ख ग द फ",
+          "words": "खग गज दस कप"
+        },
+        {
+          "id": "doi:group_6",
+          "titleTamil": "टोली ६",
+          "titleEnglish": "Group 6",
+          "grade": 1,
+          "letters": "ह थ ध श",
+          "words": "हल रथ धन शहर"
+        },
+        {
+          "id": "doi:group_7",
+          "titleTamil": "टोली ७",
+          "titleEnglish": "Group 7",
+          "grade": 1,
+          "letters": "य भ छ ण",
+          "words": "भय छत यम गण"
+        },
+        {
+          "id": "doi:group_8",
+          "titleTamil": "त्रै अक्खर",
+          "titleEnglish": "Group 8",
+          "grade": 1,
+          "letters": "क म ल न",
+          "words": "कमल सड़क महल कलम बटन"
+        },
+        {
+          "id": "doi:group_9",
+          "titleTamil": "आ दी मात्रा",
+          "titleEnglish": "Group 9",
+          "grade": 2,
+          "letters": "ा क न म",
+          "words": "काला तारा माला दादा"
+        },
+        {
+          "id": "doi:group_10",
+          "titleTamil": "इ ते ई",
+          "titleEnglish": "Group 10",
+          "grade": 2,
+          "letters": "ि ी द न",
+          "words": "दिन निक्का नदी दादी"
+        },
+        {
+          "id": "doi:group_11",
+          "titleTamil": "उ ते ऊ",
+          "titleEnglish": "Group 11",
+          "grade": 2,
+          "letters": "ु ू ग ल",
+          "words": "गुलाब पुल फुल्ल आलू"
+        },
+        {
+          "id": "doi:group_12",
+          "titleTamil": "ए ते ऐ",
+          "titleEnglish": "Group 12",
+          "grade": 2,
+          "letters": "े ै श प",
+          "words": "तेल सेब पैसा बैल"
+        },
+        {
+          "id": "doi:group_13",
+          "titleTamil": "ओ ते औ",
+          "titleEnglish": "Group 13",
+          "grade": 2,
+          "letters": "ो ौ म र",
+          "words": "मोर तोता घोड़ा नौ"
+        },
+        {
+          "id": "doi:group_14",
+          "titleTamil": "बिंदी",
+          "titleEnglish": "Group 14",
+          "grade": 2,
+          "letters": "ं अ ग",
+          "words": "अंग गां कां अंदर"
+        },
+        {
+          "id": "doi:group_15",
+          "titleTamil": "दो मात्रां",
+          "titleEnglish": "Group 15",
+          "grade": 2,
+          "letters": "ा ी ो ू",
+          "words": "गड्डी टोपी रोना पूजा"
+        },
+        {
+          "id": "doi:group_16",
+          "titleTamil": "त्रै अक्खरें दे शब्द",
+          "titleEnglish": "Group 16",
+          "grade": 2,
+          "letters": "ा ि ु े",
+          "words": "बिल्ली कुड़ी कताब"
+        },
+        {
+          "id": "doi:group_17",
+          "titleTamil": "दुगने अक्खर",
+          "titleEnglish": "Group 17",
+          "grade": 3,
+          "letters": "क्क त्त ल्ल ड्ड",
+          "words": "पक्का कुत्ता बिल्ली बड्डा"
+        },
+        {
+          "id": "doi:group_18",
+          "titleTamil": "अद्धे अक्खर",
+          "titleEnglish": "Group 18",
+          "grade": 3,
+          "letters": "स्क ज्ह ब्ह",
+          "words": "स्कूल ज्हार ब्हा"
+        },
+        {
+          "id": "doi:group_19",
+          "titleTamil": "र दे रूप",
+          "titleEnglish": "Group 19",
+          "grade": 3,
+          "letters": "्र र्",
+          "words": "त्रै ग्रां धर्म कर्म"
+        },
+        {
+          "id": "doi:group_20",
+          "titleTamil": "ह् दी अवाज",
+          "titleEnglish": "Group 20",
+          "grade": 3,
+          "letters": "ह्",
+          "words": "बीह् पंजाह् पोह् पैह्ला"
+        },
+        {
+          "id": "doi:group_21",
+          "titleTamil": "लंबे शब्द",
+          "titleEnglish": "Group 21",
+          "grade": 3,
+          "letters": "म ल ग ड",
+          "words": "मगरमच्छ बैलगड्डी गलैह्री"
+        },
+        {
+          "id": "doi:group_22",
+          "titleTamil": "मिलदियां अवाजां",
+          "titleEnglish": "Group 22",
+          "grade": 3,
+          "letters": "न ण ल ड़",
+          "words": "गण मन घोड़ा लाल"
+        }
+      ]
+    }
+  ]
+}

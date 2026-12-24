@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "sections": [
+    {
+      "id": "pa:reading",
+      "titleTamil": "ਸਮੂਹ ਪੜ੍ਹਾਈ",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "pa:group_1",
+          "titleTamil": "ਟੋਲੀ ੧",
+          "titleEnglish": "Group 1",
+          "grade": 1,
+          "letters": "ਅ ਸ ਬ ਕ",
+          "words": "ਸਬ ਬਸ ਕਸ ਅਬ"
+        },
+        {
+          "id": "pa:group_2",
+          "titleTamil": "ਟੋਲੀ ੨",
+          "titleEnglish": "Group 2",
+          "grade": 1,
+          "letters": "ਘ ਰ ਜ ਲ",
+          "words": "ਘਰ ਜਲ ਰਜ ਜਗ"
+        },
+        {
+          "id": "pa:group_3",
+          "titleTamil": "ਟੋਲੀ ੩",
+          "titleEnglish": "Group 3",
+          "grade": 1,
+          "letters": "ਨ ਚ ਪ ਤ",
+          "words": "ਨਲ ਪਲ ਤਨ ਚਲ"
+        },
+        {
+          "id": "pa:group_4",
+          "titleTamil": "ਟੋਲੀ ੪",
+          "titleEnglish": "Group 4",
+          "grade": 1,
+          "letters": "ਟ ਮ ਵ ਡ",
+          "words": "ਟਬ ਮਟਰ ਵਣ ਡਰ"
+        },
+        {
+          "id": "pa:group_5",
+          "titleTamil": "ਟੋਲੀ ੫",
+          "titleEnglish": "Group 5",
+          "grade": 1,
+          "letters": "ਫ ਖ ਗ ਦ",
+          "words": "ਫਲ ਖਤ ਗਜ ਦਸ"
+        },
+        {
+          "id": "pa:group_6",
+          "titleTamil": "ਟੋਲੀ ੬",
+          "titleEnglish": "Group 6",
+          "grade": 1,
+          "letters": "ਹ ਥ ਧ ਛ",
+          "words": "ਹਲ ਰਥ ਧਨ ਛਤ"
+        },
+        {
+          "id": "pa:group_7",
+          "titleTamil": "ਟੋਲੀ ੭",
+          "titleEnglish": "Group 7",
+          "grade": 1,
+          "letters": "ਯ ਭ ਠ ੜ",
+          "words": "ਭਰ ਠਗ ਪੜ ਜੜ"
+        },
+        {
+          "id": "pa:group_8",
+          "titleTamil": "ਤਿੰਨ ਅੱਖਰ",
+          "titleEnglish": "Group 8",
+          "grade": 1,
+          "letters": "ਕ ਮ ਲ ਸ",
+          "words": "ਕਮਲ ਸੜਕ ਮਹਲ ਕਲਮ ਬਤਖ ਸ਼ਹਰ"
+        },
+        {
+          "id": "pa:group_9",
+          "titleTamil": "ਕੰਨਾ",
+          "titleEnglish": "Group 9",
+          "grade": 2,
+          "letters": "ਾ ਕ ਨ ਮ",
+          "words": "ਕਾਰ ਨਾਮ ਮਾਲਾ ਰਾਜਾ ਚਾਚਾ"
+        },
+        {
+          "id": "pa:group_10",
+          "titleTamil": "ਸਿਹਾਰੀ",
+          "titleEnglish": "Group 10",
+          "grade": 2,
+          "letters": "ਿ ਦ ਨ ਸ",
+          "words": "ਦਿਨ ਸਿਰ ਕਿਲਾ ਹਿਰਨ"
+        },
+        {
+          "id": "pa:group_11",
+          "titleTamil": "ਬਿਹਾਰੀ",
+          "titleEnglish": "Group 11",
+          "grade": 2,
+          "letters": "ੀ ਪ ਨ ਖ",
+          "words": "ਪਾਣੀ ਖੀਰ ਨਦੀ ਦੀਦੀ"
+        },
+        {
+          "id": "pa:group_12",
+          "titleTamil": "ਔਂਕੜ ਅਤੇ ਦੁਲੈਂਕੜ",
+          "titleEnglish": "Group 12",
+          "grade": 2,
+          "letters": "ੁ ੂ ਗ ਫ",
+          "words": "ਗੁੜ ਪੁਲ ਫੂਲ ਝੂਲਾ ਆਲੂ"
+        },
+        {
+          "id": "pa:group_13",
+          "titleTamil": "ਲਾਂ ਅਤੇ ਦੁਲਾਵਾਂ",
+          "titleEnglish": "Group 13",
+          "grade": 2,
+          "letters": "ੇ ੈ ਸ਼ ਪ",
+          "words": "ਸ਼ੇਰ ਸੇਬ ਕੇਲਾ ਪੈਸਾ ਥੈਲਾ"
+        },
+        {
+          "id": "pa:group_14",
+          "titleTamil": "ਹੋੜਾ ਅਤੇ ਕਨੌੜਾ",
+          "titleEnglish": "Group 14",
+          "grade": 2,
+          "letters": "ੋ ੌ ਮ ਰ",
+          "words": "ਮੋਰ ਤੋਤਾ ਰੋਟੀ ਕੌਲੀ ਚੌਲ"
+        },
+        {
+          "id": "pa:group_15",
+          "titleTamil": "ਬਿੰਦੀ ਅਤੇ ਟਿੱਪੀ",
+          "titleEnglish": "Group 15",
+          "grade": 2,
+          "letters": "ਂ ੰ ਅ ਚ",
+          "words": "ਗਾਂ ਮਾਂ ਅੰਬ ਚੰਦ ਦੰਦ"
+        },
+        {
+          "id": "pa:group_16",
+          "titleTamil": "ਦੋ ਲਗਾਂ",
+          "titleEnglish": "Group 16",
+          "grade": 2,
+          "letters": "ਾ ੀ ੋ ੂ",
+          "words": "ਗਾਜਰ ਟੋਪੀ ਜੂਤਾ ਘੋੜਾ ਮੂਲੀ"
+        },
+        {
+          "id": "pa:group_17",
+          "titleTamil": "ਅੱਧਕ",
+          "titleEnglish": "Group 17",
+          "grade": 3,
+          "letters": "ੱ ਪ ਬ ਕ",
+          "words": "ਪੱਤਾ ਬੱਚਾ ਬਿੱਲੀ ਕੁੱਤਾ ਬੱਕਰੀ"
+        },
+        {
+          "id": "pa:group_18",
+          "titleTamil": "ਪੈਰੀਂ ਰਾਰਾ",
+          "titleEnglish": "Group 18",
+          "grade": 3,
+          "letters": "੍ਰ ਪ ਗ",
+          "words": "ਪ੍ਰੇਮ ਗ੍ਰਾਮ ਪ੍ਰੀਤ ਭ੍ਰਮ"
+        },
+        {
+          "id": "pa:group_19",
+          "titleTamil": "ਪੈਰੀਂ ਹਾਹਾ",
+          "titleEnglish": "Group 19",
+          "grade": 3,
+          "letters": "੍ਹ ਪ ਕ",
+          "words": "ਪੜ੍ਹ ਚੜ੍ਹ ਕੱਲ੍ਹ ਜੜ੍ਹ ਹਾੜ੍ਹ"
+        },
+        {
+          "id": "pa:group_20",
+          "titleTamil": "ਪੈਰ ਬਿੰਦੀ",
+          "titleEnglish": "Group 20",
+          "grade": 3,
+          "letters": "਼ ਜ ਫ",
+          "words": "ਜ਼ਮੀਨ ਫ਼ਰਸ਼ ਸ਼ਹਿਰ ਖ਼ਤ ਗ਼ਲਤ"
+        },
+        {
+          "id": "pa:group_21",
+          "titleTamil": "ਲੰਬੇ ਸ਼ਬਦ",
+          "titleEnglish": "Group 21",
+          "grade": 3,
+          "letters": "ਮ ਰ ਲ ਸ",
+          "words": "ਮਗਰਮੱਛ ਲਾਇਬ੍ਰੇਰੀ ਰੇਲਗੱਡੀ ਵਿਦਿਆਰਥੀ"
+        },
+        {
+          "id": "pa:group_22",
+          "titleTamil": "ਰਲਦੀਆਂ ਧੁਨੀਆਂ",
+          "titleEnglish": "Group 22",
+          "grade": 3,
+          "letters": "ਲ ਲ਼ ਨ ਣ ਸ ਸ਼",
+          "words": "ਕਲ ਜਲ ਖਾਨ ਖਾਣ ਸੇਰ ਸ਼ੇਰ"
+        }
+      ]
+    }
+  ]
+}

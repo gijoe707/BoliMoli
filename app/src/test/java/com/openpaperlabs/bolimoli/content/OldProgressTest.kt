@@ -64,14 +64,14 @@ class OldProgressTest {
         assertEquals(once, ProgressLogic.moveOldVocabulary(once, now))
     }
 
-    /** Today's packs have no categories yet, so today's progress must come through untouched. */
+    /** Progress saved before packs had categories must come through, for words with and without one. */
     @Test
     fun progressOfTodaysPacksIsUntouched() {
         TestPacks.contents(TestPacks.appFolder).filterNot { it.isTamil }.forEach { content ->
             val words = content.loaded.words.map { it.text }
             val saved = words.fold(ProgressState()) { s, w -> ProgressLogic.recordWordSpoken(s, "pack-vocabulary", w, true, 1L) }
             val loaded = ProgressLogic.moveOldVocabulary(saved, content.categoriesByWord())
-            words.filter { w -> content.loaded.words.single { it.text == w }.category == null }.forEach {
+            words.filter { w -> content.loaded.words.any { it.text == w && it.category == null } }.forEach {
                 assertTrue(ActivityKeys.wordSaid("pack-vocabulary", it) in loaded.completedActivityKeys)
             }
             words.forEach { w ->

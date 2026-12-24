@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "ਅ",
+    "consonant": "ਕ"
+  },
+  "stops": {
+    "vowels": "ਸਵਰ",
+    "consonants": "ਵਿਅੰਜਨ",
+    "reading": "ਪੜ੍ਹਨਾ",
+    "vocabulary": "ਸ਼ਬਦ",
+    "stories": "ਕਹਾਣੀ",
+    "quiz": "ਪ੍ਰੀਖਿਆ",
+    "own_text": "ਮੇਰੀ ਲਿਖਤ"
+  },
+  "menu": {
+    "home": "ਮੁੱਖ ਪੰਨਾ",
+    "letters": "ਅੱਖਰ",
+    "vowels": "ਸਵਰ",
+    "consonants": "ਵਿਅੰਜਨ",
+    "practice": "ਅਭਿਆਸ",
+    "vocabulary": "ਸ਼ਬਦ ਅਤੇ ਉਚਾਰਨ",
+    "grouped_reading": "ਸਮੂਹ ਪੜ੍ਹਾਈ",
+    "quiz": "ਗਿਆਨ ਪ੍ਰੀਖਿਆ",
+    "reading": "ਪੜ੍ਹਨਾ",
+    "stories": "ਕਹਾਣੀ ਪੜ੍ਹਨਾ",
+    "custom": "ਆਪਣੀ ਲਿਖਤ ਪੜ੍ਹੋ",
+    "parents": "ਮਾਪੇ ਅਤੇ ਜਾਣਕਾਰੀ",
+    "parent_dashboard": "ਮਾਪਿਆਂ ਦਾ ਭਾਗ",
+    "switch_profile": "ਪ੍ਰੋਫ਼ਾਈਲ ਬਦਲੋ",
+    "licenses": "ਲਾਇਸੰਸ",
+    "lesson": "ਪਾਠ",
+    "continue": "ਜਾਰੀ ਰੱਖੋ",
+    "said_it": "ਮੈਂ ਕਿਹਾ",
+    "practise_words": "ਸ਼ਬਦ ਅਭਿਆਸ"
+  },
+  "parent": {
+    "profiles": "ਪ੍ਰੋਫ਼ਾਈਲ",
+    "add": "ਜੋੜੋ",
+    "switch": "ਬਦਲੋ",
+    "delete": "ਹਟਾਓ",
+    "cancel": "ਰੱਦ ਕਰੋ",
+    "letters_learned": "ਸਿੱਖੇ ਅੱਖਰ",
+    "needs_attention": "ਧਿਆਨ ਦਿਓ",
+    "today_practice": "ਅੱਜ ਦਾ ਅਭਿਆਸ",
+    "weak_sounds": "ਕਮਜ਼ੋਰ ਧੁਨੀਆਂ",
+    "mastery_map": "ਮੁਹਾਰਤ ਨਕਸ਼ਾ",
+    "daily_goal": "ਰੋਜ਼ ਦਾ ਟੀਚਾ",
+    "music": "ਪਿਛੋਕੜ ਸੰਗੀਤ",
+    "export": "ਰਿਪੋਰਟ ਭੇਜੋ",
+    "share": "ਸਾਂਝਾ ਕਰੋ",
+    "close": "ਬੰਦ ਕਰੋ",
+    "active_profile": "ਚਾਲੂ ਪ੍ਰੋਫ਼ਾਈਲ",
+    "new_profile": "ਨਵੀਂ ਪ੍ਰੋਫ਼ਾਈਲ",
+    "edit_profile": "ਪ੍ਰੋਫ਼ਾਈਲ ਸੋਧੋ",
+    "save": "ਸੰਭਾਲੋ"
+  },
+  "categories": {
+    "numbers": "ਗਿਣਤੀ",
+    "days": "ਹਫ਼ਤੇ ਦੇ ਦਿਨ",
+    "months": "ਮਹੀਨੇ",
+    "body_parts": "ਸਰੀਰ ਦੇ ਅੰਗ",
+    "family": "ਪਰਿਵਾਰ",
+    "animals": "ਜਾਨਵਰ ਅਤੇ ਪੰਛੀ",
+    "colors": "ਰੰਗ",
+    "flowers": "ਫੁੱਲ",
+    "greetings": "ਸਤਿਕਾਰ",
+    "phrases": "ਅਖਾਣ",
+    "food": "ਖਾਣਾ",
+    "fruits_vegetables": "ਫਲ ਅਤੇ ਸਬਜ਼ੀਆਂ",
+    "home": "ਘਰ ਵਿੱਚ",
+    "school": "ਸਕੂਲ ਵਿੱਚ",
+    "nature": "ਕੁਦਰਤ",
+    "vehicles": "ਵਾਹਨ",
+    "actions": "ਕੰਮ ਵਾਲੇ ਸ਼ਬਦ",
+    "describing": "ਗੁਣ ਵਾਲੇ ਸ਼ਬਦ",
+    "opposites": "ਵਿਰੋਧੀ ਸ਼ਬਦ"
+  },
+  "sections": {
+    "consonant": "ਵਿਅੰਜਨ",
+    "syllables": "ਮੁਹਾਰਨੀ",
+    "special": "ਖ਼ਾਸ ਅੱਖਰ"
+  },
+  "spoken": {
+    "praise": "ਬਹੁਤ ਵਧੀਆ!",
+    "said_right": "ਬਹੁਤ ਵਧੀਆ!",
+    "correct": "ਸਹੀ!",
+    "accepted": "ਉਚਾਰਨ ਠੀਕ ਹੈ!",
+    "try_again": "ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+    "test_done": "ਪ੍ਰੀਖਿਆ ਪੂਰੀ ਹੋਈ!"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "آ",
+    "consonant": "ب"
+  },
+  "stops": {
+    "vowels": "حروفِ علت",
+    "consonants": "حروف",
+    "reading": "پڑھائی",
+    "vocabulary": "الفاظ",
+    "stories": "کہانیاں",
+    "quiz": "امتحان",
+    "own_text": "میری تحریر"
+  },
+  "menu": {
+    "home": "گھر",
+    "letters": "حروف",
+    "vowels": "حروفِ علت",
+    "consonants": "حروفِ صحیح",
+    "practice": "مشق",
+    "vocabulary": "الفاظ اور تلفظ",
+    "grouped_reading": "مل کر پڑھنا",
+    "quiz": "علم کا امتحان",
+    "reading": "پڑھائی",
+    "stories": "کہانی پڑھنا",
+    "custom": "اپنی تحریر پڑھو",
+    "parents": "والدین اور معلومات",
+    "parent_dashboard": "والدین کا حصہ",
+    "switch_profile": "پروفائل بدلیں",
+    "licenses": "اجازت نامے",
+    "lesson": "سبق",
+    "continue": "آگے بڑھو",
+    "said_it": "میں نے کہا",
+    "practise_words": "الفاظ کی مشق"
+  },
+  "parent": {
+    "profiles": "پروفائل",
+    "add": "شامل کریں",
+    "switch": "بدلیں",
+    "delete": "مٹائیں",
+    "cancel": "منسوخ کریں",
+    "letters_learned": "سیکھے ہوئے حروف",
+    "needs_attention": "توجہ دیں",
+    "today_practice": "آج کی مشق",
+    "weak_sounds": "کمزور آوازیں",
+    "mastery_map": "مہارت کا نقشہ",
+    "daily_goal": "روزانہ کا ہدف",
+    "music": "پس منظر کی موسیقی",
+    "export": "رپورٹ بھیجیں",
+    "share": "شیئر کریں",
+    "close": "بند کریں",
+    "active_profile": "موجودہ پروفائل",
+    "new_profile": "نیا پروفائل",
+    "edit_profile": "پروفائل میں ترمیم",
+    "save": "محفوظ کریں"
+  },
+  "categories": {
+    "numbers": "گنتی",
+    "days": "ہفتے کے دن",
+    "months": "مہینے",
+    "body_parts": "جسم کے اعضا",
+    "family": "خاندان",
+    "animals": "جانور اور پرندے",
+    "colors": "رنگ",
+    "flowers": "پھول",
+    "greetings": "آداب",
+    "phrases": "کہاوتیں",
+    "food": "کھانا",
+    "fruits_vegetables": "پھل اور سبزیاں",
+    "home": "گھر میں",
+    "school": "اسکول میں",
+    "nature": "قدرت",
+    "vehicles": "سواریاں",
+    "actions": "کام کے الفاظ",
+    "describing": "خوبی کے الفاظ",
+    "opposites": "متضاد الفاظ"
+  },
+  "sections": {
+    "consonant": "حروفِ صحیح",
+    "syllables": "اعراب کے ساتھ",
+    "special": "خاص حروف"
+  },
+  "spoken": {
+    "praise": "بہت خوب!",
+    "said_right": "بہت خوب!",
+    "correct": "درست!",
+    "accepted": "تلفظ ٹھیک تھا!",
+    "try_again": "پھر کوشش کرو",
+    "test_done": "امتحان ختم ہوا!"
+  }
+}

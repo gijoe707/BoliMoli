@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "অ",
+    "consonant": "ক"
+  },
+  "stops": {
+    "vowels": "স্বৰবৰ্ণ",
+    "consonants": "ব্যঞ্জনবৰ্ণ",
+    "reading": "পঢ়া",
+    "vocabulary": "শব্দ",
+    "stories": "সাধু",
+    "quiz": "কুইজ",
+    "own_text": "মোৰ লেখা"
+  },
+  "menu": {
+    "home": "মূল পৃষ্ঠা",
+    "letters": "বৰ্ণমালা",
+    "vowels": "স্বৰবৰ্ণ",
+    "consonants": "ব্যঞ্জনবৰ্ণ",
+    "practice": "অনুশীলন",
+    "vocabulary": "শব্দ আৰু উচ্চাৰণ",
+    "grouped_reading": "দলগত পঢ়া",
+    "quiz": "জ্ঞান পৰীক্ষা",
+    "reading": "পঢ়া",
+    "stories": "সাধু পঢ়া",
+    "custom": "নিজৰ লেখা পঢ়া",
+    "parents": "অভিভাৱক আৰু তথ্য",
+    "parent_dashboard": "অভিভাৱকৰ পৃষ্ঠা",
+    "switch_profile": "প্ৰ’ফাইল সলনি কৰক",
+    "licenses": "অনুজ্ঞাপত্ৰ",
+    "lesson": "পাঠ",
+    "continue": "আগবাঢ়ক",
+    "said_it": "মই ক’লোঁ",
+    "practise_words": "শব্দ অভ্যাস"
+  },
+  "parent": {
+    "profiles": "প্ৰ’ফাইল",
+    "add": "যোগ কৰক",
+    "switch": "সলনি কৰক",
+    "delete": "মচক",
+    "cancel": "বাতিল",
+    "letters_learned": "শিকা আখৰ",
+    "needs_attention": "মন দিয়ক",
+    "today_practice": "আজিৰ অনুশীলন",
+    "weak_sounds": "দুৰ্বল ধ্বনি",
+    "mastery_map": "দক্ষতা মানচিত্ৰ",
+    "daily_goal": "দৈনিক লক্ষ্য",
+    "music": "পটভূমি সংগীত",
+    "export": "প্ৰতিবেদন পঠাওক",
+    "share": "শ্বেয়াৰ কৰক",
+    "close": "বন্ধ কৰক",
+    "active_profile": "সক্ৰিয় প্ৰ’ফাইল",
+    "new_profile": "নতুন প্ৰ’ফাইল",
+    "edit_profile": "প্ৰ’ফাইল সম্পাদনা",
+    "save": "সাঁচক"
+  },
+  "categories": {
+    "numbers": "সংখ্যা",
+    "days": "সপ্তাহৰ দিন",
+    "months": "মাহ",
+    "body_parts": "শৰীৰৰ অংগ",
+    "family": "পৰিয়াল",
+    "animals": "জন্তু আৰু চৰাই",
+    "colors": "ৰং",
+    "flowers": "ফুল",
+    "greetings": "সম্ভাষণ",
+    "phrases": "প্ৰবাদ",
+    "food": "খাদ্য",
+    "fruits_vegetables": "ফল আৰু শাক-পাচলি",
+    "home": "ঘৰত",
+    "school": "স্কুলত",
+    "nature": "প্ৰকৃতি",
+    "vehicles": "যান-বাহন",
+    "actions": "কামৰ শব্দ",
+    "describing": "গুণৰ শব্দ",
+    "opposites": "বিপৰীত শব্দ"
+  },
+  "sections": {
+    "consonant": "ব্যঞ্জনবৰ্ণ",
+    "syllables": "কাৰ যোগ",
+    "special": "বিশেষ আখৰ"
+  },
+  "spoken": {
+    "praise": "বৰ ভাল!",
+    "said_right": "বৰ ভাল!",
+    "correct": "শুদ্ধ!",
+    "accepted": "উচ্চাৰণ শুদ্ধ হ’ল!",
+    "try_again": "আকৌ চেষ্টা কৰা",
+    "test_done": "পৰীক্ষা শেষ হ’ল!"
+  }
+}

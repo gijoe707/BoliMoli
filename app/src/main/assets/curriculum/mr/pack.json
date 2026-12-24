@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "mr",
+  "nativeName": "मराठी",
+  "englishName": "Marathi",
+  "script": "Devanagari",
+  "direction": "ltr",
+  "ttsLocale": "mr-IN",
+  "sttLocale": "mr-IN",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "virama": "्",
+    "loneConsonantCarrier": null,
+    "shortLongTwins": []
+  },
+  "unitCount": 370,
+  "complete": true
+}

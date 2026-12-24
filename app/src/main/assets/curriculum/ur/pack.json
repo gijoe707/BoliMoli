@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "ur",
+  "nativeName": "اردو",
+  "englishName": "Urdu",
+  "script": "Perso-Arabic",
+  "direction": "rtl",
+  "ttsLocale": "ur-IN",
+  "sttLocale": "ur-IN",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "virama": null,
+    "loneConsonantCarrier": null,
+    "shortLongTwins": []
+  },
+  "unitCount": 493,
+  "complete": true
+}

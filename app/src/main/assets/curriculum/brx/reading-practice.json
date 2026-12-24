@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "sections": [
+    {
+      "id": "brx:reading",
+      "titleTamil": "हानजायै फरायनाय",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "brx:group_1",
+          "titleTamil": "हानजा १",
+          "titleEnglish": "Group 1",
+          "grade": 1,
+          "letters": "अ न म ख",
+          "words": "न' ना आइ आफा"
+        },
+        {
+          "id": "brx:group_2",
+          "titleTamil": "हानजा २",
+          "titleEnglish": "Group 2",
+          "grade": 1,
+          "letters": "ज ग द ल",
+          "words": "जा गय दै ला"
+        },
+        {
+          "id": "brx:group_3",
+          "titleTamil": "हानजा ३",
+          "titleEnglish": "Group 3",
+          "grade": 1,
+          "letters": "ब र थ स",
+          "words": "बा बार थां सान"
+        },
+        {
+          "id": "brx:group_4",
+          "titleTamil": "हानजा ४",
+          "titleEnglish": "Group 4",
+          "grade": 1,
+          "letters": "प फ ह म",
+          "words": "फै फराय हर हा"
+        },
+        {
+          "id": "brx:group_5",
+          "titleTamil": "हानजा ५",
+          "titleEnglish": "Group 5",
+          "grade": 1,
+          "letters": "स न ख द",
+          "words": "सैमा दाउ खर' दान"
+        },
+        {
+          "id": "brx:group_6",
+          "titleTamil": "हानजा ६",
+          "titleEnglish": "Group 6",
+          "grade": 1,
+          "letters": "म ग ज ल",
+          "words": "मेगन गलाब जि लोगो"
+        },
+        {
+          "id": "brx:group_7",
+          "titleTamil": "हानजा ७",
+          "titleEnglish": "Group 7",
+          "grade": 1,
+          "letters": "च ट ड प",
+          "words": "आपेल डकतर"
+        },
+        {
+          "id": "brx:group_8",
+          "titleTamil": "थाम हांखो",
+          "titleEnglish": "Group 8",
+          "grade": 1,
+          "letters": "म स ल ग",
+          "words": "मोसौ मोसा गराइ"
+        },
+        {
+          "id": "brx:group_9",
+          "titleTamil": "आ",
+          "titleEnglish": "Group 9",
+          "grade": 2,
+          "letters": "ा क म न",
+          "words": "दाउ आदा आबो नाव"
+        },
+        {
+          "id": "brx:group_10",
+          "titleTamil": "इ आरो ई",
+          "titleEnglish": "Group 10",
+          "grade": 2,
+          "letters": "ि ी ल र",
+          "words": "बिलाइ थालिर सिख्रि"
+        },
+        {
+          "id": "brx:group_11",
+          "titleTamil": "उ आरो ऊ",
+          "titleEnglish": "Group 11",
+          "grade": 2,
+          "letters": "ु ू ग द",
+          "words": "गु बुं दुब्लि"
+        },
+        {
+          "id": "brx:group_12",
+          "titleTamil": "ए आरो ऐ",
+          "titleEnglish": "Group 12",
+          "grade": 2,
+          "letters": "े ै ग म",
+          "words": "गेले मेगन फै नै"
+        },
+        {
+          "id": "brx:group_13",
+          "titleTamil": "ओ आरो औ",
+          "titleEnglish": "Group 13",
+          "grade": 2,
+          "letters": "ो ौ ज म",
+          "words": "मोसौ जोमै गोजा लोगो"
+        },
+        {
+          "id": "brx:group_14",
+          "titleTamil": "अनुस्वार",
+          "titleEnglish": "Group 14",
+          "grade": 2,
+          "letters": "ं थ ब स",
+          "words": "थां बुं सं हांगार"
+        },
+        {
+          "id": "brx:group_15",
+          "titleTamil": "नै मात्रा",
+          "titleEnglish": "Group 15",
+          "grade": 2,
+          "letters": "ा ि ो ै",
+          "words": "दैमा हाजो बिफां सैमा"
+        },
+        {
+          "id": "brx:group_16",
+          "titleTamil": "थाम मात्रा",
+          "titleEnglish": "Group 16",
+          "grade": 2,
+          "letters": "ा ि ु",
+          "words": "माइरं सालाइ फरायसालि"
+        },
+        {
+          "id": "brx:group_17",
+          "titleTamil": "जुक्त हांखो",
+          "titleEnglish": "Group 17",
+          "grade": 3,
+          "letters": "्र ख स",
+          "words": "ओंख्रि संख्रि सिख्रि"
+        },
+        {
+          "id": "brx:group_18",
+          "titleTamil": "र नि रूप",
+          "titleEnglish": "Group 18",
+          "grade": 3,
+          "letters": "्र र",
+          "words": "ब्रै गोख्रै अख्रां"
+        },
+        {
+          "id": "brx:group_19",
+          "titleTamil": "अं सोदोब",
+          "titleEnglish": "Group 19",
+          "grade": 3,
+          "letters": "ं फ ब",
+          "words": "खुन्दुं बांग्रिं आखाइ"
+        },
+        {
+          "id": "brx:group_20",
+          "titleTamil": "गोलाव सोदोब",
+          "titleEnglish": "Group 20",
+          "grade": 3,
+          "letters": "फ स ल",
+          "words": "फरायसालि गान्दौला खांख्राइ"
+        },
+        {
+          "id": "brx:group_21",
+          "titleTamil": "'",
+          "titleEnglish": "Group 21",
+          "grade": 3,
+          "letters": "' न ग",
+          "words": "न' गथ' खर'"
+        },
+        {
+          "id": "brx:group_22",
+          "titleTamil": "एखे रोखोम सोदोब",
+          "titleEnglish": "Group 22",
+          "grade": 3,
+          "letters": "ग ख",
+          "words": "गोखा गोखै खा गा"
+        }
+      ]
+    }
+  ]
+}

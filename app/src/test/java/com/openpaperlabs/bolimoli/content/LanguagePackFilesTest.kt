@@ -2,6 +2,7 @@ package com.openpaperlabs.bolimoli.content
 
 import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
 import com.openpaperlabs.bolimoli.core.language.PackJsonParser
+import com.openpaperlabs.bolimoli.feature.curriculum.LanguageContent
 import com.openpaperlabs.bolimoli.feature.curriculum.VOCABULARY_CATEGORIES
 import com.openpaperlabs.bolimoli.feature.readaloud.STORIES_LIBRARY
 import java.io.File
@@ -107,7 +108,7 @@ class LanguagePackFilesTest {
         all.filter { it.pack.complete }.forEach { assertEquals(it.id, emptyList<String>(), PackMinimums.problems(it)) }
     }
 
-    /** No pack is complete yet, so this shows that the check above would notice. */
+    /** The samples are far below the minimums, so this shows that the check above would notice. */
     @Test
     fun theMinimumsAreReallyChecked() {
         val sample = all.last { it.id == "ur" }
@@ -117,7 +118,9 @@ class LanguagePackFilesTest {
         assertTrue(problems.any { it.startsWith("reading.2 is 0 of 8") })
         assertTrue(problems.any { it.startsWith("difficulty.7 is ") })
         assertEquals(emptyList<String>(), problems.filter { it.startsWith("No transliteration") })
-        val hindi = PackMinimums.problems(app.single { it.id == "hi" })
-        assertTrue(hindi.any { it.startsWith("No transliteration") })
+        val hindi = app.single { it.id == "hi" }.loaded
+        val silent = hindi.copy(units = hindi.units.map { it.copy(transliteration = "") })
+        val reading = TestPacks.source(TestPacks.appFolder).read("hi/reading-practice.json")
+        assertTrue(PackMinimums.problems(LanguageContent.of(silent, reading)).any { it.startsWith("No transliteration") })
     }
 }

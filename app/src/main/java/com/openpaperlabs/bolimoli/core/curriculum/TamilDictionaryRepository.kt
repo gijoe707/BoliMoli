@@ -216,7 +216,18 @@ object TamilDictionaryRepository {
         DictionaryWord("புத்தகங்கள்", "பல நூல்கள்", "Books (Plural)", "puththakangal", "", "puththakangal_sound"),
         DictionaryWord("மருத்துவமனை", "நோய் தீர்க்கும் இடம்", "Hospital", "maruththuvamanai", "", "maruththuvamanai_sound"),
         DictionaryWord("பல்கலைக்கழகம்", "உயர் கல்வி நிறுவனம்", "University", "palkalaikkazhakam", "", "palkalaikkazhakam_sound"),
-        DictionaryWord("எலுமிச்சைப்பழம்", "புளிப்புச் சுவை பழம்", "Lemon", "elumichchaippazham", "", "elumichchaippazham_sound")
+        DictionaryWord("எலுமிச்சைப்பழம்", "புளிப்புச் சுவை பழம்", "Lemon", "elumichchaippazham", "", "elumichchaippazham_sound"),
+
+        // More long words
+        DictionaryWord("கடற்கரை", "கடல் ஓரம்", "Beach", "kadarkarai", "", "kadarkarai_sound"),
+        DictionaryWord("மின்விசிறி", "காற்று தரும் கருவி", "Fan", "minvisiri", "", "minvisiri_sound"),
+        DictionaryWord("விளையாட்டு", "ஆடி மகிழ்வது", "Game", "vilaiyaattu", "", "vilaiyaattu_sound"),
+        DictionaryWord("சூரியகாந்தி", "மஞ்சள் மலர்", "Sunflower", "sooriyakaanthi", "", "sooriyakaanthi_sound"),
+        DictionaryWord("பூந்தோட்டம்", "மலர்கள் உள்ள தோட்டம்", "Flower garden", "poonthottam", "", "poonthottam_sound"),
+        DictionaryWord("தேங்காய்கள்", "பல தேங்காய்", "Coconuts (Plural)", "thengaaikal", "", "thengaaikal_sound"),
+        DictionaryWord("பள்ளிக்கூடம்", "கல்வி கற்கும் இடம்", "School", "pallikkoodam", "", "pallikkoodam_sound"),
+        DictionaryWord("மெழுகுவர்த்தி", "ஒளி தரும் மெழுகு", "Candle", "mezhuguvarththi", "", "mezhuguvarththi_sound"),
+        DictionaryWord("மூக்குக்கண்ணாடி", "பார்வைக்கு உதவும் கண்ணாடி", "Spectacles", "mookkukkannaadi", "", "mookkukkannaadi_sound")
     )
 
     /**

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "অ",
+    "consonant": "ক"
+  },
+  "stops": {
+    "vowels": "স্বরবর্ণ",
+    "consonants": "ব্যঞ্জনবর্ণ",
+    "reading": "পড়া",
+    "vocabulary": "শব্দ",
+    "stories": "গল্প",
+    "quiz": "কুইজ",
+    "own_text": "আমার লেখা"
+  },
+  "menu": {
+    "home": "হোম",
+    "letters": "বর্ণমালা",
+    "vowels": "স্বরবর্ণ",
+    "consonants": "ব্যঞ্জনবর্ণ",
+    "practice": "অনুশীলন",
+    "vocabulary": "শব্দ ও উচ্চারণ",
+    "grouped_reading": "দলে দলে পড়া",
+    "quiz": "জ্ঞান পরীক্ষা",
+    "reading": "পড়া",
+    "stories": "গল্প পড়া",
+    "custom": "নিজের লেখা পড়ো",
+    "parents": "অভিভাবক ও তথ্য",
+    "parent_dashboard": "অভিভাবকের পাতা",
+    "switch_profile": "প্রোফাইল বদলাও",
+    "licenses": "লাইসেন্স",
+    "lesson": "পাঠ",
+    "continue": "এগিয়ে যাও",
+    "said_it": "আমি বলেছি",
+    "practise_words": "শব্দ অভ্যাস"
+  },
+  "parent": {
+    "profiles": "প্রোফাইল",
+    "add": "যোগ করুন",
+    "switch": "বদলান",
+    "delete": "মুছুন",
+    "cancel": "বাতিল",
+    "letters_learned": "শেখা অক্ষর",
+    "needs_attention": "নজর দিন",
+    "today_practice": "আজকের অনুশীলন",
+    "weak_sounds": "দুর্বল ধ্বনি",
+    "mastery_map": "দক্ষতার মানচিত্র",
+    "daily_goal": "দৈনিক লক্ষ্য",
+    "music": "আবহ সঙ্গীত",
+    "export": "প্রতিবেদন পাঠান",
+    "share": "শেয়ার করুন",
+    "close": "বন্ধ করুন",
+    "active_profile": "সক্রিয় প্রোফাইল",
+    "new_profile": "নতুন প্রোফাইল",
+    "edit_profile": "প্রোফাইল সম্পাদনা",
+    "save": "সংরক্ষণ"
+  },
+  "categories": {
+    "numbers": "সংখ্যা",
+    "days": "সপ্তাহের দিন",
+    "months": "মাস",
+    "body_parts": "শরীরের অঙ্গ",
+    "family": "পরিবার",
+    "animals": "পশু ও পাখি",
+    "colors": "রং",
+    "flowers": "ফুল",
+    "greetings": "সম্ভাষণ",
+    "phrases": "প্রবাদ",
+    "food": "খাবার",
+    "fruits_vegetables": "ফল ও সবজি",
+    "home": "ঘরে",
+    "school": "স্কুলে",
+    "nature": "প্রকৃতি",
+    "vehicles": "যানবাহন",
+    "actions": "কাজের শব্দ",
+    "describing": "গুণের শব্দ",
+    "opposites": "বিপরীত শব্দ"
+  },
+  "sections": {
+    "consonant": "ব্যঞ্জনবর্ণ",
+    "syllables": "বারোখাড়ি",
+    "special": "বিশেষ বর্ণ"
+  },
+  "spoken": {
+    "praise": "খুব ভালো!",
+    "said_right": "খুব ভালো!",
+    "correct": "ঠিক হয়েছে!",
+    "accepted": "উচ্চারণ ঠিক হয়েছে!",
+    "try_again": "আবার চেষ্টা করো",
+    "test_done": "পরীক্ষা শেষ!"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "अ",
+    "consonant": "क"
+  },
+  "stops": {
+    "vowels": "सोर हांखो",
+    "consonants": "बांजा हांखो",
+    "reading": "फरायनाय",
+    "vocabulary": "सोदोब",
+    "stories": "सल'",
+    "quiz": "आनजाद",
+    "own_text": "आंनि लिरनाय"
+  },
+  "menu": {
+    "home": "न'",
+    "letters": "हांखो",
+    "vowels": "सोर हांखो",
+    "consonants": "बांजा हांखो",
+    "practice": "सोलोंनाय",
+    "vocabulary": "सोदोब आरो रिंसारथि",
+    "grouped_reading": "हानजायै फरायनाय",
+    "quiz": "गियान आनजाद",
+    "reading": "फरायनाय",
+    "stories": "सल' फराय",
+    "custom": "गावनि लिरनायखौ फराय",
+    "parents": "बिमा बिफा आरो खौरां",
+    "parent_dashboard": "बिमा बिफानि बाहागो",
+    "switch_profile": "प्रफाइल सोलाय",
+    "licenses": "लाइसेन्स",
+    "lesson": "फरा",
+    "continue": "सिगां थां",
+    "said_it": "आं बुंबाय",
+    "practise_words": "सोदोब सोलों"
+  },
+  "parent": {
+    "profiles": "प्रफाइल",
+    "add": "दाजाबदेर",
+    "switch": "सोलाय",
+    "delete": "खोमोर",
+    "cancel": "नेवसि",
+    "letters_learned": "सोलोंनाय हांखो",
+    "needs_attention": "नोजोर हो",
+    "today_practice": "दिनैनि सोलोंनाय",
+    "weak_sounds": "गोरा नङै रिंसारथि",
+    "mastery_map": "रोंथाइ नक्सा",
+    "daily_goal": "सानफ्रोमनि थांखि",
+    "music": "उननि मेथाइ",
+    "export": "खौरां दैथायहर",
+    "share": "रानस्लाय",
+    "close": "बन्द खालाम",
+    "active_profile": "दानि प्रफाइल",
+    "new_profile": "गोदान प्रफाइल",
+    "edit_profile": "प्रफाइल सुद्रायनाय",
+    "save": "थिना दोन"
+  },
+  "categories": {
+    "numbers": "अनजिमा",
+    "days": "सप्तानि सान",
+    "months": "दान",
+    "body_parts": "मोदोमनि बाहागो",
+    "family": "नखर",
+    "animals": "जुनात आरो दाउ",
+    "colors": "गाब",
+    "flowers": "बिबार",
+    "greetings": "खुलुमनाय",
+    "phrases": "बाथ्रा भावना",
+    "food": "आदार",
+    "fruits_vegetables": "फिथाइ आरो मैगं",
+    "home": "न'आव",
+    "school": "फरायसालिआव",
+    "nature": "मिथिंगा",
+    "vehicles": "गारि",
+    "actions": "हाबा सोदोब",
+    "describing": "गुन सोदोब",
+    "opposites": "उलथा सोदोब"
+  },
+  "sections": {
+    "consonant": "बांजा हांखो",
+    "syllables": "सोर हांखोजों",
+    "special": "जुदा हांखो"
+  },
+  "spoken": {
+    "praise": "जोबोद मोजां!",
+    "said_right": "जोबोद मोजां!",
+    "correct": "थार!",
+    "accepted": "रिंसारथिया थार!",
+    "try_again": "फिन नाजा",
+    "test_done": "आनजादा जोबबाय!"
+  }
+}

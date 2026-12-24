@@ -1,23 +1,188 @@
 {
   "schemaVersion": 1,
   "reviewStatus": "draft",
-  "groups": [
+  "sections": [
     {
-      "id": "ml:letters",
-      "title": "അക്ഷരങ്ങൾ",
-      "items": [
-        "അ",
-        "ആ",
-        "ഇ",
-        "ഈ",
-        "ഉ",
-        "ഊ",
-        "ഋ",
-        "എ",
-        "ഏ",
-        "ഐ",
-        "ഒ",
-        "ഓ"
+      "id": "ml:reading",
+      "titleTamil": "വായനാ പരിശീലനം",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "ml:letters",
+          "titleTamil": "കൂട്ടം ൧",
+          "titleEnglish": "Group 1",
+          "grade": 1,
+          "letters": "അ റ ത പ",
+          "words": "അറ പറ തറ പത"
+        },
+        {
+          "id": "ml:group_2",
+          "titleTamil": "കൂട്ടം ൨",
+          "titleEnglish": "Group 2",
+          "grade": 1,
+          "letters": "മ ര ന വ",
+          "words": "മരം വന നര രവ"
+        },
+        {
+          "id": "ml:group_3",
+          "titleTamil": "കൂട്ടം ൩",
+          "titleEnglish": "Group 3",
+          "grade": 1,
+          "letters": "ക ട ല സ",
+          "words": "കട കടൽ സമം കലം"
+        },
+        {
+          "id": "ml:group_4",
+          "titleTamil": "കൂട്ടം ൪",
+          "titleEnglish": "Group 4",
+          "grade": 1,
+          "letters": "ച ദ ഗ ഹ",
+          "words": "ചക ദയ ഗദ മഹ"
+        },
+        {
+          "id": "ml:group_5",
+          "titleTamil": "കൂട്ടം ൫",
+          "titleEnglish": "Group 5",
+          "grade": 1,
+          "letters": "ജ യ ശ ള",
+          "words": "ജലം ജയം ശരം വള"
+        },
+        {
+          "id": "ml:group_6",
+          "titleTamil": "കൂട്ടം ൬",
+          "titleEnglish": "Group 6",
+          "grade": 1,
+          "letters": "ഇ ഉ എ ഒ",
+          "words": "ഇടം ഉടൻ എടം ഒരു"
+        },
+        {
+          "id": "ml:group_7",
+          "titleTamil": "കൂട്ടം ൭",
+          "titleEnglish": "Group 7",
+          "grade": 1,
+          "letters": "ൽ ർ ൻ ൾ",
+          "words": "അവൻ അവൾ അവർ കടൽ"
+        },
+        {
+          "id": "ml:group_8",
+          "titleTamil": "മൂന്ന് അക്ഷരം",
+          "titleEnglish": "Group 8",
+          "grade": 1,
+          "letters": "ക പ ന റ",
+          "words": "നഗരം പവനൻ കമലം വചനം ഗഗനം"
+        },
+        {
+          "id": "ml:group_9",
+          "titleTamil": "ആ ചിഹ്നം",
+          "titleEnglish": "Group 9",
+          "grade": 2,
+          "letters": "ാ ക ത മ",
+          "words": "കാക്ക താര മാല പാലം വാഴ"
+        },
+        {
+          "id": "ml:group_10",
+          "titleTamil": "ഇ ഈ ചിഹ്നം",
+          "titleEnglish": "Group 10",
+          "grade": 2,
+          "letters": "ി ീ ന ച",
+          "words": "കിളി നിര മീൻ ചീര തീ"
+        },
+        {
+          "id": "ml:group_11",
+          "titleTamil": "ഉ ഊ ചിഹ്നം",
+          "titleEnglish": "Group 11",
+          "grade": 2,
+          "letters": "ു ൂ പ ല",
+          "words": "പുലി മുല്ല പൂവ് ചൂല് കുട"
+        },
+        {
+          "id": "ml:group_12",
+          "titleTamil": "എ ഏ ചിഹ്നം",
+          "titleEnglish": "Group 12",
+          "grade": 2,
+          "letters": "െ േ ച ത",
+          "words": "ചെവി തെങ്ങ് തേൻ മേശ പേന"
+        },
+        {
+          "id": "ml:group_13",
+          "titleTamil": "ഒ ഓ ചിഹ്നം",
+          "titleEnglish": "Group 13",
+          "grade": 2,
+          "letters": "ൊ ോ ക ട",
+          "words": "കൊടി തോണി കോഴി പൊടി ഓടം"
+        },
+        {
+          "id": "ml:group_14",
+          "titleTamil": "ഐ ഔ ചിഹ്നം",
+          "titleEnglish": "Group 14",
+          "grade": 2,
+          "letters": "ൈ ൗ ത പ",
+          "words": "കൈ തൈര് പൈസ സൗരഭം"
+        },
+        {
+          "id": "ml:group_15",
+          "titleTamil": "അനുസ്വാരം",
+          "titleEnglish": "Group 15",
+          "grade": 2,
+          "letters": "ം മ ര",
+          "words": "മരം കലം പണം സിംഹം"
+        },
+        {
+          "id": "ml:group_16",
+          "titleTamil": "രണ്ട് ചിഹ്നം",
+          "titleEnglish": "Group 16",
+          "grade": 2,
+          "letters": "ാ ി ു െ",
+          "words": "ചിരി മാവേലി കുതിര പാവ"
+        },
+        {
+          "id": "ml:group_17",
+          "titleTamil": "ഇരട്ടിപ്പ്",
+          "titleEnglish": "Group 17",
+          "grade": 3,
+          "letters": "ക്ക പ്പ ട്ട ത്ത",
+          "words": "അക്ക അപ്പം പട്ടം തത്ത പൂച്ച"
+        },
+        {
+          "id": "ml:group_18",
+          "titleTamil": "കൂട്ടക്ഷരം",
+          "titleEnglish": "Group 18",
+          "grade": 3,
+          "letters": "ങ്ങ ഞ്ഞ ണ്ട മ്പ",
+          "words": "മാങ്ങ കുഞ്ഞ് രണ്ട് പാമ്പ് തേങ്ങ"
+        },
+        {
+          "id": "ml:group_19",
+          "titleTamil": "ര ല ചേർന്നവ",
+          "titleEnglish": "Group 19",
+          "grade": 3,
+          "letters": "്ര ്ല ്യ",
+          "words": "പ്രാവ് ക്ലാസ് വിദ്യ ചക്രം ഗ്രാമം"
+        },
+        {
+          "id": "ml:group_20",
+          "titleTamil": "നീണ്ട വാക്കുകൾ",
+          "titleEnglish": "Group 20",
+          "grade": 3,
+          "letters": "ക ഗ്ര മ ഴ",
+          "words": "തീവണ്ടി ഗ്രന്ഥശാല മഴവില്ല് ഉരുളക്കിഴങ്ങ്"
+        },
+        {
+          "id": "ml:group_21",
+          "titleTamil": "അതിഖര മൃദുക്കൾ",
+          "titleEnglish": "Group 21",
+          "grade": 3,
+          "letters": "ഖ ഘ ധ ഭ",
+          "words": "ശംഖ് മേഘം ധനം ഭയം രഥം"
+        },
+        {
+          "id": "ml:group_22",
+          "titleTamil": "സമാന ശബ്ദങ്ങൾ",
+          "titleEnglish": "Group 22",
+          "grade": 3,
+          "letters": "ല ള ഴ ര റ",
+          "words": "വല വള വഴി കര കറ മല മഴ"
+        }
       ]
     }
   ]

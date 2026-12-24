@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "अ",
+    "consonant": "क"
+  },
+  "stops": {
+    "vowels": "स्वराः",
+    "consonants": "व्यञ्जनानि",
+    "reading": "पठनम्",
+    "vocabulary": "शब्दाः",
+    "stories": "कथाः",
+    "quiz": "परीक्षा",
+    "own_text": "मम लेखः"
+  },
+  "menu": {
+    "home": "गृहम्",
+    "letters": "अक्षराणि",
+    "vowels": "स्वराः",
+    "consonants": "व्यञ्जनानि",
+    "practice": "अभ्यासः",
+    "vocabulary": "शब्दाः उच्चारणं च",
+    "grouped_reading": "सामूहिकपठनम्",
+    "quiz": "ज्ञानपरीक्षा",
+    "reading": "पठनम्",
+    "stories": "कथापठनम्",
+    "custom": "स्वलेखं पठ",
+    "parents": "पितरौ सूचना च",
+    "parent_dashboard": "पितृविभागः",
+    "switch_profile": "परिचयपरिवर्तनम्",
+    "licenses": "अनुज्ञापत्राणि",
+    "lesson": "पाठः",
+    "continue": "अग्रे गच्छ",
+    "said_it": "अहम् उक्तवान्",
+    "practise_words": "शब्दाभ्यासः"
+  },
+  "parent": {
+    "profiles": "परिचयाः",
+    "add": "योजयतु",
+    "switch": "परिवर्तयतु",
+    "delete": "अपाकरोतु",
+    "cancel": "निरस्यतु",
+    "letters_learned": "पठितानि अक्षराणि",
+    "needs_attention": "अवधानं देयम्",
+    "today_practice": "अद्यतनः अभ्यासः",
+    "weak_sounds": "दुर्बलाः ध्वनयः",
+    "mastery_map": "नैपुण्यचित्रम्",
+    "daily_goal": "दैनिकं लक्ष्यम्",
+    "music": "पृष्ठसङ्गीतम्",
+    "export": "वृत्तं प्रेषयतु",
+    "share": "विभजतु",
+    "close": "पिदधातु",
+    "active_profile": "वर्तमानः परिचयः",
+    "new_profile": "नूतनः परिचयः",
+    "edit_profile": "परिचयसम्पादनम्",
+    "save": "रक्षतु"
+  },
+  "categories": {
+    "numbers": "सङ्ख्याः",
+    "days": "सप्ताहदिनानि",
+    "months": "मासाः",
+    "body_parts": "शरीराङ्गानि",
+    "family": "कुटुम्बम्",
+    "animals": "पशुपक्षिणः",
+    "colors": "वर्णाः",
+    "flowers": "पुष्पाणि",
+    "greetings": "अभिवादनानि",
+    "phrases": "सुभाषितानि",
+    "food": "आहारः",
+    "fruits_vegetables": "फलानि शाकानि च",
+    "home": "गृहे",
+    "school": "विद्यालये",
+    "nature": "प्रकृतिः",
+    "vehicles": "वाहनानि",
+    "actions": "क्रियापदानि",
+    "describing": "गुणवाचकाः",
+    "opposites": "विलोमशब्दाः"
+  },
+  "sections": {
+    "consonant": "व्यञ्जनानि",
+    "syllables": "स्वरयुक्ताक्षराणि",
+    "special": "विशेषाक्षराणि"
+  },
+  "spoken": {
+    "praise": "अतिशोभनम्!",
+    "said_right": "अतिशोभनम्!",
+    "correct": "सम्यक्!",
+    "accepted": "उच्चारणं सम्यक्!",
+    "try_again": "पुनः प्रयत्नं कुरु",
+    "test_done": "परीक्षा समाप्ता!"
+  }
+}

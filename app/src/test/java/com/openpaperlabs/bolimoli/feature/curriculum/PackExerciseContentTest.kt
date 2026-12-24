@@ -47,9 +47,13 @@ class PackExerciseContentTest {
                 File(assets, "$languageId/stories.json").readText(Charsets.UTF_8)
             )
 
-            assertEquals(words.first().text, PackExerciseContent.vocabularyCategories(words).single().items.first().tamil)
-            assertEquals(words.first().text, PackExerciseContent.testWords(words).first().wordTamil)
-            assertEquals(stories.first().title, PackExerciseContent.stories(stories).first().titleTamil)
+            val texts = words.map { it.text }.toSet()
+            val shown = PackExerciseContent.vocabularyCategories(words).flatMap { it.items }
+            assertEquals(words.size, shown.size)
+            assertEquals(texts, shown.map { it.tamil }.toSet())
+            val tested = PackExerciseContent.testWords(words)
+            assertTrue(tested.isNotEmpty() && tested.all { it.wordTamil in texts })
+            assertEquals(stories.map { it.title }, PackExerciseContent.stories(stories).map { it.titleTamil })
         }
     }
 }

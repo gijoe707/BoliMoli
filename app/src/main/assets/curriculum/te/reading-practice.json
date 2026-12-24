@@ -1,23 +1,188 @@
 {
   "schemaVersion": 1,
   "reviewStatus": "draft",
-  "groups": [
+  "sections": [
     {
-      "id": "te:letters",
-      "title": "అక్షరాలు",
-      "items": [
-        "అ",
-        "ఆ",
-        "ఇ",
-        "ఈ",
-        "ఉ",
-        "ఊ",
-        "ఋ",
-        "ఎ",
-        "ఏ",
-        "ఐ",
-        "ఒ",
-        "ఓ"
+      "id": "te:reading",
+      "titleTamil": "చదువు అభ్యాసం",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "te:letters",
+          "titleTamil": "గుంపు 1",
+          "titleEnglish": "Group 1",
+          "grade": 1,
+          "letters": "అ ల క ప",
+          "words": "పలక కల వల పదం"
+        },
+        {
+          "id": "te:group_2",
+          "titleTamil": "గుంపు 2",
+          "titleEnglish": "Group 2",
+          "grade": 1,
+          "letters": "వ డ న గ",
+          "words": "వడ నగ గడ పడవ"
+        },
+        {
+          "id": "te:group_3",
+          "titleTamil": "గుంపు 3",
+          "titleEnglish": "Group 3",
+          "grade": 1,
+          "letters": "మ ర త ట",
+          "words": "మరక తమ టపటప రవ"
+        },
+        {
+          "id": "te:group_4",
+          "titleTamil": "గుంపు 4",
+          "titleEnglish": "Group 4",
+          "grade": 1,
+          "letters": "ద స జ బ",
+          "words": "దడ జడ బలపం సరదా"
+        },
+        {
+          "id": "te:group_5",
+          "titleTamil": "గుంపు 5",
+          "titleEnglish": "Group 5",
+          "grade": 1,
+          "letters": "చ హ ళ శ",
+          "words": "పచ్చ హలం కళ శనగ"
+        },
+        {
+          "id": "te:group_6",
+          "titleTamil": "గుంపు 6",
+          "titleEnglish": "Group 6",
+          "grade": 1,
+          "letters": "ఇ ఉ ఎ ఒ",
+          "words": "ఇల ఉమ ఎర ఒక"
+        },
+        {
+          "id": "te:group_7",
+          "titleTamil": "గుంపు 7",
+          "titleEnglish": "Group 7",
+          "grade": 1,
+          "letters": "ఆ ఈ ఊ ఏ",
+          "words": "ఆట ఈత ఊయల ఏడు"
+        },
+        {
+          "id": "te:group_8",
+          "titleTamil": "మూడు అక్షరాలు",
+          "titleEnglish": "Group 8",
+          "grade": 1,
+          "letters": "క మ ల న",
+          "words": "కమలం నయనం జలజ పనస మరక గడప"
+        },
+        {
+          "id": "te:group_9",
+          "titleTamil": "ఆ గుణింతం",
+          "titleEnglish": "Group 9",
+          "grade": 2,
+          "letters": "ా క ట త",
+          "words": "కాకి తాత మామ బాతు గాలి"
+        },
+        {
+          "id": "te:group_10",
+          "titleTamil": "ఇ ఈ గుణింతాలు",
+          "titleEnglish": "Group 10",
+          "grade": 2,
+          "letters": "ి ీ ప ల",
+          "words": "పిలక చిలక నీరు పీట తీగ"
+        },
+        {
+          "id": "te:group_11",
+          "titleTamil": "ఉ ఊ గుణింతాలు",
+          "titleEnglish": "Group 11",
+          "grade": 2,
+          "letters": "ు ూ ప ల",
+          "words": "పులి ముల్లు పూలు మూట నూనె"
+        },
+        {
+          "id": "te:group_12",
+          "titleTamil": "ఎ ఏ గుణింతాలు",
+          "titleEnglish": "Group 12",
+          "grade": 2,
+          "letters": "ె ే చ మ",
+          "words": "చెవి చెరకు మేక తేనె వేలు"
+        },
+        {
+          "id": "te:group_13",
+          "titleTamil": "ఒ ఓ గుణింతాలు",
+          "titleEnglish": "Group 13",
+          "grade": 2,
+          "letters": "ొ ో క ట",
+          "words": "కొడవలి కోడి కోతి టోపీ పొలం"
+        },
+        {
+          "id": "te:group_14",
+          "titleTamil": "ఐ ఔ గుణింతాలు",
+          "titleEnglish": "Group 14",
+          "grade": 2,
+          "letters": "ై ౌ ప గ",
+          "words": "పైరు మైదానం గౌను పౌరుడు"
+        },
+        {
+          "id": "te:group_15",
+          "titleTamil": "సున్న",
+          "titleEnglish": "Group 15",
+          "grade": 2,
+          "letters": "ం అ బ",
+          "words": "అందం బంతి పండు కంచం గంట"
+        },
+        {
+          "id": "te:group_16",
+          "titleTamil": "రెండు గుణింతాలు",
+          "titleEnglish": "Group 16",
+          "grade": 2,
+          "letters": "ా ి ు ె",
+          "words": "గాడిద చీమ దువ్వెన బెలూన్"
+        },
+        {
+          "id": "te:group_17",
+          "titleTamil": "ద్విత్వాక్షరాలు",
+          "titleEnglish": "Group 17",
+          "grade": 3,
+          "letters": "క్క ప్ప ట్ట న్న",
+          "words": "అక్క అప్ప గుట్ట అన్న పిల్లి"
+        },
+        {
+          "id": "te:group_18",
+          "titleTamil": "సంయుక్తాక్షరాలు",
+          "titleEnglish": "Group 18",
+          "grade": 3,
+          "letters": "స్త ప్ర ర్య క్ష",
+          "words": "పుస్తకం ప్రశ్న సూర్యుడు పక్షి"
+        },
+        {
+          "id": "te:group_19",
+          "titleTamil": "ఒత్తులు",
+          "titleEnglish": "Group 19",
+          "grade": 3,
+          "letters": "్ క ర మ",
+          "words": "చక్రం గ్రామం కర్ర బొమ్మ ధర్మం"
+        },
+        {
+          "id": "te:group_20",
+          "titleTamil": "పెద్ద పదాలు",
+          "titleEnglish": "Group 20",
+          "grade": 3,
+          "letters": "స త ర ల",
+          "words": "సీతాకోకచిలుక గ్రంథాలయం ఇంద్రధనుస్సు తేనెటీగ"
+        },
+        {
+          "id": "te:group_21",
+          "titleTamil": "మహాప్రాణాలు",
+          "titleEnglish": "Group 21",
+          "grade": 3,
+          "letters": "ఖ ఘ ధ భ",
+          "words": "శంఖం మేఘం ధనం భయం రథం"
+        },
+        {
+          "id": "te:group_22",
+          "titleTamil": "పోలిన ధ్వనులు",
+          "titleEnglish": "Group 22",
+          "grade": 3,
+          "letters": "ల ళ స శ",
+          "words": "కల కళ సమయం శనివారం పలక తాళం"
+        }
       ]
     }
   ]

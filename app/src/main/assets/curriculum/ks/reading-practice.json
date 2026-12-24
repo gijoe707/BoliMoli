@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "sections": [
+    {
+      "id": "ks:reading",
+      "titleTamil": "رَلِتھ پَرُن",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "ks:group_1",
+          "titleTamil": "ٹولی ۱",
+          "titleEnglish": "Group 1",
+          "grade": 1,
+          "letters": "ا ب ک ر",
+          "words": "آب بَب کَر سَر"
+        },
+        {
+          "id": "ks:group_2",
+          "titleTamil": "ٹولی ۲",
+          "titleEnglish": "Group 2",
+          "grade": 1,
+          "letters": "ن س د و",
+          "words": "نَس دۄد وَن وُہ"
+        },
+        {
+          "id": "ks:group_3",
+          "titleTamil": "ٹولی ۳",
+          "titleEnglish": "Group 3",
+          "grade": 1,
+          "letters": "گ ر ل م",
+          "words": "گُر گام مول مَس"
+        },
+        {
+          "id": "ks:group_4",
+          "titleTamil": "ٹولی ۴",
+          "titleEnglish": "Group 4",
+          "grade": 1,
+          "letters": "پ ش ت ی",
+          "words": "پوش پَن تیٖل یُن"
+        },
+        {
+          "id": "ks:group_5",
+          "titleTamil": "ٹولی ۵",
+          "titleEnglish": "Group 5",
+          "grade": 1,
+          "letters": "ژ ہ ز ق",
+          "words": "ژۆٹ ہوٗن زوٗن قَلَم"
+        },
+        {
+          "id": "ks:group_6",
+          "titleTamil": "ٹولی ۶",
+          "titleEnglish": "Group 6",
+          "grade": 1,
+          "letters": "ج چ خ ع",
+          "words": "موج مُج خَر جُمعہ"
+        },
+        {
+          "id": "ks:group_7",
+          "titleTamil": "ٹولی ۷",
+          "titleEnglish": "Group 7",
+          "grade": 1,
+          "letters": "ٹ ڈ ط ف",
+          "words": "کۆٹ ڈوٗن طوطہٕ سَفید"
+        },
+        {
+          "id": "ks:group_8",
+          "titleTamil": "ترٛےٚ حرف",
+          "titleEnglish": "Group 8",
+          "grade": 1,
+          "letters": "ک ل م ن",
+          "words": "کَمَر قَلَم مَکان دُکان"
+        },
+        {
+          "id": "ks:group_9",
+          "titleTamil": "زَبَر",
+          "titleEnglish": "Group 9",
+          "grade": 2,
+          "letters": "َ ک ن د",
+          "words": "کَن نَس دَنٛد سَر"
+        },
+        {
+          "id": "ks:group_10",
+          "titleTamil": "زیر",
+          "titleEnglish": "Group 10",
+          "grade": 2,
+          "letters": "ِ ک ن ت",
+          "words": "نِش کِتاب بِہُن"
+        },
+        {
+          "id": "ks:group_11",
+          "titleTamil": "پیش",
+          "titleEnglish": "Group 11",
+          "grade": 2,
+          "letters": "ُ ک ل ت",
+          "words": "کُل تُل گُر شُر"
+        },
+        {
+          "id": "ks:group_12",
+          "titleTamil": "واو",
+          "titleEnglish": "Group 12",
+          "grade": 2,
+          "letters": "و ر ز ن",
+          "words": "روٗد زوٗن ڈوٗن شیر"
+        },
+        {
+          "id": "ks:group_13",
+          "titleTamil": "اَلِف",
+          "titleEnglish": "Group 13",
+          "grade": 2,
+          "letters": "ا ک م س",
+          "words": "کاو ساس مال گاڈ"
+        },
+        {
+          "id": "ks:group_14",
+          "titleTamil": "ۄ تہٕ ۆ",
+          "titleEnglish": "Group 14",
+          "grade": 2,
+          "letters": "ۄ ۆ ک ٹ",
+          "words": "دۄد دۄہ کۆٹ اۆڈ"
+        },
+        {
+          "id": "ks:group_15",
+          "titleTamil": "ی",
+          "titleEnglish": "Group 15",
+          "grade": 2,
+          "letters": "ی ش ت",
+          "words": "تیٖل شیٖن ریش"
+        },
+        {
+          "id": "ks:group_16",
+          "titleTamil": "ٔ تہٕ ٲ",
+          "titleEnglish": "Group 16",
+          "grade": 2,
+          "letters": "ٔ ٲ",
+          "words": "دٔہ کٔنؠ ٲس ٲٹھ"
+        },
+        {
+          "id": "ks:group_17",
+          "titleTamil": "دو چشمی ھ",
+          "titleEnglish": "Group 17",
+          "grade": 3,
+          "letters": "پھ تھ کھ",
+          "words": "پھۆل تھَل کھَر"
+        },
+        {
+          "id": "ks:group_18",
+          "titleTamil": "ژ تہٕ ژھ",
+          "titleEnglish": "Group 18",
+          "grade": 3,
+          "letters": "ژ ژھ",
+          "words": "ژور ژھاے ژۆٹ"
+        },
+        {
+          "id": "ks:group_19",
+          "titleTamil": "ؠ",
+          "titleEnglish": "Group 19",
+          "grade": 3,
+          "letters": "ؠ ر",
+          "words": "رؠتھ گؠو زؠو"
+        },
+        {
+          "id": "ks:group_20",
+          "titleTamil": "ٕ",
+          "titleEnglish": "Group 20",
+          "grade": 3,
+          "letters": "ٕ ز ت",
+          "words": "زٕ دٕہ گۄگٕج"
+        },
+        {
+          "id": "ks:group_21",
+          "titleTamil": "ڊگٕر لَفظ",
+          "titleEnglish": "Group 21",
+          "grade": 3,
+          "letters": "ک ت ن",
+          "words": "کُتُب خانہٕ پَنہٕ پونٛپُر دَروازٕ"
+        },
+        {
+          "id": "ks:group_22",
+          "titleTamil": "ہِوی آواز",
+          "titleEnglish": "Group 22",
+          "grade": 3,
+          "letters": "س ص ز ذ",
+          "words": "سَبٕز زَنٛگ سَوال سَزا"
+        }
+      ]
+    }
+  ]
+}
