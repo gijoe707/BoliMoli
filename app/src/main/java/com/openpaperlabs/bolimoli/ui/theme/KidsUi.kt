@@ -806,6 +806,7 @@ private fun ScoreStar(filled: Boolean, onDark: Boolean, modifier: Modifier = Mod
     }
 }
 
+/** Dots that fall once from the top of the space to the bottom and are gone at the end. Lay it behind the content. */
 @Composable
 fun KidsConfetti(modifier: Modifier = Modifier) {
     val drops = remember { List(12) { it } }
@@ -816,15 +817,18 @@ fun KidsConfetti(modifier: Modifier = Modifier) {
             val fall = remember { Animatable(0f) }
             LaunchedEffect(index) {
                 delay(index * 90L)
-                fall.animateTo(1f, tween(1600))
+                fall.animateTo(1f, tween(2400))
             }
             androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
                 val x = width * (0.08f + (index * 0.075f) % 0.84f)
-                val y = -24f + fall.value * (height + 48f)
+                val radius = if (index % 3 == 0) 10.dp.toPx() else 7.dp.toPx()
+                // Starts just above the space, ends just below it, and fades over the last quarter
+                val y = -radius + fall.value * (height + 2 * radius)
                 drawCircle(
                     color = if (index % 2 == 0) BoliStarGold else BoliStreakOrange,
-                    radius = if (index % 3 == 0) 10.dp.toPx() else 7.dp.toPx(),
-                    center = Offset(x, y)
+                    radius = radius,
+                    center = Offset(x, y),
+                    alpha = ((1f - fall.value) * 4f).coerceIn(0f, 1f)
                 )
             }
         }

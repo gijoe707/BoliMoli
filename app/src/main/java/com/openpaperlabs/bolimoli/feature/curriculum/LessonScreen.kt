@@ -464,76 +464,75 @@ fun LessonCompletionView(
     onRandom: (() -> Unit)?,
     onBackToPath: () -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .kidsSky()
-            .padding(32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Box(modifier = Modifier.fillMaxWidth().height(160.dp)) {
-            KidsConfetti(Modifier.fillMaxSize())
-            KiliCheer(modifier = Modifier.align(Alignment.Center), height = 180.dp)
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = stringResource(R.string.ui_lesson_complete),
-            fontFamily = KidsLatin,
-            fontSize = 32.sp,
-            fontWeight = FontWeight.Bold,
-            color = BoliTextPrimaryLight
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            repeat(3) { index ->
-                KidsStarCoin(filled = index < starsGained)
-            }
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = stringResource(R.string.ui_stars_earned, starsGained),
-            fontFamily = KidsLatin,
-            fontWeight = FontWeight.Bold,
-            fontSize = 24.sp,
-            color = BoliTextPrimaryLight
-        )
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+    Box(modifier = Modifier.fillMaxSize().kidsSky()) {
+        KidsConfetti(Modifier.fillMaxSize())
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
+            KiliCheer(height = 180.dp)
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = stringResource(R.string.ui_lesson_complete),
+                fontFamily = KidsLatin,
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold,
+                color = BoliTextPrimaryLight
+            )
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                repeat(3) { index ->
+                    KidsStarCoin(filled = index < starsGained)
+                }
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = stringResource(R.string.ui_stars_earned, starsGained),
+                fontFamily = KidsLatin,
+                fontWeight = FontWeight.Bold,
+                fontSize = 24.sp,
+                color = BoliTextPrimaryLight
+            )
+
+            Spacer(modifier = Modifier.height(32.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                KidsButton(
+                    label = stringResource(R.string.ui_random),
+                    onClick = { onRandom?.invoke() },
+                    enabled = onRandom != null,
+                    container = Color.White,
+                    lip = StageLip,
+                    contentColor = BoliPurple,
+                    modifier = Modifier.weight(1f)
+                )
+                KidsButton(
+                    label = stringResource(R.string.ui_next),
+                    onClick = { onNext?.invoke() },
+                    enabled = onNext != null,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
             KidsButton(
-                label = stringResource(R.string.ui_random),
-                onClick = { onRandom?.invoke() },
-                enabled = onRandom != null,
+                label = stringResource(R.string.ui_back_to_path),
+                onClick = onBackToPath,
                 container = Color.White,
                 lip = StageLip,
                 contentColor = BoliPurple,
-                modifier = Modifier.weight(1f)
-            )
-            KidsButton(
-                label = stringResource(R.string.ui_next),
-                onClick = { onNext?.invoke() },
-                enabled = onNext != null,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.fillMaxWidth()
             )
         }
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        KidsButton(
-            label = stringResource(R.string.ui_back_to_path),
-            onClick = onBackToPath,
-            container = Color.White,
-            lip = StageLip,
-            contentColor = BoliPurple,
-            modifier = Modifier.fillMaxWidth()
-        )
     }
 }
 

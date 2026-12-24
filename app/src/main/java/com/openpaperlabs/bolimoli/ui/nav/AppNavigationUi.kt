@@ -9,7 +9,6 @@ import android.content.ContextWrapper
 import android.content.res.Configuration
 import android.content.res.Resources
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -77,6 +76,7 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliText
 import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
 import com.openpaperlabs.bolimoli.ui.theme.KidsTamilDisplay
 import com.openpaperlabs.bolimoli.ui.theme.StopGlyph
+import com.openpaperlabs.bolimoli.ui.theme.StopIcon
 
 /**
  * Labels are shown twice: in the learning language and in the interface language.
@@ -323,7 +323,7 @@ fun AppDrawerContent(
                 fontWeight = FontWeight.Bold,
                 fontFamily = KidsTamil,
                 color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
+                modifier = Modifier.padding(horizontal = 28.dp, vertical = 12.dp)
             )
 
             if (profileName != null) {
@@ -331,85 +331,58 @@ fun AppDrawerContent(
                     text = "${profileAvatar.orEmpty()} $profileName".trim(),
                     fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 8.dp)
+                    modifier = Modifier.padding(start = 28.dp, end = 28.dp, bottom = 8.dp)
                 )
-                NavigationDrawerItem(
-                    label = {
-                        Column {
-                            Text(
-                                stringResource(R.string.ui_learning_language),
-                                fontFamily = KidsTamil
-                            )
-                            Text(
-                                learningLanguageName,
-                                fontSize = 14.sp,
-                                fontFamily = KidsTamil,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    },
-                    selected = false,
-                    onClick = { showLearningLanguageDialog = true },
-                    modifier = Modifier.padding(horizontal = 12.dp)
+                MenuRow(
+                    icon = StopIcon.LearningLanguage,
+                    title = stringResource(R.string.ui_learning_language),
+                    detail = learningLanguageName,
+                    onClick = { showLearningLanguageDialog = true }
                 )
-                NavigationDrawerItem(
-                    label = {
-                        Column {
-                            Text(
-                                stringResource(R.string.ui_interface_language),
-                                fontFamily = KidsTamil
-                            )
-                            Text(
-                                interfaceLanguageName(interfaceLanguageTag),
-                                fontSize = 14.sp,
-                                fontFamily = KidsTamil,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    },
-                    selected = false,
-                    onClick = { showInterfaceLanguageDialog = true },
-                    modifier = Modifier.padding(horizontal = 12.dp)
+                MenuRow(
+                    icon = StopIcon.InterfaceLanguage,
+                    title = stringResource(R.string.ui_interface_language),
+                    detail = interfaceLanguageName(interfaceLanguageTag),
+                    onClick = { showInterfaceLanguageDialog = true }
                 )
             }
 
-            NavigationDrawerItem(
-                icon = { DestinationIcon(AppMenu.home) },
-                label = {
-                    DestinationLabel(
-                        labels.menu(AppMenu.home.label.key),
-                        stringResource(AppMenu.home.titleRes)
-                    )
-                },
+            val showInterfaceLine = needsInterfaceLine()
+            MenuRow(
+                icon = AppMenu.iconFor(AppMenu.home.screen, labels),
+                title = labels.menu(AppMenu.home.label.key),
+                detail = stringResource(AppMenu.home.titleRes).takeIf { showInterfaceLine },
                 selected = highlighted == AppMenu.home.screen,
-                onClick = { onNavigate(AppMenu.home.screen) },
-                modifier = Modifier.padding(horizontal = 12.dp).heightIn(min = 56.dp)
+                onClick = { onNavigate(AppMenu.home.screen) }
             )
 
             AppMenu.sections.forEach { section ->
                 val expanded = expandedId == section.id
-                SectionHeader(
-                    titleLearning = labels.menu(section.label.key),
-                    titleInterface = stringResource(section.titleRes),
-                    expanded = expanded,
-                    onClick = { expandedId = if (expanded) null else section.id }
+                val sectionTitle = stringResource(section.titleRes)
+                MenuRow(
+                    icon = section.icon,
+                    title = labels.menu(section.label.key),
+                    detail = sectionTitle.takeIf { showInterfaceLine },
+                    onClick = { expandedId = if (expanded) null else section.id },
+                    trailing = {
+                        val action = stringResource(if (expanded) R.string.ui_collapse else R.string.ui_expand)
+                        Icon(
+                            imageVector = if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
+                            contentDescription = "$action $sectionTitle",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
                 )
                 AnimatedVisibility(visible = expanded) {
                     Column {
                         section.items.filterNot { it.screen in hiddenScreens }.forEach { item ->
-                            NavigationDrawerItem(
-                                icon = { DestinationIcon(item) },
-                                label = {
-                                    DestinationLabel(
-                                        labels.menu(item.label.key),
-                                        stringResource(item.titleRes)
-                                    )
-                                },
+                            MenuRow(
+                                icon = AppMenu.iconFor(item.screen, labels),
+                                title = labels.menu(item.label.key),
+                                detail = stringResource(item.titleRes).takeIf { showInterfaceLine },
                                 selected = highlighted == item.screen,
-                                onClick = { onNavigate(item.screen) },
-                                modifier = Modifier
-                                    .padding(horizontal = 12.dp)
-                                    .heightIn(min = 56.dp)
+                                nested = true,
+                                onClick = { onNavigate(item.screen) }
                             )
                         }
                     }
@@ -445,68 +418,52 @@ fun AppDrawerContent(
     }
 }
 
+/**
+ * Every row of the menu, so icons, text and heights line up whatever the row does.
+ * [nested] rows belong to the open section above them and sit a step further in.
+ */
 @Composable
-private fun SectionHeader(
-    titleLearning: String,
-    titleInterface: String,
-    expanded: Boolean,
-    onClick: () -> Unit
+private fun MenuRow(
+    icon: StopIcon,
+    title: String,
+    detail: String?,
+    onClick: () -> Unit,
+    selected: Boolean = false,
+    nested: Boolean = false,
+    trailing: (@Composable () -> Unit)? = null
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onClick() }
-            .padding(horizontal = 24.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                titleLearning,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = KidsTamil,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            if (needsInterfaceLine()) {
-                Text(
-                    titleInterface,
-                    fontSize = 14.sp,
-                    fontFamily = KidsTamil,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+    NavigationDrawerItem(
+        icon = {
+            Box(Modifier.size(32.dp), contentAlignment = Alignment.Center) {
+                StopGlyph(icon, tint = BoliPurple, size = 26.dp)
             }
-        }
-        Icon(
-            imageVector = if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
-            contentDescription = if (expanded)
-                "${stringResource(R.string.ui_collapse)} $titleInterface"
-            else
-                "${stringResource(R.string.ui_expand)} $titleInterface",
-            tint = MaterialTheme.colorScheme.primary
-        )
-    }
-}
-
-@Composable
-private fun DestinationIcon(destination: MenuDestination) {
-    Box(Modifier.size(32.dp), contentAlignment = Alignment.Center) {
-        StopGlyph(AppMenu.iconFor(destination.screen, LocalPackLabels.current), tint = BoliPurple, size = 26.dp)
-    }
-}
-
-@Composable
-private fun DestinationLabel(titleLearning: String, titleInterface: String) {
-    Column {
-        Text(titleLearning, fontSize = 16.sp, fontWeight = FontWeight.Medium, fontFamily = KidsTamil)
-        if (needsInterfaceLine()) {
-            Text(
-                titleInterface,
-                fontSize = 14.sp,
-                fontFamily = KidsTamil,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
+        },
+        label = {
+            Column {
+                Text(
+                    title,
+                    fontSize = 16.sp,
+                    fontWeight = if (nested) FontWeight.Medium else FontWeight.Bold,
+                    fontFamily = KidsTamil,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                if (detail != null) {
+                    Text(
+                        detail,
+                        fontSize = 14.sp,
+                        fontFamily = KidsTamil,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        },
+        badge = trailing,
+        selected = selected,
+        onClick = onClick,
+        modifier = Modifier
+            .padding(start = if (nested) 32.dp else 12.dp, end = 12.dp)
+            .heightIn(min = 56.dp)
+    )
 }
 
 /** One line under the top bar when the phone has no voice for the learning language. */

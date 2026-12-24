@@ -5,14 +5,20 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.AutoStories
+import androidx.compose.material.icons.rounded.Create
 import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.Extension
+import androidx.compose.material.icons.rounded.FamilyRestroom
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Insights
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.QuestionMark
 import androidx.compose.material.icons.rounded.RecordVoiceOver
+import androidx.compose.material.icons.rounded.School
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -52,6 +58,14 @@ sealed interface StopIcon {
         val ParentDashboard = Vector(Icons.Rounded.Insights)
         val Profiles = Vector(Icons.Rounded.People)
         val Licenses = Vector(Icons.Rounded.Info)
+
+        // Menu only: the two language settings and the accordion groups
+        val LearningLanguage = Vector(Icons.Rounded.School)
+        val InterfaceLanguage = Vector(Icons.Rounded.Language)
+        val LettersGroup = Vector(Icons.Rounded.Create)
+        val PracticeGroup = Vector(Icons.Rounded.Extension)
+        val ReadingGroup = Vector(Icons.Rounded.AutoStories)
+        val ParentsGroup = Vector(Icons.Rounded.FamilyRestroom)
     }
 }
 

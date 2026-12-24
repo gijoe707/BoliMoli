@@ -29,6 +29,7 @@ data class MenuSection(
     val id: String,
     val label: MenuLabel,
     @StringRes val titleRes: Int,
+    val icon: StopIcon,
     val items: List<MenuDestination>
 )
 
@@ -39,6 +40,7 @@ object AppMenu {
     val sections: List<MenuSection> = listOf(
         MenuSection(
             id = "letters", label = MenuLabel.LETTERS, titleRes = R.string.ui_menu_letters,
+            icon = StopIcon.LettersGroup,
             items = listOf(
                 MenuDestination(AppScreen.VOWELS, MenuLabel.VOWELS, R.string.ui_menu_vowels),
                 MenuDestination(AppScreen.CONSONANTS, MenuLabel.CONSONANTS, R.string.ui_menu_consonants),
@@ -47,6 +49,7 @@ object AppMenu {
         ),
         MenuSection(
             id = "practice", label = MenuLabel.PRACTICE, titleRes = R.string.ui_practice,
+            icon = StopIcon.PracticeGroup,
             items = listOf(
                 MenuDestination(AppScreen.VOCABULARY_SPEECH, MenuLabel.VOCABULARY, R.string.ui_menu_vocabulary),
                 MenuDestination(AppScreen.TALK, MenuLabel.TALK, R.string.ui_menu_talk),
@@ -56,6 +59,7 @@ object AppMenu {
         ),
         MenuSection(
             id = "reading", label = MenuLabel.READING, titleRes = R.string.ui_menu_reading,
+            icon = StopIcon.ReadingGroup,
             items = listOf(
                 MenuDestination(AppScreen.READ_ALOUD, MenuLabel.STORIES, R.string.ui_menu_stories),
                 MenuDestination(AppScreen.CUSTOM_READER, MenuLabel.CUSTOM, R.string.ui_menu_custom)
@@ -63,6 +67,7 @@ object AppMenu {
         ),
         MenuSection(
             id = "parents", label = MenuLabel.PARENTS, titleRes = R.string.ui_menu_parents,
+            icon = StopIcon.ParentsGroup,
             items = listOf(
                 MenuDestination(AppScreen.PARENT_DASHBOARD, MenuLabel.PARENT_DASHBOARD, R.string.ui_parent_dashboard),
                 MenuDestination(AppScreen.PROFILE_SELECT, MenuLabel.SWITCH_PROFILE, R.string.ui_switch_profile),
