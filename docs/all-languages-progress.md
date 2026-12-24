@@ -37,15 +37,17 @@ Words and stories are per Grade 1/2/3; minimums are 80 words and 5 stories per g
 | kok | 337 | 85/90/102 | 8/8/7 | 5/5/5 | none | includes ळ; low confidence |
 | mai | 328 | 85/99/106 | 8/8/6 | 5/5/5 | none | low confidence |
 | sd | 539 | 83/95/110 | 8/8/6 | 5/5/5 | none | right to left, Perso-Arabic; low confidence |
-| sat | 156 | 82/81/81 | 8/8/6 | 3/1/1 | yes | story grammar and labels unchecked |
-| mni | 183 | 82/82/81 | 8/8/6 | 3/1/1 | yes | lonsum finals; story grammar and labels unchecked |
-| ks | 656 | 83/90/123 | 8/8/6 | 3/1/1 | yes | right to left; story grammar and labels unchecked |
-| brx | 324 | 81/81/84 | 8/8/6 | 5/2/1 | yes | story grammar and labels unchecked |
-| doi | 335 | 86/95/98 | 8/8/6 | 5/2/1 | yes | story grammar and labels unchecked; most words could not be checked against a source |
+| sat | 156 | 82/81/81 | 8/8/6 | 5/5/5 | none | story grammar and labels unchecked |
+| mni | 183 | 82/82/81 | 8/8/6 | 5/5/5 | none | lonsum finals; story grammar and labels unchecked |
+| ks | 656 | 83/90/123 | 8/8/6 | 5/5/5 | none | right to left; story grammar and labels unchecked |
+| brx | 324 | 81/81/84 | 8/8/6 | 5/5/5 | none | story grammar and labels unchecked |
+| doi | 335 | 86/95/98 | 8/8/6 | 5/5/5 | none | story grammar and labels unchecked; most words could not be checked against a source |
 
 Tamil (ta) top-up: vocabulary, 14 stories, 7 reading groups, 9 long quiz words; vowel-series groups marked Grade 2; months and proverbs marked Grade 3. No shortfalls.
 
 Public sources used to check words for the five languages the writer knows least (2026-12-24): Santali, Manipuri, Kashmiri from English Wiktionary extracts at https://kaikki.org/dictionary/ ; Bodo and Dogri from Wikimedia Incubator (https://incubator.wikimedia.org, Wt/brx, Wp/dgo) and English Wiktionary; day and month names from CLDR. Words not found are listed at the top of each review sheet. A native speaker is needed before release.
+
+44 stories were added later for these five (2026-12-24) to reach 5 per grade. They reuse the sentence patterns of the earlier stories, have not been checked against any source, and each review sheet lists them to be checked first.
 
 ## Cannot be expressed without logic changes
 - The app treats all Tamil stories as approved (`LanguageContent.storyReviewStatus`), so the new Tamil stories show no draft notice.

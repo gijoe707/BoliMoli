@@ -4,12 +4,11 @@ All of this was written by an AI and no speaker has checked it. You do not need 
 
 ## Least sure about
 
-- - LOW CONFIDENCE. The writer knows little Santali. Words were checked against English Wiktionary's Santali entries (via kaikki.org, 2026-12-24) and CLDR for day and month names; words not found there are listed at the end of this sheet.
-- - The stories, button labels and grammar have NOT been checked against any source and probably contain errors. Do not release before a Santali speaker has rewritten what is wrong.
-- - Several vocabulary entries are missing because no trustworthy word was found.
-- - Words not found in the dictionary, check first: ᱦᱚᱞᱚᱝ (Flour)
-
-Below the planned amount: stories.1 = 3, stories.2 = 1, stories.3 = 1
+- CHECK THESE STORIES FIRST. They were added last, from the sentence patterns of the earlier stories, and are the least reliable text in this pack: ᱥᱮᱛᱟ; ᱜᱟᱹᱭ; ᱤᱧᱟᱜ ᱟᱭᱚ; ᱜᱟᱰᱟ; ᱤᱧᱟᱜ ᱜᱟᱛᱮ; ᱵᱤᱨ; ᱤᱧᱟᱜ ᱟᱥᱲᱟ; ᱫᱟᱜ ᱫᱤᱱ; ᱤᱧᱟᱜ ᱟᱡᱤ; ᱡᱤᱵ ᱡᱤᱭᱟᱹᱞᱤ
+- LOW CONFIDENCE. The writer knows little Santali. Words were checked against English Wiktionary's Santali entries (via kaikki.org, 2026-12-24) and CLDR for day and month names; words not found there are listed at the end of this sheet.
+- The stories, button labels and grammar have NOT been checked against any source and probably contain errors. Do not release before a Santali speaker has rewritten what is wrong.
+- Several vocabulary entries are missing because no trustworthy word was found.
+- Words not found in the dictionary, check first: ᱦᱚᱞᱚᱝ (Flour)
 
 ## Letters
 
@@ -312,3 +311,43 @@ The 120 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: ᱤᱧᱟᱜ ᱟᱛᱳ
 
 ᱤᱧᱟᱜ ᱟᱛᱳ ᱫᱚ ᱟᱹᱰᱤ ᱪᱚᱨᱚᱠ ᱜᱮᱭᱟ ᱟᱨ ᱥᱟᱯᱷᱟ᱾ ᱟᱛᱳ ᱥᱳᱨ ᱨᱮ ᱢᱤᱫᱴᱟᱝ ᱢᱟᱨᱟᱝ ᱵᱩᱨᱩ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱵᱩᱨᱩ ᱨᱮ ᱟᱭᱢᱟ ᱫᱟᱨᱮ ᱟᱨ ᱵᱟᱦᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱟᱞᱮ ᱟᱛᱳ ᱨᱮ ᱢᱤᱫᱴᱟᱝ ᱦᱩᱰᱤᱧ ᱜᱟᱰᱟ ᱦᱚᱸ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱜᱟᱰᱟ ᱨᱮᱭᱟᱜ ᱫᱟᱜ ᱫᱚ ᱟᱹᱰᱤ ᱨᱟᱵᱟᱝ ᱟᱨ ᱥᱟᱯᱷᱟ ᱜᱮᱭᱟ᱾ ᱥᱮᱛᱟᱜ ᱨᱮ ᱜᱤᱫᱽᱨᱟᱹ ᱠᱚ ᱟᱥᱲᱟ ᱛᱮ ᱠᱚ ᱥᱮᱱᱚᱜᱼᱟ᱾ ᱟᱥᱲᱟ ᱨᱮ ᱩᱱᱠᱩ ᱯᱚᱛᱚᱵ ᱠᱚ ᱯᱟᱲᱦᱟᱣᱟ ᱟᱨ ᱠᱚ ᱚᱞᱟ᱾ ᱛᱟᱨᱟᱥᱤᱧ ᱨᱮ ᱜᱤᱫᱽᱨᱟᱹ ᱠᱚ ᱟᱹᱰᱤ ᱠᱚ ᱮᱱᱮᱡ ᱟ ᱚᱲᱟᱜ ᱥᱳᱨ᱾ ᱧᱤᱫᱟᱹ ᱨᱮ ᱥᱮᱨᱢᱟ ᱨᱮ ᱤᱯᱤᱞ ᱟᱨ ᱪᱟᱸᱫᱚ ᱠᱚ ᱧᱮᱞᱚᱜᱼᱟ᱾ ᱤᱧ ᱫᱚ ᱤᱧᱟᱜ ᱟᱛᱳ ᱟᱹᱰᱤ ᱜᱮᱧ ᱠᱩᱥᱤᱭᱟᱜᱼᱟ ᱟᱨ ᱢᱟᱱᱟᱣᱟ᱾
+
+### Grade 1: ᱥᱮᱛᱟ
+
+ᱱᱩᱭ ᱫᱚ ᱥᱮᱛᱟ ᱠᱟᱱᱟᱭ᱾ ᱥᱮᱛᱟ ᱫᱚ ᱢᱟᱨᱟᱝ ᱜᱮᱭᱟᱭ᱾ ᱥᱮᱛᱟ ᱫᱟᱠᱟ ᱡᱚᱢᱟᱭ᱾ ᱥᱮᱛᱟ ᱚᱲᱟᱜ ᱨᱮ ᱢᱮᱱᱟᱭᱟ᱾
+
+### Grade 1: ᱜᱟᱹᱭ
+
+ᱱᱩᱭ ᱫᱚ ᱜᱟᱹᱭ ᱠᱟᱱᱟᱭ᱾ ᱜᱟᱹᱭ ᱫᱚ ᱯᱳᱱᱰ ᱜᱮᱭᱟᱭ᱾ ᱜᱟᱹᱭ ᱜᱷᱟᱸᱥ ᱡᱚᱢᱟᱭ᱾ ᱜᱟᱹᱭ ᱛᱳᱣᱟ ᱮᱢᱟᱭ᱾
+
+### Grade 2: ᱤᱧᱟᱜ ᱟᱭᱚ
+
+ᱱᱩᱭ ᱫᱚ ᱤᱧᱟᱜ ᱟᱭᱚ ᱠᱟᱱᱟᱭ᱾ ᱤᱧᱟᱜ ᱟᱭᱚ ᱫᱚ ᱟᱹᱰᱤ ᱪᱚᱨᱚᱠ ᱜᱮᱭᱟᱭ᱾ ᱟᱭᱚ ᱫᱚ ᱫᱟᱠᱟ ᱟᱨ ᱩᱛᱟᱹᱱ ᱵᱮᱱᱟᱣᱟᱭ᱾ ᱤᱧ ᱫᱚ ᱟᱭᱚ ᱥᱟᱶ ᱫᱟᱠᱟ ᱡᱚᱢᱟᱹᱧ᱾ ᱟᱭᱚ ᱫᱚ ᱤᱧ ᱛᱳᱣᱟ ᱮᱢᱟᱹᱧᱟᱭ᱾ ᱤᱧ ᱫᱚ ᱤᱧᱟᱜ ᱟᱭᱚ ᱜᱮᱧ ᱠᱩᱥᱤᱭᱟᱭᱟ᱾
+
+### Grade 2: ᱜᱟᱰᱟ
+
+ᱟᱞᱮ ᱟᱛᱳ ᱥᱳᱨ ᱨᱮ ᱜᱟᱰᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱜᱟᱰᱟ ᱨᱮᱭᱟᱜ ᱫᱟᱜ ᱫᱚ ᱨᱟᱵᱟᱝ ᱜᱮᱭᱟ᱾ ᱜᱟᱰᱟ ᱨᱮ ᱟᱭᱢᱟ ᱦᱟᱹᱠᱩ ᱢᱮᱱᱟᱠᱚᱣᱟ᱾ ᱜᱟᱰᱟ ᱥᱳᱨ ᱨᱮ ᱫᱟᱨᱮ ᱠᱚ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱫᱟᱨᱮ ᱨᱮ ᱪᱮᱺᱬᱮᱹ ᱠᱚ ᱫᱩᱲᱩᱵ ᱟᱠᱟᱱᱟ᱾ ᱤᱧ ᱫᱚ ᱜᱟᱰᱟ ᱨᱮ ᱯᱟᱭᱨᱟᱧ ᱥᱮᱱᱚᱜᱼᱟ᱾
+
+### Grade 2: ᱤᱧᱟᱜ ᱜᱟᱛᱮ
+
+ᱱᱩᱭ ᱫᱚ ᱤᱧᱟᱜ ᱜᱟᱛᱮ ᱠᱟᱱᱟᱭ᱾ ᱤᱧᱟᱜ ᱜᱟᱛᱮ ᱫᱚ ᱟᱹᱰᱤ ᱪᱚᱨᱚᱠ ᱜᱮᱭᱟᱭ᱾ ᱟᱞᱤᱧ ᱫᱚ ᱟᱥᱲᱟ ᱛᱮ ᱞᱤᱧ ᱥᱮᱱᱚᱜᱼᱟ᱾ ᱟᱥᱲᱟ ᱨᱮ ᱟᱞᱤᱧ ᱯᱚᱛᱚᱵ ᱞᱤᱧ ᱯᱟᱲᱦᱟᱣᱟ᱾ ᱛᱟᱨᱟᱥᱤᱧ ᱨᱮ ᱟᱞᱤᱧ ᱟᱹᱰᱤ ᱞᱤᱧ ᱮᱱᱮᱡᱼᱟ᱾ ᱤᱧ ᱫᱚ ᱤᱧᱟᱜ ᱜᱟᱛᱮ ᱜᱮᱧ ᱠᱩᱥᱤᱭᱟᱭᱟ᱾
+
+### Grade 2: ᱵᱤᱨ
+
+ᱟᱞᱮ ᱟᱛᱳ ᱥᱳᱨ ᱨᱮ ᱵᱤᱨ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱵᱤᱨ ᱨᱮ ᱟᱭᱢᱟ ᱢᱟᱨᱟᱝ ᱫᱟᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱵᱤᱨ ᱨᱮ ᱦᱟᱹᱛᱤ ᱟᱨ ᱵᱟᱱᱟ ᱢᱮᱱᱟᱠᱚᱣᱟ᱾ ᱵᱤᱨ ᱨᱮ ᱢᱟᱨᱟᱜ ᱟᱨ ᱢᱤᱨᱩ ᱢᱮᱱᱟᱠᱚᱣᱟ᱾ ᱵᱤᱨ ᱨᱮᱭᱟᱜ ᱦᱚᱭ ᱫᱚ ᱨᱟᱵᱟᱝ ᱜᱮᱭᱟ᱾ ᱤᱧ ᱫᱚ ᱵᱤᱨ ᱟᱹᱰᱤ ᱜᱮᱧ ᱠᱩᱥᱤᱭᱟᱜᱼᱟ᱾
+
+### Grade 3: ᱤᱧᱟᱜ ᱟᱥᱲᱟ
+
+ᱤᱧ ᱫᱚ ᱫᱤᱱᱟᱹᱢ ᱥᱮᱛᱟᱜ ᱨᱮ ᱟᱥᱲᱟ ᱛᱮᱧ ᱥᱮᱱᱚᱜᱼᱟ᱾ ᱟᱞᱮ ᱟᱥᱲᱟ ᱫᱚ ᱟᱛᱳ ᱥᱳᱨ ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱟᱥᱲᱟ ᱨᱮ ᱤᱧᱟᱜ ᱟᱭᱢᱟ ᱜᱟᱛᱮ ᱠᱚ ᱢᱮᱱᱟᱠᱚᱣᱟ᱾ ᱟᱞᱮ ᱫᱚ ᱯᱚᱛᱚᱵ ᱞᱮ ᱯᱟᱲᱦᱟᱣᱟ ᱟᱨ ᱞᱮ ᱚᱞᱟ᱾ ᱢᱟᱪᱮᱛ ᱫᱚ ᱟᱞᱮ ᱱᱟᱶᱟ ᱠᱟᱛᱷᱟ ᱞᱮ ᱪᱮᱫᱼᱟ᱾ ᱟᱥᱲᱟ ᱥᱳᱨ ᱨᱮ ᱢᱤᱫᱴᱟᱝ ᱢᱟᱨᱟᱝ ᱫᱟᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱫᱟᱨᱮ ᱞᱟᱛᱟᱨ ᱨᱮ ᱟᱞᱮ ᱜᱟᱛᱮ ᱠᱚ ᱞᱮ ᱫᱩᱲᱩᱵᱼᱟ᱾ ᱛᱟᱨᱟᱥᱤᱧ ᱨᱮ ᱟᱞᱮ ᱚᱲᱟᱜ ᱛᱮ ᱞᱮ ᱦᱤᱡᱩᱜᱼᱟ᱾ ᱚᱲᱟᱜ ᱨᱮ ᱤᱧ ᱟᱭᱚ ᱠᱟᱛᱷᱟ ᱤᱧ ᱞᱟᱹᱭᱟ᱾ ᱤᱧ ᱫᱚ ᱤᱧᱟᱜ ᱟᱥᱲᱟ ᱟᱹᱰᱤ ᱜᱮᱧ ᱠᱩᱥᱤᱭᱟᱜᱼᱟ᱾
+
+### Grade 3: ᱫᱟᱜ ᱫᱤᱱ
+
+ᱛᱮᱦᱮᱧ ᱥᱮᱨᱢᱟ ᱨᱮ ᱟᱭᱢᱟ ᱦᱮᱺᱫᱮᱹ ᱨᱤᱢᱤᱞ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱛᱷᱚᱲᱟ ᱜᱷᱟᱹᱲᱤᱡ ᱛᱟᱭᱚᱢ ᱟᱹᱰᱤ ᱡᱳᱨ ᱫᱟᱜ ᱮᱦᱚᱵ ᱮᱱᱟ᱾ ᱜᱟᱰᱟ ᱨᱮ ᱟᱨ ᱯᱩᱠᱷᱨᱤ ᱨᱮ ᱫᱟᱜ ᱯᱮᱨᱮᱡ ᱮᱱᱟ᱾ ᱨᱚᱴᱮ ᱠᱚ ᱫᱟᱜ ᱥᱳᱨ ᱨᱮ ᱟᱹᱰᱤ ᱡᱳᱨ ᱠᱚ ᱨᱟᱜᱼᱟ᱾ ᱜᱤᱫᱽᱨᱟᱹ ᱠᱚ ᱪᱟᱛᱚᱢ ᱤᱫᱤ ᱠᱟᱛᱮ ᱚᱲᱟᱜ ᱠᱚ ᱦᱤᱡᱩᱜᱼᱟ᱾ ᱪᱟᱥᱤ ᱠᱚ ᱫᱟᱜ ᱧᱮᱞ ᱠᱟᱛᱮ ᱟᱹᱰᱤ ᱠᱚ ᱨᱟᱹᱥᱠᱟᱹᱜᱼᱟ᱾ ᱦᱳᱲᱳ ᱪᱟᱥ ᱞᱟᱹᱜᱤᱫ ᱟᱭᱢᱟ ᱫᱟᱜ ᱞᱟᱹᱠᱛᱤ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱫᱟᱨᱮ ᱟᱨ ᱜᱷᱟᱸᱥ ᱡᱚᱛᱚ ᱟᱹᱰᱤ ᱦᱟᱹᱨᱤᱭᱟᱹᱲ ᱦᱩᱭᱩᱜᱼᱟ᱾ ᱫᱟᱜ ᱛᱷᱤᱨ ᱛᱟᱭᱚᱢ ᱥᱮᱨᱢᱟ ᱫᱚ ᱥᱟᱯᱷᱟ ᱦᱩᱭᱩᱜᱼᱟ᱾ ᱤᱧ ᱫᱚ ᱫᱟᱜ ᱫᱤᱱ ᱟᱹᱰᱤ ᱜᱮᱧ ᱠᱩᱥᱤᱭᱟᱜᱼᱟ᱾
+
+### Grade 3: ᱤᱧᱟᱜ ᱟᱡᱤ
+
+ᱤᱧᱟᱜ ᱟᱡᱤ ᱫᱚ ᱟᱞᱮ ᱥᱟᱶ ᱚᱲᱟᱜ ᱨᱮ ᱢᱮᱱᱟᱭᱟ᱾ ᱟᱡᱤ ᱫᱚ ᱫᱤᱱᱟᱹᱢ ᱥᱮᱛᱟᱜ ᱨᱮ ᱞᱚᱜᱚᱱ ᱵᱮᱨᱮᱫᱼᱟᱭ᱾ ᱩᱱᱤ ᱫᱚ ᱤᱧ ᱟᱡ ᱛᱤ ᱛᱮ ᱛᱳᱣᱟ ᱮᱢᱟᱹᱧᱟᱭ᱾ ᱟᱡᱤ ᱫᱚ ᱚᱲᱟᱜ ᱠᱟᱹᱢᱤ ᱨᱮ ᱟᱭᱚ ᱜᱚᱲᱚ ᱮᱢᱟᱭᱟ᱾ ᱛᱤᱠᱤᱱ ᱨᱮ ᱟᱡᱤ ᱫᱚ ᱫᱟᱨᱮ ᱞᱟᱛᱟᱨ ᱨᱮ ᱫᱩᱲᱩᱵᱼᱟᱭ᱾ ᱤᱧ ᱫᱚ ᱟᱡᱤ ᱞᱟᱹᱜᱤᱫ ᱨᱟᱵᱟᱝ ᱫᱟᱜ ᱤᱧ ᱟᱹᱜᱩᱣᱟ᱾ ᱧᱤᱫᱟᱹ ᱨᱮ ᱟᱡᱤ ᱫᱚ ᱤᱧ ᱢᱟᱨᱮ ᱠᱟᱹᱦᱱᱤ ᱞᱟᱹᱭᱟᱹᱧᱟᱭ᱾ ᱩᱱᱤᱭᱟᱜ ᱠᱟᱹᱦᱱᱤ ᱟᱸᱡᱚᱢ ᱠᱟᱛᱮ ᱤᱧ ᱟᱹᱰᱤ ᱞᱚᱜᱚᱱ ᱡᱟᱹᱯᱤᱫᱼᱟ᱾ ᱟᱡᱤ ᱢᱮᱱᱟᱭ ᱡᱮ ᱡᱚᱛᱚ ᱦᱚᱲ ᱥᱟᱶ ᱵᱮᱥ ᱛᱮ ᱨᱚᱲ ᱞᱟᱹᱠᱛᱤ᱾ ᱤᱧ ᱫᱚ ᱤᱧᱟᱜ ᱟᱡᱤ ᱟᱹᱰᱤ ᱜᱮᱧ ᱠᱩᱥᱤᱭᱟᱭᱟ᱾
+
+### Grade 3: ᱡᱤᱵ ᱡᱤᱭᱟᱹᱞᱤ
+
+ᱟᱞᱮ ᱟᱛᱳ ᱨᱮ ᱟᱭᱢᱟ ᱞᱮᱠᱟᱱ ᱡᱤᱵ ᱡᱤᱭᱟᱹᱞᱤ ᱠᱚ ᱢᱮᱱᱟᱠᱚᱣᱟ᱾ ᱜᱟᱹᱭ ᱠᱚ ᱵᱟᱰᱜᱮ ᱨᱮ ᱦᱟᱹᱨᱤᱭᱟᱹᱲ ᱜᱷᱟᱸᱥ ᱠᱚ ᱡᱚᱢᱟ᱾ ᱢᱮᱨᱳᱢ ᱠᱚ ᱦᱚᱨ ᱥᱳᱨ ᱨᱮ ᱠᱚ ᱫᱟᱹᱲᱟ ᱟᱨ ᱠᱚ ᱮᱱᱮᱡᱟ᱾ ᱯᱩᱥᱤ ᱫᱚ ᱚᱲᱟᱜ ᱨᱮ ᱵᱮᱥ ᱛᱮ ᱡᱟᱹᱯᱤᱫ ᱟᱠᱟᱱᱟᱭ᱾ ᱥᱮᱛᱟ ᱫᱚ ᱜᱚᱴᱟ ᱧᱤᱫᱟᱹ ᱚᱲᱟᱜ ᱨᱩᱠᱷᱤᱭᱟᱹ ᱮᱫᱼᱟᱭ᱾ ᱪᱮᱺᱬᱮᱹ ᱠᱚ ᱫᱟᱨᱮ ᱨᱮ ᱫᱩᱲᱩᱵ ᱠᱟᱛᱮ ᱠᱚ ᱥᱮᱨᱮᱧᱟ᱾ ᱯᱩᱠᱷᱨᱤ ᱨᱮᱭᱟᱜ ᱨᱟᱵᱟᱝ ᱫᱟᱜ ᱨᱮ ᱟᱭᱢᱟ ᱦᱟᱹᱠᱩ ᱢᱮᱱᱟᱠᱚᱣᱟ᱾ ᱵᱤᱨ ᱵᱷᱤᱛᱨᱤ ᱨᱮ ᱦᱟᱹᱛᱤ ᱟᱨ ᱛᱟᱹᱨᱩᱵ ᱠᱚ ᱛᱟᱦᱮᱸᱱᱟ᱾ ᱱᱚᱶᱟ ᱡᱤᱵ ᱡᱤᱭᱟᱹᱞᱤ ᱫᱚ ᱫᱷᱟᱹᱨᱛᱤ ᱨᱮᱭᱟᱜ ᱪᱚᱨᱚᱠ ᱦᱟᱹᱴᱤᱧ ᱠᱟᱱᱟ᱾ ᱡᱚᱛᱚ ᱡᱤᱵ ᱡᱤᱭᱟᱹᱞᱤ ᱫᱚ ᱵᱟᱧᱪᱟᱣ ᱞᱟᱹᱠᱛᱤ ᱢᱮᱱᱟᱜᱼᱟ᱾
