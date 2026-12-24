@@ -6,6 +6,7 @@ import android.os.SystemClock
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
@@ -112,7 +113,9 @@ class MainActivity : AppCompatActivity() {
                 else LocaleListCompat.forLanguageTags(tag)
             )
         }
-        enableEdgeToEdge()
+        // The app is light even when the phone is in dark mode, so the system icons must always be the dark ones
+        val lightBars = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT) { false }
+        enableEdgeToEdge(statusBarStyle = lightBars, navigationBarStyle = lightBars)
         backgroundMusic = BackgroundMusicPlayer(this)
         setContent {
             BoliMoliTheme {
