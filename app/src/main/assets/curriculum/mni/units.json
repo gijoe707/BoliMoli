@@ -61,25 +61,24 @@
     },
     {
       "id": "mni:x_abea",
-      "text": "ꯪ",
+      "text": "ꯑꯪ",
       "kind": "SPECIAL",
-      "transliteration": "ng",
-      "difficulty": 1,
-      "containsOnly": true
+      "transliteration": "ang",
+      "difficulty": 1
     },
     {
       "id": "mni:x_abec",
-      "text": "꯬",
+      "text": "ꯑ꯬",
       "kind": "SPECIAL",
-      "transliteration": ":",
+      "transliteration": "a:",
       "difficulty": 1,
       "containsOnly": true
     },
     {
       "id": "mni:x_abed",
-      "text": "꯭",
+      "text": "ꯑ꯭",
       "kind": "SPECIAL",
-      "transliteration": "-",
+      "transliteration": "a-",
       "difficulty": 1,
       "containsOnly": true
     },

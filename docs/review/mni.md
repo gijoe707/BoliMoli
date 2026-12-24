@@ -12,7 +12,7 @@ Below the planned amount: stories.1 = 3, stories.2 = 1, stories.3 = 1
 
 ## Letters
 
-ꯑ (a) ꯑꯥ (aa) ꯏ (i) ꯎ (u) ꯑꯦ (e) ꯑꯣ (o) ꯑꯩ (ei) ꯑꯧ (ou) ꯪ (ng) ꯬ (:) ꯭ (-) ꯢ (i) ꯀ (ka) ꯁ (sa) ꯂ (la) ꯃ (ma) ꯄ (pa) ꯅ (na) ꯆ (cha) ꯇ (ta) ꯈ (kha) ꯉ (nga) ꯊ (tha) ꯋ (wa) ꯌ (ya) ꯍ (ha) ꯐ (pha) ꯒ (ga) ꯓ (jha) ꯔ (ra) ꯕ (ba) ꯖ (ja) ꯗ (da) ꯘ (gha) ꯙ (dha) ꯚ (bha)
+ꯑ (a) ꯑꯥ (aa) ꯏ (i) ꯎ (u) ꯑꯦ (e) ꯑꯣ (o) ꯑꯩ (ei) ꯑꯧ (ou) ꯑꯪ (ang) ꯑ꯬ (a:) ꯑ꯭ (a-) ꯢ (i) ꯀ (ka) ꯁ (sa) ꯂ (la) ꯃ (ma) ꯄ (pa) ꯅ (na) ꯆ (cha) ꯇ (ta) ꯈ (kha) ꯉ (nga) ꯊ (tha) ꯋ (wa) ꯌ (ya) ꯍ (ha) ꯐ (pha) ꯒ (ga) ꯓ (jha) ꯔ (ra) ꯕ (ba) ꯖ (ja) ꯗ (da) ꯘ (gha) ꯙ (dha) ꯚ (bha)
 
 The 147 letter-and-vowel forms are built by rule. Please note any that your language never writes.
 

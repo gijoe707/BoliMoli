@@ -61,3 +61,28 @@ Public sources used to check words for the five languages the writer knows least
 
 - Unit tests must be run with `--rerun`; after a change to asset files only, Gradle can reuse old results.
 - The unit tests do not run the app's own `PackValidator` on the bundled packs. A wrong category id passed every test and crashed the app. All 22 packs were then checked with a temporary test that loads each through the app's loader. A permanent test of this kind is recommended.
+
+## On-screen checks (2026-12-24)
+
+Done on a headless emulator (540x1200):
+
+- All 22 languages: learning path opened; a vowel lesson's first screen (for Urdu, the vowel screen and lesson); no crashes. Screenshots looked at for most, not every one.
+- Urdu, Santali, Manipuri: consonants, one family, reading practice, vocabulary, animals, stories, a Grade 3 story, quiz, menu and language picker; no crashes. A sample of these screenshots was looked at.
+- Hindi and Bengali: most of these screens were opened earlier, before later content changes.
+- Fixed from the checks: two Manipuri sign tiles were blank; Manipuri signs now sit on the carrier letter ꯑ. As a result the ꯑ꯬ and ꯑ꯭ tiles have no example word.
+- Seen and left: Bengali, Assamese and Odia signs show on a dotted circle, and the top of the Bengali candrabindu is slightly clipped. A carrier letter would leave them with no example words.
+
+## Letters still without a word that starts with them
+
+The prompt asks for a starting word for every letter that can start a word. Many letters without one cannot start a word, but some can, so this is not complete. Known gaps are largest in Bodo (for example क, च), Kashmiri, Manipuri, Santali and Sindhi. Each affected letter is marked `containsOnly` in that language's `units.json`.
+
+Not done, to be checked by hand (the walkthrough was stopped at the owner's request):
+
+- A vowel lesson played from start to finish, in any language.
+- A look at every captured screenshot, and the full set of screens for Hindi and Bengali on the final build.
+
+## Voice and speech recognition on the test device (network off)
+
+- Offline voice installed: Hindi, Kannada, Malayalam, Tamil, Telugu.
+- The speech engine reports all 22 languages as available, but the other 17 had no offline voice. Whether they actually speak was not tested.
+- Speech recognition: not determined. The support query failed with error 14 (cannot check support).
