@@ -351,3 +351,66 @@ The 120 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: ᱡᱤᱵ ᱡᱤᱭᱟᱹᱞᱤ
 
 ᱟᱞᱮ ᱟᱛᱳ ᱨᱮ ᱟᱭᱢᱟ ᱞᱮᱠᱟᱱ ᱡᱤᱵ ᱡᱤᱭᱟᱹᱞᱤ ᱠᱚ ᱢᱮᱱᱟᱠᱚᱣᱟ᱾ ᱜᱟᱹᱭ ᱠᱚ ᱵᱟᱰᱜᱮ ᱨᱮ ᱦᱟᱹᱨᱤᱭᱟᱹᱲ ᱜᱷᱟᱸᱥ ᱠᱚ ᱡᱚᱢᱟ᱾ ᱢᱮᱨᱳᱢ ᱠᱚ ᱦᱚᱨ ᱥᱳᱨ ᱨᱮ ᱠᱚ ᱫᱟᱹᱲᱟ ᱟᱨ ᱠᱚ ᱮᱱᱮᱡᱟ᱾ ᱯᱩᱥᱤ ᱫᱚ ᱚᱲᱟᱜ ᱨᱮ ᱵᱮᱥ ᱛᱮ ᱡᱟᱹᱯᱤᱫ ᱟᱠᱟᱱᱟᱭ᱾ ᱥᱮᱛᱟ ᱫᱚ ᱜᱚᱴᱟ ᱧᱤᱫᱟᱹ ᱚᱲᱟᱜ ᱨᱩᱠᱷᱤᱭᱟᱹ ᱮᱫᱼᱟᱭ᱾ ᱪᱮᱺᱬᱮᱹ ᱠᱚ ᱫᱟᱨᱮ ᱨᱮ ᱫᱩᱲᱩᱵ ᱠᱟᱛᱮ ᱠᱚ ᱥᱮᱨᱮᱧᱟ᱾ ᱯᱩᱠᱷᱨᱤ ᱨᱮᱭᱟᱜ ᱨᱟᱵᱟᱝ ᱫᱟᱜ ᱨᱮ ᱟᱭᱢᱟ ᱦᱟᱹᱠᱩ ᱢᱮᱱᱟᱠᱚᱣᱟ᱾ ᱵᱤᱨ ᱵᱷᱤᱛᱨᱤ ᱨᱮ ᱦᱟᱹᱛᱤ ᱟᱨ ᱛᱟᱹᱨᱩᱵ ᱠᱚ ᱛᱟᱦᱮᱸᱱᱟ᱾ ᱱᱚᱶᱟ ᱡᱤᱵ ᱡᱤᱭᱟᱹᱞᱤ ᱫᱚ ᱫᱷᱟᱹᱨᱛᱤ ᱨᱮᱭᱟᱜ ᱪᱚᱨᱚᱠ ᱦᱟᱹᱴᱤᱧ ᱠᱟᱱᱟ᱾ ᱡᱚᱛᱚ ᱡᱤᱵ ᱡᱤᱭᱟᱹᱞᱤ ᱫᱚ ᱵᱟᱧᱪᱟᱣ ᱞᱟᱹᱠᱛᱤ ᱢᱮᱱᱟᱜᱼᱟ᱾
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- ALL songs and phrases, most of all the endings joined to verbs.
+- Letters without a song yet: ᱮ ᱳ. ᱮ and ᱳ have too few words the writer is sure of.
+- Phrases left out because no trustworthy everyday form was known: I want a little more; I don't want it; I'm sleepy; Will you come and play?; Wait a bit; Go carefully; Please say it again; I need the toilet; I've finished; Bye, I'll be back; See you later; It hurts; I'm scared; I like it a lot
+
+**ᱚᱲᱟᱜ** (ᱚ)
+
+ᱚᱲᱟᱜ ᱫᱚ ᱢᱟᱨᱟᱝ ᱜᱮᱭᱟ  
+ᱚᱲᱟᱜ ᱨᱮ ᱟᱭᱚ ᱢᱮᱱᱟᱭᱟ  
+ᱚᱲᱟᱜ ᱨᱮ ᱚᱡᱚ ᱢᱮᱱᱟᱭᱟ  
+ᱚᱲᱟᱜ ᱨᱮ ᱯᱩᱥᱤ ᱢᱮᱱᱟᱭᱟ
+
+Meaning: The house is big; mother is in the house; grandfather is in the house; the cat is in the house.
+
+**ᱟᱭᱚ ᱟᱨ ᱟᱡᱤ** (ᱟ)
+
+ᱟᱭᱚ ᱫᱚ ᱫᱟᱠᱟ ᱮᱢᱟᱭ  
+ᱟᱡᱤ ᱫᱚ ᱛᱳᱣᱟ ᱮᱢᱟᱭ  
+ᱟᱭᱚ ᱫᱚ ᱪᱚᱨᱚᱠ ᱜᱮᱭᱟᱭ  
+ᱟᱡᱤ ᱚᱲᱟᱜ ᱨᱮ ᱢᱮᱱᱟᱭᱟ
+
+Meaning: Mother gives rice; grandmother gives milk; mother is beautiful; grandmother is in the house.
+
+**ᱤᱧᱟᱜ ᱟᱛᱳ** (ᱤ)
+
+ᱤᱧᱟᱜ ᱟᱛᱳ ᱢᱟᱨᱟᱝ ᱜᱮᱭᱟ  
+ᱤᱧᱟᱜ ᱚᱲᱟᱜ ᱦᱩᱰᱤᱧ ᱜᱮᱭᱟ  
+ᱤᱧᱟᱜ ᱥᱮᱛᱟ ᱢᱟᱨᱟᱝ ᱜᱮᱭᱟᱭ  
+ᱤᱧ ᱫᱚ ᱫᱟᱠᱟ ᱡᱚᱢᱟᱹᱧ
+
+Meaning: My village is big; my house is small; my dog is big; I eat rice.
+
+**ᱩᱞ** (ᱩ)
+
+ᱩᱞ ᱫᱚ ᱦᱮᱲᱮᱢ ᱜᱮᱭᱟ  
+ᱩᱞ ᱫᱟᱨᱮ ᱢᱟᱨᱟᱝ ᱜᱮᱭᱟ  
+ᱩᱞ ᱫᱟᱨᱮ ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ  
+ᱩᱯᱟᱹᱞ ᱵᱟᱦᱟ ᱪᱚᱨᱚᱠ ᱜᱮᱭᱟ
+
+Meaning: The mango is sweet; the mango tree is big; the mango is on the tree; the lotus flower is beautiful.
+
+## Everyday phrases
+
+Written by an AI. Variety: Santali in Ol Chiki, southern (Mayurbhanj and Jhargram) forms. LOW CONFIDENCE: the writer knows little Santali. The songs use only words and sentence patterns already in this pack; phrases were not checked against a source. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| ᱚᱲᱟᱜ ᱨᱮ | ᱫᱟᱠᱟ ᱮᱢ ᱡᱚᱢ ᱠᱮᱫᱼᱟ? |  | Did you eat? |
+| ᱚᱲᱟᱜ ᱨᱮ | ᱨᱮᱸᱜᱮᱡ ᱠᱤᱫᱤᱧᱟ |  | I'm hungry |
+| ᱚᱲᱟᱜ ᱨᱮ | ᱫᱟᱜ ᱮᱢᱟᱹᱧ ᱢᱮ |  | Give me water |
+| ᱮᱱᱮᱡ | ᱪᱮᱫ ᱮᱢ ᱪᱤᱠᱟᱹᱭᱮᱫᱼᱟ? |  | What are you doing? |
+| ᱮᱱᱮᱡ | ᱤᱧ ᱥᱟᱶ ᱦᱤᱡᱩᱜ ᱢᱮ |  | Come with me |
+| ᱮᱱᱮᱡ | ᱱᱚᱶᱟ ᱫᱚ ᱤᱧᱟᱜ ᱠᱟᱱᱟ |  | This is mine |
+| ᱟᱥᱲᱟ ᱨᱮ | ᱵᱟᱹᱧ ᱵᱩᱡᱷᱟᱹᱣ ᱞᱮᱫᱼᱟ |  | I don't understand |
+| ᱟᱥᱲᱟ ᱨᱮ | ᱵᱟᱹᱧ ᱵᱟᱰᱟᱭᱟ |  | I don't know |
+| ᱡᱚᱦᱟᱨ | ᱪᱮᱫ ᱞᱮᱠᱟ ᱢᱮᱱᱟᱢᱟ? |  | How are you? |
+| ᱡᱚᱦᱟᱨ | ᱵᱮᱥ ᱜᱮ ᱢᱮᱱᱟᱹᱧᱟ |  | I'm fine |

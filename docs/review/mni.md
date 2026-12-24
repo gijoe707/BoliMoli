@@ -351,3 +351,74 @@ The 147 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: ꯑꯩꯒꯤ ꯁ꯭ꯀꯨꯜ
 
 ꯑꯩꯒꯤ ꯁ꯭ꯀꯨꯜ ꯑꯁꯤ ꯑꯩꯈꯣꯏꯒꯤ ꯈꯨꯟ ꯃꯅꯨꯡꯗ ꯂꯩ ꯍꯥꯌꯅ ꯈꯪꯏ꯫ ꯑꯩꯅ ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡ ꯑꯌꯨꯛꯇ ꯂꯥꯏꯔꯤꯛ ꯄꯨꯔꯒ ꯁ꯭ꯀꯨꯜꯗ ꯆꯠꯂꯤ꯫ ꯁ꯭ꯀꯨꯜꯗ ꯑꯩꯒꯤ ꯑꯐꯕ ꯃꯔꯨꯞ ꯀꯌꯥ ꯌꯥꯝꯅ ꯂꯩ ꯍꯥꯌꯔꯤ꯫ ꯑꯣꯖꯥꯅ ꯑꯩꯈꯣꯏꯗ ꯑꯅꯧꯕ ꯃꯌꯦꯛ ꯅꯨꯡꯁꯤꯅ ꯇꯝꯕꯤ ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯒꯤ꯫ ꯑꯩꯈꯣꯏꯅ ꯂꯥꯏꯔꯤꯛ ꯄꯥꯏ ꯑꯃꯁꯨꯡ ꯃꯌꯦꯛ ꯐꯖꯅ ꯏꯕ ꯇꯝꯃꯤ꯫ ꯁ꯭ꯀꯨꯜ ꯃꯅꯥꯛꯇ ꯑꯆꯧꯕ ꯑꯃꯁꯨꯡ ꯑꯔꯤꯕ ꯎ ꯑꯃꯥ ꯂꯩ ꯍꯥꯌꯔꯤ꯫ ꯅꯨꯡꯊꯤꯜꯗ ꯑꯩꯈꯣꯏ ꯎ ꯑꯗꯨ ꯃꯈꯥꯗ ꯐꯝꯗꯨꯅ ꯆꯥꯛ ꯆꯥꯏ꯫ ꯆꯥꯛ ꯆꯥꯔꯕ ꯃꯇꯨꯡꯗ ꯑꯩꯈꯣꯏ ꯄꯨꯟꯅ ꯂꯝꯄꯥꯛꯇ ꯌꯥꯝꯅ ꯁꯥꯟꯅꯩ꯫ ꯁ꯭ꯀꯨꯜ ꯂꯣꯏꯔꯒ ꯑꯩ ꯆꯦꯟꯗꯨꯅ ꯌꯨꯝꯗ ꯍꯟꯅ ꯂꯥꯛꯏ ꯑꯃꯨꯛ꯫ ꯑꯩꯅ ꯑꯩꯒꯤ ꯁ꯭ꯀꯨꯜ ꯑꯃꯁꯨꯡ ꯑꯣꯖꯥꯕꯨ ꯌꯥꯝꯅ ꯅꯨꯡꯁꯤ ꯍꯥꯌꯅ ꯍꯥꯏ꯫
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- ALL songs and phrases, most of all verb endings and the spelling of spoken forms.
+- Letters without a song yet: ꯑꯥ ꯑꯦ ꯑꯣ ꯑꯧ. ꯑꯥ, ꯑꯦ, ꯑꯣ and ꯑꯧ have no words the writer is sure enough of.
+- Phrases left out because no trustworthy everyday form was known: I want a little more; I'm sleepy; I don't understand; I need the toilet; I'm fine; Bye, I'll be back
+
+**ꯑꯃꯥ ꯑꯅꯤ ꯑꯍꯨꯝ** (ꯑ)
+
+ꯑꯃꯥ, ꯑꯅꯤ, ꯑꯍꯨꯝ  
+ꯑꯉꯥꯡ ꯑꯃꯥ ꯁꯥꯟꯅꯩ  
+ꯑꯉꯥꯡ ꯑꯅꯤ ꯁꯥꯟꯅꯩ  
+ꯑꯉꯥꯡ ꯑꯍꯨꯝ ꯁꯥꯟꯅꯩ
+
+Meaning: One, two, three; one child plays; two children play; three children play.
+
+**ꯏꯁꯤꯡ** (ꯏ)
+
+ꯏꯁꯤꯡ ꯑꯁꯤ ꯑꯏꯪꯕꯅꯤ  
+ꯏꯄꯨꯅ ꯏꯁꯤꯡ ꯊꯛꯂꯤ  
+ꯏꯕꯦꯟꯅ ꯏꯁꯤꯡ ꯊꯛꯂꯤ  
+ꯏꯁꯩ ꯑꯃꯥ ꯁꯛꯂꯤ
+
+Meaning: This water is cold; grandfather drinks water; grandmother drinks water; they sing a song.
+
+**ꯎꯆꯦꯛ** (ꯎ)
+
+ꯎ ꯑꯁꯤ ꯑꯆꯧꯕꯅꯤ  
+ꯎꯗ ꯎꯆꯦꯛ ꯂꯩ  
+ꯎꯆꯦꯛꯅ ꯏꯁꯩ ꯁꯛꯂꯤ  
+ꯎꯆꯦꯛꯅ ꯎꯍꯩ ꯆꯥꯏ
+
+Meaning: This tree is big; there is a bird in the tree; the bird sings a song; the bird eats fruit.
+
+**ꯑꯩꯒꯤ ꯃꯃꯥ** (ꯑꯩ)
+
+ꯑꯩꯒꯤ ꯃꯃꯥ ꯐꯖꯩ  
+ꯑꯩꯅ ꯆꯥꯛ ꯆꯥꯏ  
+ꯑꯩꯅ ꯂꯥꯏꯔꯤꯛ ꯄꯥꯏ  
+ꯑꯩ ꯁ꯭ꯀꯨꯜꯗ ꯆꯠꯂꯤ
+
+Meaning: My mother is beautiful; I eat rice; I read a book; I go to school.
+
+## Everyday phrases
+
+Written by an AI. Variety: Manipuri (Meiteilon) of the Imphal valley in Meetei Mayek. LOW CONFIDENCE: the writer knows little Manipuri. The songs use only words and sentence patterns already in this pack; phrases were not checked against a source. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| ꯌꯨꯝꯗ | ꯆꯥꯛ ꯆꯥꯔꯕꯔꯥ? |  | Did you eat? |
+| ꯌꯨꯝꯗ | ꯆꯥꯛ ꯂꯥꯝꯂꯦ |  | I'm hungry |
+| ꯌꯨꯝꯗ | ꯏꯁꯤꯡ ꯄꯤꯌꯨ |  | Give me water |
+| ꯌꯨꯝꯗ | ꯄꯥꯝꯗꯦ | ꯑꯩ ꯄꯥꯝꯗꯦ | I don't want it |
+| ꯁꯥꯟꯅꯕ | ꯀꯔꯤ ꯇꯧꯔꯤ? |  | What are you doing? |
+| ꯁꯥꯟꯅꯕ | ꯁꯥꯟꯅꯕ ꯂꯥꯛꯀꯗ꯭ꯔꯥ? |  | Will you come and play? |
+| ꯁꯥꯟꯅꯕ | ꯑꯩꯒ ꯂꯣꯏꯅꯅ ꯂꯥꯛꯎ |  | Come with me |
+| ꯁꯥꯟꯅꯕ | ꯃꯁꯤ ꯑꯩꯒꯤꯅꯤ |  | This is mine |
+| ꯁꯥꯟꯅꯕ | ꯈꯔꯥ ꯉꯥꯏꯌꯨ |  | Wait a bit |
+| ꯁꯥꯟꯅꯕ | ꯆꯦꯛꯁꯤꯟꯅ ꯆꯠꯂꯨ |  | Go carefully |
+| ꯁ꯭ꯀꯨꯜꯗ | ꯈꯪꯗꯦ | ꯑꯩ ꯈꯪꯗꯦ | I don't know |
+| ꯁ꯭ꯀꯨꯜꯗ | ꯑꯃꯨꯛ ꯍꯥꯌꯕꯤꯌꯨ |  | Please say it again |
+| ꯁ꯭ꯀꯨꯜꯗ | ꯂꯣꯏꯔꯦ |  | I've finished |
+| ꯈꯨꯔꯨꯝꯖꯕ | ꯀꯝꯗꯧꯔꯤ? |  | How are you? |
+| ꯈꯨꯔꯨꯝꯖꯕ | ꯑꯃꯨꯛ ꯎꯅꯁꯤ |  | See you later |
+| ꯋꯥꯈꯜ | ꯅꯥꯏ |  | It hurts |
+| ꯋꯥꯈꯜ | ꯑꯩ ꯀꯤꯏ |  | I'm scared |
+| ꯋꯥꯈꯜ | ꯌꯥꯝꯅ ꯄꯥꯝꯃꯤ |  | I like it a lot |

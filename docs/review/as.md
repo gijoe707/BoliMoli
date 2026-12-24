@@ -396,3 +396,117 @@ The 297 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: প্ৰতিটো পানীৰ টোপাল
 
 ৰহিমৰ স্কুলত এদিন পানী ৰাহি কৰাৰ বিষয়ে সকলোৱে মিলি আলোচনা কৰিলে। শিক্ষকে ক’লে যে পানীৰ প্ৰতিটো টোপাল আমাৰ বাবে বৰ মূল্যবান। ঘৰলৈ আহি ৰহিমে দেখিলে চোতালৰ পুৰণি কলটোৰ পৰা পানী পৰি আছে। সি লগে লগে কলটোৰ তলত এটা ডাঙৰ খালী বাল্টি আনি থ’লে। সন্ধিয়া হোৱাৰ লগে লগে বাল্টিটো আধাতকৈ বহুত বেছি ভৰি পৰিল। সেইটো দেখি ৰহিমে সঁচাকৈয়ে বৰ বৰ আচৰিত হৈ গ’ল। সি সেই পানীখিনি গোলাপ আৰু তুলসী গছত ভালদৰে ঢালি দিলে। তাৰ পিছত সি দেউতাকক ক’লে যে বেয়া কলটো সোনকালে মেৰামতি কৰিব লাগে। পিছদিনা পুৱা দেউতাকে কলটোত এটা নতুন অংশ লগাই দিলে। এতিয়া ৰহিমে দাঁত ঘঁহাৰ সময়তো কলটো বন্ধ কৰি ৰাখে। তাৰ সৰু ভনীয়েকেও এতিয়া ককায়েকক দেখি সেইদৰেই কৰে।
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- ঈ, ঐ and ঔ begin almost no words that children know; they are only in the recap song (ঈ also in the Eid song).
+- ওপৰ and ওচৰ are used for ও.
+
+**অলপ অলপ** (অ)
+
+অলপ নাচোঁ, অলপ গাওঁ  
+অলপ খাওঁ, অলপ খেলোঁ  
+অহা অহা, লগৰীয়া  
+অলপ হাঁহি ঘৰলৈ যাওঁ
+
+Meaning: Let us dance a little, sing a little; eat a little, play a little; come, come, friends; let us laugh a little and go home.
+
+**আইতা আহিল** (আ)
+
+আইতা আহিল, আইতা আহিল  
+আম আনিলে, আপেল আনিলে  
+আজি আমি আম খাম  
+আইতাৰ লগত গান গাম
+
+Meaning: Grandmother came; she brought mangoes and apples; today we will eat mangoes; we will sing with grandmother.
+
+**ইটাৰ ঘৰ** (ই)
+
+ইটা আনা, ইটা থোৱা  
+ইটাৰে সাজোঁ সৰু ঘৰ  
+ইয়াত থাকিব সৰু চৰাই  
+ইয়াত হ'ব চৰাইৰ ঘৰ
+
+Meaning: Bring bricks, put bricks; with bricks let us make a little house; a little bird will live here; the bird's house will be here.
+
+**ঈদ আহিল** (ঈ)
+
+ঈদ আহিল, জোন ওলাল  
+ঈদত নতুন কাপোৰ পিন্ধোঁ  
+ঈদত মিঠা চেমাই খাওঁ  
+ঈদত সকলোৱে গান গাওঁ
+
+Meaning: Eid has come, the moon is out; at Eid we wear new clothes, eat sweet semai, and everyone sings.
+
+**উঠা উঠা** (উ)
+
+উঠা উঠা, ৰাতি পুৱাল  
+উঠা উঠা, চৰাই আহিল  
+উৰি উৰি পখিলা আহিল  
+উট এটাও চাবলৈ আহিল
+
+Meaning: Get up, it is morning; get up, a bird came; a butterfly came flying; a camel came to look too.
+
+**এটা চৰাই** (এ)
+
+এটা চৰাই গছত আছিল  
+এটা চৰাই উৰি আহিল  
+এটা গান দুয়ো গালে  
+একেলগে দুয়ো নাচিলে
+
+Meaning: One bird was in the tree; one bird came flying; the two sang a song; the two danced together.
+
+**ওপৰলৈ চোৱা** (ও)
+
+ওপৰলৈ চোৱা, জোন আছে  
+ওপৰত বহুত তৰা আছে  
+ওচৰলৈ আহা, সাধু শুনা  
+ওচৰত মোৰ আইতা আছে
+
+Meaning: Look up, there is the moon; there are many stars up there; come near, listen to a story; my grandmother is near.
+
+**অৰ পৰা ঔলৈ** (অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ)
+
+অ, আ, ই, ঈ পঢ়িম  
+উ, ঊ কৈ নাচিম  
+ঋ ৰে ঋষি লিখিম  
+এ, ঐ লগতে গাম  
+ও, ঔ শেষ হ'ল  
+আকৌ এবাৰ গান গাম
+
+Meaning: We will read a, aa, i, ii; dance saying u, uu; write rishi (sage) with ri; sing e, oi together; o, ou is finished; we will sing once again.
+
+## Everyday phrases
+
+Written by an AI. Variety: everyday spoken Assamese of upper Assam and Guwahati, informal "তুমি" between children. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| ঘৰত | ভাত খালা? | তুমি ভাত খালা নেকি? | Did you eat? |
+| ঘৰত | ভোক লাগিছে | মোৰ ভোক লাগিছে | I'm hungry |
+| ঘৰত | পানী দিয়া | মোক পানী দিয়া | Give me water |
+| ঘৰত | আৰু অলপ লাগে | মোক আৰু অলপ লাগে | I want a little more |
+| ঘৰত | মোক নালাগে |  | I don't want it |
+| ঘৰত | টোপনি আহিছে | মোৰ টোপনি আহিছে | I'm sleepy |
+| খেলত | কি কৰি আছা? | তুমি কি কৰি আছা? | What are you doing? |
+| খেলত | খেলিবলৈ আহিবা? | তুমি খেলিবলৈ আহিবা নেকি? | Will you come and play? |
+| খেলত | মোৰ লগত আহা |  | Come with me |
+| খেলত | এইটো মোৰ |  | This is mine |
+| খেলত | অলপ ৰ'বা | অলপ অপেক্ষা কৰা | Wait a bit |
+| খেলত | চাই চিন্তি যাবা | সাৱধানে যাবা | Go carefully |
+| স্কুলত | বুজা নাই | মই বুজি পোৱা নাই | I don't understand |
+| স্কুলত | নাজানোঁ | মই নাজানোঁ | I don't know |
+| স্কুলত | আকৌ এবাৰ কওকচোন | অনুগ্ৰহ কৰি আকৌ কওক | Please say it again |
+| স্কুলত | বাথৰুমলৈ যাম | মই শৌচালয়লৈ যাম | I need the toilet |
+| স্কুলত | হৈ গ'ল | মোৰ শেষ হ'ল | I've finished |
+| লগ পালে | কেনে আছা? | তুমি কেনে আছা? | How are you? |
+| লগ পালে | ভালে আছোঁ | মই ভালে আছোঁ | I'm fine |
+| লগ পালে | যাওঁ দেই, আকৌ আহিম |  | Bye, I'll be back |
+| লগ পালে | পিছত লগ পাম |  | See you later |
+| মনৰ কথা | বিষাইছে | মোৰ বিষাইছে | It hurts |
+| মনৰ কথা | ভয় লাগিছে | মোৰ ভয় লাগিছে | I'm scared |
+| মনৰ কথা | বহুত ভাল লাগিল | মোৰ বহুত ভাল লাগিল | I like it a lot |

@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "sa:talk_home",
+      "key": "home",
+      "title": "गृहे",
+      "phrases": [
+        {
+          "id": "sa:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "भोजनम् अभवत् किम्?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "sa:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "बुभुक्षा अस्ति",
+          "written": "मम बुभुक्षा अस्ति",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "sa:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "जलं ददातु",
+          "written": "कृपया जलं ददातु",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "sa:p_i_want_a_little_more",
+          "concept": "i_want_a_little_more",
+          "spoken": "किञ्चित् इतोऽपि आवश्यकम्",
+          "englishMeaning": "I want a little more"
+        },
+        {
+          "id": "sa:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "मास्तु",
+          "written": "मम न आवश्यकम्",
+          "englishMeaning": "I don't want it"
+        },
+        {
+          "id": "sa:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "निद्रा आगच्छति",
+          "written": "मम निद्रा आगच्छति",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "sa:talk_play",
+      "key": "play",
+      "title": "क्रीडायाम्",
+      "phrases": [
+        {
+          "id": "sa:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "किं करोषि?",
+          "written": "त्वं किं करोषि?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "sa:p_will_you_come_and_play",
+          "concept": "will_you_come_and_play",
+          "spoken": "क्रीडितुम् आगच्छसि किम्?",
+          "englishMeaning": "Will you come and play?"
+        },
+        {
+          "id": "sa:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "मया सह आगच्छ",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "sa:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "एतत् मम",
+          "written": "एतत् मम अस्ति",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "sa:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "किञ्चित् तिष्ठ",
+          "written": "किञ्चित् कालं तिष्ठ",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "sa:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "सावधानं गच्छ",
+          "written": "सावधानेन गच्छ",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "sa:talk_school",
+      "key": "school",
+      "title": "विद्यालये",
+      "phrases": [
+        {
+          "id": "sa:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "न अवगतम्",
+          "written": "मया न अवगतम्",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "sa:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "न जानामि",
+          "written": "अहं न जानामि",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "sa:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "पुनः वदतु",
+          "written": "कृपया पुनः वदतु",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "sa:p_i_need_the_toilet",
+          "concept": "i_need_the_toilet",
+          "spoken": "शौचालयं गन्तव्यम्",
+          "written": "मया शौचालयं गन्तव्यम्",
+          "englishMeaning": "I need the toilet"
+        },
+        {
+          "id": "sa:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "समाप्तम्",
+          "written": "मम कार्यं समाप्तम्",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "sa:talk_greetings",
+      "key": "greetings",
+      "title": "मेलने",
+      "phrases": [
+        {
+          "id": "sa:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "कथम् अस्ति?",
+          "written": "भवान् कथम् अस्ति?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "sa:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "कुशलम् अस्ति",
+          "written": "अहं कुशली अस्मि",
+          "englishMeaning": "I'm fine"
+        },
+        {
+          "id": "sa:p_bye_i_ll_be_back",
+          "concept": "bye_i_ll_be_back",
+          "spoken": "गत्वा आगच्छामि",
+          "englishMeaning": "Bye, I'll be back"
+        },
+        {
+          "id": "sa:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "पुनः मिलामः",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "sa:talk_feelings",
+      "key": "feelings",
+      "title": "मनसः वार्ता",
+      "phrases": [
+        {
+          "id": "sa:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "वेदना भवति",
+          "written": "मम वेदना भवति",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "sa:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "भयं भवति",
+          "written": "मम भयं भवति",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "sa:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "बहु रोचते",
+          "written": "मह्यं बहु रोचते",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "kok:talk_home",
+      "key": "home",
+      "title": "घरांत",
+      "phrases": [
+        {
+          "id": "kok:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "जेवण जालें?",
+          "written": "तुजें जेवण जालें?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "kok:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "भूक लागल्या",
+          "written": "म्हाका भूक लागल्या",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "kok:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "उदक दी",
+          "written": "म्हाका उदक दी",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "kok:p_i_want_a_little_more",
+          "concept": "i_want_a_little_more",
+          "spoken": "आनीक मात्शें जाय",
+          "written": "म्हाका आनीक मात्शें जाय",
+          "englishMeaning": "I want a little more"
+        },
+        {
+          "id": "kok:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "म्हाका नाका",
+          "englishMeaning": "I don't want it"
+        },
+        {
+          "id": "kok:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "न्हीद येता",
+          "written": "म्हाका न्हीद येता",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "kok:talk_play",
+      "key": "play",
+      "title": "खेळटना",
+      "phrases": [
+        {
+          "id": "kok:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "कितें करता?",
+          "written": "तूं कितें करता?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "kok:p_will_you_come_and_play",
+          "concept": "will_you_come_and_play",
+          "spoken": "खेळूंक येता?",
+          "written": "तूं खेळूंक येता?",
+          "englishMeaning": "Will you come and play?"
+        },
+        {
+          "id": "kok:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "म्हज्या वांगडा यो",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "kok:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "हें म्हजें",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "kok:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "मात्शें राव",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "kok:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "पळोवन वच",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "kok:talk_school",
+      "key": "school",
+      "title": "शाळेंत",
+      "phrases": [
+        {
+          "id": "kok:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "समजलें ना",
+          "written": "म्हाका समजलें ना",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "kok:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "खबर ना",
+          "written": "म्हाका खबर ना",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "kok:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "परत सांगात",
+          "written": "उपकार करून परत सांगात",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "kok:p_i_need_the_toilet",
+          "concept": "i_need_the_toilet",
+          "spoken": "बाथरूमांत वचपाचें आसा",
+          "englishMeaning": "I need the toilet"
+        },
+        {
+          "id": "kok:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "सोंपलें",
+          "written": "म्हजें सोंपलें",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "kok:talk_greetings",
+      "key": "greetings",
+      "title": "मेळटना",
+      "phrases": [
+        {
+          "id": "kok:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "कशें आसा?",
+          "written": "तुमी कशे आसात?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "kok:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "बरें आसा",
+          "written": "हांव बरें आसां",
+          "englishMeaning": "I'm fine"
+        },
+        {
+          "id": "kok:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "मागीर मेळूंया",
+          "written": "परत मेळूंया",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "kok:talk_feelings",
+      "key": "feelings",
+      "title": "मनांतलें",
+      "phrases": [
+        {
+          "id": "kok:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "दुखता",
+          "written": "म्हाका दुखता",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "kok:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "भंय दिसता",
+          "written": "म्हाका भंय दिसता",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "kok:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "खूब आवडलें",
+          "written": "म्हाका खूब आवडलें",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

@@ -382,3 +382,100 @@ The 288 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: उदकाचो थेंबो
 
 रोहनाच्या शाळेंत एक दीस उदक वाटावपाविशीं सगळ्यांनी मेळून चर्चा केली। मास्तरान सांगलें उदकाचो दरेक थेंबो आमकां खूब मोलादीक आसा। घरा येवन रोहनान पळयलें आंगणांतलो पोरणो नळ गळत आसा। ताणें रोखडीच त्या नळा सकयल एक व्हडली रिती बालदी दवरली। सांज जातासर ती बालदी अर्ध्यापरसय चड उदकान भरून गेली। तें पळोवन रोहनाक खरेंच खूब अजाप जालें तेन्ना घरांत। ताणें तें उदक फुलांच्या आनी तुळशीच्या रोंप्यांक बरे तरेन घालें। मागीर ताणें बापायक सांगलें पाड जाल्लो नळ बेगीन सारको करचो। दुसऱ्या दिसा सकाळीं बापायन नळाक एक नवो भाग जोडून सारको केलो। आतां रोहन दांत घांसतना लेगीत नळ बंद करपाक केन्नाच विसरना। ताची ल्हान भयणय आतां भावाक पळोवन तशेंच करता सदांच।
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- "Let us" forms: खावया, गावया, खेळूंया.
+- Phrases as a whole: कितें करता, मात्शें राव and म्हाका नाका may differ between Goa and coastal Karnataka.
+- अ, ई, ऋ, ऐ, ओ and औ begin few words the writer is sure of; they are only in the recap song.
+- Phrases left out because no trustworthy everyday form was known: Bye, I'll be back
+
+**आजी आयली** (आ)
+
+आवय आयली, आजी आयली  
+आजो आंबे घेवन आयलो  
+आंबे गोड, आंबे बरे  
+आयज आमी खेळूंया
+
+Meaning: Mother came, grandmother came; grandfather came with mangoes; sweet mangoes, good mangoes; today let us play.
+
+**इश्ट** (इ)
+
+इश्ट म्हजो, इश्ट तुजो  
+इंद्रधोणू आयलें पळय  
+इतले रंग मळबांत  
+इश्टाक सांग, बेगीन यो
+
+Meaning: My friend, your friend; look, a rainbow has come; so many colours in the sky; tell our friend to come quickly.
+
+**उठ उठ** (उ)
+
+उठ उठ, सकाळ जाली  
+उदक थंड, उंडो गरम  
+उडकी मारून बेबो आयलो  
+उंडो खावन शाळेंत वच
+
+Meaning: Get up, it is morning; cold water, warm bread; a frog came with a jump; eat your bread and go to school.
+
+**ऊंट पळय** (ऊ)
+
+ऊंट पळय, ऊंट पळय  
+ऊंट कितलो व्हड पळय  
+ऊस खाता, गोड ऊस  
+ऊंट हांसता, पळय पळय
+
+Meaning: Look at the camel; look how big the camel is; it eats sugarcane, sweet sugarcane; look, the camel is laughing.
+
+**एक झाड** (ए)
+
+एक झाड, एक कीर  
+एक फूल, एक माजर  
+एक हांव, एक तूं  
+एक गीत गावया
+
+Meaning: One tree, one parrot; one flower, one cat; one is me, one is you; let us sing one song.
+
+**अ ते औ** (अ आ इ ई उ ऊ ऋ ए ऐ ओ औ)
+
+अ, आ, इ, ई वाचूंया  
+उ, ऊ म्हणून नाचूंया  
+ऋ म्हणल्यार ऋषी  
+ए, ऐ आमी गावया  
+ओ, औ सोंपलें  
+परत एक गीत गावया
+
+Meaning: Let us read a, aa, i, ii; dance saying u, uu; ri means rishi (sage); let us sing e, ai; o, au is finished; let us sing one song again.
+
+## Everyday phrases
+
+Written by an AI. Variety: Goan Konkani in Devanagari, informal "तूं" between children. The writer is much less sure of Konkani than of Marathi. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| घरांत | जेवण जालें? | तुजें जेवण जालें? | Did you eat? |
+| घरांत | भूक लागल्या | म्हाका भूक लागल्या | I'm hungry |
+| घरांत | उदक दी | म्हाका उदक दी | Give me water |
+| घरांत | आनीक मात्शें जाय | म्हाका आनीक मात्शें जाय | I want a little more |
+| घरांत | म्हाका नाका |  | I don't want it |
+| घरांत | न्हीद येता | म्हाका न्हीद येता | I'm sleepy |
+| खेळटना | कितें करता? | तूं कितें करता? | What are you doing? |
+| खेळटना | खेळूंक येता? | तूं खेळूंक येता? | Will you come and play? |
+| खेळटना | म्हज्या वांगडा यो |  | Come with me |
+| खेळटना | हें म्हजें |  | This is mine |
+| खेळटना | मात्शें राव |  | Wait a bit |
+| खेळटना | पळोवन वच |  | Go carefully |
+| शाळेंत | समजलें ना | म्हाका समजलें ना | I don't understand |
+| शाळेंत | खबर ना | म्हाका खबर ना | I don't know |
+| शाळेंत | परत सांगात | उपकार करून परत सांगात | Please say it again |
+| शाळेंत | बाथरूमांत वचपाचें आसा |  | I need the toilet |
+| शाळेंत | सोंपलें | म्हजें सोंपलें | I've finished |
+| मेळटना | कशें आसा? | तुमी कशे आसात? | How are you? |
+| मेळटना | बरें आसा | हांव बरें आसां | I'm fine |
+| मेळटना | मागीर मेळूंया | परत मेळूंया | See you later |
+| मनांतलें | दुखता | म्हाका दुखता | It hurts |
+| मनांतलें | भंय दिसता | म्हाका भंय दिसता | I'm scared |
+| मनांतलें | खूब आवडलें | म्हाका खूब आवडलें | I like it a lot |

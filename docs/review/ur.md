@@ -412,3 +412,144 @@ The 436 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: پانی کی ہر بوند
 
 روہن کے اسکول میں پانی بچانے پر سب نے بات کی۔ استاد نے کہا کہ پانی کی ہر بوند قیمتی ہے۔ گھر آ کر روہن نے دیکھا کہ پرانا نل ٹپکتا ہے۔ اس نے فوراً نل کے نیچے ایک خالی بالٹی رکھی۔ شام تک وہ بالٹی آدھی سے زیادہ بھر چکی تھی۔ یہ دیکھ کر روہن کو سچ مچ بہت حیرت ہوئی۔ اس نے وہ پانی گلاب اور تلسی کے پودوں میں ڈالا۔ پھر ابو سے کہا کہ نل جلدی ٹھیک کروانا چاہیے۔ اگلی صبح ابو نے نل میں نیا پرزہ لگا دیا۔ اب روہن دانت صاف کرتے وقت نل ضرور بند کرتا ہے۔ اس کی چھوٹی بہن بھی اب ویسا ہی کرتی ہے۔
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- The short vowels are marked in the songs only where the lesson letter needs it (اِ, اُ, اَ).
+- اَینک and اَور carry a vowel mark only so that children see the letter of the lesson.
+
+**انار اور انگور** (ا)
+
+انار کھاؤ، انگور کھاؤ  
+امی آؤ، تم بھی کھاؤ  
+ابو آؤ، ساتھ میں کھاؤ  
+اچھے اچھے پھل سب لاؤ
+
+Meaning: Eat pomegranates and grapes; mother, come, you eat too; father, come, eat with us; everyone, bring good fruit.
+
+**آم والے** (آ)
+
+آم والے، آم لاؤ  
+آپا آؤ، آم کھاؤ  
+آج ہمارے گھر میں آؤ  
+آؤ مل کر گیت گاؤ
+
+Meaning: Mango man, bring mangoes; elder sister, come and eat mangoes; come to our house today; come, sing a song together.
+
+**اِملی** (اِ)
+
+اِملی کھٹی، اِملی میٹھی  
+اِتنی ساری اِملی کس کی؟  
+اِدھر بھی اِملی، اُدھر بھی اِملی  
+اِتنی میری، باقی سب کی
+
+Meaning: Sour tamarind, sweet tamarind; whose is so much tamarind? Tamarind here, tamarind there; this much is mine, the rest is everyone's.
+
+**اُٹھو اُٹھو** (اُ)
+
+اُٹھو اُٹھو، صبح ہوئی  
+اُجلی اُجلی دھوپ کھلی  
+اُڑ کر آئی اک چڑیا  
+اُس نے میٹھی بات کہی
+
+Meaning: Get up, it is morning; the bright sun is out; a bird came flying; it said something sweet.
+
+**اُون کی ٹوپی** (اُو)
+
+اُون کی ٹوپی، اُون کا گولا  
+اُون کا گولا بلی نے کھولا  
+اُون کہاں ہے، دادی بولیں  
+اُوں اُوں کر کے بلی ڈولی
+
+Meaning: A woollen cap, a ball of wool; the cat unrolled the ball of wool; where is the wool, said grandmother; whining oon oon, the cat swayed.
+
+**اینٹ پہ اینٹ** (ای)
+
+اینٹ پہ اینٹ رکھتے جاؤ  
+اینٹوں کا اک گھر بناؤ  
+اینٹ اٹھاؤ، اینٹ جماؤ  
+اینٹیں گن کر مجھے بتاؤ
+
+Meaning: Put brick on brick; build a house of bricks; lift a brick, lay a brick; count the bricks and tell me.
+
+**اے چڑیا** (اے)
+
+اے چڑیا، میرے پاس آ  
+اے طوطے، اک گیت سنا  
+ایک دو تین، گنتی گا  
+اے چندا، تو نیچے آ
+
+Meaning: O bird, come to me; O parrot, sing me a song; one, two, three, sing the numbers; O moon, come down.
+
+**دادی کی اَینک** (اَے)
+
+اَینک پہنے دادی آئیں  
+اَیسی اَینک کہاں سے لائیں؟  
+اَینک ناک پہ ٹکتی جائے  
+اَیسے دادی پڑھتی جائیں
+
+Meaning: Grandmother came wearing spectacles; where did she get such spectacles? They sit on her nose; and so she goes on reading.
+
+**اونٹ میاں** (او)
+
+اونٹ میاں، اونٹ میاں  
+اونچے اونچے اونٹ میاں  
+اوپر بیٹھا میرا بھائی  
+اوس میں بھیگے اونٹ میاں
+
+Meaning: Mr Camel, Mr Camel; tall, tall Mr Camel; my brother sits on top; Mr Camel got wet in the dew.
+
+**اَور ایک لڈو** (اَو)
+
+اَور کھیلو، اَور گاؤ  
+اَور ذرا سا پاس آؤ  
+اَور ایک لڈو مجھ کو دو  
+اَور ایک لڈو تم بھی لو
+
+Meaning: Play more, sing more; come a little closer; give me one more laddu; take one more laddu yourself.
+
+**حرفوں کا گیت** (ا آ اِ ای اُ اُو اے او)
+
+الف سے انار، آ سے آم  
+اِ سے اِملی، ای سے اینٹ  
+اُ سے اُلّو، اُو سے اُون  
+اے سے ایک، او سے اونٹ  
+حرف یہ سارے یاد ہوئے  
+پھر سے گائیں مل کر ہم
+
+Meaning: Alif for pomegranate, aa for mango; i for tamarind, ii for brick; u for owl, uu for wool; e for one, o for camel; we know all these letters; let us sing together again.
+
+## Everyday phrases
+
+Written by an AI. Variety: everyday spoken Urdu of cities in India, informal "تم" between children. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| گھر میں | کھانا کھا لیا؟ | کیا تم نے کھانا کھا لیا؟ | Did you eat? |
+| گھر میں | بھوک لگی ہے | مجھے بھوک لگی ہے | I'm hungry |
+| گھر میں | پانی دے دو | مجھے پانی دے دیجیے | Give me water |
+| گھر میں | تھوڑا اور چاہیے | مجھے تھوڑا اور چاہیے | I want a little more |
+| گھر میں | نہیں چاہیے | مجھے نہیں چاہیے | I don't want it |
+| گھر میں | نیند آ رہی ہے | مجھے نیند آ رہی ہے | I'm sleepy |
+| کھیل میں | کیا کر رہے ہو؟ | تم کیا کر رہے ہو؟ | What are you doing? |
+| کھیل میں | کھیلنے چلو گے؟ | کیا تم کھیلنے چلو گے؟ | Will you come and play? |
+| کھیل میں | میرے ساتھ آؤ |  | Come with me |
+| کھیل میں | یہ میرا ہے |  | This is mine |
+| کھیل میں | ذرا رکو | تھوڑی دیر رکو | Wait a bit |
+| کھیل میں | دیکھ کے جانا | دھیان سے جانا | Go carefully |
+| اسکول میں | سمجھ نہیں آیا | مجھے سمجھ میں نہیں آیا | I don't understand |
+| اسکول میں | پتا نہیں | مجھے نہیں معلوم | I don't know |
+| اسکول میں | پھر سے بولیے | براہ کرم پھر سے کہیے | Please say it again |
+| اسکول میں | باتھ روم جانا ہے | مجھے بیت الخلا جانا ہے | I need the toilet |
+| اسکول میں | ہو گیا | میں نے پورا کر لیا | I've finished |
+| ملتے وقت | کیسے ہو؟ | آپ کیسے ہیں؟ | How are you? |
+| ملتے وقت | ٹھیک ہوں | میں ٹھیک ہوں | I'm fine |
+| ملتے وقت | چلتے ہیں، پھر آئیں گے |  | Bye, I'll be back |
+| ملتے وقت | پھر ملتے ہیں | پھر ملیں گے | See you later |
+| دل کی بات | درد ہو رہا ہے |  | It hurts |
+| دل کی بات | ڈر لگ رہا ہے | مجھے ڈر لگ رہا ہے | I'm scared |
+| دل کی بات | بہت اچھا لگا | مجھے یہ بہت پسند ہے | I like it a lot |

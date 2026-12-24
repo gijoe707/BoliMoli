@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "sat:talk_home",
+      "key": "home",
+      "title": "ᱚᱲᱟᱜ ᱨᱮ",
+      "phrases": [
+        {
+          "id": "sat:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "ᱫᱟᱠᱟ ᱮᱢ ᱡᱚᱢ ᱠᱮᱫᱼᱟ?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "sat:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "ᱨᱮᱸᱜᱮᱡ ᱠᱤᱫᱤᱧᱟ",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "sat:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "ᱫᱟᱜ ᱮᱢᱟᱹᱧ ᱢᱮ",
+          "englishMeaning": "Give me water"
+        }
+      ]
+    },
+    {
+      "id": "sat:talk_play",
+      "key": "play",
+      "title": "ᱮᱱᱮᱡ",
+      "phrases": [
+        {
+          "id": "sat:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "ᱪᱮᱫ ᱮᱢ ᱪᱤᱠᱟᱹᱭᱮᱫᱼᱟ?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "sat:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "ᱤᱧ ᱥᱟᱶ ᱦᱤᱡᱩᱜ ᱢᱮ",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "sat:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "ᱱᱚᱶᱟ ᱫᱚ ᱤᱧᱟᱜ ᱠᱟᱱᱟ",
+          "englishMeaning": "This is mine"
+        }
+      ]
+    },
+    {
+      "id": "sat:talk_school",
+      "key": "school",
+      "title": "ᱟᱥᱲᱟ ᱨᱮ",
+      "phrases": [
+        {
+          "id": "sat:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "ᱵᱟᱹᱧ ᱵᱩᱡᱷᱟᱹᱣ ᱞᱮᱫᱼᱟ",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "sat:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "ᱵᱟᱹᱧ ᱵᱟᱰᱟᱭᱟ",
+          "englishMeaning": "I don't know"
+        }
+      ]
+    },
+    {
+      "id": "sat:talk_greetings",
+      "key": "greetings",
+      "title": "ᱡᱚᱦᱟᱨ",
+      "phrases": [
+        {
+          "id": "sat:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "ᱪᱮᱫ ᱞᱮᱠᱟ ᱢᱮᱱᱟᱢᱟ?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "sat:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "ᱵᱮᱥ ᱜᱮ ᱢᱮᱱᱟᱹᱧᱟ",
+          "englishMeaning": "I'm fine"
+        }
+      ]
+    }
+  ]
+}

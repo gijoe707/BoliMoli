@@ -396,3 +396,141 @@ The 279 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: पानीको हरेक थोपा
 
 रोहनको विद्यालयमा एक दिन पानी बचाउने बारेमा सबैले मिलेर कुरा गरे। शिक्षकले भन्नुभयो कि पानीको हरेक थोपा हाम्रा लागि धेरै मूल्यवान हुन्छ। घर आएर रोहनले देख्यो कि आँगनको पुरानो धाराबाट पानी चुहिरहेको छ। उसले तुरुन्तै त्यो धारा मुनि एउटा ठूलो खाली बाल्टिन ल्याएर राख्यो। साँझ पर्दासम्म त्यो बाल्टिन आधाभन्दा धेरै बढी भरिएको थियो। त्यो देखेर रोहनलाई साँच्चै धेरै धेरै अचम्म लाग्यो त्यो बेला। उसले त्यो पानी गुलाफका बोट र तुलसीमा राम्ररी हालिदियो। अनि उसले बुबालाई बिग्रेको धारा चाँडै मर्मत गर्नुपर्छ भन्यो। भोलिपल्ट बिहान बुबाले धारामा एउटा नयाँ पुर्जा लगाइदिनुभयो। अब रोहन दाँत माझ्दा पनि धारा बन्द गर्न कहिल्यै बिर्सँदैन। उसकी सानी बहिनी पनि अहिले दाइलाई हेरेर ठ्याक्कै त्यसै गर्छिन्।
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- ई, ऊ and औ begin few words that children know. औ and ऋ are only in the recap song.
+
+**अम्बा खाऊँ** (अ)
+
+अम्बा खाऊँ, अनार खाऊँ  
+अङ्गुर पनि मिलेर खाऊँ  
+अलि अलि सबलाई दिऊँ  
+अब सबै मिलेर गाऊँ
+
+Meaning: Let us eat guava and pomegranate; let us share grapes too; let us give everyone a little; now let us all sing together.
+
+**आऊ आमा** (आ)
+
+आऊ आमा, आऊ बाबा  
+आज आँप खाने दिन  
+आकाशमा घाम लाग्यो  
+आज सँगै खेल्ने दिन
+
+Meaning: Come mother, come father; today is a day to eat mangoes; the sun is shining in the sky; today is a day to play together.
+
+**इन्द्रेणी** (इ)
+
+इन्द्रेणी आयो, इन्द्रेणी आयो  
+इन्द्रेणीमा सात रङ  
+इमली खाँदै हेरौँ है  
+इन्द्रेणीको राम्रो रङ
+
+Meaning: A rainbow came; seven colours in the rainbow; let us look while eating tamarind; the lovely colours of the rainbow.
+
+**ईद आयो** (ई)
+
+ईद आयो, ईद आयो  
+ईदमा नयाँ लुगा लाऊँ  
+ईदमा मीठो सेवई खाऊँ  
+ईदमा सबले गीत गाऊँ
+
+Meaning: Eid has come; at Eid let us wear new clothes, eat sweet vermicelli, and all sing.
+
+**उठ उठ** (उ)
+
+उठ उठ, बिहान भयो  
+उफ्री उफ्री भ्यागुतो आयो  
+उखु खाऊँ, मीठो उखु  
+उडी उडी चरो आयो
+
+Meaning: Get up, it is morning; a frog came jumping; let us eat sugarcane, sweet sugarcane; a bird came flying.
+
+**ऊँट हेर** (ऊ)
+
+ऊँट हेर, ऊँट हेर  
+ऊँट कति अग्लो हेर  
+ऊनको टोपी लगाएको  
+ऊँट कति राम्रो हेर
+
+Meaning: Look at the camel; look how tall the camel is; wearing a woollen cap; look how nice the camel is.
+
+**एउटा चरो** (ए)
+
+एउटा रूख, एउटा चरो  
+एउटा गीत गायो चरो  
+एक दुई तीन गन्दै  
+एक्लै उडी गयो चरो
+
+Meaning: One tree, one bird; the bird sang one song; counting one, two, three; the bird flew away alone.
+
+**ऐना** (ऐ)
+
+ऐना हेर, ऐना हेर  
+ऐनामा को छ, हेर हेर  
+ऐनामा म छु, हाँस्दै छु  
+ऐनालाई म हेर्दै छु
+
+Meaning: Look in the mirror; look, who is in the mirror? I am in the mirror, I am laughing; I am looking at the mirror.
+
+**ओ चरी** (ओ)
+
+ओ चरी, यता आऊ  
+ओ साथी, गीत गाऊ  
+ओठमा हाँसो, हातमा फूल  
+ओ जून, तल आऊ
+
+Meaning: O bird, come here; O friend, sing a song; a smile on the lips, a flower in the hand; O moon, come down.
+
+**अ देखि औ सम्म** (अ आ इ ई उ ऊ ऋ ए ऐ ओ औ)
+
+अ, आ, इ, ई पढौँ है  
+उ, ऊ भन्दै नाचौँ है  
+ऋ मा ऋषि लेखौँ है  
+ए, ऐ सँगै गाऔँ है  
+ओ, औ पनि सकियो  
+फेरि गीत गाऔँ है
+
+Meaning: Let us read a, aa, i, ii; dance saying u, uu; write rishi (sage) with ri; sing e, ai together; o, au is finished too; let us sing again.
+
+The microphone also accepts these spellings:
+
+| In the song | Also accepted |
+|---|---|
+| गाऊँ | गाउँ, गाऔँ |
+| खाऊँ | खाउँ, खाऔँ |
+
+## Everyday phrases
+
+Written by an AI. Variety: everyday spoken Nepali of Kathmandu, Sikkim and Darjeeling, informal "तिमी" between children. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| घरमा | खाना खायौ? | के तिमीले खाना खायौ? | Did you eat? |
+| घरमा | भोक लाग्यो | मलाई भोक लाग्यो | I'm hungry |
+| घरमा | पानी देऊ न | मलाई पानी देऊ | Give me water |
+| घरमा | अलि थप्नु न | मलाई अलि थप चाहिन्छ | I want a little more |
+| घरमा | मलाई चाहिँदैन |  | I don't want it |
+| घरमा | निद्रा लाग्यो | मलाई निद्रा लाग्यो | I'm sleepy |
+| खेल्दा | के गर्दै छौ? | तिमी के गर्दै छौ? | What are you doing? |
+| खेल्दा | खेल्न आउँछौ? | के तिमी खेल्न आउँछौ? | Will you come and play? |
+| खेल्दा | मसँग आऊ |  | Come with me |
+| खेल्दा | यो मेरो हो |  | This is mine |
+| खेल्दा | एकछिन पर्ख |  | Wait a bit |
+| खेल्दा | बिस्तारै जाऊ है | होसियारीसाथ जाऊ | Go carefully |
+| स्कूलमा | बुझिनँ | मैले बुझिनँ | I don't understand |
+| स्कूलमा | थाहा छैन | मलाई थाहा छैन | I don't know |
+| स्कूलमा | फेरि भन्नुस् न | कृपया फेरि भन्नुहोस् | Please say it again |
+| स्कूलमा | ट्वाइलेट जान्छु | मलाई शौचालय जानु छ | I need the toilet |
+| स्कूलमा | सकियो | मैले सकेँ | I've finished |
+| भेट्दा | कस्तो छ? | तिमीलाई कस्तो छ? | How are you? |
+| भेट्दा | ठिकै छ | मलाई ठीक छ | I'm fine |
+| भेट्दा | गएँ है, फेरि आउँछु |  | Bye, I'll be back |
+| भेट्दा | पछि भेटौँला | फेरि भेटौँला | See you later |
+| मनको कुरा | दुख्यो | मलाई दुख्यो | It hurts |
+| मनको कुरा | डर लाग्यो | मलाई डर लाग्यो | I'm scared |
+| मनको कुरा | एकदम मन पर्‍यो | मलाई धेरै मन पर्‍यो | I like it a lot |

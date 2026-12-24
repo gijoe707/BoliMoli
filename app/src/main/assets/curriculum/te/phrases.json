@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "te:talk_home",
+      "key": "home",
+      "title": "ఇంట్లో",
+      "phrases": [
+        {
+          "id": "te:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "తిన్నావా?",
+          "written": "నువ్వు అన్నం తిన్నావా?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "te:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "ఆకలేస్తోంది",
+          "written": "నాకు ఆకలి వేస్తోంది",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "te:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "నీళ్ళు ఇవ్వు",
+          "written": "నాకు నీళ్ళు ఇవ్వండి",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "te:p_i_want_a_little_more",
+          "concept": "i_want_a_little_more",
+          "spoken": "ఇంకొంచెం కావాలి",
+          "written": "నాకు ఇంకా కొంచెం కావాలి",
+          "englishMeaning": "I want a little more"
+        },
+        {
+          "id": "te:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "నాకు వద్దు",
+          "englishMeaning": "I don't want it"
+        },
+        {
+          "id": "te:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "నిద్రొస్తోంది",
+          "written": "నాకు నిద్ర వస్తోంది",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "te:talk_play",
+      "key": "play",
+      "title": "ఆటల్లో",
+      "phrases": [
+        {
+          "id": "te:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "ఏం చేస్తున్నావ్?",
+          "written": "నువ్వు ఏమి చేస్తున్నావు?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "te:p_will_you_come_and_play",
+          "concept": "will_you_come_and_play",
+          "spoken": "ఆడుకోవడానికి వస్తావా?",
+          "englishMeaning": "Will you come and play?"
+        },
+        {
+          "id": "te:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "నాతో రా",
+          "written": "నాతో పాటు రా",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "te:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "ఇది నాది",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "te:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "కొంచెం ఆగు",
+          "written": "కొంచెం సేపు ఆగు",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "te:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "చూసుకుని వెళ్ళు",
+          "written": "జాగ్రత్తగా వెళ్ళు",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "te:talk_school",
+      "key": "school",
+      "title": "బడిలో",
+      "phrases": [
+        {
+          "id": "te:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "అర్థం కాలేదు",
+          "written": "నాకు అర్థం కాలేదు",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "te:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "నాకు తెలీదు",
+          "written": "నాకు తెలియదు",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "te:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "మళ్ళీ చెప్పండి",
+          "written": "దయచేసి మళ్ళీ చెప్పండి",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "te:p_i_need_the_toilet",
+          "concept": "i_need_the_toilet",
+          "spoken": "బాత్రూంకి వెళ్ళాలి",
+          "written": "మరుగుదొడ్డికి వెళ్ళాలి",
+          "englishMeaning": "I need the toilet"
+        },
+        {
+          "id": "te:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "అయిపోయింది",
+          "written": "నేను పూర్తి చేశాను",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "te:talk_greetings",
+      "key": "greetings",
+      "title": "పలకరింపులు",
+      "phrases": [
+        {
+          "id": "te:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "ఎలా ఉన్నారు?",
+          "written": "మీరు ఎలా ఉన్నారు?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "te:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "బాగున్నాను",
+          "written": "నేను బాగున్నాను",
+          "englishMeaning": "I'm fine"
+        },
+        {
+          "id": "te:p_bye_i_ll_be_back",
+          "concept": "bye_i_ll_be_back",
+          "spoken": "వెళ్ళొస్తాను",
+          "written": "వెళ్ళి వస్తాను",
+          "englishMeaning": "Bye, I'll be back"
+        },
+        {
+          "id": "te:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "మళ్ళీ కలుద్దాం",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "te:talk_feelings",
+      "key": "feelings",
+      "title": "మనసులో మాట",
+      "phrases": [
+        {
+          "id": "te:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "నొప్పిగా ఉంది",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "te:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "భయమేస్తోంది",
+          "written": "నాకు భయం వేస్తోంది",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "te:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "నాకు చాలా నచ్చింది",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

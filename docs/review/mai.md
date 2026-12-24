@@ -394,3 +394,117 @@ The 279 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: पानिक एक बुन्द
 
 रोहनक स्कूलमे पानि बचयबाक विषयमे सभ मिलि कय गप कयलनि। गुरुजी कहलनि जे पानिक एक एक बुन्द बहुत कीमती अछि। रोहन देखलक जे आँगनक पुरान नलसँ पानि टपकि रहल अछि। ओ तुरन्त नलक नीचाँ एकटा बड़का खाली बाल्टी राखि देलक। साँझ धरि ओ बाल्टी आधासँ बेसी पानिसँ भरि गेल छल। ई देखि कय रोहनकेँ सत्ते बहुत बेसी अचरज भेल ओहि घड़ी। ओ ओ पानि गुलाब आ तुलसीक पौधा सभमे नीक जकाँ दय देलक। तखन ओ बाबूकेँ कहलक जे खराब नल जल्दी ठीक करयबाक चाही। अगिला भोर बाबू नलमे एकटा नव पुर्जा लगा कय ओकरा ठीक कयलनि। आब रोहन दाँत माँजैत काल नल बन्न करब कहियो नहि बिसरैत अछि। ओकर छोट बहिन सेहो आब भाइकेँ देखि कय ओहिना करैत अछि।
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- Commands such as खाउ, गाउ, आउ and राखू, and words that may have slipped in from Hindi.
+- ऋ, ऐ, ओ and औ begin few words that children know; they are only in the recap song.
+
+**अनार खाउ** (अ)
+
+अनार खाउ, अंगूर खाउ  
+अहाँ आउ, सभ मिलि खाउ  
+अपन अपन गीत गाउ  
+अहाँ नाचू, हमहूँ नाचब
+
+Meaning: Eat pomegranates and grapes; come, let us all eat together; sing your own songs; you dance, I will dance too.
+
+**आम खाउ** (आ)
+
+आउ आउ, आम खाउ  
+आइ सभ मिलि गीत गाउ  
+आम मीठ, आम पाकल  
+आउ संगी, अहूँ आउ
+
+Meaning: Come, come, eat mangoes; today all sing together; the mango is sweet, the mango is ripe; come, friend, you come too.
+
+**इनार** (इ)
+
+इनारमे पानि अछि  
+इनार लग गाछ अछि  
+इम्हर आउ, देखू आउ  
+इनारक पानि ठंढा अछि
+
+Meaning: There is water in the well; there is a tree near the well; come here, come and see; the well's water is cold.
+
+**ईंटाक घर** (ई)
+
+ईंटा पर ईंटा राखू  
+ईंटाक एकटा घर बनाउ  
+ई घर हमर, ई घर अहाँक  
+ई घरमे सभ गोटे आउ
+
+Meaning: Put brick on brick; build a house of bricks; this house is mine, this house is yours; everyone come into this house.
+
+**उठू उठू** (उ)
+
+उठू उठू, भोर भेल  
+उल्लू सूतय चलि गेल  
+उज्जर बगुला उड़ि आयल  
+उड़ि कय फेर चलि गेल
+
+Meaning: Get up, it is morning; the owl has gone to sleep; a white heron came flying; it flew and went away again.
+
+**ऊँट आयल** (ऊ)
+
+ऊँट आयल, ऊँट आयल  
+ऊनक टोपी पहिरि आयल  
+ऊख खाइत ऊँट आयल  
+ऊपर बैसल बौआ आयल
+
+Meaning: A camel came; it came wearing a woollen cap; the camel came eating sugarcane; a little boy came sitting on top.
+
+**एकटा गाछ** (ए)
+
+एकटा गाछ, एकटा चिड़ै  
+एकटा माछ, एकटा पोखरि  
+एकटा हम, एकटा अहाँ  
+एक संग सभ खेलायब
+
+Meaning: One tree, one bird; one fish, one pond; one is me, one is you; we will all play together.
+
+**अ सँ औ धरि** (अ आ इ ई उ ऊ ऋ ए ऐ ओ औ)
+
+अ, आ, इ, ई पढ़ब  
+उ, ऊ कहि कय नाचब  
+ऋ सँ ऋषि लिखब  
+ए, ऐ संग संग गायब  
+ओ, औ खतम भेल  
+फेरसँ गीत गायब
+
+Meaning: We will read a, aa, i, ii; dance saying u, uu; write rishi (sage) with ri; sing e, ai together; o, au is finished; we will sing again.
+
+## Everyday phrases
+
+Written by an AI. Variety: Maithili of the Darbhanga and Madhubani area, polite "अहाँ", which children also use at home. The writer is much less sure of Maithili than of Hindi. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| घरमे | भोजन भेल? | अहाँक भोजन भेल? | Did you eat? |
+| घरमे | भूख लागल अछि | हमरा भूख लागल अछि | I'm hungry |
+| घरमे | पानि दिअ | हमरा पानि दिअ | Give me water |
+| घरमे | कनी आओर चाही | हमरा कनी आओर चाही | I want a little more |
+| घरमे | हमरा नहि चाही |  | I don't want it |
+| घरमे | नीन अबैत अछि | हमरा नीन अबैत अछि | I'm sleepy |
+| खेलमे | की करैत छी? | अहाँ की करैत छी? | What are you doing? |
+| खेलमे | खेलाय चलब? | अहाँ खेलाय चलब? | Will you come and play? |
+| खेलमे | हमरा संग आउ |  | Come with me |
+| खेलमे | ई हमर अछि |  | This is mine |
+| खेलमे | कनी रुकू | कनी काल रुकू | Wait a bit |
+| खेलमे | देखि कय जाउ |  | Go carefully |
+| स्कूलमे | नहि बुझलहुँ | हम नहि बुझलहुँ | I don't understand |
+| स्कूलमे | पता नहि | हमरा नहि बूझल अछि | I don't know |
+| स्कूलमे | फेरसँ कहू | कृपया फेरसँ कहू | Please say it again |
+| स्कूलमे | बाथरूम जायब | हमरा शौचालय जयबाक अछि | I need the toilet |
+| स्कूलमे | भऽ गेल | हमर काज भऽ गेल | I've finished |
+| भेंट होइत काल | केहन छी? | अहाँ केहन छी? | How are you? |
+| भेंट होइत काल | नीक छी | हम नीक छी | I'm fine |
+| भेंट होइत काल | जाइ छी, फेर आयब |  | Bye, I'll be back |
+| भेंट होइत काल | फेर भेंट होयत |  | See you later |
+| मोनक गप | दुखाइत अछि |  | It hurts |
+| मोनक गप | डर लगैत अछि | हमरा डर लगैत अछि | I'm scared |
+| मोनक गप | बड्ड नीक लागल | हमरा बड्ड नीक लागल | I like it a lot |

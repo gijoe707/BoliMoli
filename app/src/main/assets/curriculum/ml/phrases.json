@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "ml:talk_home",
+      "key": "home",
+      "title": "വീട്ടിൽ",
+      "phrases": [
+        {
+          "id": "ml:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "കഴിച്ചോ?",
+          "written": "നീ ഭക്ഷണം കഴിച്ചോ?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "ml:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "വിശക്കുന്നു",
+          "written": "എനിക്ക് വിശക്കുന്നു",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "ml:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "വെള്ളം താ",
+          "written": "വെള്ളം തരൂ",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "ml:p_i_want_a_little_more",
+          "concept": "i_want_a_little_more",
+          "spoken": "കുറച്ചൂടെ വേണം",
+          "written": "കുറച്ചു കൂടി വേണം",
+          "englishMeaning": "I want a little more"
+        },
+        {
+          "id": "ml:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "എനിക്ക് വേണ്ട",
+          "englishMeaning": "I don't want it"
+        },
+        {
+          "id": "ml:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "ഉറക്കം വരുന്നു",
+          "written": "എനിക്ക് ഉറക്കം വരുന്നു",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "ml:talk_play",
+      "key": "play",
+      "title": "കളിയിൽ",
+      "phrases": [
+        {
+          "id": "ml:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "എന്താ ചെയ്യുന്നേ?",
+          "written": "നീ എന്താണ് ചെയ്യുന്നത്?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "ml:p_will_you_come_and_play",
+          "concept": "will_you_come_and_play",
+          "spoken": "കളിക്കാൻ വരുന്നോ?",
+          "written": "നീ കളിക്കാൻ വരുന്നുണ്ടോ?",
+          "englishMeaning": "Will you come and play?"
+        },
+        {
+          "id": "ml:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "എന്റെ കൂടെ വാ",
+          "written": "എന്നോടൊപ്പം വരൂ",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "ml:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "ഇത് എന്റെയാ",
+          "written": "ഇത് എന്റേതാണ്",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "ml:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "ഒന്ന് നിക്ക്",
+          "written": "അൽപ്പം നിൽക്കൂ",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "ml:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "സൂക്ഷിച്ച് പോ",
+          "written": "സൂക്ഷിച്ചു പോകൂ",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "ml:talk_school",
+      "key": "school",
+      "title": "സ്കൂളിൽ",
+      "phrases": [
+        {
+          "id": "ml:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "മനസ്സിലായില്ല",
+          "written": "എനിക്ക് മനസ്സിലായില്ല",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "ml:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "അറിയില്ല",
+          "written": "എനിക്ക് അറിയില്ല",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "ml:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "ഒന്നൂടെ പറയാമോ?",
+          "written": "ഒന്നു കൂടി പറയാമോ?",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "ml:p_i_need_the_toilet",
+          "concept": "i_need_the_toilet",
+          "spoken": "ബാത്ത്റൂമിൽ പോണം",
+          "written": "ശുചിമുറിയിൽ പോകണം",
+          "englishMeaning": "I need the toilet"
+        },
+        {
+          "id": "ml:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "കഴിഞ്ഞു",
+          "written": "ഞാൻ പൂർത്തിയാക്കി",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "ml:talk_greetings",
+      "key": "greetings",
+      "title": "ആശംസകൾ",
+      "phrases": [
+        {
+          "id": "ml:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "സുഖമാണോ?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "ml:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "സുഖമാണ്",
+          "written": "എനിക്ക് സുഖമാണ്",
+          "englishMeaning": "I'm fine"
+        },
+        {
+          "id": "ml:p_bye_i_ll_be_back",
+          "concept": "bye_i_ll_be_back",
+          "spoken": "പോയിട്ട് വരാം",
+          "written": "പോയി വരാം",
+          "englishMeaning": "Bye, I'll be back"
+        },
+        {
+          "id": "ml:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "പിന്നെ കാണാം",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "ml:talk_feelings",
+      "key": "feelings",
+      "title": "മനസ്സിലുള്ളത്",
+      "phrases": [
+        {
+          "id": "ml:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "വേദനിക്കുന്നു",
+          "written": "എനിക്ക് വേദനിക്കുന്നു",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "ml:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "പേടിയാവുന്നു",
+          "written": "എനിക്ക് പേടിയാകുന്നു",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "ml:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "ഒത്തിരി ഇഷ്ടായി",
+          "written": "എനിക്ക് വളരെ ഇഷ്ടമായി",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

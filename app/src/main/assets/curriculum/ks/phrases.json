@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "ks:talk_home",
+      "key": "home",
+      "title": "گَرٕ مَنٛز",
+      "phrases": [
+        {
+          "id": "ks:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "بَتہٕ کھیوٚتھا؟",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "ks:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "بۄچھہِ لٔج",
+          "written": "مےٚ لٔج بۄچھہِ",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "ks:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "آب دِ",
+          "written": "مےٚ دِ آب",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "ks:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "نِنٛدٕر چھِ یِوان",
+          "written": "مےٚ چھِ نِنٛدٕر یِوان",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "ks:talk_play",
+      "key": "play",
+      "title": "گِنٛدُن",
+      "phrases": [
+        {
+          "id": "ks:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "کیٛاہ چھُکھ کَران؟",
+          "written": "ژٕ کیٛاہ چھُکھ کَران؟",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "ks:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "مےٚ سٟتؠ یِ",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "ks:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "یہِ چھُ میون",
+          "englishMeaning": "This is mine"
+        }
+      ]
+    },
+    {
+      "id": "ks:talk_school",
+      "key": "school",
+      "title": "سکوٗلَس مَنٛز",
+      "phrases": [
+        {
+          "id": "ks:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "مےٚ تۆر نہٕ فِکرِ",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "ks:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "مےٚ چھُ نہٕ پَتاہ",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "ks:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "خَتٕم گوٚو",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "ks:talk_greetings",
+      "key": "greetings",
+      "title": "سَلام",
+      "phrases": [
+        {
+          "id": "ks:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "وارے چھُکھا؟",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "ks:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "بہٕ چھُس ٹھیٖک",
+          "englishMeaning": "I'm fine"
+        }
+      ]
+    },
+    {
+      "id": "ks:talk_feelings",
+      "key": "feelings",
+      "title": "دِلٕچ کَتھ",
+      "phrases": [
+        {
+          "id": "ks:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "مےٚ آو سؠٹھاہ پَسَنٛد",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

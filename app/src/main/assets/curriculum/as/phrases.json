@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "as:talk_home",
+      "key": "home",
+      "title": "ঘৰত",
+      "phrases": [
+        {
+          "id": "as:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "ভাত খালা?",
+          "written": "তুমি ভাত খালা নেকি?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "as:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "ভোক লাগিছে",
+          "written": "মোৰ ভোক লাগিছে",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "as:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "পানী দিয়া",
+          "written": "মোক পানী দিয়া",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "as:p_i_want_a_little_more",
+          "concept": "i_want_a_little_more",
+          "spoken": "আৰু অলপ লাগে",
+          "written": "মোক আৰু অলপ লাগে",
+          "englishMeaning": "I want a little more"
+        },
+        {
+          "id": "as:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "মোক নালাগে",
+          "englishMeaning": "I don't want it"
+        },
+        {
+          "id": "as:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "টোপনি আহিছে",
+          "written": "মোৰ টোপনি আহিছে",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "as:talk_play",
+      "key": "play",
+      "title": "খেলত",
+      "phrases": [
+        {
+          "id": "as:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "কি কৰি আছা?",
+          "written": "তুমি কি কৰি আছা?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "as:p_will_you_come_and_play",
+          "concept": "will_you_come_and_play",
+          "spoken": "খেলিবলৈ আহিবা?",
+          "written": "তুমি খেলিবলৈ আহিবা নেকি?",
+          "englishMeaning": "Will you come and play?"
+        },
+        {
+          "id": "as:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "মোৰ লগত আহা",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "as:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "এইটো মোৰ",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "as:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "অলপ ৰ'বা",
+          "written": "অলপ অপেক্ষা কৰা",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "as:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "চাই চিন্তি যাবা",
+          "written": "সাৱধানে যাবা",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "as:talk_school",
+      "key": "school",
+      "title": "স্কুলত",
+      "phrases": [
+        {
+          "id": "as:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "বুজা নাই",
+          "written": "মই বুজি পোৱা নাই",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "as:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "নাজানোঁ",
+          "written": "মই নাজানোঁ",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "as:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "আকৌ এবাৰ কওকচোন",
+          "written": "অনুগ্ৰহ কৰি আকৌ কওক",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "as:p_i_need_the_toilet",
+          "concept": "i_need_the_toilet",
+          "spoken": "বাথৰুমলৈ যাম",
+          "written": "মই শৌচালয়লৈ যাম",
+          "englishMeaning": "I need the toilet"
+        },
+        {
+          "id": "as:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "হৈ গ'ল",
+          "written": "মোৰ শেষ হ'ল",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "as:talk_greetings",
+      "key": "greetings",
+      "title": "লগ পালে",
+      "phrases": [
+        {
+          "id": "as:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "কেনে আছা?",
+          "written": "তুমি কেনে আছা?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "as:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "ভালে আছোঁ",
+          "written": "মই ভালে আছোঁ",
+          "englishMeaning": "I'm fine"
+        },
+        {
+          "id": "as:p_bye_i_ll_be_back",
+          "concept": "bye_i_ll_be_back",
+          "spoken": "যাওঁ দেই, আকৌ আহিম",
+          "englishMeaning": "Bye, I'll be back"
+        },
+        {
+          "id": "as:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "পিছত লগ পাম",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "as:talk_feelings",
+      "key": "feelings",
+      "title": "মনৰ কথা",
+      "phrases": [
+        {
+          "id": "as:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "বিষাইছে",
+          "written": "মোৰ বিষাইছে",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "as:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "ভয় লাগিছে",
+          "written": "মোৰ ভয় লাগিছে",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "as:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "বহুত ভাল লাগিল",
+          "written": "মোৰ বহুত ভাল লাগিল",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "or:talk_home",
+      "key": "home",
+      "title": "ଘରେ",
+      "phrases": [
+        {
+          "id": "or:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "ଖାଇଲଣି?",
+          "written": "ତୁମେ ଖାଇଲଣି କି?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "or:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "ଭୋକ ଲାଗୁଛି",
+          "written": "ମୋତେ ଭୋକ ଲାଗୁଛି",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "or:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "ପାଣି ଦିଅ",
+          "written": "ମୋତେ ପାଣି ଦିଅ",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "or:p_i_want_a_little_more",
+          "concept": "i_want_a_little_more",
+          "spoken": "ଆଉ ଟିକେ ଦରକାର",
+          "written": "ମୋର ଆଉ ଟିକିଏ ଦରକାର",
+          "englishMeaning": "I want a little more"
+        },
+        {
+          "id": "or:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "ମୋର ଦରକାର ନାହିଁ",
+          "englishMeaning": "I don't want it"
+        },
+        {
+          "id": "or:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "ନିଦ ଲାଗୁଛି",
+          "written": "ମୋତେ ନିଦ ଲାଗୁଛି",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "or:talk_play",
+      "key": "play",
+      "title": "ଖେଳରେ",
+      "phrases": [
+        {
+          "id": "or:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "କଣ କରୁଛ?",
+          "written": "ତୁମେ କ'ଣ କରୁଛ?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "or:p_will_you_come_and_play",
+          "concept": "will_you_come_and_play",
+          "spoken": "ଖେଳିବାକୁ ଆସିବ?",
+          "englishMeaning": "Will you come and play?"
+        },
+        {
+          "id": "or:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "ମୋ ସାଙ୍ଗରେ ଆସ",
+          "written": "ମୋ ସହିତ ଆସ",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "or:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "ଏଇଟା ମୋର",
+          "written": "ଏହା ମୋର",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "or:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "ଟିକେ ରୁହ",
+          "written": "ଟିକିଏ ଅପେକ୍ଷା କର",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "or:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "ଦେଖିକି ଯାଅ",
+          "written": "ସାବଧାନରେ ଯାଅ",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "or:talk_school",
+      "key": "school",
+      "title": "ସ୍କୁଲରେ",
+      "phrases": [
+        {
+          "id": "or:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "ବୁଝି ପାରିଲିନି",
+          "written": "ମୁଁ ବୁଝି ପାରିଲି ନାହିଁ",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "or:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "ଜାଣିନି",
+          "written": "ମୁଁ ଜାଣି ନାହିଁ",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "or:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "ଆଉ ଥରେ କୁହନ୍ତୁ",
+          "written": "ଦୟାକରି ଆଉ ଥରେ କୁହନ୍ତୁ",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "or:p_i_need_the_toilet",
+          "concept": "i_need_the_toilet",
+          "spoken": "ବାଥରୁମ ଯିବି",
+          "written": "ମୁଁ ଶୌଚାଳୟ ଯିବି",
+          "englishMeaning": "I need the toilet"
+        },
+        {
+          "id": "or:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "ସରିଗଲା",
+          "written": "ମୋର ସରିଗଲା",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "or:talk_greetings",
+      "key": "greetings",
+      "title": "ଦେଖା ହେଲେ",
+      "phrases": [
+        {
+          "id": "or:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "କେମିତି ଅଛ?",
+          "written": "ତୁମେ କେମିତି ଅଛ?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "or:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "ଭଲ ଅଛି",
+          "written": "ମୁଁ ଭଲ ଅଛି",
+          "englishMeaning": "I'm fine"
+        },
+        {
+          "id": "or:p_bye_i_ll_be_back",
+          "concept": "bye_i_ll_be_back",
+          "spoken": "ଯାଉଛି, ପୁଣି ଆସିବି",
+          "englishMeaning": "Bye, I'll be back"
+        },
+        {
+          "id": "or:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "ପରେ ଦେଖା ହେବ",
+          "written": "ପୁଣି ଦେଖା ହେବ",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "or:talk_feelings",
+      "key": "feelings",
+      "title": "ମନ କଥା",
+      "phrases": [
+        {
+          "id": "or:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "କାଟୁଛି",
+          "written": "ମୋତେ କଷ୍ଟ ହେଉଛି",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "or:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "ଡର ଲାଗୁଛି",
+          "written": "ମୋତେ ଡର ଲାଗୁଛି",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "or:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "ବହୁତ ଭଲ ଲାଗିଲା",
+          "written": "ମୋତେ ବହୁତ ଭଲ ଲାଗିଲା",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "mai:talk_home",
+      "key": "home",
+      "title": "घरमे",
+      "phrases": [
+        {
+          "id": "mai:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "भोजन भेल?",
+          "written": "अहाँक भोजन भेल?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "mai:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "भूख लागल अछि",
+          "written": "हमरा भूख लागल अछि",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "mai:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "पानि दिअ",
+          "written": "हमरा पानि दिअ",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "mai:p_i_want_a_little_more",
+          "concept": "i_want_a_little_more",
+          "spoken": "कनी आओर चाही",
+          "written": "हमरा कनी आओर चाही",
+          "englishMeaning": "I want a little more"
+        },
+        {
+          "id": "mai:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "हमरा नहि चाही",
+          "englishMeaning": "I don't want it"
+        },
+        {
+          "id": "mai:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "नीन अबैत अछि",
+          "written": "हमरा नीन अबैत अछि",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "mai:talk_play",
+      "key": "play",
+      "title": "खेलमे",
+      "phrases": [
+        {
+          "id": "mai:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "की करैत छी?",
+          "written": "अहाँ की करैत छी?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "mai:p_will_you_come_and_play",
+          "concept": "will_you_come_and_play",
+          "spoken": "खेलाय चलब?",
+          "written": "अहाँ खेलाय चलब?",
+          "englishMeaning": "Will you come and play?"
+        },
+        {
+          "id": "mai:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "हमरा संग आउ",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "mai:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "ई हमर अछि",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "mai:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "कनी रुकू",
+          "written": "कनी काल रुकू",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "mai:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "देखि कय जाउ",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "mai:talk_school",
+      "key": "school",
+      "title": "स्कूलमे",
+      "phrases": [
+        {
+          "id": "mai:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "नहि बुझलहुँ",
+          "written": "हम नहि बुझलहुँ",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "mai:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "पता नहि",
+          "written": "हमरा नहि बूझल अछि",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "mai:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "फेरसँ कहू",
+          "written": "कृपया फेरसँ कहू",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "mai:p_i_need_the_toilet",
+          "concept": "i_need_the_toilet",
+          "spoken": "बाथरूम जायब",
+          "written": "हमरा शौचालय जयबाक अछि",
+          "englishMeaning": "I need the toilet"
+        },
+        {
+          "id": "mai:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "भऽ गेल",
+          "written": "हमर काज भऽ गेल",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "mai:talk_greetings",
+      "key": "greetings",
+      "title": "भेंट होइत काल",
+      "phrases": [
+        {
+          "id": "mai:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "केहन छी?",
+          "written": "अहाँ केहन छी?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "mai:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "नीक छी",
+          "written": "हम नीक छी",
+          "englishMeaning": "I'm fine"
+        },
+        {
+          "id": "mai:p_bye_i_ll_be_back",
+          "concept": "bye_i_ll_be_back",
+          "spoken": "जाइ छी, फेर आयब",
+          "englishMeaning": "Bye, I'll be back"
+        },
+        {
+          "id": "mai:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "फेर भेंट होयत",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "mai:talk_feelings",
+      "key": "feelings",
+      "title": "मोनक गप",
+      "phrases": [
+        {
+          "id": "mai:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "दुखाइत अछि",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "mai:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "डर लगैत अछि",
+          "written": "हमरा डर लगैत अछि",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "mai:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "बड्ड नीक लागल",
+          "written": "हमरा बड्ड नीक लागल",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

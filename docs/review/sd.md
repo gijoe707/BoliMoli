@@ -392,3 +392,91 @@ The 476 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: پاڻيءَ جو هر ڦڙو
 
 روهن جي اسڪول ۾ پاڻي بچائڻ بابت سڀني ڳالهه ٻولهه ڪئي۔ استاد سمجھايو ته پاڻيءَ جو هر ڦڙو قيمتي آهي۔ گھر اچي روهن ڏٺو ته پراڻو نلڪو ٽمي رهيو آهي۔ هن هڪدم نلڪي هيٺان هڪ خالي بالٽي رکي ڇڏي۔ شام تائين اها بالٽي اڌ کان وڌيڪ ڀرجي وئي۔ اهو ڏسي روهن کي سچ پچ ڏاڍو عجب لڳو۔ هن اهو پاڻي گلاب ۽ تلسيءَ جي ٻوٽن ۾ وڌو۔ پوءِ هن بابا کي چيو ته نلڪو ٺيڪ ڪرايو۔ ٻئي صبح بابا نلڪي ۾ نئون پرزو لڳائي ڇڏيو۔ هاڻي روهن ڏند صاف ڪندي به نلڪو بند ڪندو آهي۔ هن جي ننڍي ڀيڻ به هاڻي ائين ئي ڪندي آهي۔
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- Spelling with ھ / ه, the ending of commands (کائو, ڏسو) and the "let us" forms (کائون, ڳايون).
+- اِي, اُو, اي, اَي, او and اَو begin few words the writer is sure of; they are only in the recap song.
+- ڇا پيو ڪرين and کيڏڻ هلندين are said to a boy; the form for a girl is different.
+- Phrases left out because no trustworthy everyday form was known: Bye, I'll be back
+
+**اَنب** (اَ)
+
+اَنب مٺا، اَنب پڪل  
+اَمان آئي، اَنب آندا  
+اَندر اچو، گڏ کائون  
+اَڄ اسان گڏ ڳايون
+
+Meaning: Sweet mangoes, ripe mangoes; mother came and brought mangoes; come inside, let us eat together; today let us sing together.
+
+**آسمان** (آ)
+
+آسمان ۾ پکي ڏسو  
+آسمان ۾ تارا ڏسو  
+آرسي ۾ پاڻ کي ڏسو  
+آهستي آهستي گيت ڳايو
+
+Meaning: See the birds in the sky; see the stars in the sky; see yourself in the mirror; sing slowly, slowly.
+
+**اِنڊلٺ** (اِ)
+
+اِنڊلٺ ڏسو، اِنڊلٺ ڏسو  
+اِنڊلٺ ۾ ست رنگ ڏسو  
+اِتي ويهو، گڏ ڏسون  
+اِنڊلٺ ڏاڍي سهڻي آهي
+
+Meaning: See the rainbow; see seven colours in the rainbow; sit here, let us look together; the rainbow is very beautiful.
+
+**اُٺ آيو** (اُ)
+
+اُٺ آيو، اُٺ آيو  
+اُٺ تي منهنجو ڀاءُ آيو  
+اُٺ آهستي هلي ٿو  
+اُٺ پاڻي پيئي ٿو
+
+Meaning: A camel came; my brother came on the camel; the camel walks slowly; the camel drinks water.
+
+**اکرن جو گيت** (اَ آ اِ اِي اُ اُو اي اَي او اَو)
+
+اَ، آ، اِ، اِي پڙهون  
+اُ، اُو گڏ پڙهون  
+اي، اَي گڏ ڳايون  
+او، اَو پورا ٿيا  
+اچو، وري گيت ڳايون  
+سڀ دوست گڏ ڳايون
+
+Meaning: Let us read a, aa, i, ii; read u, uu together; sing e, ai together; o, au is finished; come, let us sing again; all friends sing together.
+
+## Everyday phrases
+
+Written by an AI. Variety: Sindhi in the Perso-Arabic script, forms common to Sindhi homes in India and Sindh, informal "تون" between children. The writer is much less sure of Sindhi than of Hindi or Urdu. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| گهر ۾ | ماني کاڌي؟ | تو ماني کاڌي؟ | Did you eat? |
+| گهر ۾ | بک لڳي آهي | مون کي بک لڳي آهي | I'm hungry |
+| گهر ۾ | پاڻي ڏي | مون کي پاڻي ڏيو | Give me water |
+| گهر ۾ | ٿورو وڌيڪ کپي | مون کي ٿورو وڌيڪ کپي | I want a little more |
+| گهر ۾ | مون کي نه کپي |  | I don't want it |
+| گهر ۾ | ننڊ پئي اچي | مون کي ننڊ پئي اچي | I'm sleepy |
+| راند ۾ | ڇا پيو ڪرين؟ | تون ڇا پيو ڪرين؟ | What are you doing? |
+| راند ۾ | کيڏڻ هلندين؟ | تون کيڏڻ هلندين؟ | Will you come and play? |
+| راند ۾ | مون سان گڏ اچ | مون سان اچ | Come with me |
+| راند ۾ | هي منهنجو آهي |  | This is mine |
+| راند ۾ | ٿورو ترس |  | Wait a bit |
+| راند ۾ | ڌيان سان وڃ |  | Go carefully |
+| اسڪول ۾ | سمجهه ۾ نه آيو | مون کي سمجهه ۾ نه آيو | I don't understand |
+| اسڪول ۾ | خبر ناهي | مون کي خبر ناهي | I don't know |
+| اسڪول ۾ | وري چئو | مهرباني ڪري وري چئو | Please say it again |
+| اسڪول ۾ | باٿ روم وڃڻو آهي |  | I need the toilet |
+| اسڪول ۾ | ٿي ويو | منهنجو ڪم ٿي ويو | I've finished |
+| ملڻ وقت | ڪيئن آهين؟ | توهان ڪيئن آهيو؟ | How are you? |
+| ملڻ وقت | ٺيڪ آهيان | مان ٺيڪ آهيان | I'm fine |
+| ملڻ وقت | وري ملنداسين |  | See you later |
+| دل جي ڳالهه | سور پيو ٿئي | مون کي سور پيو ٿئي | It hurts |
+| دل جي ڳالهه | ڊپ پيو لڳي | مون کي ڊپ پيو لڳي | I'm scared |
+| دل جي ڳالهه | ڏاڍو سٺو لڳو | مون کي ڏاڍو سٺو لڳو | I like it a lot |

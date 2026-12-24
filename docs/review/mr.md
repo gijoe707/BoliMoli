@@ -401,3 +401,158 @@ The 320 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: पाण्याचा प्रत्येक थेंब
 
 रोहनच्या शाळेत एका दिवशी पाणी वाचवण्याविषयी सगळ्यांनी मिळून गप्पा केल्या. सर म्हणाले की पाण्याचा प्रत्येक थेंब आपल्यासाठी फार मौल्यवान असतो. घरी आल्यावर रोहनला अंगणातील जुना नळ गळताना दिसला. त्याने लगेच त्या नळाखाली एक मोठी रिकामी बादली नेऊन ठेवली. संध्याकाळ होईपर्यंत ती बादली अर्ध्यापेक्षा खूप जास्त भरून गेली. ते पाहून रोहनला खरोखर खूप खूप आश्चर्य वाटले त्या वेळी. त्याने ते पाणी गुलाबाच्या झाडांना आणि तुळशीला नीट घातले. मग त्याने बाबांना सांगितले की खराब नळ लवकर दुरुस्त करायला हवा. दुसऱ्या दिवशी सकाळी बाबांनी नळाला एक नवीन भाग बसवून दिला. आता रोहन दात घासतानासुद्धा नळ न विसरता बंद करून ठेवतो. त्याची छोटी बहीणही आता दादाकडे पाहून अगदी तसेच करते.
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- The vowel ऑ is only found in words from English; its song uses ऑटो and ऑफिस.
+- "भूक लागली" and "झोप आली" are shorter than the book forms. Is the shortening right?
+- "काय करतोयस?" is said to a boy; to a girl it is "काय करतेयस?".
+
+**अस्वल आलं** (अ)
+
+अस्वल आलं, अस्वल आलं  
+अबब केवढं मोठं आलं  
+अननस त्याने खाल्लं  
+अस्सं छान नाचलं
+
+Meaning: A bear came, a bear came;my, what a big one;it ate a pineapple;it danced so nicely.
+
+**आजी आजोबा** (आ)
+
+आई आली, आजी आली  
+आजोबांनी आंबे आणले  
+आंबे गोड, आंबे छान  
+आज गाऊ आपण गाणे
+
+Meaning: Mother came, grandmother came;grandfather brought mangoes;sweet mangoes, lovely mangoes;today let us sing songs.
+
+**इकडे तिकडे** (इ)
+
+इकडे बघ, तिकडे बघ  
+इंद्रधनुष्य आलं बघ  
+इतके सारे रंग बघ  
+इथे बसून मोजू बघ
+
+Meaning: Look here, look there;look, a rainbow has come;look, so many colours;let us sit here and count them.
+
+**ईद आली** (ई)
+
+ईद आली, ईद आली  
+ईदला नवे कपडे घालू  
+ईदला गोड खीर खाऊ  
+ईदला सगळे भेटू या
+
+Meaning: Eid has come;at Eid let us wear new clothes, eat sweet kheer, and all meet.
+
+**उंदीर मामा** (उ)
+
+उंदीर मामा, उठा उठा  
+उड्या मारत या या  
+उंट उभा उन्हात  
+उद्या पुन्हा खेळू या
+
+Meaning: Uncle mouse, get up, get up;come jumping;the camel stands in the sun;tomorrow let us play again.
+
+**ऊस गोड** (ऊ)
+
+ऊस गोड, ऊस गोड  
+ऊस खाऊ गोड गोड  
+ऊन लागतं, सावलीत ये  
+ऊस हातात घेऊन ये
+
+Meaning: Sweet, sweet sugarcane;let us eat sweet sugarcane;the sun is hot, come into the shade;come with sugarcane in your hand.
+
+**एक होता** (ए)
+
+एक होती चिमणी  
+एक तिची मैत्रीण  
+एका झाडावर बसल्या  
+एक गाणं गायल्या
+
+Meaning: There was a sparrow;she had a friend;they sat on one tree;they sang one song.
+
+**ऐक ऐक** (ऐ)
+
+ऐक ऐक, चिमणी गाते  
+ऐक ऐक, पाऊस पडतो  
+ऐक ऐक, आई बोलावते  
+ऐक ऐक, मी पण गातो
+
+Meaning: Listen, the sparrow sings;listen, the rain falls;listen, mother is calling;listen, I sing too.
+
+**ओळखा पाहू** (ओ)
+
+ओळख पाहू मी कोण?  
+ओठ लाल, शेपूट छान  
+ओरडतो मी मिठू मिठू  
+ओळखलं का? पोपट छान!
+
+Meaning: Guess who I am;red lips, a lovely tail;I shout mithu mithu;did you guess? A lovely parrot!
+
+**ऑटो आली** (ऑ)
+
+ऑटो आली, ऑटो आली  
+ऑफिसला बाबा चालले  
+ऑटोमध्ये बसू या  
+ऑटो पळते भुर्र भुर्र
+
+Meaning: The auto came;father is off to the office;let us sit in the auto;the auto runs, brr brr.
+
+**अ ते औ** (अ आ इ ई उ ऊ ऋ ए ऐ ओ औ)
+
+अ, आ, इ, ई शिकलो  
+उ, ऊ म्हणत नाचलो  
+ऋ म्हणजे ऋषी म्हणालो  
+ए, ऐ वाचत हसलो  
+ओ, औ झालं म्हणून  
+पुन्हा गाऊ सगळे मिळून
+
+Meaning: We learned a, aa, i, ii;we danced saying u, uu;we said ri is for rishi (sage);we laughed reading e, ai;o, au is done, so let us all sing again together.
+
+The microphone also accepts these spellings:
+
+| In the song | Also accepted |
+|---|---|
+| आलं | आले |
+| केवढं | केवढे |
+| खाल्लं | खाल्ले |
+| नाचलं | नाचले |
+| लागतं | लागते |
+| गाणं | गाणे |
+| ओळखलं | ओळखले |
+| झालं | झाले |
+
+## Everyday phrases
+
+Written by an AI. Variety: everyday spoken Marathi of Pune and Mumbai, informal "तू" between children. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| घरात | जेवलास का? | तू जेवण केलेस का? | Did you eat? |
+| घरात | भूक लागली | मला भूक लागली आहे | I'm hungry |
+| घरात | पाणी दे | मला पाणी दे | Give me water |
+| घरात | अजून थोडं हवं | मला अजून थोडे हवे आहे | I want a little more |
+| घरात | मला नको | मला ते नको आहे | I don't want it |
+| घरात | झोप आली | मला झोप येत आहे | I'm sleepy |
+| खेळताना | काय करतोयस? | तू काय करत आहेस? | What are you doing? |
+| खेळताना | खेळायला येतोस का? | तू खेळायला येशील का? | Will you come and play? |
+| खेळताना | माझ्यासोबत ये | माझ्याबरोबर ये | Come with me |
+| खेळताना | हे माझं आहे | हे माझे आहे | This is mine |
+| खेळताना | जरा थांब | थोडा वेळ थांब | Wait a bit |
+| खेळताना | जपून जा | सांभाळून जा | Go carefully |
+| शाळेत | कळलं नाही | मला समजले नाही | I don't understand |
+| शाळेत | माहीत नाही | मला माहीत नाही | I don't know |
+| शाळेत | परत सांगा ना | कृपया पुन्हा सांगा | Please say it again |
+| शाळेत | बाथरूमला जायचंय | मला शौचालयात जायचे आहे | I need the toilet |
+| शाळेत | झालं माझं | माझे पूर्ण झाले | I've finished |
+| भेटल्यावर | कसं चाललंय? | तुम्ही कसे आहात? | How are you? |
+| भेटल्यावर | मी मजेत आहे | मी ठीक आहे | I'm fine |
+| भेटल्यावर | येतो हं | मी जाऊन येतो | Bye, I'll be back |
+| भेटल्यावर | नंतर भेटू | पुन्हा भेटू | See you later |
+| मनातलं | दुखतंय | मला दुखत आहे | It hurts |
+| मनातलं | भीती वाटते | मला भीती वाटत आहे | I'm scared |
+| मनातलं | खूप आवडलं | मला खूप आवडले | I like it a lot |

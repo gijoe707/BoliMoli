@@ -397,3 +397,144 @@ The 288 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: প্রতিটি জলের ফোঁটা
 
 রহিমের স্কুলে একদিন জল বাঁচানো নিয়ে সবাই মিলে কথা বলল। মাস্টারমশাই বললেন জলের প্রতিটা ফোঁটা আমাদের কাছে খুব দামি। বাড়ি ফিরে রহিম দেখল উঠোনের পুরনো কল থেকে জল পড়ছে। সে সঙ্গে সঙ্গে কলের নিচে একটা বড় খালি বালতি রাখল। সন্ধ্যা হতে হতে বালতিটা অর্ধেকের অনেক বেশি ভরে গেল। সেটা দেখে রহিম সত্যিই খুব খুব অবাক হয়ে গেল। সে ওই জল গোলাপ গাছে আর তুলসী গাছে ঢেলে দিল। তারপর বাবাকে বলল খারাপ কলটা তাড়াতাড়ি সারিয়ে দিতে হবে। পরদিন সকালে বাবা কলে একটা নতুন অংশ লাগিয়ে দিলেন। এখন রহিম দাঁত মাজার সময়েও কলটা বন্ধ করে রাখে। তার ছোট বোনও এখন দাদাকে দেখে ঠিক তাই করে।
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- The child in Bangladesh would say পানি instead of জল for water.
+- ঈ, ঊ and ঐ begin very few words that children know; their songs lean on ঈদ, ঊষা and ঐ (over there, now usually written ওই).
+
+**অনেক অনেক** (অ)
+
+অনেক পাখি, অনেক ফুল  
+অনেক তারা আকাশে  
+অনেক গান, অনেক হাসি  
+অল্প অল্প নাচি এসে
+
+Meaning: Many birds, many flowers;many stars in the sky;many songs, much laughter;come, let us dance a little.
+
+**আম খাব** (আ)
+
+আম আম আম খাব  
+আজ দিদার বাড়ি যাব  
+আয় রে ভাই, আয় রে বোন  
+আমরা সবাই মিলে যাব
+
+Meaning: Mango, mango, we will eat mangoes;today we go to grandmother's house;come, brother, come, sister;we will all go together.
+
+**ইঁদুর ভাই** (ই)
+
+ইঁদুর ভাই, ইঁদুর ভাই  
+ইস্কুলে কি যাচ্ছ তাই?  
+ইচ্ছে আমার সঙ্গে যাই  
+ইঁদুর বলে, চলো ভাই
+
+Meaning: Brother mouse, are you going to school? I wish to go with you;the mouse says, come along, brother.
+
+**ঈদ এসেছে** (ঈ)
+
+ঈদ এসেছে, চাঁদ উঠেছে  
+ঈদে নতুন জামা পরি  
+ঈদে মিষ্টি সেমাই খাই  
+ঈদে সবাই মিলে গাই
+
+Meaning: Eid has come, the moon has risen;at Eid we wear new clothes, eat sweet semai, and all sing together.
+
+**উট চলেছে** (উ)
+
+উট চলেছে হেলেদুলে  
+উপর দিকে মুখটি তুলে  
+উড়ছে ঘুড়ি আকাশে  
+উট তা দেখে খুব হাসে
+
+Meaning: The camel walks along swaying, with its face turned up;a kite flies in the sky;the camel sees it and laughs a lot.
+
+**ঊষা এল** (ঊ)
+
+ঊষা এল, ওঠো ভাই  
+ঊষা এল, মুখ ধোও ভাই  
+ঊষায় পাখি গান গায়  
+ঊষায় চলো আমরাও গাই
+
+Meaning: Dawn has come, get up, brother;dawn has come, wash your face;at dawn the birds sing;at dawn come, let us sing too.
+
+**এক দুই তিন** (এ)
+
+একটি পাখি ডালে ছিল  
+একটি পাখি উড়ে এল  
+এসো পাখি, এসো কাছে  
+একটি গান শোনাও না গো
+
+Meaning: One bird was on the branch;one bird came flying;come, bird, come near;do sing us a song.
+
+**ঐ দেখা যায়** (ঐ)
+
+ঐ যে দূরে রেলের গাড়ি  
+ঐ যে আমার মামার বাড়ি  
+ঐ যে নদী, ঐ যে নাও  
+ঐ যে মা ডাকে, দেখতে পাও?
+
+Meaning: There, far away, is the train;there is my uncle's house;there is the river, there is the boat;there, mother is calling, can you see?
+
+**ও ভাই** (ও)
+
+ও ভাই, ওঠো ওঠো  
+ও বোন, ওঠো ওঠো  
+ওই দেখো সূর্য ওঠে  
+ও পাখি, গান ধরো
+
+Meaning: O brother, get up;O sister, get up;look, the sun is rising;O bird, start a song.
+
+**অ থেকে ঔ** (অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ)
+
+অ, আ পড়ি সকালবেলা  
+ই, ঈ পড়ি, নেই তো খেলা  
+উ, ঊ বলি সবাই মিলে  
+ঋ দিয়ে হয় ঋষি বলে  
+এ, ঐ, ও, ঔ হলো শেষ  
+আবার গাইব, লাগে বেশ
+
+Meaning: We read a, aa in the morning;i, ii we read, no playing;u, uu we say together;ri makes rishi (sage);e, ai, o, ou are finished;we will sing again, it is fun.
+
+The microphone also accepts these spellings:
+
+| In the song | Also accepted |
+|---|---|
+| ইস্কুলে | স্কুলে |
+| ঐ | ওই |
+| ঊষা | উষা |
+| ঊষায় | উষায় |
+
+## Everyday phrases
+
+Written by an AI. Variety: everyday spoken (Cholito) Bengali of Kolkata, informal "তুমি / তুই"-neutral where possible. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| ঘরে | খেয়েছ? | তুমি কি খেয়েছ? | Did you eat? |
+| ঘরে | খিদে পেয়েছে | আমার খিদে পেয়েছে | I'm hungry |
+| ঘরে | জল দাও | আমাকে জল দাও | Give me water |
+| ঘরে | আর একটু চাই | আমার আর একটু চাই | I want a little more |
+| ঘরে | আমার লাগবে না | আমি চাই না | I don't want it |
+| ঘরে | ঘুম পাচ্ছে | আমার ঘুম পাচ্ছে | I'm sleepy |
+| খেলায় | কী করছ? | তুমি কী করছ? | What are you doing? |
+| খেলায় | খেলতে আসবে? | তুমি কি খেলতে আসবে? | Will you come and play? |
+| খেলায় | আমার সঙ্গে এসো |  | Come with me |
+| খেলায় | এটা আমার |  | This is mine |
+| খেলায় | একটু দাঁড়াও | একটু অপেক্ষা করো | Wait a bit |
+| খেলায় | সাবধানে যেও |  | Go carefully |
+| স্কুলে | বুঝতে পারিনি | আমি বুঝতে পারিনি | I don't understand |
+| স্কুলে | জানি না | আমি জানি না | I don't know |
+| স্কুলে | আবার বলুন | দয়া করে আবার বলুন | Please say it again |
+| স্কুলে | বাথরুমে যাব | আমি শৌচালয়ে যাব | I need the toilet |
+| স্কুলে | হয়ে গেছে | আমার শেষ হয়ে গেছে | I've finished |
+| দেখা হলে | কেমন আছ? | তুমি কেমন আছ? | How are you? |
+| দেখা হলে | ভালো আছি | আমি ভালো আছি | I'm fine |
+| দেখা হলে | আচ্ছা, আসি | এখন আসি | Bye, I'll be back |
+| দেখা হলে | পরে দেখা হবে |  | See you later |
+| মনের কথা | ব্যথা করছে | আমার ব্যথা করছে | It hurts |
+| মনের কথা | ভয় লাগছে | আমার ভয় লাগছে | I'm scared |
+| মনের কথা | খুব ভালো লেগেছে | আমার খুব ভালো লেগেছে | I like it a lot |

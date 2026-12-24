@@ -395,3 +395,161 @@ The 352 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: ಪ್ರತಿ ನೀರ ಹನಿ
 
 ರಹೀಮನ ಶಾಲೆಯಲ್ಲಿ ಒಂದು ದಿನ ನೀರನ್ನು ಉಳಿಸುವ ಬಗ್ಗೆ ಎಲ್ಲರೂ ಮಾತನಾಡಿದರು. ಪ್ರತಿ ಒಂದು ನೀರ ಹನಿಯೂ ತುಂಬಾ ಅಮೂಲ್ಯ ಎಂದು ಶಿಕ್ಷಕರು ಮಕ್ಕಳಿಗೆ ಹೇಳಿದರು. ರಹೀಮ್ ಮನೆಗೆ ಬಂದು ಅಂಗಳದ ಹಳೆಯ ನಲ್ಲಿ ಸೋರುತ್ತಿರುವುದನ್ನು ಗಮನಿಸಿದನು. ಅವನು ಕೂಡಲೇ ಆ ನಲ್ಲಿಯ ಕೆಳಗೆ ಒಂದು ದೊಡ್ಡ ಖಾಲಿ ಬಕೆಟ್ ಇಟ್ಟನು. ಸಂಜೆಯ ಹೊತ್ತಿಗೆ ಆ ಬಕೆಟ್ ಅರ್ಧಕ್ಕಿಂತ ತುಂಬಾ ಹೆಚ್ಚು ತುಂಬಿ ಹೋಯಿತು. ಅದನ್ನು ನೋಡಿ ರಹೀಮನಿಗೆ ನಿಜವಾಗಿಯೂ ತುಂಬಾ ತುಂಬಾ ಆಶ್ಚರ್ಯ ಆಯಿತು. ಅವನು ಆ ನೀರನ್ನು ಗುಲಾಬಿ ಗಿಡಗಳಿಗೆ ಮತ್ತು ತುಳಸಿ ಗಿಡಕ್ಕೆ ಹಾಕಿದನು. ನಂತರ ಹಾಳಾದ ನಲ್ಲಿಯನ್ನು ಕೂಡಲೇ ಸರಿ ಮಾಡಿಸಿ ಎಂದು ಅಪ್ಪನನ್ನು ಕೇಳಿದನು. ಮರುದಿನ ಬೆಳಿಗ್ಗೆ ಅಪ್ಪ ಆ ನಲ್ಲಿಗೆ ಒಂದು ಹೊಸ ಭಾಗವನ್ನು ಹಾಕಿದರು. ಈಗ ರಹೀಮ್ ಹಲ್ಲು ಉಜ್ಜುವಾಗ ಕೂಡ ನಲ್ಲಿಯನ್ನು ತಪ್ಪದೇ ಮುಚ್ಚುತ್ತಾನೆ. ಅವನ ಚಿಕ್ಕ ತಂಗಿಯೂ ಈಗ ಅಣ್ಣನನ್ನು ನೋಡಿ ಹಾಗೆಯೇ ಮಾಡುತ್ತಾಳೆ.
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- The spoken spellings, for example ಬೇಕು, ಗೊತ್ತಿಲ್ಲ, ಬರ್ತೀಯಾ and ಹೋಗ್ಬೇಕು. People in north Karnataka speak differently.
+
+**ಅಮ್ಮ ಬಾ** (ಅ)
+
+ಅಮ್ಮ ಬಾ, ಅಪ್ಪ ಬಾ  
+ಅಜ್ಜಿಯ ಕರೆದುಕೊಂಡು ಬಾ  
+ಅಣ್ಣ ಬಾ, ಅಕ್ಕ ಬಾ  
+ಅನ್ನ ತಿನ್ನೋಣ ಎಲ್ಲರೂ ಬಾ
+
+Meaning: Mother come, father come;bring grandmother along;elder brother and sister, come;everyone come, let us eat rice.
+
+**ಆನೆ ಮತ್ತು ಆಮೆ** (ಆ)
+
+ಆನೆ ಬಂತು, ಆಮೆ ಬಂತು  
+ಆಟ ಆಡಲು ಓಡಿ ಬಂತು  
+ಆಕಾಶ ನೋಡಿ ನಕ್ಕಿತು  
+ಆಡಿ ಆಡಿ ದಣಿಯಿತು
+
+Meaning: An elephant and a tortoise came;they came running to play;they looked at the sky and laughed;they played until they were tired.
+
+**ಇಲಿ ಮತ್ತು ಇರುವೆ** (ಇ)
+
+ಇಲಿ ಇಲ್ಲಿ, ಇರುವೆ ಇಲ್ಲಿ  
+ಇಬ್ಬರು ಗೆಳೆಯರು ಇಲ್ಲಿ  
+ಇದೆ ಒಂದು ಲಡ್ಡು ಇಲ್ಲಿ  
+ಇಬ್ಬರೂ ಹಂಚಿ ತಿನ್ನಿ ಇಲ್ಲಿ
+
+Meaning: The mouse is here, the ant is here;two friends are here;there is one laddu here;both of you share it and eat.
+
+**ಈಜು ಈಜು** (ಈ)
+
+ಈಜು ಈಜು ಮರಿ ಮೀನೇ  
+ಈ ಕೆರೆಯಲ್ಲಿ ಈಜು ಮೀನೇ  
+ಈ ಕಡೆ ಆ ಕಡೆ ಈಜು ಮೀನೇ  
+ಈಗ ನನ್ನ ಬಳಿ ಬಾ ಮೀನೇ
+
+Meaning: Swim, swim, little fish;swim in this pond;swim this side and that side;now come to me, fish.
+
+**ಉಯ್ಯಾಲೆ** (ಉ)
+
+ಉಯ್ಯಾಲೆ ಆಡೋಣ ಬಾ ತಂಗಿ  
+ಉದ್ದ ಹಗ್ಗ ಹಿಡಿ ತಂಗಿ  
+ಉಯ್ಯಾಲೆ ಮೇಲೆ ಹೋಯಿತು  
+ಉಲ್ಲಾಸ ಮನಸ್ಸಿಗೆ ಬಂತು
+
+Meaning: Come, little sister, let us play on the swing;hold the long rope;the swing went up;joy came to the heart.
+
+**ಊರಿಗೆ ಹೋಗೋಣ** (ಊ)
+
+ಊರಿಗೆ ಹೋಗೋಣ ಬಾ ತಮ್ಮ  
+ಊರಲ್ಲಿ ಹಬ್ಬ ಇದೆ ತಮ್ಮ  
+ಊಟ ಮಾಡೋಣ ಬಾ ತಮ್ಮ  
+ಊರೆಲ್ಲ ಸುತ್ತೋಣ ಬಾ ತಮ್ಮ
+
+Meaning: Come, little brother, let us go to the village;there is a festival in the village;let us have a meal;let us go all round the village.
+
+**ಎಲೆ ಎಲೆ** (ಎ)
+
+ಎಲೆ ಎಲೆ ಹಸಿರು ಎಲೆ  
+ಎರಡು ಎಲೆ ಗಿಡದ ಮೇಲೆ  
+ಎಂಟು ಎಲೆ ಮರದ ಮೇಲೆ  
+ಎಲ್ಲಾ ಕಡೆ ಹಸಿರು ಎಲೆ
+
+Meaning: Leaf, leaf, green leaf;two leaves on the plant;eight leaves on the tree;green leaves everywhere.
+
+**ಏಣಿ ಹತ್ತು** (ಏ)
+
+ಏಣಿ ಹತ್ತು, ಏಣಿ ಹತ್ತು  
+ಏಳು ಮೆಟ್ಟಿಲು ಬೇಗ ಹತ್ತು  
+ಏನು ಕಾಣುತ್ತೆ ಮೇಲಿಂದ?  
+ಏಳು ಬಣ್ಣದ ಕಾಮನಬಿಲ್ಲು!
+
+Meaning: Climb the ladder;climb seven steps quickly;what do you see from the top? A rainbow of seven colours!
+
+**ಐದು ಬೆರಳು** (ಐ)
+
+ಐದು ಬೆರಳು ನನ್ನ ಕೈಲಿ  
+ಐದು ಹಕ್ಕಿ ಮರದಲ್ಲಿ  
+ಐದು ಹೂವು ಅಮ್ಮನಿಗೆ  
+ಐದೂ ಜನ ಹಾಡೋಣ
+
+Meaning: Five fingers on my hand;five birds in the tree;five flowers for mother;let all five of us sing.
+
+**ಒಂದು ಒಂಟೆ** (ಒ)
+
+ಒಂದು ಒಂಟೆ ಬಂತು  
+ಒಂದು ಎಲೆ ತಿಂತು  
+ಒಂದು ಹಾಡು ಹಾಡಿತು  
+ಒಳಗೆ ಬಂದು ಕೂತಿತು
+
+Meaning: A camel came;it ate one leaf;it sang one song;it came inside and sat down.
+
+**ಓಡಿ ಬಾ** (ಓ)
+
+ಓಡಿ ಓಡಿ ಬಾ ತಮ್ಮ  
+ಓದೋಣ ಪುಸ್ತಕ ಬಾ ತಮ್ಮ  
+ಓ ಹಕ್ಕಿ ನೀನೂ ಬಾ  
+ಓದಿ ಆಡಿ ನಲಿಯೋಣ ಬಾ
+
+Meaning: Come running, little brother;come, let us read a book;O bird, you come too;come, let us read, play and be happy.
+
+**ಅ ಇಂದ ಔ ತನಕ** (ಅ ಆ ಇ ಈ ಉ ಊ ಋ ಎ ಏ ಐ ಒ ಓ ಔ)
+
+ಅ, ಆ, ಇ, ಈ ಕಲಿತೆವು  
+ಉ, ಊ ಎಂದು ಹಾಡಿದೆವು  
+ಋ ಎಂದರೆ ಋಷಿ ಎಂದೆವು  
+ಎ, ಏ, ಐ ಓದಿದೆವು  
+ಒ, ಓ, ಔ ಮುಗಿಯಿತು  
+ಮತ್ತೆ ಒಮ್ಮೆ ಹಾಡೋಣ
+
+Meaning: We learned a, aa, i, ii;sang u, uu;ru is for rishi (sage);we read e, ee, ai;o, oo, au is done;let us sing again.
+
+The microphone also accepts these spellings:
+
+| In the song | Also accepted |
+|---|---|
+| ತಿಂತು | ತಿಂದಿತು |
+| ಕಾಣುತ್ತೆ | ಕಾಣುತ್ತದೆ |
+| ಕೈಲಿ | ಕೈಯಲ್ಲಿ |
+| ಕೂತಿತು | ಕುಳಿತಿತು |
+
+## Everyday phrases
+
+Written by an AI. Variety: everyday spoken Kannada of the Bengaluru and Mysuru area, informal "ನೀನು" between children. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| ಮನೇಲಿ | ಊಟ ಆಯ್ತಾ? | ನಿನ್ನ ಊಟ ಆಯಿತೇ? | Did you eat? |
+| ಮನೇಲಿ | ಹಸಿವಾಗ್ತಿದೆ | ನನಗೆ ಹಸಿವಾಗುತ್ತಿದೆ | I'm hungry |
+| ಮನೇಲಿ | ನೀರು ಕೊಡು | ನನಗೆ ನೀರು ಕೊಡಿ | Give me water |
+| ಮನೇಲಿ | ಇನ್ನೂ ಸ್ವಲ್ಪ ಬೇಕು | ನನಗೆ ಇನ್ನೂ ಸ್ವಲ್ಪ ಬೇಕು | I want a little more |
+| ಮನೇಲಿ | ನಂಗೆ ಬೇಡ | ನನಗೆ ಬೇಡ | I don't want it |
+| ಮನೇಲಿ | ನಿದ್ದೆ ಬರ್ತಿದೆ | ನನಗೆ ನಿದ್ರೆ ಬರುತ್ತಿದೆ | I'm sleepy |
+| ಆಟದಲ್ಲಿ | ಏನ್ ಮಾಡ್ತಿದ್ದೀಯಾ? | ನೀನು ಏನು ಮಾಡುತ್ತಿದ್ದೀಯೆ? | What are you doing? |
+| ಆಟದಲ್ಲಿ | ಆಟ ಆಡೋಕೆ ಬರ್ತೀಯಾ? | ಆಟವಾಡಲು ಬರುತ್ತೀಯಾ? | Will you come and play? |
+| ಆಟದಲ್ಲಿ | ನನ್ ಜೊತೆ ಬಾ | ನನ್ನ ಜೊತೆ ಬಾ | Come with me |
+| ಆಟದಲ್ಲಿ | ಇದು ನಂದು | ಇದು ನನ್ನದು | This is mine |
+| ಆಟದಲ್ಲಿ | ಸ್ವಲ್ಪ ಇರು | ಸ್ವಲ್ಪ ಕಾಯು | Wait a bit |
+| ಆಟದಲ್ಲಿ | ಹುಷಾರಾಗಿ ಹೋಗು | ಎಚ್ಚರಿಕೆಯಿಂದ ಹೋಗು | Go carefully |
+| ಶಾಲೇಲಿ | ಅರ್ಥ ಆಗ್ಲಿಲ್ಲ | ನನಗೆ ಅರ್ಥವಾಗಲಿಲ್ಲ | I don't understand |
+| ಶಾಲೇಲಿ | ಗೊತ್ತಿಲ್ಲ | ನನಗೆ ತಿಳಿದಿಲ್ಲ | I don't know |
+| ಶಾಲೇಲಿ | ಇನ್ನೊಂದ್ಸಲ ಹೇಳಿ | ದಯವಿಟ್ಟು ಇನ್ನೊಮ್ಮೆ ಹೇಳಿ | Please say it again |
+| ಶಾಲೇಲಿ | ಬಾತ್‌ರೂಮಿಗೆ ಹೋಗ್ಬೇಕು | ಶೌಚಾಲಯಕ್ಕೆ ಹೋಗಬೇಕು | I need the toilet |
+| ಶಾಲೇಲಿ | ಮುಗೀತು | ನಾನು ಮುಗಿಸಿದೆ | I've finished |
+| ನಮಸ್ಕಾರ | ಹೇಗಿದ್ದೀರಾ? | ನೀವು ಹೇಗಿದ್ದೀರಿ? | How are you? |
+| ನಮಸ್ಕಾರ | ಚೆನ್ನಾಗಿದ್ದೀನಿ | ನಾನು ಚೆನ್ನಾಗಿದ್ದೇನೆ | I'm fine |
+| ನಮಸ್ಕಾರ | ಹೋಗ್ಬರ್ತೀನಿ | ಹೋಗಿ ಬರುತ್ತೇನೆ | Bye, I'll be back |
+| ನಮಸ್ಕಾರ | ಆಮೇಲೆ ಸಿಗೋಣ | ನಂತರ ಭೇಟಿಯಾಗೋಣ | See you later |
+| ಮನಸ್ಸಿನ ಮಾತು | ನೋವಾಗ್ತಿದೆ | ನೋವಾಗುತ್ತಿದೆ | It hurts |
+| ಮನಸ್ಸಿನ ಮಾತು | ಭಯ ಆಗ್ತಿದೆ | ನನಗೆ ಭಯವಾಗುತ್ತಿದೆ | I'm scared |
+| ಮನಸ್ಸಿನ ಮಾತು | ತುಂಬಾ ಇಷ್ಟ ಆಯ್ತು | ನನಗೆ ತುಂಬಾ ಇಷ್ಟವಾಯಿತು | I like it a lot |

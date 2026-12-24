@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "mr:talk_home",
+      "key": "home",
+      "title": "घरात",
+      "phrases": [
+        {
+          "id": "mr:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "जेवलास का?",
+          "written": "तू जेवण केलेस का?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "mr:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "भूक लागली",
+          "written": "मला भूक लागली आहे",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "mr:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "पाणी दे",
+          "written": "मला पाणी दे",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "mr:p_i_want_a_little_more",
+          "concept": "i_want_a_little_more",
+          "spoken": "अजून थोडं हवं",
+          "written": "मला अजून थोडे हवे आहे",
+          "englishMeaning": "I want a little more"
+        },
+        {
+          "id": "mr:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "मला नको",
+          "written": "मला ते नको आहे",
+          "englishMeaning": "I don't want it"
+        },
+        {
+          "id": "mr:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "झोप आली",
+          "written": "मला झोप येत आहे",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "mr:talk_play",
+      "key": "play",
+      "title": "खेळताना",
+      "phrases": [
+        {
+          "id": "mr:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "काय करतोयस?",
+          "written": "तू काय करत आहेस?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "mr:p_will_you_come_and_play",
+          "concept": "will_you_come_and_play",
+          "spoken": "खेळायला येतोस का?",
+          "written": "तू खेळायला येशील का?",
+          "englishMeaning": "Will you come and play?"
+        },
+        {
+          "id": "mr:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "माझ्यासोबत ये",
+          "written": "माझ्याबरोबर ये",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "mr:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "हे माझं आहे",
+          "written": "हे माझे आहे",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "mr:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "जरा थांब",
+          "written": "थोडा वेळ थांब",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "mr:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "जपून जा",
+          "written": "सांभाळून जा",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "mr:talk_school",
+      "key": "school",
+      "title": "शाळेत",
+      "phrases": [
+        {
+          "id": "mr:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "कळलं नाही",
+          "written": "मला समजले नाही",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "mr:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "माहीत नाही",
+          "written": "मला माहीत नाही",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "mr:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "परत सांगा ना",
+          "written": "कृपया पुन्हा सांगा",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "mr:p_i_need_the_toilet",
+          "concept": "i_need_the_toilet",
+          "spoken": "बाथरूमला जायचंय",
+          "written": "मला शौचालयात जायचे आहे",
+          "englishMeaning": "I need the toilet"
+        },
+        {
+          "id": "mr:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "झालं माझं",
+          "written": "माझे पूर्ण झाले",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "mr:talk_greetings",
+      "key": "greetings",
+      "title": "भेटल्यावर",
+      "phrases": [
+        {
+          "id": "mr:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "कसं चाललंय?",
+          "written": "तुम्ही कसे आहात?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "mr:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "मी मजेत आहे",
+          "written": "मी ठीक आहे",
+          "englishMeaning": "I'm fine"
+        },
+        {
+          "id": "mr:p_bye_i_ll_be_back",
+          "concept": "bye_i_ll_be_back",
+          "spoken": "येतो हं",
+          "written": "मी जाऊन येतो",
+          "englishMeaning": "Bye, I'll be back"
+        },
+        {
+          "id": "mr:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "नंतर भेटू",
+          "written": "पुन्हा भेटू",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "mr:talk_feelings",
+      "key": "feelings",
+      "title": "मनातलं",
+      "phrases": [
+        {
+          "id": "mr:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "दुखतंय",
+          "written": "मला दुखत आहे",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "mr:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "भीती वाटते",
+          "written": "मला भीती वाटत आहे",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "mr:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "खूप आवडलं",
+          "written": "मला खूप आवडले",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

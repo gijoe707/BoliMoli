@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "ne:talk_home",
+      "key": "home",
+      "title": "घरमा",
+      "phrases": [
+        {
+          "id": "ne:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "खाना खायौ?",
+          "written": "के तिमीले खाना खायौ?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "ne:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "भोक लाग्यो",
+          "written": "मलाई भोक लाग्यो",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "ne:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "पानी देऊ न",
+          "written": "मलाई पानी देऊ",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "ne:p_i_want_a_little_more",
+          "concept": "i_want_a_little_more",
+          "spoken": "अलि थप्नु न",
+          "written": "मलाई अलि थप चाहिन्छ",
+          "englishMeaning": "I want a little more"
+        },
+        {
+          "id": "ne:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "मलाई चाहिँदैन",
+          "englishMeaning": "I don't want it"
+        },
+        {
+          "id": "ne:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "निद्रा लाग्यो",
+          "written": "मलाई निद्रा लाग्यो",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "ne:talk_play",
+      "key": "play",
+      "title": "खेल्दा",
+      "phrases": [
+        {
+          "id": "ne:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "के गर्दै छौ?",
+          "written": "तिमी के गर्दै छौ?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "ne:p_will_you_come_and_play",
+          "concept": "will_you_come_and_play",
+          "spoken": "खेल्न आउँछौ?",
+          "written": "के तिमी खेल्न आउँछौ?",
+          "englishMeaning": "Will you come and play?"
+        },
+        {
+          "id": "ne:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "मसँग आऊ",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "ne:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "यो मेरो हो",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "ne:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "एकछिन पर्ख",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "ne:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "बिस्तारै जाऊ है",
+          "written": "होसियारीसाथ जाऊ",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "ne:talk_school",
+      "key": "school",
+      "title": "स्कूलमा",
+      "phrases": [
+        {
+          "id": "ne:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "बुझिनँ",
+          "written": "मैले बुझिनँ",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "ne:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "थाहा छैन",
+          "written": "मलाई थाहा छैन",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "ne:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "फेरि भन्नुस् न",
+          "written": "कृपया फेरि भन्नुहोस्",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "ne:p_i_need_the_toilet",
+          "concept": "i_need_the_toilet",
+          "spoken": "ट्वाइलेट जान्छु",
+          "written": "मलाई शौचालय जानु छ",
+          "englishMeaning": "I need the toilet"
+        },
+        {
+          "id": "ne:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "सकियो",
+          "written": "मैले सकेँ",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "ne:talk_greetings",
+      "key": "greetings",
+      "title": "भेट्दा",
+      "phrases": [
+        {
+          "id": "ne:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "कस्तो छ?",
+          "written": "तिमीलाई कस्तो छ?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "ne:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "ठिकै छ",
+          "written": "मलाई ठीक छ",
+          "englishMeaning": "I'm fine"
+        },
+        {
+          "id": "ne:p_bye_i_ll_be_back",
+          "concept": "bye_i_ll_be_back",
+          "spoken": "गएँ है, फेरि आउँछु",
+          "englishMeaning": "Bye, I'll be back"
+        },
+        {
+          "id": "ne:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "पछि भेटौँला",
+          "written": "फेरि भेटौँला",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "ne:talk_feelings",
+      "key": "feelings",
+      "title": "मनको कुरा",
+      "phrases": [
+        {
+          "id": "ne:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "दुख्यो",
+          "written": "मलाई दुख्यो",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "ne:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "डर लाग्यो",
+          "written": "मलाई डर लाग्यो",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "ne:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "एकदम मन पर्‍यो",
+          "written": "मलाई धेरै मन पर्‍यो",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

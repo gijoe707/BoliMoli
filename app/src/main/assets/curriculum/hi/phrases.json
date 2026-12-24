@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "hi:talk_home",
+      "key": "home",
+      "title": "घर में",
+      "phrases": [
+        {
+          "id": "hi:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "खाना खा लिया?",
+          "written": "क्या तुमने खाना खा लिया?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "hi:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "भूख लगी है",
+          "written": "मुझे भूख लगी है",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "hi:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "पानी दे दो",
+          "written": "पानी दे दीजिए",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "hi:p_i_want_a_little_more",
+          "concept": "i_want_a_little_more",
+          "spoken": "थोड़ा और चाहिए",
+          "written": "मुझे थोड़ा और चाहिए",
+          "englishMeaning": "I want a little more"
+        },
+        {
+          "id": "hi:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "नहीं चाहिए",
+          "written": "मुझे नहीं चाहिए",
+          "englishMeaning": "I don't want it"
+        },
+        {
+          "id": "hi:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "नींद आ रही है",
+          "written": "मुझे नींद आ रही है",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "hi:talk_play",
+      "key": "play",
+      "title": "खेल में",
+      "phrases": [
+        {
+          "id": "hi:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "क्या कर रहे हो?",
+          "written": "तुम क्या कर रहे हो?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "hi:p_will_you_come_and_play",
+          "concept": "will_you_come_and_play",
+          "spoken": "खेलने चलोगे?",
+          "written": "क्या तुम खेलने चलोगे?",
+          "englishMeaning": "Will you come and play?"
+        },
+        {
+          "id": "hi:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "मेरे साथ आओ",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "hi:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "ये मेरा है",
+          "written": "यह मेरा है",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "hi:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "ज़रा रुको",
+          "written": "थोड़ी देर रुको",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "hi:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "देख के जाना",
+          "written": "ध्यान से जाना",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "hi:talk_school",
+      "key": "school",
+      "title": "स्कूल में",
+      "phrases": [
+        {
+          "id": "hi:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "समझ नहीं आया",
+          "written": "मुझे समझ में नहीं आया",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "hi:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "पता नहीं",
+          "written": "मुझे नहीं पता",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "hi:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "फिर से बोलिए",
+          "written": "कृपया फिर से कहिए",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "hi:p_i_need_the_toilet",
+          "concept": "i_need_the_toilet",
+          "spoken": "बाथरूम जाना है",
+          "written": "मुझे शौचालय जाना है",
+          "englishMeaning": "I need the toilet"
+        },
+        {
+          "id": "hi:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "हो गया",
+          "written": "मैंने पूरा कर लिया",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "hi:talk_greetings",
+      "key": "greetings",
+      "title": "मिलना-जुलना",
+      "phrases": [
+        {
+          "id": "hi:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "कैसे हो?",
+          "written": "तुम कैसे हो?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "hi:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "ठीक हूँ",
+          "written": "मैं ठीक हूँ",
+          "englishMeaning": "I'm fine"
+        },
+        {
+          "id": "hi:p_bye_i_ll_be_back",
+          "concept": "bye_i_ll_be_back",
+          "spoken": "चलते हैं, फिर आएँगे",
+          "englishMeaning": "Bye, I'll be back"
+        },
+        {
+          "id": "hi:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "फिर मिलते हैं",
+          "written": "फिर मिलेंगे",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "hi:talk_feelings",
+      "key": "feelings",
+      "title": "मन की बात",
+      "phrases": [
+        {
+          "id": "hi:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "दर्द हो रहा है",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "hi:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "डर लग रहा है",
+          "written": "मुझे डर लग रहा है",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "hi:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "बहुत अच्छा लगा",
+          "written": "मुझे यह बहुत पसंद है",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

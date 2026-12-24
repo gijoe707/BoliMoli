@@ -402,3 +402,61 @@ The 598 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: جانوَر
 
 سانِس گامَس مَنٛز چھِ واریاہ قِسمَن ہٕنٛدؠ جانوَر وُچھنہٕ یِوان۔ گاوٕ چھِ کھؠتَن مَنٛز سَبٕز گاسہٕ کھؠوان دۄہ دۄہَس۔ ژھاوٕلؠ چھِ وَتہِ پؠٹھ اَکۄٹہٕ دَوان تہٕ سؠٹھاہ گِنٛدان۔ برٛور چھُ گَرَس مَنٛز اَکِس کوٗنَس پؠٹھ آرامہٕ سان شۄنٛگان۔ ہوٗن چھُ سارِسٕے راتَس بیدار روٗزِتھ گَرِچ راچھ کَران۔ جاناوار چھِ کُلؠن پؠٹھ بِہِتھ سؠٹھاہ جان بٲتھ گؠوان۔ سَرَس مَنٛز چھِ تٟر آبَس اَنٛدَر واریاہ لۄکچہِ گاڈٕ آسان۔ وَنَس مَنٛز چھِ ہاپُتھ، شیر تہٕ ہانٛگُل پَننٕے گَرَن مَنٛز روزان۔ یِم سٲری جانوَر چھِ سانہِ بُتراتھٕچ سؠٹھاہ خوٗبصوٗرَت تہٕ لازمی حِصہٕ۔ أسہِ پَزِ سارِنٕے جانوَرَن سٟتؠ لۄل بَرُن تہٕ تِہنٛز راچھ کَرٕنؠ۔
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- ALL songs and phrases, most of all plural forms and verb endings.
+- The question وارے چھُکھا and "what are you doing" are the forms said to a boy or man.
+- Letters without a song yet: اِ اِی اُ اوٗ اےٚ اے اۆ او اۄ ٲ إ اٟ. No natural lines could be written for the other letters.
+- Phrases left out because no trustworthy everyday form was known: I want a little more; I don't want it; Will you come and play?; Wait a bit; Go carefully; Please say it again; I need the toilet; Bye, I'll be back; See you later; It hurts; I'm scared
+
+**اَکھ کُل** (اَ)
+
+اَکھ کُل، اَکھ جاناوار  
+اَکھ برٛور، اَکھ ہوٗن  
+اَکھ اَمب، اَکھ ژوٗنٛٹھ  
+اَکھ پوش چھُ وۄزُل
+
+Meaning: One tree, one bird; one cat, one dog; one mango, one apple; one flower is red.
+
+**آب** (آ)
+
+آب چھُ صاف، آب چھُ تٟر  
+آب چھُ کۄلہِ مَنٛز  
+آب چھُ برٛور چیٚوان  
+آب چھُ جاناوار چیٚوان
+
+Meaning: The water is clean, the water is cold; the water is in the stream; the cat drinks water; the bird drinks water.
+
+**أسؠ چھِ گِنٛدان** (أ)
+
+أسؠ چھِ گِنٛدان  
+أسؠ چھِ اَسان  
+أسؠ چھِ کِتاب پَران  
+أسؠ چھِ اَکۄٹہٕ سکوٗل گَژھان
+
+Meaning: We are playing; we are laughing; we are reading a book; we go to school together.
+
+## Everyday phrases
+
+Written by an AI. Variety: Kashmiri of the Srinagar area in the Perso-Arabic script. LOW CONFIDENCE: the writer knows little Kashmiri, and none of this was checked against a source. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| گَرٕ مَنٛز | بَتہٕ کھیوٚتھا؟ |  | Did you eat? |
+| گَرٕ مَنٛز | بۄچھہِ لٔج | مےٚ لٔج بۄچھہِ | I'm hungry |
+| گَرٕ مَنٛز | آب دِ | مےٚ دِ آب | Give me water |
+| گَرٕ مَنٛز | نِنٛدٕر چھِ یِوان | مےٚ چھِ نِنٛدٕر یِوان | I'm sleepy |
+| گِنٛدُن | کیٛاہ چھُکھ کَران؟ | ژٕ کیٛاہ چھُکھ کَران؟ | What are you doing? |
+| گِنٛدُن | مےٚ سٟتؠ یِ |  | Come with me |
+| گِنٛدُن | یہِ چھُ میون |  | This is mine |
+| سکوٗلَس مَنٛز | مےٚ تۆر نہٕ فِکرِ |  | I don't understand |
+| سکوٗلَس مَنٛز | مےٚ چھُ نہٕ پَتاہ |  | I don't know |
+| سکوٗلَس مَنٛز | خَتٕم گوٚو |  | I've finished |
+| سَلام | وارے چھُکھا؟ |  | How are you? |
+| سَلام | بہٕ چھُس ٹھیٖک |  | I'm fine |
+| دِلٕچ کَتھ | مےٚ آو سؠٹھاہ پَسَنٛد |  | I like it a lot |

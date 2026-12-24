@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "doi:talk_home",
+      "key": "home",
+      "title": "घर च",
+      "phrases": [
+        {
+          "id": "doi:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "रुट्टी खादी?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "doi:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "भुक्ख लग्गी ऐ",
+          "written": "मिगी भुक्ख लग्गी ऐ",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "doi:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "पानी देओ",
+          "written": "मिगी पानी देओ",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "doi:p_i_want_a_little_more",
+          "concept": "i_want_a_little_more",
+          "spoken": "थोड़ा होर चाहिदा",
+          "written": "मिगी थोड़ा होर चाहिदा ऐ",
+          "englishMeaning": "I want a little more"
+        },
+        {
+          "id": "doi:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "मिगी नेईं चाहिदा",
+          "englishMeaning": "I don't want it"
+        },
+        {
+          "id": "doi:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "नींदर औंदी ऐ",
+          "written": "मिगी नींदर औंदी ऐ",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "doi:talk_play",
+      "key": "play",
+      "title": "खेढै च",
+      "phrases": [
+        {
+          "id": "doi:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "के करदे ओ?",
+          "written": "तुस के करदे ओ?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "doi:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "मेरे कन्नै आओ",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "doi:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "एह् मेरा ऐ",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "doi:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "थोड़ा रुको",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "doi:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "ध्यानै कन्नै जाओ",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "doi:talk_school",
+      "key": "school",
+      "title": "स्कूलै च",
+      "phrases": [
+        {
+          "id": "doi:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "समझ नेईं आई",
+          "written": "मिगी समझ नेईं आई",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "doi:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "पता नेईं",
+          "written": "मिगी पता नेईं",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "doi:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "फ्ही आखो",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "doi:p_i_need_the_toilet",
+          "concept": "i_need_the_toilet",
+          "spoken": "बाथरूम जाना ऐ",
+          "englishMeaning": "I need the toilet"
+        },
+        {
+          "id": "doi:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "होई गेआ",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "doi:talk_greetings",
+      "key": "greetings",
+      "title": "मिलदे बेल्लै",
+      "phrases": [
+        {
+          "id": "doi:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "के हाल ऐ?",
+          "written": "तुंदा के हाल ऐ?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "doi:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "ठीक आं",
+          "written": "में ठीक आं",
+          "englishMeaning": "I'm fine"
+        },
+        {
+          "id": "doi:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "फ्ही मिलगे",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "doi:talk_feelings",
+      "key": "feelings",
+      "title": "मनै दी गल्ल",
+      "phrases": [
+        {
+          "id": "doi:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "पीड़ होंदी ऐ",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "doi:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "डर लगदा ऐ",
+          "written": "मिगी डर लगदा ऐ",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "doi:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "बड़ा शैल लग्गा",
+          "written": "मिगी बड़ा शैल लग्गा",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

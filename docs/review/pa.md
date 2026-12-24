@@ -402,3 +402,142 @@ The 297 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: ਪਾਣੀ ਦੀ ਹਰ ਬੂੰਦ
 
 ਰੋਹਨ ਦੇ ਸਕੂਲ ਵਿੱਚ ਇੱਕ ਦਿਨ ਪਾਣੀ ਬਚਾਉਣ ਬਾਰੇ ਗੱਲਾਂ ਹੋਈਆਂ। ਅਧਿਆਪਕ ਨੇ ਕਿਹਾ ਕਿ ਪਾਣੀ ਦੀ ਹਰ ਬੂੰਦ ਕੀਮਤੀ ਹੈ। ਘਰ ਆ ਕੇ ਰੋਹਨ ਨੇ ਵੇਖਿਆ ਕਿ ਪੁਰਾਣੀ ਟੂਟੀ ਟਪਕਦੀ ਹੈ। ਉਸ ਨੇ ਝੱਟ ਟੂਟੀ ਹੇਠ ਇੱਕ ਖਾਲੀ ਬਾਲਟੀ ਰੱਖ ਦਿੱਤੀ। ਸ਼ਾਮ ਤੱਕ ਉਹ ਬਾਲਟੀ ਅੱਧੀ ਤੋਂ ਜ਼ਿਆਦਾ ਭਰ ਗਈ। ਇਹ ਵੇਖ ਕੇ ਰੋਹਨ ਨੂੰ ਸੱਚਮੁੱਚ ਬਹੁਤ ਹੈਰਾਨੀ ਹੋਈ। ਉਸ ਨੇ ਉਹ ਪਾਣੀ ਗੁਲਾਬ ਦੇ ਬੂਟਿਆਂ ਨੂੰ ਪਾ ਦਿੱਤਾ। ਫਿਰ ਉਸ ਨੇ ਪਿਤਾ ਜੀ ਨੂੰ ਟੂਟੀ ਠੀਕ ਕਰਨ ਲਈ ਕਿਹਾ। ਅਗਲੇ ਦਿਨ ਪਿਤਾ ਜੀ ਨੇ ਟੂਟੀ ਵਿੱਚ ਨਵਾਂ ਪੁਰਜ਼ਾ ਲਗਵਾ ਦਿੱਤਾ। ਹੁਣ ਰੋਹਨ ਦੰਦ ਸਾਫ਼ ਕਰਦੇ ਸਮੇਂ ਵੀ ਟੂਟੀ ਬੰਦ ਰੱਖਦਾ ਹੈ। ਉਸ ਦੀ ਛੋਟੀ ਭੈਣ ਵੀ ਹੁਣ ਬਿਲਕੁਲ ਇੰਜ ਹੀ ਕਰਦੀ ਹੈ।
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- ਓ and ਏ begin few words that children know; their songs use calls such as ਓਏ.
+
+**ਅੰਬ ਖਾਓ** (ਅ)
+
+ਅੰਬ ਖਾਓ, ਅਨਾਰ ਖਾਓ  
+ਅੰਗੂਰ ਤੇ ਅਮਰੂਦ ਲਿਆਓ  
+ਅੱਜ ਸਾਰੇ ਰਲ ਕੇ ਬਹੀਏ  
+ਅੱਜ ਸਾਰੇ ਗੀਤ ਗਾਓ
+
+Meaning: Eat mangoes, eat pomegranates;bring grapes and guavas;today let us all sit together;today everyone sing.
+
+**ਆ ਜਾ** (ਆ)
+
+ਆ ਜਾ ਵੀਰੇ, ਆ ਜਾ ਭੈਣੇ  
+ਆਲੂ ਵਾਲੇ ਪਰੌਂਠੇ ਖਾਣੇ  
+ਆ ਜਾ ਦਾਦੀ, ਆ ਜਾ ਨਾਨੀ  
+ਆਪਾਂ ਸਾਰੇ ਰਲ ਕੇ ਖਾਣੇ
+
+Meaning: Come, brother, come, sister;we will eat potato parathas;come, both grandmothers;we will all eat together.
+
+**ਇਮਲੀ** (ਇ)
+
+ਇਮਲੀ ਖੱਟੀ, ਇਮਲੀ ਮਿੱਠੀ  
+ਇਮਲੀ ਕਿਸਨੇ ਕਿਸਨੇ ਡਿੱਠੀ?  
+ਇੱਕ ਮੇਰੀ ਤੇ ਇੱਕ ਤੇਰੀ  
+ਇੱਥੇ ਸਾਡੀ ਇਮਲੀ ਢੇਰੀ
+
+Meaning: Sour tamarind, sweet tamarind;who has seen the tamarind? One is mine and one is yours;here is our heap of tamarind.
+
+**ਈਦ ਆਈ** (ਈ)
+
+ਈਦ ਆਈ, ਈਦ ਆਈ  
+ਈਦ ਦੀ ਸਭ ਨੂੰ ਵਧਾਈ  
+ਈਦ 'ਤੇ ਮਿੱਠੀਆਂ ਸੇਵੀਆਂ  
+ਈਦ 'ਤੇ ਖਾਵੇ ਭੈਣ ਤੇ ਭਾਈ
+
+Meaning: Eid has come;Eid greetings to all;sweet vermicelli at Eid;sister and brother eat at Eid.
+
+**ਉੱਲੂ ਜੀ** (ਉ)
+
+ਉੱਲੂ ਜੀ, ਉੱਲੂ ਜੀ  
+ਉੱਠੋ ਉੱਠੋ, ਉੱਲੂ ਜੀ  
+ਉੱਪਰ ਚੰਨ ਤੇ ਤਾਰੇ ਵੇਖੋ  
+ਉੱਡ ਕੇ ਆਓ, ਉੱਲੂ ਜੀ
+
+Meaning: Mr Owl, Mr Owl;get up, get up;see the moon and stars above;come flying, Mr Owl.
+
+**ਊਠ** (ਊ)
+
+ਊਠ ਵੇਖੋ, ਊਠ ਵੇਖੋ  
+ਊਠ ਚੱਲਿਆ ਮੇਲੇ ਨੂੰ  
+ਊਠ ਉੱਤੇ ਵੀਰਾ ਬੈਠਾ  
+ਊਠ ਖਾਵੇ ਕੇਲੇ ਨੂੰ
+
+Meaning: Look at the camel;the camel is off to the fair;my brother sits on the camel;the camel eats bananas.
+
+**ਏਧਰ ਆ** (ਏ)
+
+ਏਧਰ ਆ, ਏਧਰ ਆ  
+ਏਨੇ ਸਾਰੇ ਫੁੱਲ ਵੇਖ ਜਾ  
+ਏਧਰ ਤਿਤਲੀ, ਓਧਰ ਤੋਤਾ  
+ਏਧਰ ਬਹਿ ਕੇ ਗੀਤ ਗਾ
+
+Meaning: Come here, come here;come and see so many flowers;a butterfly here, a parrot there;sit here and sing.
+
+**ਐਨਕ** (ਐ)
+
+ਐਨਕ ਕਿੱਥੇ, ਦਾਦਾ ਜੀ?  
+ਐਤਵਾਰ ਨੂੰ ਲੱਭਦੇ ਸੀ  
+ਐਨਕ ਵਾਲੇ ਦਾਦਾ ਜੀ  
+ਐਨਕ ਨੱਕ 'ਤੇ ਰੱਖੀ ਸੀ
+
+Meaning: Where are your spectacles, grandfather? On Sunday he was looking for them;grandfather with the spectacles;the spectacles were on his nose.
+
+**ਓ ਚਿੜੀਏ** (ਓ)
+
+ਓ ਚਿੜੀਏ, ਮੇਰੇ ਕੋਲ ਆ  
+ਓ ਤੋਤੇ, ਇੱਕ ਗੀਤ ਸੁਣਾ  
+ਓਧਰ ਬੱਦਲ, ਏਧਰ ਮੀਂਹ  
+ਓ ਮੋਰਾ, ਤੂੰ ਨੱਚ ਵਿਖਾ
+
+Meaning: O sparrow, come to me;O parrot, sing me a song;clouds there, rain here;O peacock, dance for us.
+
+**ਅ ਤੋਂ ਔ ਤੱਕ** (ਅ ਆ ਇ ਈ ਉ ਊ ਏ ਐ ਓ ਔ)
+
+ਅ, ਆ, ਇ, ਈ ਗਾਵਾਂਗੇ  
+ਉ, ਊ ਨਾਲ ਮਿਲਾਵਾਂਗੇ  
+ਏ, ਐ ਪੜ੍ਹ ਕੇ ਹੱਸਾਂਗੇ  
+ਓ, ਔ ਸਭ ਨੂੰ ਦੱਸਾਂਗੇ  
+ਤਾੜੀ ਖੂਬ ਵਜਾਵਾਂਗੇ  
+ਫਿਰ ਤੋਂ ਗੀਤ ਸੁਣਾਵਾਂਗੇ
+
+Meaning: We will sing a, aa, i, ii;add u, uu;read e, ai and laugh;tell everyone o, au;clap a lot;and sing again.
+
+The microphone also accepts these spellings:
+
+| In the song | Also accepted |
+|---|---|
+| ਏਧਰ | ਇੱਧਰ |
+| ਓਧਰ | ਉੱਧਰ |
+| ਏਨੇ | ਇੰਨੇ |
+
+## Everyday phrases
+
+Written by an AI. Variety: everyday spoken Punjabi of the Majha and Malwa area (Gurmukhi), informal "ਤੂੰ" between children. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| ਘਰ ਵਿੱਚ | ਰੋਟੀ ਖਾ ਲਈ? | ਕੀ ਤੂੰ ਰੋਟੀ ਖਾ ਲਈ ਹੈ? | Did you eat? |
+| ਘਰ ਵਿੱਚ | ਭੁੱਖ ਲੱਗੀ ਆ | ਮੈਨੂੰ ਭੁੱਖ ਲੱਗੀ ਹੈ | I'm hungry |
+| ਘਰ ਵਿੱਚ | ਪਾਣੀ ਦੇ ਦੇ | ਮੈਨੂੰ ਪਾਣੀ ਦੇ ਦਿਓ | Give me water |
+| ਘਰ ਵਿੱਚ | ਥੋੜ੍ਹਾ ਹੋਰ ਚਾਹੀਦਾ | ਮੈਨੂੰ ਥੋੜ੍ਹਾ ਹੋਰ ਚਾਹੀਦਾ ਹੈ | I want a little more |
+| ਘਰ ਵਿੱਚ | ਮੈਨੂੰ ਨੀ ਚਾਹੀਦਾ | ਮੈਨੂੰ ਨਹੀਂ ਚਾਹੀਦਾ | I don't want it |
+| ਘਰ ਵਿੱਚ | ਨੀਂਦ ਆਉਂਦੀ ਆ | ਮੈਨੂੰ ਨੀਂਦ ਆ ਰਹੀ ਹੈ | I'm sleepy |
+| ਖੇਡ ਵਿੱਚ | ਕੀ ਕਰਦਾ ਏਂ? | ਤੂੰ ਕੀ ਕਰ ਰਿਹਾ ਹੈਂ? | What are you doing? |
+| ਖੇਡ ਵਿੱਚ | ਖੇਡਣ ਚੱਲੀਏ? | ਕੀ ਤੂੰ ਖੇਡਣ ਚੱਲੇਂਗਾ? | Will you come and play? |
+| ਖੇਡ ਵਿੱਚ | ਮੇਰੇ ਨਾਲ ਆ |  | Come with me |
+| ਖੇਡ ਵਿੱਚ | ਇਹ ਮੇਰਾ ਆ | ਇਹ ਮੇਰਾ ਹੈ | This is mine |
+| ਖੇਡ ਵਿੱਚ | ਮਾੜਾ ਜਿਹਾ ਰੁਕ | ਥੋੜ੍ਹਾ ਰੁਕ | Wait a bit |
+| ਖੇਡ ਵਿੱਚ | ਧਿਆਨ ਨਾਲ ਜਾਈਂ | ਧਿਆਨ ਨਾਲ ਜਾਣਾ | Go carefully |
+| ਸਕੂਲ ਵਿੱਚ | ਸਮਝ ਨੀ ਆਈ | ਮੈਨੂੰ ਸਮਝ ਨਹੀਂ ਆਈ | I don't understand |
+| ਸਕੂਲ ਵਿੱਚ | ਪਤਾ ਨੀ | ਮੈਨੂੰ ਪਤਾ ਨਹੀਂ | I don't know |
+| ਸਕੂਲ ਵਿੱਚ | ਫੇਰ ਦੱਸਿਓ ਜੀ | ਕਿਰਪਾ ਕਰਕੇ ਫਿਰ ਦੱਸੋ | Please say it again |
+| ਸਕੂਲ ਵਿੱਚ | ਬਾਥਰੂਮ ਜਾਣਾ | ਮੈਂ ਪਖਾਨੇ ਜਾਣਾ ਹੈ | I need the toilet |
+| ਸਕੂਲ ਵਿੱਚ | ਹੋ ਗਿਆ | ਮੇਰਾ ਕੰਮ ਪੂਰਾ ਹੋ ਗਿਆ | I've finished |
+| ਮਿਲਣ ਵੇਲੇ | ਕੀ ਹਾਲ ਆ? | ਤੁਹਾਡਾ ਕੀ ਹਾਲ ਹੈ? | How are you? |
+| ਮਿਲਣ ਵੇਲੇ | ਮੈਂ ਠੀਕ ਆਂ | ਮੈਂ ਠੀਕ ਹਾਂ | I'm fine |
+| ਮਿਲਣ ਵੇਲੇ | ਚੰਗਾ, ਫੇਰ ਆਵਾਂਗੇ | ਚੰਗਾ, ਫਿਰ ਆਵਾਂਗੇ | Bye, I'll be back |
+| ਮਿਲਣ ਵੇਲੇ | ਫੇਰ ਮਿਲਦੇ ਆਂ | ਫਿਰ ਮਿਲਾਂਗੇ | See you later |
+| ਦਿਲ ਦੀ ਗੱਲ | ਪੀੜ ਹੁੰਦੀ ਆ | ਪੀੜ ਹੁੰਦੀ ਹੈ | It hurts |
+| ਦਿਲ ਦੀ ਗੱਲ | ਡਰ ਲੱਗਦਾ | ਮੈਨੂੰ ਡਰ ਲੱਗਦਾ ਹੈ | I'm scared |
+| ਦਿਲ ਦੀ ਗੱਲ | ਬਹੁਤ ਸੋਹਣਾ ਲੱਗਿਆ | ਮੈਨੂੰ ਬਹੁਤ ਪਸੰਦ ਆਇਆ | I like it a lot |

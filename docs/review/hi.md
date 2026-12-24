@@ -391,3 +391,152 @@ The 279 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: पानी की हर बूँद
 
 रोहन के स्कूल में पानी बचाने पर बातचीत हुई। शिक्षक ने कहा कि हर बूँद बहुत कीमती होती है। घर लौटकर रोहन ने देखा कि आँगन का नल टपक रहा है। उसने नल के नीचे एक खाली बाल्टी रख दी। शाम तक वह बाल्टी आधी से ज़्यादा भर गई। रोहन यह देखकर सचमुच बहुत हैरान हुआ। उसने वह पानी तुलसी और गुलाब के पौधों में डाला। फिर उसने पिताजी से नल ठीक कराने को कहा। अगले दिन पिताजी ने नल में नया टुकड़ा लगा दिया। अब रोहन दाँत साफ़ करते समय भी नल बंद रखता है। उसकी छोटी बहन भी अब ऐसा ही करती है।
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- "चलते हैं, फिर आएँगे" was chosen because it is the same for boys and girls. Is it natural for a child?
+- The songs use a few verse forms such as "पे" and "के" for "पर" and "कर".
+
+**अनार खाओ** (अ)
+
+अनार खाओ, अंगूर खाओ  
+अमरूद लाओ, मिलके खाओ  
+अम्मा आओ, तुम भी खाओ  
+अच्छे अच्छे फल सब खाओ
+
+Meaning: Eat pomegranates and grapes, bring guavas, share them;mother, you eat too;everyone eat good fruit.
+
+**आलू और आम** (आ)
+
+आलू बोला, आम जी आओ  
+आम बोला, आप ही आओ  
+आओ मिलकर नाचें गाएँ  
+आज सभी को गीत सुनाएँ
+
+Meaning: Potato says "come, Mango", Mango says "you come";let us dance and sing and give everyone a song today.
+
+**इमली** (इ)
+
+इमली खट्टी, इमली मीठी  
+इतनी सारी इमली किसकी?  
+इधर भी इमली, उधर भी इमली  
+इतनी मेरी, उतनी सबकी
+
+Meaning: Sour tamarind, sweet tamarind;whose is so much? Tamarind here and there;this much is mine, the rest is for all.
+
+**ईंट और ईद** (ई)
+
+ईंट पे ईंट रखते जाओ  
+ईंटों का एक घर बनाओ  
+ईद आई, सबको बुलाओ  
+ईदी पाओ, सेवइयाँ खाओ
+
+Meaning: Put brick on brick, build a house of bricks;Eid has come, call everyone;get your Eid gift and eat sweet vermicelli.
+
+**उल्लू जी** (उ)
+
+उल्लू जी, उल्लू जी, उठ जाओ  
+उछलो कूदो, पास आओ  
+उधर चाँद है, इधर हैं तारे  
+उड़कर देखो कितने सारे
+
+Meaning: Mr Owl, get up;hop, jump, come near;the moon is there, stars are here;fly and see how many.
+
+**ऊँट जी** (ऊ)
+
+ऊँट जी, ऊँट जी, कहाँ चले?  
+ऊँचे ऊँचे पेड़ों तले  
+ऊन की टोपी पहन चले  
+ऊपर देखो, बादल मिले
+
+Meaning: Mr Camel, where are you going? Under the tall trees, wearing a woollen cap;look up, there are clouds.
+
+**एक एक** (ए)
+
+एक चिड़िया, एक डाल  
+एक मछली, एक ताल  
+एक माँ है, एक मैं  
+एक साथ हम हँसते हैं
+
+Meaning: One bird, one branch;one fish, one pond;one mother and one me;we laugh together.
+
+**दादी की ऐनक** (ऐ)
+
+ऐनक पहने दादी आईं  
+ऐसी ऐनक कहाँ से लाईं?  
+ऐनक नाक पे टिकती जाए  
+ऐसे दादी पढ़ती जाएँ
+
+Meaning: Grandmother came wearing spectacles;where did she get them? They sit on her nose, and so she goes on reading.
+
+**ओस की बूँदें** (ओ)
+
+ओस की बूँदें, गोल गोल  
+ओ चिड़िया, कुछ तो बोल  
+ओढ़ के चादर मुन्ना सोए  
+ओ चंदा, तू धीरे डोल
+
+Meaning: Round dewdrops;O bird, say something;the little one sleeps under a sheet;O moon, sway gently.
+
+**और एक लड्डू** (औ)
+
+और खेलो, और गाओ  
+और ज़रा सा पास आओ  
+और एक लड्डू मुझको दो  
+और एक लड्डू तुम भी लो
+
+Meaning: Play more, sing more, come a little closer;give me one more laddu, and take one more yourself.
+
+**अ से औ तक** (अ आ इ ई उ ऊ ऋ ए ऐ ओ औ)
+
+अ, आ, इ, ई गाएँगे  
+उ, ऊ साथ मिलाएँगे  
+ऋ से ऋषि जी आएँगे  
+ए, ऐ उन्हें सुनाएँगे  
+ओ, औ कहकर जाएँगे  
+फिर से गाना गाएँगे
+
+Meaning: We will sing a, aa, i, ii, add u, uu;a sage comes for ri;we recite e, ai to him, say o, au, and sing again.
+
+The microphone also accepts these spellings:
+
+| In the song | Also accepted |
+|---|---|
+| पे | पर |
+| मिलके | मिल के, मिलकर |
+| ओढ़ | ओड़ |
+
+## Everyday phrases
+
+Written by an AI. Variety: everyday spoken Hindi of cities in north India, informal "तुम" between children. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| घर में | खाना खा लिया? | क्या तुमने खाना खा लिया? | Did you eat? |
+| घर में | भूख लगी है | मुझे भूख लगी है | I'm hungry |
+| घर में | पानी दे दो | पानी दे दीजिए | Give me water |
+| घर में | थोड़ा और चाहिए | मुझे थोड़ा और चाहिए | I want a little more |
+| घर में | नहीं चाहिए | मुझे नहीं चाहिए | I don't want it |
+| घर में | नींद आ रही है | मुझे नींद आ रही है | I'm sleepy |
+| खेल में | क्या कर रहे हो? | तुम क्या कर रहे हो? | What are you doing? |
+| खेल में | खेलने चलोगे? | क्या तुम खेलने चलोगे? | Will you come and play? |
+| खेल में | मेरे साथ आओ |  | Come with me |
+| खेल में | ये मेरा है | यह मेरा है | This is mine |
+| खेल में | ज़रा रुको | थोड़ी देर रुको | Wait a bit |
+| खेल में | देख के जाना | ध्यान से जाना | Go carefully |
+| स्कूल में | समझ नहीं आया | मुझे समझ में नहीं आया | I don't understand |
+| स्कूल में | पता नहीं | मुझे नहीं पता | I don't know |
+| स्कूल में | फिर से बोलिए | कृपया फिर से कहिए | Please say it again |
+| स्कूल में | बाथरूम जाना है | मुझे शौचालय जाना है | I need the toilet |
+| स्कूल में | हो गया | मैंने पूरा कर लिया | I've finished |
+| मिलना-जुलना | कैसे हो? | तुम कैसे हो? | How are you? |
+| मिलना-जुलना | ठीक हूँ | मैं ठीक हूँ | I'm fine |
+| मिलना-जुलना | चलते हैं, फिर आएँगे |  | Bye, I'll be back |
+| मिलना-जुलना | फिर मिलते हैं | फिर मिलेंगे | See you later |
+| मन की बात | दर्द हो रहा है |  | It hurts |
+| मन की बात | डर लग रहा है | मुझे डर लग रहा है | I'm scared |
+| मन की बात | बहुत अच्छा लगा | मुझे यह बहुत पसंद है | I like it a lot |

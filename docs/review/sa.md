@@ -395,3 +395,108 @@ The 310 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: जलस्य बिन्दुः
 
 रोहनस्य विद्यालये एकदा जलरक्षणस्य विषये सर्वे मिलित्वा चर्चां कृतवन्तः। शिक्षकः अवदत् जलस्य प्रत्येकं बिन्दुः अस्माकं कृते अतीव मूल्यवान् अस्ति। गृहम् आगत्य रोहनः अपश्यत् अङ्गणस्य पुरातनात् नलात् जलं स्रवति। सः तत्क्षणं नलस्य अधः एकां बृहतीं रिक्तां द्रोणीं स्थापितवान्। सायङ्कालपर्यन्तं सा द्रोणी अर्धात् अपि अधिकं जलेन पूरिता अभवत्। तत् दृष्ट्वा रोहनस्य मनसि वस्तुतः महान् विस्मयः तदा अभवत्। सः तत् सर्वं जलं पुष्पाणां तुलस्याः च मूलेषु सम्यक् सिक्तवान्। ततः सः पितरम् अवदत् भग्नः नलः शीघ्रं समीकरणीयः इति। अन्यस्मिन् दिने प्रातः पिता नले एकं नूतनम् अङ्गं योजितवान् तदा। इदानीं रोहनः दन्तधावनसमये अपि नलं पिधातुं कदापि न विस्मरति। तस्य अनुजा अपि इदानीं भ्रातरं दृष्ट्वा तथैव करोति सर्वदा।
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- Case endings and the informal forms आगच्छ, गच्छ and तिष्ठ next to the polite ददातु and वदतु.
+- ई, ऊ, ऋ, ऐ and औ begin few words that children know; they are only in the recap song.
+
+**अजः अश्वः** (अ)
+
+अजः अत्र, अश्वः तत्र  
+अहं पश्यामि सर्वत्र  
+अद्य मित्रैः सह क्रीडामि  
+अम्बा अपि हसति अत्र
+
+Meaning: The goat is here, the horse is there; I look everywhere; today I play with friends; mother too laughs here.
+
+**आम्रं मधुरम्** (आ)
+
+आम्रं मधुरम्, आम्रं पक्वम्  
+आम्रं खादामि प्रतिदिनम्  
+आगच्छ मित्र, आगच्छ  
+आनन्देन गायामः
+
+Meaning: The mango is sweet, the mango is ripe; I eat a mango every day; come, friend, come; let us sing with joy.
+
+**इक्षुः मधुरः** (इ)
+
+इक्षुः मधुरः, इक्षुः दीर्घः  
+इह आगच्छ, इक्षुं खाद  
+इन्द्रधनुः पश्य आकाशे  
+इतः ततः धावामः
+
+Meaning: Sugarcane is sweet, sugarcane is long; come here, eat sugarcane; see the rainbow in the sky; we run here and there.
+
+**उलूकः उष्ट्रः** (उ)
+
+उलूकः वृक्षे उपविशति  
+उष्ट्रः मार्गे गच्छति  
+उपरि पश्य, चन्द्रः अस्ति  
+उत्तिष्ठ मित्र, चन्द्रः हसति
+
+Meaning: The owl sits in the tree; the camel goes along the road; look up, there is the moon; get up, friend, the moon is laughing.
+
+**एकः एकः** (ए)
+
+एकः काकः, एकः शुकः  
+एकः वृक्षः, एकः बकः  
+एकं गीतं गायन्ति  
+एकत्र सर्वे नृत्यन्ति
+
+Meaning: One crow, one parrot; one tree, one heron; they sing one song; they all dance in one place.
+
+**ओदनम्** (ओ)
+
+ओदनं पचति अम्बा  
+ओदनं खादति अनुजा  
+ओदनं मह्यं रोचते  
+ओदनं सर्वे खादामः
+
+Meaning: Mother cooks rice; little sister eats rice; I like rice; we all eat rice.
+
+**अ तः औ पर्यन्तम्** (अ आ इ ई उ ऊ ऋ ए ऐ ओ औ)
+
+अ, आ, इ, ई वदामः  
+उ, ऊ उक्त्वा नृत्यामः  
+ऋ इति ऋषिं नमामः  
+ए, ऐ सर्वे पठामः  
+ओ, औ अपि समाप्तम्  
+पुनः गीतं गायामः
+
+Meaning: We say a, aa, i, ii; we dance saying u, uu; at ri we bow to the rishi (sage); we all read e, ai; o, au is finished too; we sing the song again.
+
+## Everyday phrases
+
+Written by an AI. Variety: simple conversational Sanskrit (सम्भाषण-संस्कृतम्). Sanskrit is not a home language for most, so spoken and book forms are nearly the same. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| गृहे | भोजनम् अभवत् किम्? |  | Did you eat? |
+| गृहे | बुभुक्षा अस्ति | मम बुभुक्षा अस्ति | I'm hungry |
+| गृहे | जलं ददातु | कृपया जलं ददातु | Give me water |
+| गृहे | किञ्चित् इतोऽपि आवश्यकम् |  | I want a little more |
+| गृहे | मास्तु | मम न आवश्यकम् | I don't want it |
+| गृहे | निद्रा आगच्छति | मम निद्रा आगच्छति | I'm sleepy |
+| क्रीडायाम् | किं करोषि? | त्वं किं करोषि? | What are you doing? |
+| क्रीडायाम् | क्रीडितुम् आगच्छसि किम्? |  | Will you come and play? |
+| क्रीडायाम् | मया सह आगच्छ |  | Come with me |
+| क्रीडायाम् | एतत् मम | एतत् मम अस्ति | This is mine |
+| क्रीडायाम् | किञ्चित् तिष्ठ | किञ्चित् कालं तिष्ठ | Wait a bit |
+| क्रीडायाम् | सावधानं गच्छ | सावधानेन गच्छ | Go carefully |
+| विद्यालये | न अवगतम् | मया न अवगतम् | I don't understand |
+| विद्यालये | न जानामि | अहं न जानामि | I don't know |
+| विद्यालये | पुनः वदतु | कृपया पुनः वदतु | Please say it again |
+| विद्यालये | शौचालयं गन्तव्यम् | मया शौचालयं गन्तव्यम् | I need the toilet |
+| विद्यालये | समाप्तम् | मम कार्यं समाप्तम् | I've finished |
+| मेलने | कथम् अस्ति? | भवान् कथम् अस्ति? | How are you? |
+| मेलने | कुशलम् अस्ति | अहं कुशली अस्मि | I'm fine |
+| मेलने | गत्वा आगच्छामि |  | Bye, I'll be back |
+| मेलने | पुनः मिलामः |  | See you later |
+| मनसः वार्ता | वेदना भवति | मम वेदना भवति | It hurts |
+| मनसः वार्ता | भयं भवति | मम भयं भवति | I'm scared |
+| मनसः वार्ता | बहु रोचते | मह्यं बहु रोचते | I like it a lot |

@@ -397,3 +397,126 @@ The 288 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: પાણીનું દરેક ટીપું
 
 રોહનની શાળામાં એક દિવસ પાણી બચાવવા વિશે બધાએ મળીને વાતો કરી. શિક્ષકે કહ્યું કે પાણીનું દરેક ટીપું આપણા માટે ખૂબ કીમતી હોય છે. ઘરે આવીને રોહને જોયું કે આંગણાનો જૂનો નળ સતત ટપકી રહ્યો છે. તેણે તરત જ તે નળ નીચે એક મોટી ખાલી ડોલ મૂકી. સાંજ પડતાં સુધીમાં તે ડોલ અડધા કરતાં ઘણી વધારે ભરાઈ ગઈ. તે જોઈને રોહનને ખરેખર ખૂબ ખૂબ નવાઈ લાગી તે સમયે. તેણે તે પાણી ગુલાબના છોડને અને તુલસીને બરાબર રેડી દીધું. પછી તેણે પપ્પાને કહ્યું કે ખરાબ નળ જલદી સમો કરાવવો જોઈએ. બીજા દિવસે સવારે પપ્પાએ નળમાં એક નવો ભાગ બેસાડાવી આપ્યો. હવે રોહન દાંત ઘસતી વખતે પણ નળ ભૂલ્યા વગર બંધ રાખે છે. તેની નાની બહેન પણ હવે ભાઈને જોઈને બિલકુલ એવું જ કરે છે.
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- ઐ has almost no words that children know; it is only in the recap song.
+- ઔ has only ઔષધ (medicine); it is only in the recap song.
+
+**અહીં આવ** (અ)
+
+અહીં આવ, અહીં આવ  
+અરીસામાં જો તું આવ  
+અમે હસીએ, તું પણ હસ  
+અમે નાચીએ, તું પણ આવ
+
+Meaning: Come here, come here;come and look in the mirror;we laugh, you laugh too;we dance, you come too.
+
+**આજે રજા** (આ)
+
+આજે રજા છે, આવો આવો  
+આકાશ જોવા આવો આવો  
+આમલી ખાવા આવો આવો  
+આપણે રમીએ, આવો આવો
+
+Meaning: Today is a holiday, come;come to look at the sky;come to eat tamarind;come, let us play.
+
+**ઇયળ** (ઇ)
+
+ઇયળ ઇયળ ક્યાં ચાલી?  
+ઇયળ પાંદડાં ખાવા ચાલી  
+ઇચ્છા એની ઊડવાની  
+ઇયળ પતંગિયું થવાની
+
+Meaning: Caterpillar, where are you off to? The caterpillar is off to eat leaves;it wishes to fly;the caterpillar will become a butterfly.
+
+**ઈંડું** (ઈ)
+
+ઈંડું ઈંડું ધોળું ઈંડું  
+ઈંડામાંથી બચ્ચું આવ્યું  
+ઈદ આવી, ઈદ આવી  
+ઈદમાં સૌએ ગીત ગાયું
+
+Meaning: Egg, egg, white egg;a chick came out of the egg;Eid has come;at Eid everyone sang songs.
+
+**ઉંદર મામા** (ઉ)
+
+ઉંદર મામા, ઉંદર મામા  
+ઉતાવળ કરો, ભાગો મામા  
+ઉપર બિલ્લી બેઠી છે  
+ઉંદર દરમાં પેઠા મામા
+
+Meaning: Uncle mouse, uncle mouse;hurry, run;the cat is sitting up there;uncle mouse went into his hole.
+
+**ઊંટ ઊંટ** (ઊ)
+
+ઊંટ ભાઈ, ઊંટ ભાઈ  
+ઊંચા ઊંચા ઊંટ ભાઈ  
+ઊનની ટોપી પહેરી છે  
+ઊભા રહો ને ઊંટ ભાઈ
+
+Meaning: Brother camel, brother camel;tall, tall brother camel;you wear a woollen cap;do stand still, brother camel.
+
+**એક એક** (એ)
+
+એક ચકલી, એક કાગડો  
+એક ઝાડ પર બેઠાં બે  
+એક ગાય ને એક નાચે  
+એક લાડુ ખાય છે બે
+
+Meaning: One sparrow, one crow;two sit on one tree;one sings and one dances;the two eat one laddu.
+
+**ઓ ચકલી** (ઓ)
+
+ઓ ચકલી, અહીં આવ ને  
+ઓ પોપટ, ગીત ગા ને  
+ઓશીકે માથું મૂક્યું છે  
+ઓ ચાંદા, વાર્તા કહે ને
+
+Meaning: O sparrow, come here;O parrot, sing a song;my head is on the pillow;O moon, tell me a story.
+
+**અ થી ઔ** (અ આ ઇ ઈ ઉ ઊ ઋ એ ઐ ઓ ઔ)
+
+અ, આ, ઇ, ઈ ગાઈએ  
+ઉ, ઊ બોલી નાચીએ  
+ઋ એટલે ઋષિ કહીએ  
+એ, ઐ સાથે વાંચીએ  
+ઓ, ઔ પૂરું થયું  
+ફરીથી સાથે ગાઈએ
+
+Meaning: Let us sing a, aa, i, ii;dance saying u, uu;ru is for rishi (sage);let us read e, ai together;o, au is done;let us sing together again.
+
+## Everyday phrases
+
+Written by an AI. Variety: everyday spoken Gujarati of Ahmedabad and central Gujarat, informal "તું" between children. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| ઘરમાં | ખાધું? | તેં જમી લીધું? | Did you eat? |
+| ઘરમાં | ભૂખ લાગી છે | મને ભૂખ લાગી છે | I'm hungry |
+| ઘરમાં | પાણી આપ ને | મને પાણી આપો | Give me water |
+| ઘરમાં | થોડું વધારે જોઈએ | મને થોડું વધારે જોઈએ છે | I want a little more |
+| ઘરમાં | મારે નથી જોઈતું | મને નથી જોઈતું | I don't want it |
+| ઘરમાં | ઊંઘ આવે છે | મને ઊંઘ આવે છે | I'm sleepy |
+| રમતમાં | શું કરે છે? | તું શું કરે છે? | What are you doing? |
+| રમતમાં | રમવા આવીશ? | તું રમવા આવીશ? | Will you come and play? |
+| રમતમાં | મારી સાથે આવ |  | Come with me |
+| રમતમાં | આ મારું છે |  | This is mine |
+| રમતમાં | જરા ઊભો રહે | થોડી વાર રાહ જો | Wait a bit |
+| રમતમાં | ધ્યાનથી જજે | સાચવીને જજે | Go carefully |
+| શાળામાં | સમજાયું નહીં | મને સમજાયું નહીં | I don't understand |
+| શાળામાં | ખબર નથી | મને ખબર નથી | I don't know |
+| શાળામાં | ફરીથી કહો ને | કૃપા કરીને ફરીથી કહો | Please say it again |
+| શાળામાં | બાથરૂમ જવું છે | મારે શૌચાલય જવું છે | I need the toilet |
+| શાળામાં | પતી ગયું | મેં પૂરું કર્યું | I've finished |
+| મળીએ ત્યારે | કેમ છો? | તમે કેમ છો? | How are you? |
+| મળીએ ત્યારે | મજામાં છું | હું મજામાં છું | I'm fine |
+| મળીએ ત્યારે | આવજો, પાછો આવીશ | હું પાછો આવીશ | Bye, I'll be back |
+| મળીએ ત્યારે | પછી મળીએ | પછી મળીશું | See you later |
+| મનની વાત | દુખે છે | મને દુખે છે | It hurts |
+| મનની વાત | બીક લાગે છે | મને ડર લાગે છે | I'm scared |
+| મનની વાત | બહુ ગમ્યું | મને ખૂબ ગમ્યું | I like it a lot |

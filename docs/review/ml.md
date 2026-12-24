@@ -403,3 +403,162 @@ The 374 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: ഓരോ തുള്ളി വെള്ളവും
 
 റഹീമിന്റെ സ്കൂളിൽ ഒരു ദിവസം വെള്ളം സൂക്ഷിക്കുന്നതിനെക്കുറിച്ച് എല്ലാവരും സംസാരിച്ചു. ഓരോ തുള്ളി വെള്ളവും വളരെ വിലപ്പെട്ടതാണ് എന്ന് അധ്യാപകൻ കുട്ടികളോട് പറഞ്ഞു. റഹീം വീട്ടിൽ വന്നപ്പോൾ മുറ്റത്തെ പഴയ ടാപ്പ് ചോരുന്നത് ശ്രദ്ധിച്ചു. അവൻ ഉടനെ തന്നെ ആ ടാപ്പിന്റെ താഴെ ഒരു വലിയ ഒഴിഞ്ഞ ബക്കറ്റ് വെച്ചു. വൈകുന്നേരം ആയപ്പോഴേക്കും ആ ബക്കറ്റ് പകുതിയിൽ അധികം നിറഞ്ഞു കഴിഞ്ഞിരുന്നു. അത് കണ്ടപ്പോൾ റഹീമിന് ശരിക്കും വളരെ വളരെ അത്ഭുതം തോന്നി. അവൻ ആ വെള്ളം പനിനീർ ചെടികൾക്കും തുളസി ചെടിക്കും ഒഴിച്ചു കൊടുത്തു. പിന്നെ കേടായ ടാപ്പ് ഉടനെ ശരിയാക്കണം എന്ന് അവൻ അച്ഛനോട് പറഞ്ഞു. അടുത്ത ദിവസം രാവിലെ അച്ഛൻ ആ ടാപ്പിൽ ഒരു പുതിയ ഭാഗം ഘടിപ്പിച്ചു. ഇപ്പോൾ റഹീം പല്ല് തേക്കുമ്പോൾ പോലും ടാപ്പ് മറക്കാതെ അടച്ചു വെക്കുന്നു. അവന്റെ ചെറിയ അനിയത്തിയും ഇപ്പോൾ ചേട്ടനെ കണ്ട് അതുപോലെ തന്നെ ചെയ്യുന്നു.
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- The spoken spellings, for example കഴിച്ചോ, അറിയില്ല and പോവാ.
+
+**അമ്മ വാ** (അ)
+
+അമ്മേ വാ, അച്ഛാ വാ  
+അണ്ണാനേ നീ അടുത്തു വാ  
+അകത്തു വന്നിരിക്കാം വാ  
+അടിപൊളി പാട്ട് പാടാം വാ
+
+Meaning: Mother come, father come;squirrel, come near;come, let us sit inside;come, let us sing a super song.
+
+**ആനയും ആമയും** (ആ)
+
+ആന വന്നു, ആമ വന്നു  
+ആട് പിന്നെ ഓടി വന്നു  
+ആടിപ്പാടി കളിച്ചു നിന്നു  
+ആകാശം നോക്കി ചിരിച്ചു നിന്നു
+
+Meaning: An elephant came, a tortoise came;then a goat came running;they danced, sang and played;they looked at the sky and laughed.
+
+**ഇല ഇല** (ഇ)
+
+ഇല ഇല പച്ച ഇല  
+ഇവിടെ ഇല, അവിടെ ഇല  
+ഇന്ന് ഞാൻ എണ്ണി ഇരുപതില  
+ഇതാ നിനക്ക് ഒരു ഇല
+
+Meaning: Leaf, leaf, green leaf;a leaf here, a leaf there;today I counted twenty leaves;here is a leaf for you.
+
+**ഈച്ചേ പോ** (ഈ)
+
+ഈച്ചേ ഈച്ചേ പോ പോ  
+ഈ ലഡ്ഡു എന്റെയാ, പോ പോ  
+ഈ മാങ്ങ എന്റെയാ, പോ പോ  
+ഈ വഴി വരല്ലേ, പോ പോ
+
+Meaning: Fly, fly, go, go;this laddu is mine;this mango is mine;do not come this way.
+
+**ഉറുമ്പേ** (ഉ)
+
+ഉറുമ്പേ ഉറുമ്പേ എങ്ങോട്ടാ?  
+ഉള്ളിൽ പഞ്ചസാര ഉണ്ടല്ലോ  
+ഉറങ്ങാതെ നീ പോകുന്നോ?  
+ഉച്ചയ്ക്ക് നമുക്ക് കളിക്കാലോ
+
+Meaning: Ant, ant, where are you going? There is sugar inside;are you going without sleeping? We can play at noon.
+
+**ഊഞ്ഞാലാടാം** (ഊ)
+
+ഊഞ്ഞാൽ ഊഞ്ഞാൽ ആടാം വാ  
+ഊണ് കഴിഞ്ഞ് ആടാം വാ  
+ഊഞ്ഞാലിൽ നീ ഇരുന്നോ വാ  
+ഊയലാടി പാടാം വാ
+
+Meaning: Come, let us swing on the swing;come and swing after the meal;come, sit on the swing;let us swing and sing.
+
+**എലിയേ എലിയേ** (എ)
+
+എലിയേ എലിയേ എവിടെയാ?  
+എന്താ നീ തിന്നുന്നത്?  
+എനിക്കും കൂടി തരാമോ?  
+എന്റെ വീട്ടിൽ വരാമോ?
+
+Meaning: Mouse, mouse, where are you? What are you eating? Will you give me some too? Will you come to my house?
+
+**ഏണി കയറാം** (ഏ)
+
+ഏണി കയറാം, ഏണി കയറാം  
+ഏഴു പടി കയറാം  
+ഏതു കിളി മുകളിൽ?  
+ഏഴു നിറമുള്ള കിളി
+
+Meaning: Let us climb the ladder;let us climb seven steps;which bird is at the top? A bird of seven colours.
+
+**ഐസ് ഐസ്** (ഐ)
+
+ഐസ് ഐസ് തണുത്ത ഐസ്  
+ഐസ് ഇതാ ഉരുകുന്നു  
+ഐസ് എനിക്ക് വേണമല്ലോ  
+ഐസ് നിനക്കും വേണ്ടേ?
+
+Meaning: Ice, ice, cold ice;look, the ice is melting;I want ice;don't you want ice too?
+
+**ഒന്ന് ഒന്ന്** (ഒ)
+
+ഒരു ഒട്ടകം വന്നല്ലോ  
+ഒരു ഇല തിന്നല്ലോ  
+ഒരു പാട്ട് പാടാമോ  
+ഒന്നിച്ച് നമുക്ക് കളിക്കാലോ
+
+Meaning: A camel came;it ate a leaf;shall we sing a song? We can play together.
+
+**ഓടി വാ** (ഓ)
+
+ഓടി ഓടി ഓടി വാ  
+ഓണം വന്നു ഓടി വാ  
+ഓണപ്പൂക്കൾ പറിക്കാം വാ  
+ഓണപ്പാട്ട് പാടാം വാ
+
+Meaning: Run, run, come running;Onam has come, come running;come, let us pick Onam flowers;come, let us sing an Onam song.
+
+**അ മുതൽ ഔ വരെ** (അ ആ ഇ ഈ ഉ ഊ ഋ എ ഏ ഐ ഒ ഓ ഔ)
+
+അ, ആ, ഇ, ഈ പഠിച്ചല്ലോ  
+ഉ, ഊ നമ്മൾ പാടിയല്ലോ  
+ഋ എന്നാൽ ഋഷിയല്ലോ  
+എ, ഏ, ഐ വായിച്ചല്ലോ  
+ഒ, ഓ, ഔ കഴിഞ്ഞല്ലോ  
+ഒന്നു കൂടി പാടാമല്ലോ
+
+Meaning: We learned a, aa, i, ii;sang u, uu;ri is for rishi (sage);we read e, ee, ai;o, oo, au is over;let us sing it once more.
+
+The microphone also accepts these spellings:
+
+| In the song | Also accepted |
+|---|---|
+| കളിക്കാലോ | കളിക്കാമല്ലോ |
+| എന്റെയാ | എന്റെയാണ് |
+| എവിടെയാ | എവിടെയാണ് |
+| എങ്ങോട്ടാ | എങ്ങോട്ടാണ് |
+| ഇരുന്നോ | ഇരുന്നോളൂ |
+
+## Everyday phrases
+
+Written by an AI. Variety: everyday spoken Malayalam understood across Kerala (central Kerala forms), informal "നീ" between children. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| വീട്ടിൽ | കഴിച്ചോ? | നീ ഭക്ഷണം കഴിച്ചോ? | Did you eat? |
+| വീട്ടിൽ | വിശക്കുന്നു | എനിക്ക് വിശക്കുന്നു | I'm hungry |
+| വീട്ടിൽ | വെള്ളം താ | വെള്ളം തരൂ | Give me water |
+| വീട്ടിൽ | കുറച്ചൂടെ വേണം | കുറച്ചു കൂടി വേണം | I want a little more |
+| വീട്ടിൽ | എനിക്ക് വേണ്ട |  | I don't want it |
+| വീട്ടിൽ | ഉറക്കം വരുന്നു | എനിക്ക് ഉറക്കം വരുന്നു | I'm sleepy |
+| കളിയിൽ | എന്താ ചെയ്യുന്നേ? | നീ എന്താണ് ചെയ്യുന്നത്? | What are you doing? |
+| കളിയിൽ | കളിക്കാൻ വരുന്നോ? | നീ കളിക്കാൻ വരുന്നുണ്ടോ? | Will you come and play? |
+| കളിയിൽ | എന്റെ കൂടെ വാ | എന്നോടൊപ്പം വരൂ | Come with me |
+| കളിയിൽ | ഇത് എന്റെയാ | ഇത് എന്റേതാണ് | This is mine |
+| കളിയിൽ | ഒന്ന് നിക്ക് | അൽപ്പം നിൽക്കൂ | Wait a bit |
+| കളിയിൽ | സൂക്ഷിച്ച് പോ | സൂക്ഷിച്ചു പോകൂ | Go carefully |
+| സ്കൂളിൽ | മനസ്സിലായില്ല | എനിക്ക് മനസ്സിലായില്ല | I don't understand |
+| സ്കൂളിൽ | അറിയില്ല | എനിക്ക് അറിയില്ല | I don't know |
+| സ്കൂളിൽ | ഒന്നൂടെ പറയാമോ? | ഒന്നു കൂടി പറയാമോ? | Please say it again |
+| സ്കൂളിൽ | ബാത്ത്റൂമിൽ പോണം | ശുചിമുറിയിൽ പോകണം | I need the toilet |
+| സ്കൂളിൽ | കഴിഞ്ഞു | ഞാൻ പൂർത്തിയാക്കി | I've finished |
+| ആശംസകൾ | സുഖമാണോ? |  | How are you? |
+| ആശംസകൾ | സുഖമാണ് | എനിക്ക് സുഖമാണ് | I'm fine |
+| ആശംസകൾ | പോയിട്ട് വരാം | പോയി വരാം | Bye, I'll be back |
+| ആശംസകൾ | പിന്നെ കാണാം |  | See you later |
+| മനസ്സിലുള്ളത് | വേദനിക്കുന്നു | എനിക്ക് വേദനിക്കുന്നു | It hurts |
+| മനസ്സിലുള്ളത് | പേടിയാവുന്നു | എനിക്ക് പേടിയാകുന്നു | I'm scared |
+| മനസ്സിലുള്ളത് | ഒത്തിരി ഇഷ്ടായി | എനിക്ക് വളരെ ഇഷ്ടമായി | I like it a lot |

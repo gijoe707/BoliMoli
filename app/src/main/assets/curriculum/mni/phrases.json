@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "mni:talk_home",
+      "key": "home",
+      "title": "ꯌꯨꯝꯗ",
+      "phrases": [
+        {
+          "id": "mni:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "ꯆꯥꯛ ꯆꯥꯔꯕꯔꯥ?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "mni:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "ꯆꯥꯛ ꯂꯥꯝꯂꯦ",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "mni:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "ꯏꯁꯤꯡ ꯄꯤꯌꯨ",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "mni:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "ꯄꯥꯝꯗꯦ",
+          "written": "ꯑꯩ ꯄꯥꯝꯗꯦ",
+          "englishMeaning": "I don't want it"
+        }
+      ]
+    },
+    {
+      "id": "mni:talk_play",
+      "key": "play",
+      "title": "ꯁꯥꯟꯅꯕ",
+      "phrases": [
+        {
+          "id": "mni:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "ꯀꯔꯤ ꯇꯧꯔꯤ?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "mni:p_will_you_come_and_play",
+          "concept": "will_you_come_and_play",
+          "spoken": "ꯁꯥꯟꯅꯕ ꯂꯥꯛꯀꯗ꯭ꯔꯥ?",
+          "englishMeaning": "Will you come and play?"
+        },
+        {
+          "id": "mni:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "ꯑꯩꯒ ꯂꯣꯏꯅꯅ ꯂꯥꯛꯎ",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "mni:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "ꯃꯁꯤ ꯑꯩꯒꯤꯅꯤ",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "mni:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "ꯈꯔꯥ ꯉꯥꯏꯌꯨ",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "mni:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "ꯆꯦꯛꯁꯤꯟꯅ ꯆꯠꯂꯨ",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "mni:talk_school",
+      "key": "school",
+      "title": "ꯁ꯭ꯀꯨꯜꯗ",
+      "phrases": [
+        {
+          "id": "mni:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "ꯈꯪꯗꯦ",
+          "written": "ꯑꯩ ꯈꯪꯗꯦ",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "mni:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "ꯑꯃꯨꯛ ꯍꯥꯌꯕꯤꯌꯨ",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "mni:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "ꯂꯣꯏꯔꯦ",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "mni:talk_greetings",
+      "key": "greetings",
+      "title": "ꯈꯨꯔꯨꯝꯖꯕ",
+      "phrases": [
+        {
+          "id": "mni:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "ꯀꯝꯗꯧꯔꯤ?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "mni:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "ꯑꯃꯨꯛ ꯎꯅꯁꯤ",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "mni:talk_feelings",
+      "key": "feelings",
+      "title": "ꯋꯥꯈꯜ",
+      "phrases": [
+        {
+          "id": "mni:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "ꯅꯥꯏ",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "mni:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "ꯑꯩ ꯀꯤꯏ",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "mni:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "ꯌꯥꯝꯅ ꯄꯥꯝꯃꯤ",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

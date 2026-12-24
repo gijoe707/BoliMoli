@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "brx:talk_home",
+      "key": "home",
+      "title": "न'आव",
+      "phrases": [
+        {
+          "id": "brx:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "ओंखाम जाबाय?",
+          "written": "नों ओंखाम जाबाय?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "brx:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "उखैदों",
+          "written": "आं उखैदों",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "brx:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "दै हो",
+          "written": "आंनो दै हो",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "brx:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "आंनो नाङा",
+          "englishMeaning": "I don't want it"
+        }
+      ]
+    },
+    {
+      "id": "brx:talk_play",
+      "key": "play",
+      "title": "गेलेनायाव",
+      "phrases": [
+        {
+          "id": "brx:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "मा खालामदों?",
+          "written": "नों मा खालामदों?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "brx:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "आंजों फै",
+          "written": "आंजों लोगोसे फै",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "brx:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "बेयो आंनि",
+          "englishMeaning": "This is mine"
+        }
+      ]
+    },
+    {
+      "id": "brx:talk_school",
+      "key": "school",
+      "title": "फरायसालिआव",
+      "phrases": [
+        {
+          "id": "brx:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "बुजियाखै",
+          "written": "आं बुजियाखै",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "brx:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "आं मिथिया",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "brx:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "फिन बुं",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "brx:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "जोबबाय",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "brx:talk_greetings",
+      "key": "greetings",
+      "title": "खुलुमनाय",
+      "phrases": [
+        {
+          "id": "brx:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "माबोरै दं?",
+          "written": "नों माबोरै दं?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "brx:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "मोजाङै दं",
+          "written": "आं मोजाङै दं",
+          "englishMeaning": "I'm fine"
+        }
+      ]
+    },
+    {
+      "id": "brx:talk_feelings",
+      "key": "feelings",
+      "title": "गोसोनि बाथ्रा",
+      "phrases": [
+        {
+          "id": "brx:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "सादों",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "brx:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "गिदों",
+          "written": "आं गिदों",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "brx:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "जोबोद मोजां मोनो",
+          "written": "आं जोबोद मोजां मोनो",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

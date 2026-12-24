@@ -352,3 +352,81 @@ The 279 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: जुनात
 
 जोंनि गामियाव गोबां रोखोमनि गेदेर फिसा जुनात नुनो मोनो। मोसौआ दुब्लियाव गोथां गांसो जानानै गोबाव थायो। बोरमाफोरा लामानि सेराव लोगोसे खारो आरो जोबोद गेलेयो। मावजिया न'नि गेजेराव बिसनायाव जोबोद गोजोनै उन्दुयो। सैमाया हर गासै जोंनि न'खौ जोबोद मोजाङै नायो। दाउफोरा बिफाङाव थानानै फुंनि समाव मोजां रोजाब रोजाबो। फख्रिनि गुसु दैयाव गोबां गेदेर गेदेर ना लोगोसे दं। हाग्रानि गेजेराव मैदेर आरो मोसा आरो मै थायो। बे गासै जुनातफोरा जोंनि बुहुमनि जोबोद समायना बाहागो। जों गासैबो जुनातखौ अननो आरो रैखा खालामनो नांगौ।
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- ALL songs and phrases, most of all the endings of verbs and nouns.
+- इ, ई, उ, ऊ, ऐ and औ have no words the writer is sure enough of; they are only in the recap song.
+- Phrases left out because no trustworthy everyday form was known: I want a little more; I'm sleepy; Will you come and play?; Wait a bit; Go carefully; I need the toilet; Bye, I'll be back; See you later
+
+**अखा हादों** (अ)
+
+अखा हादों, अखा हादों  
+अख्राङाव गोसोम जोमै दं  
+अखायाव एमबुआ गाबो  
+अखाफोरा अख्राङाव दं
+
+Meaning: It is raining; there are black clouds in the sky; the frog croaks in the rain; the moon is in the sky.
+
+**आइ आफा** (आ)
+
+आइ दं, आफा दं  
+आबै दं, आबौ दं  
+आं आइखौ अनो  
+आं आफाखौ अनो
+
+Meaning: Mother is here, father is here; grandmother is here, grandfather is here; I love mother; I love father.
+
+**एमबु** (ए)
+
+एमबु एमबु, फिसा एमबु  
+एमबुआ दैयाव दं  
+एमबुआ अखायाव गाबो  
+एमबुआ मोजाङै गेलेयो
+
+Meaning: Frog, frog, little frog; the frog is in the water; the frog croaks in the rain; the frog plays nicely.
+
+**ओंखाम** (ओ)
+
+ओंखाम जायो, ओंख्रि जायो  
+ओंखामा जोबोद गोथाव  
+ओंखाम आइया होयो  
+ओंखाम जों लोगोसे जायो
+
+Meaning: We eat rice, we eat curry; the rice is very tasty; mother gives rice; we eat rice together.
+
+**अ निफ्राय औ** (अ आ इ ई उ ऊ ए ऐ ओ औ)
+
+अ, आ, इ, ई फरायो  
+उ, ऊ, ए, ऐ फरायो  
+ओ, औ जों मोजाङै फरायो  
+जों सानफ्रोम लोगोसे मेथाइ रोजाबो
+
+Meaning: We read a, aa, i, ii; read u, uu, e, ai; we read o, au well; every day we sing songs together.
+
+## Everyday phrases
+
+Written by an AI. Variety: Bodo of Assam in Devanagari. LOW CONFIDENCE: the writer knows little Bodo. The songs use only words and sentence patterns already in this pack; phrases were not checked against a source. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| न'आव | ओंखाम जाबाय? | नों ओंखाम जाबाय? | Did you eat? |
+| न'आव | उखैदों | आं उखैदों | I'm hungry |
+| न'आव | दै हो | आंनो दै हो | Give me water |
+| न'आव | आंनो नाङा |  | I don't want it |
+| गेलेनायाव | मा खालामदों? | नों मा खालामदों? | What are you doing? |
+| गेलेनायाव | आंजों फै | आंजों लोगोसे फै | Come with me |
+| गेलेनायाव | बेयो आंनि |  | This is mine |
+| फरायसालिआव | बुजियाखै | आं बुजियाखै | I don't understand |
+| फरायसालिआव | आं मिथिया |  | I don't know |
+| फरायसालिआव | फिन बुं |  | Please say it again |
+| फरायसालिआव | जोबबाय |  | I've finished |
+| खुलुमनाय | माबोरै दं? | नों माबोरै दं? | How are you? |
+| खुलुमनाय | मोजाङै दं | आं मोजाङै दं | I'm fine |
+| गोसोनि बाथ्रा | सादों |  | It hurts |
+| गोसोनि बाथ्रा | गिदों | आं गिदों | I'm scared |
+| गोसोनि बाथ्रा | जोबोद मोजां मोनो | आं जोबोद मोजां मोनो | I like it a lot |

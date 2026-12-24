@@ -384,3 +384,116 @@ The 288 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: साढ़ा स्कूल
 
 साढ़ा स्कूल साढ़े ग्रां दे बश्कार इक सोह्ने थाह्‌र पर ऐ। मैं रोज सवेरै अपना बस्ता लेइयै स्कूल गी जन्ना आं। स्कूलै च मेरे बड़े सारे शैल शैल मित्तर बी पढ़दे न। मास्टर जी असें गी बड़े प्यार कन्नै नमां पाठ पढ़ांदे न। अस अपनी कताब पढ़ने आं ते साफ साफ लिखने आं। स्कूलै दे कोल इक बड़ा बड्डा ते पराना बूटा ऐ। दपैह्‌रीं अस उस बूटे थल्लै बेहियै रुट्टी खन्ने आं। रुट्टी खाने परैंत्त अस सारे मिलियै मदानै च खेढने आं। छुट्टी होने पर मैं दौड़ियै अपने घर बापस औन्ना आं। मिगी अपना स्कूल ते अपने मास्टर जी बड़े शैल लगदे न।
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- ALL songs and phrases. The songs use the sentence patterns of the stories in this pack, which are themselves unchecked.
+- Commands such as आओ, खाओ and गाओ may be Hindi forms.
+- ई, ऋ, ऐ and औ begin few words the writer is sure of; they are only in the recap song.
+- Phrases left out because no trustworthy everyday form was known: Will you come and play?; Bye, I'll be back
+
+**अम्ब खाओ** (अ)
+
+अम्ब खाओ, अंगूर खाओ  
+अज्ज सारे मिलियै गाओ  
+अंदर आओ, अम्ब खाओ  
+अपने मित्तर कन्नै आओ
+
+Meaning: Eat mangoes, eat grapes; today everyone sing together; come inside, eat mangoes; come with your friend.
+
+**आओ सारे** (आ)
+
+आओ आओ, सारे आओ  
+आलू ते रुट्टी खाओ  
+आओ, मदानै च खेढो  
+आओ, सारे गीत गाओ
+
+Meaning: Come, come, everyone come; eat potatoes and bread; come, play in the field; come, everyone sing.
+
+**इक बूटा** (इ)
+
+इक बूटा, इक तोता  
+इक अम्ब, इक केला  
+इक गां, इक बिल्ली  
+इक गीत सारे गाओ
+
+Meaning: One tree, one parrot; one mango, one banana; one cow, one cat; everyone sing one song.
+
+**उप्पर दिक्खो** (उ)
+
+उप्पर दिक्खो, तारे न  
+उच्चे उच्चे बूटे न  
+उत्थें सारे पंछी न  
+उल्लू बी उत्थें बैठा ऐ
+
+Meaning: Look up, there are stars; there are tall, tall trees; all the birds are there; the owl is sitting there too.
+
+**ऊंट आया** (ऊ)
+
+ऊंट आया, ऊंट आया  
+ऊंट बड़ा उच्चा ऐ  
+ऊंट पानी पींदा ऐ  
+ऊंट घा खंदा ऐ
+
+Meaning: A camel came; the camel is very tall; the camel drinks water; the camel eats grass.
+
+**एह् मेरा घर** (ए)
+
+एह् मेरा घर ऐ  
+एह् मेरी माऊ ऐ  
+एह् मेरे बब्ब न  
+एह् मेरी दादी ऐ
+
+Meaning: This is my house; this is my mother; this is my father; this is my grandmother.
+
+**ओह् साढ़ी गां** (ओ)
+
+ओह् साढ़ी गां ऐ  
+ओह् हरा तोता ऐ  
+ओह् साढ़ा कुत्ता ऐ  
+ओह् मेरा स्कूल ऐ
+
+Meaning: That is our cow; that is a green parrot; that is our dog; that is my school.
+
+**अ थमां औ** (अ आ इ ई उ ऊ ऋ ए ऐ ओ औ)
+
+अ, आ, इ, ई पढ़ने आं  
+उ, ऊ, ऋ पढ़ने आं  
+ए, ऐ मिलियै पढ़ने आं  
+ओ, औ मिलियै पढ़ने आं  
+अस सारे गीत गाने आं
+
+Meaning: We read a, aa, i, ii; we read u, uu, ri; we read e, ai together; we read o, au together; we all sing.
+
+## Everyday phrases
+
+Written by an AI. Variety: Dogri of the Jammu area in Devanagari. LOW CONFIDENCE: the writer knows little Dogri, and none of this was checked against a source. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| घर च | रुट्टी खादी? |  | Did you eat? |
+| घर च | भुक्ख लग्गी ऐ | मिगी भुक्ख लग्गी ऐ | I'm hungry |
+| घर च | पानी देओ | मिगी पानी देओ | Give me water |
+| घर च | थोड़ा होर चाहिदा | मिगी थोड़ा होर चाहिदा ऐ | I want a little more |
+| घर च | मिगी नेईं चाहिदा |  | I don't want it |
+| घर च | नींदर औंदी ऐ | मिगी नींदर औंदी ऐ | I'm sleepy |
+| खेढै च | के करदे ओ? | तुस के करदे ओ? | What are you doing? |
+| खेढै च | मेरे कन्नै आओ |  | Come with me |
+| खेढै च | एह् मेरा ऐ |  | This is mine |
+| खेढै च | थोड़ा रुको |  | Wait a bit |
+| खेढै च | ध्यानै कन्नै जाओ |  | Go carefully |
+| स्कूलै च | समझ नेईं आई | मिगी समझ नेईं आई | I don't understand |
+| स्कूलै च | पता नेईं | मिगी पता नेईं | I don't know |
+| स्कूलै च | फ्ही आखो |  | Please say it again |
+| स्कूलै च | बाथरूम जाना ऐ |  | I need the toilet |
+| स्कूलै च | होई गेआ |  | I've finished |
+| मिलदे बेल्लै | के हाल ऐ? | तुंदा के हाल ऐ? | How are you? |
+| मिलदे बेल्लै | ठीक आं | में ठीक आं | I'm fine |
+| मिलदे बेल्लै | फ्ही मिलगे |  | See you later |
+| मनै दी गल्ल | पीड़ होंदी ऐ |  | It hurts |
+| मनै दी गल्ल | डर लगदा ऐ | मिगी डर लगदा ऐ | I'm scared |
+| मनै दी गल्ल | बड़ा शैल लग्गा | मिगी बड़ा शैल लग्गा | I like it a lot |

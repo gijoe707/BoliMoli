@@ -395,3 +395,162 @@ The 352 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: ప్రతి నీటి చుక్క
 
 రహీం చదివే బడిలో ఒక రోజు నీటిని పొదుపు చేయడం గురించి మాట్లాడారు. ప్రతి ఒక్క నీటి చుక్క చాలా విలువైనదని ఉపాధ్యాయుడు పిల్లలకు చెప్పారు. రహీం ఇంటికి వచ్చి పెరట్లోని పాత కుళాయి కారడం గమనించాడు. అతను వెంటనే ఆ కుళాయి కింద ఒక పెద్ద ఖాళీ బకెట్ పెట్టాడు. సాయంత్రానికి ఆ బకెట్ సగం కంటే చాలా ఎక్కువ నిండిపోయింది. అది చూసి రహీం నిజంగా చాలా చాలా ఆశ్చర్యపోయాడు. అతను ఆ నీటిని గులాబీ మొక్కలకు మరియు తులసి మొక్కకు పోశాడు. తరువాత పాడైన కుళాయిని వెంటనే బాగు చేయించమని నాన్నను అడిగాడు. మరుసటి రోజు ఉదయం నాన్న కుళాయికి ఒక కొత్త భాగం వేశారు. ఇప్పుడు రహీం పళ్ళు తోముకునేటప్పుడు కూడా కుళాయిని తప్పకుండా కట్టేస్తాడు. అతని చిన్న చెల్లి కూడా ఇప్పుడు అన్నను చూసి అలాగే చేస్తుంది.
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- The spoken spellings, for example తిన్నావా, వస్తోంది, అర్థం కాలేదు and బాత్రూంకి వెళ్ళాలి.
+- ఋ and ఔ begin very few words that children know; they are only in the recap song.
+
+**అమ్మ రా** (అ)
+
+అమ్మా రా, అక్కా రా  
+అన్నా అన్నం తీసుకురా  
+అవ్వా రా, తాతా రా  
+అందరం కలిసి తిందాం రా
+
+Meaning: Mother come, elder sister come;elder brother, bring rice;grandmother come, grandfather come;let us all eat together.
+
+**ఆవు ఆవు** (ఆ)
+
+ఆవు ఆవు ఎక్కడికి?  
+ఆకులు తిను ఇక్కడికి  
+ఆకాశం చూడు నీలంగా  
+ఆడుకుందాం రా హాయిగా
+
+Meaning: Cow, cow, where are you going? Eat green leaves;look at the sky;come, let us play.
+
+**ఇది మా ఇల్లు** (ఇ)
+
+ఇది ఇది మా ఇల్లు  
+ఇక్కడ అవ్వ, ఇక్కడ అమ్మ  
+ఇవ్వు ఇవ్వు ఒక లడ్డు  
+ఇక్కడ కూర్చుని తింటాను
+
+Meaning: This is our house;here is grandmother, here is mother;give me a laddu;I will sit here and eat.
+
+**ఈగ ఈగ** (ఈ)
+
+ఈగా ఈగా వెళ్ళిపో  
+ఈ లడ్డు నాది, వెళ్ళిపో  
+ఈ పండు నాది, వెళ్ళిపో  
+ఈరోజు నీకు ఇవ్వను పో
+
+Meaning: Fly, go away;this laddu is mine, go away;this fruit is mine, go away;today I will not give you any.
+
+**ఉడుత ఉడుత** (ఉ)
+
+ఉడుతా ఉడుతా ఊగుదాం రా  
+ఉదయం అయింది, లేచి రా  
+ఉన్నాయి పళ్ళు, తిందాం రా  
+ఉరుకుతూ ఉరుకుతూ త్వరగా రా
+
+Meaning: Squirrel, come, let us swing;it is morning, get up and come;there is fruit, let us eat;come running quickly.
+
+**ఊయల** (ఊ)
+
+ఊగు ఊగు ఊయల  
+ఊగు తమ్ముడూ ఊయల  
+ఊరంతా వచ్చి చూసింది  
+ఊగు ఊగు మెల్లగా
+
+Meaning: Swing, swing on the swing;swing, little brother;the whole village came and saw;swing slowly.
+
+**ఎలుక ఎలుక** (ఎ)
+
+ఎలుకా ఎలుకా ఎక్కడున్నావ్?  
+ఎవరు పిలిస్తే వచ్చావ్?  
+ఎర్రని పండు ఇక్కడుంది  
+ఎందుకు నువ్వు దాక్కున్నావ్?
+
+Meaning: Mouse, where are you? Who called you here? There is a red fruit here;why are you hiding?
+
+**ఏనుగు వచ్చింది** (ఏ)
+
+ఏనుగు ఏనుగు వచ్చింది  
+ఏమి ఏమి తెచ్చింది?  
+ఏడు పళ్ళు తెచ్చింది  
+ఏడవకు, నవ్వు అంది
+
+Meaning: An elephant came;what did it bring? It brought seven fruits;"don't cry, laugh", it said.
+
+**ఐదు వేళ్ళు** (ఐ)
+
+ఐదు వేళ్ళు నా చేతికి  
+ఐదు పిట్టలు చెట్టు మీద  
+ఐదు పూలు మా అమ్మకి  
+ఐదుగురం కలిసి పాడదాం
+
+Meaning: Five fingers on my hand;five birds on the tree;five flowers for our mother;the five of us sing together.
+
+**ఒంటె ఒంటె** (ఒ)
+
+ఒక ఒంటె వచ్చింది  
+ఒక ఆకు తిన్నది  
+ఒకటి రెండు మూడు అని  
+ఒక పాట పాడింది
+
+Meaning: A camel came;it ate one leaf;saying one, two, three, it sang a song.
+
+**ఓడ వచ్చింది** (ఓ)
+
+ఓ అన్నా ఓడ చూడు  
+ఓ అక్కా ఓడ చూడు  
+ఓడ మీద జెండా చూడు  
+ఓడ ఎక్కి పోదాం చూడు
+
+Meaning: O elder brother, see the ship;O elder sister, see the ship;see the flag on the ship;let us get on the ship and go.
+
+**అ నుంచి ఔ వరకు** (అ ఆ ఇ ఈ ఉ ఊ ఋ ఎ ఏ ఐ ఒ ఓ ఔ)
+
+అ, ఆ, ఇ, ఈ నేర్చుకున్నాం  
+ఉ, ఊ అని పాడుకున్నాం  
+ఋ అంటే ఋషి అన్నాం  
+ఎ, ఏ, ఐ చదువుకున్నాం  
+ఒ, ఓ, ఔ అయిపోయింది  
+మళ్ళీ ఒకసారి పాడదాం
+
+Meaning: We learned a, aa, i, ii;sang u, uu;a sage came for ru;e, ee, ai we said;o, oo, au is finished;let us sing again.
+
+The microphone also accepts these spellings:
+
+| In the song | Also accepted |
+|---|---|
+| ఎక్కడున్నావ్ | ఎక్కడున్నావు, ఎక్కడ ఉన్నావు |
+| వచ్చావ్ | వచ్చావు |
+| దాక్కున్నావ్ | దాక్కున్నావు |
+| ఇక్కడుంది | ఇక్కడ ఉంది |
+
+## Everyday phrases
+
+Written by an AI. Variety: everyday spoken Telugu as used in towns of coastal Andhra and Hyderabad, informal "నువ్వు" between children. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| ఇంట్లో | తిన్నావా? | నువ్వు అన్నం తిన్నావా? | Did you eat? |
+| ఇంట్లో | ఆకలేస్తోంది | నాకు ఆకలి వేస్తోంది | I'm hungry |
+| ఇంట్లో | నీళ్ళు ఇవ్వు | నాకు నీళ్ళు ఇవ్వండి | Give me water |
+| ఇంట్లో | ఇంకొంచెం కావాలి | నాకు ఇంకా కొంచెం కావాలి | I want a little more |
+| ఇంట్లో | నాకు వద్దు |  | I don't want it |
+| ఇంట్లో | నిద్రొస్తోంది | నాకు నిద్ర వస్తోంది | I'm sleepy |
+| ఆటల్లో | ఏం చేస్తున్నావ్? | నువ్వు ఏమి చేస్తున్నావు? | What are you doing? |
+| ఆటల్లో | ఆడుకోవడానికి వస్తావా? |  | Will you come and play? |
+| ఆటల్లో | నాతో రా | నాతో పాటు రా | Come with me |
+| ఆటల్లో | ఇది నాది |  | This is mine |
+| ఆటల్లో | కొంచెం ఆగు | కొంచెం సేపు ఆగు | Wait a bit |
+| ఆటల్లో | చూసుకుని వెళ్ళు | జాగ్రత్తగా వెళ్ళు | Go carefully |
+| బడిలో | అర్థం కాలేదు | నాకు అర్థం కాలేదు | I don't understand |
+| బడిలో | నాకు తెలీదు | నాకు తెలియదు | I don't know |
+| బడిలో | మళ్ళీ చెప్పండి | దయచేసి మళ్ళీ చెప్పండి | Please say it again |
+| బడిలో | బాత్రూంకి వెళ్ళాలి | మరుగుదొడ్డికి వెళ్ళాలి | I need the toilet |
+| బడిలో | అయిపోయింది | నేను పూర్తి చేశాను | I've finished |
+| పలకరింపులు | ఎలా ఉన్నారు? | మీరు ఎలా ఉన్నారు? | How are you? |
+| పలకరింపులు | బాగున్నాను | నేను బాగున్నాను | I'm fine |
+| పలకరింపులు | వెళ్ళొస్తాను | వెళ్ళి వస్తాను | Bye, I'll be back |
+| పలకరింపులు | మళ్ళీ కలుద్దాం |  | See you later |
+| మనసులో మాట | నొప్పిగా ఉంది |  | It hurts |
+| మనసులో మాట | భయమేస్తోంది | నాకు భయం వేస్తోంది | I'm scared |
+| మనసులో మాట | నాకు చాలా నచ్చింది |  | I like it a lot |

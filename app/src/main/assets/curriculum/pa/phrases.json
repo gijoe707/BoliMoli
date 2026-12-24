@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "pa:talk_home",
+      "key": "home",
+      "title": "ਘਰ ਵਿੱਚ",
+      "phrases": [
+        {
+          "id": "pa:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "ਰੋਟੀ ਖਾ ਲਈ?",
+          "written": "ਕੀ ਤੂੰ ਰੋਟੀ ਖਾ ਲਈ ਹੈ?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "pa:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "ਭੁੱਖ ਲੱਗੀ ਆ",
+          "written": "ਮੈਨੂੰ ਭੁੱਖ ਲੱਗੀ ਹੈ",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "pa:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "ਪਾਣੀ ਦੇ ਦੇ",
+          "written": "ਮੈਨੂੰ ਪਾਣੀ ਦੇ ਦਿਓ",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "pa:p_i_want_a_little_more",
+          "concept": "i_want_a_little_more",
+          "spoken": "ਥੋੜ੍ਹਾ ਹੋਰ ਚਾਹੀਦਾ",
+          "written": "ਮੈਨੂੰ ਥੋੜ੍ਹਾ ਹੋਰ ਚਾਹੀਦਾ ਹੈ",
+          "englishMeaning": "I want a little more"
+        },
+        {
+          "id": "pa:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "ਮੈਨੂੰ ਨੀ ਚਾਹੀਦਾ",
+          "written": "ਮੈਨੂੰ ਨਹੀਂ ਚਾਹੀਦਾ",
+          "englishMeaning": "I don't want it"
+        },
+        {
+          "id": "pa:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "ਨੀਂਦ ਆਉਂਦੀ ਆ",
+          "written": "ਮੈਨੂੰ ਨੀਂਦ ਆ ਰਹੀ ਹੈ",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "pa:talk_play",
+      "key": "play",
+      "title": "ਖੇਡ ਵਿੱਚ",
+      "phrases": [
+        {
+          "id": "pa:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "ਕੀ ਕਰਦਾ ਏਂ?",
+          "written": "ਤੂੰ ਕੀ ਕਰ ਰਿਹਾ ਹੈਂ?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "pa:p_will_you_come_and_play",
+          "concept": "will_you_come_and_play",
+          "spoken": "ਖੇਡਣ ਚੱਲੀਏ?",
+          "written": "ਕੀ ਤੂੰ ਖੇਡਣ ਚੱਲੇਂਗਾ?",
+          "englishMeaning": "Will you come and play?"
+        },
+        {
+          "id": "pa:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "ਮੇਰੇ ਨਾਲ ਆ",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "pa:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "ਇਹ ਮੇਰਾ ਆ",
+          "written": "ਇਹ ਮੇਰਾ ਹੈ",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "pa:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "ਮਾੜਾ ਜਿਹਾ ਰੁਕ",
+          "written": "ਥੋੜ੍ਹਾ ਰੁਕ",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "pa:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "ਧਿਆਨ ਨਾਲ ਜਾਈਂ",
+          "written": "ਧਿਆਨ ਨਾਲ ਜਾਣਾ",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "pa:talk_school",
+      "key": "school",
+      "title": "ਸਕੂਲ ਵਿੱਚ",
+      "phrases": [
+        {
+          "id": "pa:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "ਸਮਝ ਨੀ ਆਈ",
+          "written": "ਮੈਨੂੰ ਸਮਝ ਨਹੀਂ ਆਈ",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "pa:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "ਪਤਾ ਨੀ",
+          "written": "ਮੈਨੂੰ ਪਤਾ ਨਹੀਂ",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "pa:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "ਫੇਰ ਦੱਸਿਓ ਜੀ",
+          "written": "ਕਿਰਪਾ ਕਰਕੇ ਫਿਰ ਦੱਸੋ",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "pa:p_i_need_the_toilet",
+          "concept": "i_need_the_toilet",
+          "spoken": "ਬਾਥਰੂਮ ਜਾਣਾ",
+          "written": "ਮੈਂ ਪਖਾਨੇ ਜਾਣਾ ਹੈ",
+          "englishMeaning": "I need the toilet"
+        },
+        {
+          "id": "pa:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "ਹੋ ਗਿਆ",
+          "written": "ਮੇਰਾ ਕੰਮ ਪੂਰਾ ਹੋ ਗਿਆ",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "pa:talk_greetings",
+      "key": "greetings",
+      "title": "ਮਿਲਣ ਵੇਲੇ",
+      "phrases": [
+        {
+          "id": "pa:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "ਕੀ ਹਾਲ ਆ?",
+          "written": "ਤੁਹਾਡਾ ਕੀ ਹਾਲ ਹੈ?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "pa:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "ਮੈਂ ਠੀਕ ਆਂ",
+          "written": "ਮੈਂ ਠੀਕ ਹਾਂ",
+          "englishMeaning": "I'm fine"
+        },
+        {
+          "id": "pa:p_bye_i_ll_be_back",
+          "concept": "bye_i_ll_be_back",
+          "spoken": "ਚੰਗਾ, ਫੇਰ ਆਵਾਂਗੇ",
+          "written": "ਚੰਗਾ, ਫਿਰ ਆਵਾਂਗੇ",
+          "englishMeaning": "Bye, I'll be back"
+        },
+        {
+          "id": "pa:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "ਫੇਰ ਮਿਲਦੇ ਆਂ",
+          "written": "ਫਿਰ ਮਿਲਾਂਗੇ",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "pa:talk_feelings",
+      "key": "feelings",
+      "title": "ਦਿਲ ਦੀ ਗੱਲ",
+      "phrases": [
+        {
+          "id": "pa:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "ਪੀੜ ਹੁੰਦੀ ਆ",
+          "written": "ਪੀੜ ਹੁੰਦੀ ਹੈ",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "pa:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "ਡਰ ਲੱਗਦਾ",
+          "written": "ਮੈਨੂੰ ਡਰ ਲੱਗਦਾ ਹੈ",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "pa:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "ਬਹੁਤ ਸੋਹਣਾ ਲੱਗਿਆ",
+          "written": "ਮੈਨੂੰ ਬਹੁਤ ਪਸੰਦ ਆਇਆ",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

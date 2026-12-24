@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "bn:talk_home",
+      "key": "home",
+      "title": "ঘরে",
+      "phrases": [
+        {
+          "id": "bn:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "খেয়েছ?",
+          "written": "তুমি কি খেয়েছ?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "bn:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "খিদে পেয়েছে",
+          "written": "আমার খিদে পেয়েছে",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "bn:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "জল দাও",
+          "written": "আমাকে জল দাও",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "bn:p_i_want_a_little_more",
+          "concept": "i_want_a_little_more",
+          "spoken": "আর একটু চাই",
+          "written": "আমার আর একটু চাই",
+          "englishMeaning": "I want a little more"
+        },
+        {
+          "id": "bn:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "আমার লাগবে না",
+          "written": "আমি চাই না",
+          "englishMeaning": "I don't want it"
+        },
+        {
+          "id": "bn:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "ঘুম পাচ্ছে",
+          "written": "আমার ঘুম পাচ্ছে",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "bn:talk_play",
+      "key": "play",
+      "title": "খেলায়",
+      "phrases": [
+        {
+          "id": "bn:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "কী করছ?",
+          "written": "তুমি কী করছ?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "bn:p_will_you_come_and_play",
+          "concept": "will_you_come_and_play",
+          "spoken": "খেলতে আসবে?",
+          "written": "তুমি কি খেলতে আসবে?",
+          "englishMeaning": "Will you come and play?"
+        },
+        {
+          "id": "bn:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "আমার সঙ্গে এসো",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "bn:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "এটা আমার",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "bn:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "একটু দাঁড়াও",
+          "written": "একটু অপেক্ষা করো",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "bn:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "সাবধানে যেও",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "bn:talk_school",
+      "key": "school",
+      "title": "স্কুলে",
+      "phrases": [
+        {
+          "id": "bn:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "বুঝতে পারিনি",
+          "written": "আমি বুঝতে পারিনি",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "bn:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "জানি না",
+          "written": "আমি জানি না",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "bn:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "আবার বলুন",
+          "written": "দয়া করে আবার বলুন",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "bn:p_i_need_the_toilet",
+          "concept": "i_need_the_toilet",
+          "spoken": "বাথরুমে যাব",
+          "written": "আমি শৌচালয়ে যাব",
+          "englishMeaning": "I need the toilet"
+        },
+        {
+          "id": "bn:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "হয়ে গেছে",
+          "written": "আমার শেষ হয়ে গেছে",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "bn:talk_greetings",
+      "key": "greetings",
+      "title": "দেখা হলে",
+      "phrases": [
+        {
+          "id": "bn:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "কেমন আছ?",
+          "written": "তুমি কেমন আছ?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "bn:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "ভালো আছি",
+          "written": "আমি ভালো আছি",
+          "englishMeaning": "I'm fine"
+        },
+        {
+          "id": "bn:p_bye_i_ll_be_back",
+          "concept": "bye_i_ll_be_back",
+          "spoken": "আচ্ছা, আসি",
+          "written": "এখন আসি",
+          "englishMeaning": "Bye, I'll be back"
+        },
+        {
+          "id": "bn:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "পরে দেখা হবে",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "bn:talk_feelings",
+      "key": "feelings",
+      "title": "মনের কথা",
+      "phrases": [
+        {
+          "id": "bn:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "ব্যথা করছে",
+          "written": "আমার ব্যথা করছে",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "bn:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "ভয় লাগছে",
+          "written": "আমার ভয় লাগছে",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "bn:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "খুব ভালো লেগেছে",
+          "written": "আমার খুব ভালো লেগেছে",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

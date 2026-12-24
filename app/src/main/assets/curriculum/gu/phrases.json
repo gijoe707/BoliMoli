@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "gu:talk_home",
+      "key": "home",
+      "title": "ઘરમાં",
+      "phrases": [
+        {
+          "id": "gu:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "ખાધું?",
+          "written": "તેં જમી લીધું?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "gu:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "ભૂખ લાગી છે",
+          "written": "મને ભૂખ લાગી છે",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "gu:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "પાણી આપ ને",
+          "written": "મને પાણી આપો",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "gu:p_i_want_a_little_more",
+          "concept": "i_want_a_little_more",
+          "spoken": "થોડું વધારે જોઈએ",
+          "written": "મને થોડું વધારે જોઈએ છે",
+          "englishMeaning": "I want a little more"
+        },
+        {
+          "id": "gu:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "મારે નથી જોઈતું",
+          "written": "મને નથી જોઈતું",
+          "englishMeaning": "I don't want it"
+        },
+        {
+          "id": "gu:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "ઊંઘ આવે છે",
+          "written": "મને ઊંઘ આવે છે",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "gu:talk_play",
+      "key": "play",
+      "title": "રમતમાં",
+      "phrases": [
+        {
+          "id": "gu:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "શું કરે છે?",
+          "written": "તું શું કરે છે?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "gu:p_will_you_come_and_play",
+          "concept": "will_you_come_and_play",
+          "spoken": "રમવા આવીશ?",
+          "written": "તું રમવા આવીશ?",
+          "englishMeaning": "Will you come and play?"
+        },
+        {
+          "id": "gu:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "મારી સાથે આવ",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "gu:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "આ મારું છે",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "gu:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "જરા ઊભો રહે",
+          "written": "થોડી વાર રાહ જો",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "gu:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "ધ્યાનથી જજે",
+          "written": "સાચવીને જજે",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "gu:talk_school",
+      "key": "school",
+      "title": "શાળામાં",
+      "phrases": [
+        {
+          "id": "gu:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "સમજાયું નહીં",
+          "written": "મને સમજાયું નહીં",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "gu:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "ખબર નથી",
+          "written": "મને ખબર નથી",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "gu:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "ફરીથી કહો ને",
+          "written": "કૃપા કરીને ફરીથી કહો",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "gu:p_i_need_the_toilet",
+          "concept": "i_need_the_toilet",
+          "spoken": "બાથરૂમ જવું છે",
+          "written": "મારે શૌચાલય જવું છે",
+          "englishMeaning": "I need the toilet"
+        },
+        {
+          "id": "gu:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "પતી ગયું",
+          "written": "મેં પૂરું કર્યું",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "gu:talk_greetings",
+      "key": "greetings",
+      "title": "મળીએ ત્યારે",
+      "phrases": [
+        {
+          "id": "gu:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "કેમ છો?",
+          "written": "તમે કેમ છો?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "gu:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "મજામાં છું",
+          "written": "હું મજામાં છું",
+          "englishMeaning": "I'm fine"
+        },
+        {
+          "id": "gu:p_bye_i_ll_be_back",
+          "concept": "bye_i_ll_be_back",
+          "spoken": "આવજો, પાછો આવીશ",
+          "written": "હું પાછો આવીશ",
+          "englishMeaning": "Bye, I'll be back"
+        },
+        {
+          "id": "gu:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "પછી મળીએ",
+          "written": "પછી મળીશું",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "gu:talk_feelings",
+      "key": "feelings",
+      "title": "મનની વાત",
+      "phrases": [
+        {
+          "id": "gu:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "દુખે છે",
+          "written": "મને દુખે છે",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "gu:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "બીક લાગે છે",
+          "written": "મને ડર લાગે છે",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "gu:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "બહુ ગમ્યું",
+          "written": "મને ખૂબ ગમ્યું",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

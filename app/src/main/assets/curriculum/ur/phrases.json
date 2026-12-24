@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "ur:talk_home",
+      "key": "home",
+      "title": "گھر میں",
+      "phrases": [
+        {
+          "id": "ur:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "کھانا کھا لیا؟",
+          "written": "کیا تم نے کھانا کھا لیا؟",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "ur:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "بھوک لگی ہے",
+          "written": "مجھے بھوک لگی ہے",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "ur:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "پانی دے دو",
+          "written": "مجھے پانی دے دیجیے",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "ur:p_i_want_a_little_more",
+          "concept": "i_want_a_little_more",
+          "spoken": "تھوڑا اور چاہیے",
+          "written": "مجھے تھوڑا اور چاہیے",
+          "englishMeaning": "I want a little more"
+        },
+        {
+          "id": "ur:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "نہیں چاہیے",
+          "written": "مجھے نہیں چاہیے",
+          "englishMeaning": "I don't want it"
+        },
+        {
+          "id": "ur:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "نیند آ رہی ہے",
+          "written": "مجھے نیند آ رہی ہے",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "ur:talk_play",
+      "key": "play",
+      "title": "کھیل میں",
+      "phrases": [
+        {
+          "id": "ur:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "کیا کر رہے ہو؟",
+          "written": "تم کیا کر رہے ہو؟",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "ur:p_will_you_come_and_play",
+          "concept": "will_you_come_and_play",
+          "spoken": "کھیلنے چلو گے؟",
+          "written": "کیا تم کھیلنے چلو گے؟",
+          "englishMeaning": "Will you come and play?"
+        },
+        {
+          "id": "ur:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "میرے ساتھ آؤ",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "ur:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "یہ میرا ہے",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "ur:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "ذرا رکو",
+          "written": "تھوڑی دیر رکو",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "ur:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "دیکھ کے جانا",
+          "written": "دھیان سے جانا",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "ur:talk_school",
+      "key": "school",
+      "title": "اسکول میں",
+      "phrases": [
+        {
+          "id": "ur:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "سمجھ نہیں آیا",
+          "written": "مجھے سمجھ میں نہیں آیا",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "ur:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "پتا نہیں",
+          "written": "مجھے نہیں معلوم",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "ur:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "پھر سے بولیے",
+          "written": "براہ کرم پھر سے کہیے",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "ur:p_i_need_the_toilet",
+          "concept": "i_need_the_toilet",
+          "spoken": "باتھ روم جانا ہے",
+          "written": "مجھے بیت الخلا جانا ہے",
+          "englishMeaning": "I need the toilet"
+        },
+        {
+          "id": "ur:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "ہو گیا",
+          "written": "میں نے پورا کر لیا",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "ur:talk_greetings",
+      "key": "greetings",
+      "title": "ملتے وقت",
+      "phrases": [
+        {
+          "id": "ur:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "کیسے ہو؟",
+          "written": "آپ کیسے ہیں؟",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "ur:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "ٹھیک ہوں",
+          "written": "میں ٹھیک ہوں",
+          "englishMeaning": "I'm fine"
+        },
+        {
+          "id": "ur:p_bye_i_ll_be_back",
+          "concept": "bye_i_ll_be_back",
+          "spoken": "چلتے ہیں، پھر آئیں گے",
+          "englishMeaning": "Bye, I'll be back"
+        },
+        {
+          "id": "ur:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "پھر ملتے ہیں",
+          "written": "پھر ملیں گے",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "ur:talk_feelings",
+      "key": "feelings",
+      "title": "دل کی بات",
+      "phrases": [
+        {
+          "id": "ur:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "درد ہو رہا ہے",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "ur:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "ڈر لگ رہا ہے",
+          "written": "مجھے ڈر لگ رہا ہے",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "ur:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "بہت اچھا لگا",
+          "written": "مجھے یہ بہت پسند ہے",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

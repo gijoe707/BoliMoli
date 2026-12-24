@@ -396,3 +396,108 @@ The 306 letter-and-vowel forms are built by rule. Please note any that your lang
 ### Grade 3: ପାଣିର ପ୍ରତି ବୁନ୍ଦା
 
 ରହିମର ସ୍କୁଲରେ ଦିନେ ପାଣି ବଞ୍ଚାଇବା ବିଷୟରେ ସମସ୍ତେ ଆଲୋଚନା କଲେ। ଶିକ୍ଷକ କହିଲେ ପାଣିର ପ୍ରତି ବୁନ୍ଦା ଆମ ପାଇଁ ବହୁତ ମୂଲ୍ୟବାନ ଅଟେ। ଘରକୁ ଆସି ରହିମ ଦେଖିଲା ଅଗଣାର ପୁରୁଣା କଳରୁ ପାଣି ବୋହୁଛି। ସେ ତୁରନ୍ତ ସେହି କଳ ତଳେ ଗୋଟିଏ ବଡ଼ ଖାଲି ବାଲ୍ଟି ରଖିଲା। ସଞ୍ଜ ବେଳକୁ ବାଲ୍ଟିଟି ଅଧାରୁ ବହୁତ ଅଧିକ ଭରି ଯାଇଥିଲା। ତାହା ଦେଖି ରହିମ ସତରେ ବହୁତ ବହୁତ ଆଶ୍ଚର୍ଯ୍ୟ ହେଲା। ସେ ସେହି ପାଣି ଗୋଲାପ ଗଛ ଓ ତୁଳସୀ ଗଛରେ ଦେଇଦେଲା। ତାପରେ ସେ ବାପାଙ୍କୁ ଖରାପ କଳଟି ଶୀଘ୍ର ସଜାଡ଼ିବାକୁ କହିଲା। ପରଦିନ ସକାଳେ ବାପା କଳରେ ଗୋଟିଏ ନୂଆ ଅଂଶ ଲଗାଇଦେଲେ। ଏବେ ରହିମ ଦାନ୍ତ ଘଷିବା ବେଳେ ମଧ୍ୟ କଳ ବନ୍ଦ ରଖେ। ତାର ସାନ ଭଉଣୀ ମଧ୍ୟ ଏବେ ଭାଇକୁ ଦେଖି ସେମିତି କରେ।
+
+## Letter songs
+
+Written by an AI and not checked by a speaker. Please check spelling, grammar, whether the lines sound natural to a child, and whether they can be chanted.
+
+**Least sure about**
+
+- ଈ, ଊ and ଐ begin almost no words that children know; they are only in the recap song.
+- Spoken forms such as ଖାଇଲଣି, କଣ କରୁଛ and ଦେଖିକି ଯାଅ.
+
+**ଅପା ଆସ** (ଅ)
+
+ଅପା ଆସ, ଅପା ଆସ  
+ଅଙ୍ଗୁର ଖାଇବା, ଅପା ଆସ  
+ଅଧା ମୋର, ଅଧା ତୁମର  
+ଅଳ୍ପ ଅଳ୍ପ ଖାଇବା ଆସ
+
+Meaning: Elder sister, come; let us eat grapes; half is mine, half is yours; come, let us eat a little at a time.
+
+**ଆମ୍ବ ଖାଇବା** (ଆ)
+
+ଆମ୍ବ ଖାଇବା, ଆଖୁ ଖାଇବା  
+ଆଜି ଆମେ ଖୁବ୍ ଖେଳିବା  
+ଆକାଶ ଦେଖ, କେତେ ତାରା  
+ଆସ ସାଙ୍ଗ, ଗୀତ ଗାଇବା
+
+Meaning: We will eat mangoes and sugarcane; today we will play a lot; look at the sky, so many stars; come, friend, let us sing.
+
+**ଇନ୍ଦ୍ରଧନୁ** (ଇ)
+
+ଇନ୍ଦ୍ରଧନୁ, ଇନ୍ଦ୍ରଧନୁ  
+ଇନ୍ଦ୍ରଧନୁ ଆକାଶରେ  
+ଇନ୍ଦ୍ରଧନୁର ସାତ ରଙ୍ଗ  
+ଇଚ୍ଛା ହୁଏ ଛୁଇଁବାକୁ
+
+Meaning: Rainbow, rainbow; a rainbow in the sky; the rainbow's seven colours; I wish to touch it.
+
+**ଉଠ ଉଠ** (ଉ)
+
+ଉଠ ଉଠ, ସକାଳ ହେଲା  
+ଉଠ ଉଠ, ଚଢ଼େଇ ଆସିଲା  
+ଉପରେ ଦେଖ ସୂର୍ଯ୍ୟ ଆସିଲେ  
+ଉଡ଼ି ଉଡ଼ି ଚଢ଼େଇ ଗଲା
+
+Meaning: Get up, it is morning; get up, a bird came; look up, the sun has come; flying, flying, the bird went away.
+
+**ଏକ ଦୁଇ ତିନି** (ଏ)
+
+ଏକ ଦୁଇ ତିନି ଗଣିବା  
+ଏଠି ଆସ, ଆମେ ଖେଳିବା  
+ଏତେ ଫୁଲ, ଏତେ ପତ୍ର  
+ଏଠି ବସି ଗୀତ ଗାଇବା
+
+Meaning: Let us count one, two, three; come here, let us play; so many flowers, so many leaves; let us sit here and sing.
+
+**ଓଟ ଆସିଲା** (ଓ)
+
+ଓଟ ଆସିଲା, ଓଟ ଆସିଲା  
+ଓଟ ପିଠିରେ ଭାଇ ବସିଲା  
+ଓଟ ଯାଉଛି ଧୀରେ ଧୀରେ  
+ଓଟ ଦେଖି ମୁଁ ହସିଲି
+
+Meaning: A camel came; brother sat on the camel's back; the camel goes slowly; I laughed to see the camel.
+
+**ଅ ରୁ ଔ** (ଅ ଆ ଇ ଈ ଉ ଊ ଋ ଏ ଐ ଓ ଔ)
+
+ଅ, ଆ, ଇ, ଈ ପଢ଼ିବା  
+ଉ, ଊ କହି ନାଚିବା  
+ଋ ରେ ଋଷି ଲେଖିବା  
+ଏ, ଐ ମିଶି ଗାଇବା  
+ଓ, ଔ ସରିଗଲା  
+ଆଉ ଥରେ ଗୀତ ଗାଇବା
+
+Meaning: Let us read a, aa, i, ii; dance saying u, uu; write rishi (sage) with ru; sing e, ai together; o, au is done; let us sing once more.
+
+## Everyday phrases
+
+Written by an AI. Variety: everyday spoken Odia of the Cuttack and Bhubaneswar area, informal "ତୁମେ" between children. Please check that people really say them this way at home.
+
+| Where | Spoken | In books | Meaning |
+|---|---|---|---|
+| ଘରେ | ଖାଇଲଣି? | ତୁମେ ଖାଇଲଣି କି? | Did you eat? |
+| ଘରେ | ଭୋକ ଲାଗୁଛି | ମୋତେ ଭୋକ ଲାଗୁଛି | I'm hungry |
+| ଘରେ | ପାଣି ଦିଅ | ମୋତେ ପାଣି ଦିଅ | Give me water |
+| ଘରେ | ଆଉ ଟିକେ ଦରକାର | ମୋର ଆଉ ଟିକିଏ ଦରକାର | I want a little more |
+| ଘରେ | ମୋର ଦରକାର ନାହିଁ |  | I don't want it |
+| ଘରେ | ନିଦ ଲାଗୁଛି | ମୋତେ ନିଦ ଲାଗୁଛି | I'm sleepy |
+| ଖେଳରେ | କଣ କରୁଛ? | ତୁମେ କ'ଣ କରୁଛ? | What are you doing? |
+| ଖେଳରେ | ଖେଳିବାକୁ ଆସିବ? |  | Will you come and play? |
+| ଖେଳରେ | ମୋ ସାଙ୍ଗରେ ଆସ | ମୋ ସହିତ ଆସ | Come with me |
+| ଖେଳରେ | ଏଇଟା ମୋର | ଏହା ମୋର | This is mine |
+| ଖେଳରେ | ଟିକେ ରୁହ | ଟିକିଏ ଅପେକ୍ଷା କର | Wait a bit |
+| ଖେଳରେ | ଦେଖିକି ଯାଅ | ସାବଧାନରେ ଯାଅ | Go carefully |
+| ସ୍କୁଲରେ | ବୁଝି ପାରିଲିନି | ମୁଁ ବୁଝି ପାରିଲି ନାହିଁ | I don't understand |
+| ସ୍କୁଲରେ | ଜାଣିନି | ମୁଁ ଜାଣି ନାହିଁ | I don't know |
+| ସ୍କୁଲରେ | ଆଉ ଥରେ କୁହନ୍ତୁ | ଦୟାକରି ଆଉ ଥରେ କୁହନ୍ତୁ | Please say it again |
+| ସ୍କୁଲରେ | ବାଥରୁମ ଯିବି | ମୁଁ ଶୌଚାଳୟ ଯିବି | I need the toilet |
+| ସ୍କୁଲରେ | ସରିଗଲା | ମୋର ସରିଗଲା | I've finished |
+| ଦେଖା ହେଲେ | କେମିତି ଅଛ? | ତୁମେ କେମିତି ଅଛ? | How are you? |
+| ଦେଖା ହେଲେ | ଭଲ ଅଛି | ମୁଁ ଭଲ ଅଛି | I'm fine |
+| ଦେଖା ହେଲେ | ଯାଉଛି, ପୁଣି ଆସିବି |  | Bye, I'll be back |
+| ଦେଖା ହେଲେ | ପରେ ଦେଖା ହେବ | ପୁଣି ଦେଖା ହେବ | See you later |
+| ମନ କଥା | କାଟୁଛି | ମୋତେ କଷ୍ଟ ହେଉଛି | It hurts |
+| ମନ କଥା | ଡର ଲାଗୁଛି | ମୋତେ ଡର ଲାଗୁଛି | I'm scared |
+| ମନ କଥା | ବହୁତ ଭଲ ଲାଗିଲା | ମୋତେ ବହୁତ ଭଲ ଲାଗିଲା | I like it a lot |

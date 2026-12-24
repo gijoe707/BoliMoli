@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "sd:talk_home",
+      "key": "home",
+      "title": "گهر ۾",
+      "phrases": [
+        {
+          "id": "sd:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "ماني کاڌي؟",
+          "written": "تو ماني کاڌي؟",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "sd:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "بک لڳي آهي",
+          "written": "مون کي بک لڳي آهي",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "sd:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "پاڻي ڏي",
+          "written": "مون کي پاڻي ڏيو",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "sd:p_i_want_a_little_more",
+          "concept": "i_want_a_little_more",
+          "spoken": "ٿورو وڌيڪ کپي",
+          "written": "مون کي ٿورو وڌيڪ کپي",
+          "englishMeaning": "I want a little more"
+        },
+        {
+          "id": "sd:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "مون کي نه کپي",
+          "englishMeaning": "I don't want it"
+        },
+        {
+          "id": "sd:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "ننڊ پئي اچي",
+          "written": "مون کي ننڊ پئي اچي",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "sd:talk_play",
+      "key": "play",
+      "title": "راند ۾",
+      "phrases": [
+        {
+          "id": "sd:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "ڇا پيو ڪرين؟",
+          "written": "تون ڇا پيو ڪرين؟",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "sd:p_will_you_come_and_play",
+          "concept": "will_you_come_and_play",
+          "spoken": "کيڏڻ هلندين؟",
+          "written": "تون کيڏڻ هلندين؟",
+          "englishMeaning": "Will you come and play?"
+        },
+        {
+          "id": "sd:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "مون سان گڏ اچ",
+          "written": "مون سان اچ",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "sd:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "هي منهنجو آهي",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "sd:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "ٿورو ترس",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "sd:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "ڌيان سان وڃ",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "sd:talk_school",
+      "key": "school",
+      "title": "اسڪول ۾",
+      "phrases": [
+        {
+          "id": "sd:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "سمجهه ۾ نه آيو",
+          "written": "مون کي سمجهه ۾ نه آيو",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "sd:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "خبر ناهي",
+          "written": "مون کي خبر ناهي",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "sd:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "وري چئو",
+          "written": "مهرباني ڪري وري چئو",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "sd:p_i_need_the_toilet",
+          "concept": "i_need_the_toilet",
+          "spoken": "باٿ روم وڃڻو آهي",
+          "englishMeaning": "I need the toilet"
+        },
+        {
+          "id": "sd:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "ٿي ويو",
+          "written": "منهنجو ڪم ٿي ويو",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "sd:talk_greetings",
+      "key": "greetings",
+      "title": "ملڻ وقت",
+      "phrases": [
+        {
+          "id": "sd:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "ڪيئن آهين؟",
+          "written": "توهان ڪيئن آهيو؟",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "sd:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "ٺيڪ آهيان",
+          "written": "مان ٺيڪ آهيان",
+          "englishMeaning": "I'm fine"
+        },
+        {
+          "id": "sd:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "وري ملنداسين",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "sd:talk_feelings",
+      "key": "feelings",
+      "title": "دل جي ڳالهه",
+      "phrases": [
+        {
+          "id": "sd:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "سور پيو ٿئي",
+          "written": "مون کي سور پيو ٿئي",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "sd:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "ڊپ پيو لڳي",
+          "written": "مون کي ڊپ پيو لڳي",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "sd:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "ڏاڍو سٺو لڳو",
+          "written": "مون کي ڏاڍو سٺو لڳو",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}
