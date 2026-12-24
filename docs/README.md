@@ -26,6 +26,7 @@ An Android app that teaches children to read and speak the 22 scheduled language
 | [language-status.md](language-status.md) | Content and confidence per language |
 | [language-pack-contract.md](language-pack-contract.md) | File format, and how to add a language |
 | [review/](review/) | One sheet per language for native reviewers |
+| [store/](store/) | Play Store icon, feature graphic and phone screenshots |
 | [curriculum-design.md](curriculum-design.md) | Teaching method and order |
 | [architecture-tech-stack.md](architecture-tech-stack.md) | How the app is built, and the longer-term design |
 | [ui-design-system.md](ui-design-system.md) | Colours, fonts, finished marks and stars |

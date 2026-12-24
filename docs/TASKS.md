@@ -24,7 +24,8 @@ The only task list. Statuses were checked against the code on 2026-12-24 (135 un
 
 ### Store page
 - [x] App name BoliMoli, launcher icon
-- [ ] 512 px icon (a candidate is in `icons.zip`), 1024 x 500 feature graphic, phone and tablet screenshots
+- [x] 512 px icon, 1024 x 500 feature graphic and five phone screenshots, in [store/](store/). The screenshots are from a debug build on an emulator
+- [ ] Tablet screenshots (the app has no tablet layout yet)
 - [ ] Short and full description in Tamil and English, category, contact email. Mention "works fully offline" only after the offline checks pass
 
 ### Policy
