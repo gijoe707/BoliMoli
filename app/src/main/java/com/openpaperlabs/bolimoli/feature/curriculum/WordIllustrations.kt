@@ -43,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openpaperlabs.bolimoli.core.curriculum.StartingSoundWord
+import com.openpaperlabs.bolimoli.ui.nav.LocalMeanings
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -66,7 +67,9 @@ fun WordPracticeCard(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            WordIllustration(key = word.illustration, modifier = Modifier.size(88.dp))
+            if (word.illustration.isNotBlank()) {
+                WordIllustration(key = word.illustration, modifier = Modifier.size(88.dp))
+            }
             Text(
                 text = word.wordTamil,
                 fontSize = 18.sp,
@@ -77,7 +80,7 @@ fun WordPracticeCard(
                 modifier = Modifier.padding(top = 4.dp)
             )
             Text(
-                text = word.wordEnglish,
+                text = LocalMeanings.current.of(word.concept, word.wordEnglish),
                 fontSize = 14.sp,
                 fontFamily = KidsLatin,
                 color = BoliTextSecondaryLight,

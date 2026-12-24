@@ -12,7 +12,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.openpaperlabs.bolimoli.core.audio.AppAudioEngine
 import com.openpaperlabs.bolimoli.core.audio.TamilSpeechText
-import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
+import com.openpaperlabs.bolimoli.core.curriculum.Curriculum
 import com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit
 import com.openpaperlabs.bolimoli.core.curriculum.UnitKind
 import com.openpaperlabs.bolimoli.core.mascot.KiliCoach
@@ -51,18 +51,20 @@ class LetterDrillController(
     private val context: Context,
     private val audio: AppAudioEngine,
     val letters: List<String>,
+    curriculum: Curriculum,
     localeTag: String = "ta-IN"
 ) : StreamingSpeechListener.Callbacks {
 
-    /** The curriculum unit of every letter (null = not a curriculum letter: it is skipped). */
-    private val units: List<PhonicsUnit?> = letters.map { letter ->
+    /** The curriculum unit of every letter. A letter without a lesson, such as a rare joined one, is heard as it stands. */
+    private val units: List<PhonicsUnit> = letters.map { letter ->
         val wanted = Normalizer.normalize(letter, Normalizer.Form.NFC)
-        CurriculumRepository.ALL_UNITS.firstOrNull { Normalizer.normalize(it.text, Normalizer.Form.NFC) == wanted }
+        curriculum.units.firstOrNull { Normalizer.normalize(it.text, Normalizer.Form.NFC) == wanted }
+            ?: PhonicsUnit("letter:$wanted", wanted, UnitKind.UYIRMEI, "", "", "", "", "")
     }
 
     /** The letters each letter's sound is compared with (its siblings, without its short/long twin). */
     private val peers: List<List<PhonicsUnit>> = units.map { unit ->
-        if (unit == null) emptyList() else SoundSiblings.comparisonPeers(unit, CurriculumRepository.poolFor(unit))
+        SoundSiblings.comparisonPeers(unit, curriculum.poolFor(unit))
     }
 
     private val handler = Handler(Looper.getMainLooper())
@@ -177,13 +179,6 @@ class LetterDrillController(
         val index = position
         if (index !in letters.indices) return
         val unit = units[index]
-        if (unit == null) {
-            Log.w(TAG, "'${letters[index]}' is not a curriculum letter: skipped")
-            statuses = statuses.withStatus(index, WordStatus.SKIPPED)
-            advance(index, 0L)
-            return
-        }
-
         val targetRef = ReferenceSoundBank.get(unit)
         val peerRefs = ReferenceSoundBank.available(peers[index]).values.toList()
         micState = MicState.LISTENING
@@ -286,7 +281,7 @@ class LetterDrillController(
         if (released || !isFinal || !recognizerRunning || recognizerPaused || pendingSpeech > 0) return
         val index = recognizerIndex
         if (index != position || index !in letters.indices) return
-        val unit = units[index] ?: return
+        val unit = units[index]
         val match = SpeechRecognizerEngine.evaluateIsolatedSound(candidates, unit)
         Log.d(TAG, "'${unit.text}' heard $candidates -> $match")
         if (match != SoundMatch.NONE) markCorrect(index) else markWrong(index)
@@ -447,7 +442,7 @@ class LetterDrillController(
 
     /** Builds the TTS reference sounds of every letter of the drill and of its siblings (in the background). */
     private fun ensureReferences() {
-        val all = (units.filterNotNull() + peers.flatten()).distinctBy { it.id }
+        val all = (units + peers.flatten()).distinctBy { it.id }
         if (all.isNotEmpty()) ReferenceSoundBank.ensure(context, audio, all)
     }
 

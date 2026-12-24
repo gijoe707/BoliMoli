@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "words": [
+    {
+      "id": "mni:word_1",
+      "text": "ꯏꯁꯤꯡ",
+      "transliteration": "ising",
+      "englishMeaning": "Water",
+      "difficulty": 1,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "food",
+      "concept": "water"
+    },
+    {
+      "id": "mni:word_2",
+      "text": "ꯂꯥꯏꯔꯤꯛ",
+      "transliteration": "lairik",
+      "englishMeaning": "Book",
+      "difficulty": 2,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "school",
+      "concept": "book"
+    },
+    {
+      "id": "mni:word_3",
+      "text": "ꯌꯨꯝ",
+      "transliteration": "yum",
+      "englishMeaning": "House",
+      "difficulty": 2,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "home",
+      "concept": "house"
+    },
+    {
+      "id": "mni:word_4",
+      "text": "ꯂꯩ",
+      "transliteration": "lei",
+      "englishMeaning": "Flower",
+      "difficulty": 3,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "nature",
+      "concept": "flower"
+    },
+    {
+      "id": "mni:word_5",
+      "text": "ꯁꯟ",
+      "transliteration": "san",
+      "englishMeaning": "Cow",
+      "difficulty": 3,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "animals",
+      "concept": "cow"
+    },
+    {
+      "id": "mni:word_6",
+      "text": "ꯉꯥ",
+      "transliteration": "ngaa",
+      "englishMeaning": "Fish",
+      "difficulty": 4,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "animals",
+      "concept": "fish"
+    },
+    {
+      "id": "mni:word_7",
+      "text": "ꯃꯤ",
+      "transliteration": "mi",
+      "englishMeaning": "Person",
+      "difficulty": 4,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 2,
+      "category": "family",
+      "concept": "person"
+    },
+    {
+      "id": "mni:word_8",
+      "text": "ꯀꯩ",
+      "transliteration": "kei",
+      "englishMeaning": "Tiger",
+      "difficulty": 5,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 2,
+      "category": "animals",
+      "concept": "tiger"
+    },
+    {
+      "id": "mni:word_9",
+      "text": "ꯍꯩ",
+      "transliteration": "hei",
+      "englishMeaning": "Fruit",
+      "difficulty": 5,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "fruits_vegetables",
+      "concept": "fruit"
+    }
+  ]
+}

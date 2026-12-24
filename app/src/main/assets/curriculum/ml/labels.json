@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "അ",
+    "consonant": "ക"
+  },
+  "stops": {
+    "vowels": "സ്വരം",
+    "consonants": "വ്യഞ്ജനം",
+    "reading": "വായന",
+    "vocabulary": "പദങ്ങൾ",
+    "stories": "കഥകൾ",
+    "quiz": "പരീക്ഷ",
+    "own_text": "എന്റെ എഴുത്ത്"
+  },
+  "menu": {
+    "home": "മുഖപ്പ്",
+    "letters": "അക്ഷരങ്ങൾ",
+    "vowels": "സ്വരാക്ഷരങ്ങൾ",
+    "consonants": "വ്യഞ്ജനാക്ഷരങ്ങൾ",
+    "practice": "പരിശീലനം",
+    "vocabulary": "പദങ്ങളും ഉച്ചാരണവും",
+    "grouped_reading": "വായനാ പരിശീലനം",
+    "quiz": "അറിവ് പരിശോധന",
+    "reading": "വായന",
+    "stories": "കഥ വായന",
+    "custom": "സ്വന്തം എഴുത്ത്",
+    "parents": "രക്ഷിതാക്കളും വിവരവും",
+    "parent_dashboard": "രക്ഷിതാക്കളുടെ ഭാഗം",
+    "switch_profile": "പ്രൊഫൈൽ മാറ്റുക",
+    "licenses": "അനുമതികൾ",
+    "lesson": "പാഠം",
+    "continue": "തുടരുക",
+    "said_it": "ഞാൻ പറഞ്ഞു",
+    "practise_words": "വാക്ക് പരിശീലനം"
+  },
+  "parent": {
+    "profiles": "പ്രൊഫൈലുകൾ",
+    "add": "ചേർക്കുക",
+    "switch": "മാറ്റുക",
+    "delete": "നീക്കം ചെയ്യുക",
+    "cancel": "റദ്ദാക്കുക",
+    "letters_learned": "പഠിച്ച അക്ഷരങ്ങൾ",
+    "needs_attention": "ശ്രദ്ധിക്കണം",
+    "today_practice": "ഇന്നത്തെ പരിശീലനം",
+    "weak_sounds": "ശ്രദ്ധ വേണ്ട ശബ്ദങ്ങൾ",
+    "mastery_map": "വൈദഗ്ധ്യ ഭൂപടം",
+    "daily_goal": "ദിവസ ലക്ഷ്യം",
+    "music": "പശ്ചാത്തല സംഗീതം",
+    "export": "റിപ്പോർട്ട് പങ്കിടുക",
+    "share": "പങ്കിടുക",
+    "close": "അടയ്ക്കുക",
+    "active_profile": "സജീവ പ്രൊഫൈൽ",
+    "new_profile": "പുതിയ പ്രൊഫൈൽ",
+    "edit_profile": "പ്രൊഫൈൽ തിരുത്തുക",
+    "save": "സംരക്ഷിക്കുക"
+  },
+  "categories": {
+    "numbers": "അക്കങ്ങൾ",
+    "days": "ആഴ്ചയിലെ ദിവസങ്ങൾ",
+    "months": "മാസങ്ങൾ",
+    "body_parts": "ശരീരഭാഗങ്ങൾ",
+    "family": "കുടുംബം",
+    "animals": "മൃഗങ്ങളും പക്ഷികളും",
+    "colors": "നിറങ്ങൾ",
+    "flowers": "പൂക്കൾ",
+    "greetings": "ആശംസകൾ",
+    "phrases": "പഴഞ്ചൊല്ലുകൾ",
+    "food": "ഭക്ഷണം",
+    "fruits_vegetables": "പഴങ്ങളും പച്ചക്കറികളും",
+    "home": "വീട്ടിൽ",
+    "school": "സ്കൂളിൽ",
+    "nature": "പ്രകൃതി",
+    "vehicles": "വാഹനങ്ങൾ",
+    "actions": "പ്രവൃത്തി വാക്കുകൾ",
+    "describing": "വർണ്ണിക്കുന്ന വാക്കുകൾ",
+    "opposites": "വിപരീത വാക്കുകൾ"
+  },
+  "sections": {
+    "consonant": "വ്യഞ്ജനം",
+    "syllables": "സ്വരം ചേർന്ന വ്യഞ്ജനം",
+    "special": "പ്രത്യേക അക്ഷരം"
+  },
+  "spoken": {
+    "praise": "വളരെ നന്നായി!",
+    "said_right": "വളരെ നന്നായി!",
+    "correct": "ശരി!",
+    "accepted": "ഉച്ചാരണം ശരിയാണ്!",
+    "try_again": "വീണ്ടും ശ്രമിക്കുക",
+    "test_done": "പരീക്ഷ കഴിഞ്ഞു!"
+  }
+}

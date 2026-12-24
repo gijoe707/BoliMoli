@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.core.speech
 
+import com.openpaperlabs.bolimoli.core.text.LetterSplitter
 import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
 import java.text.Normalizer
 
@@ -23,17 +24,27 @@ object WordMatching {
     fun key(word: String): String =
         NOT_LETTER.replace(Normalizer.normalize(word, Normalizer.Form.NFC), "").lowercase()
 
-    private const val PULLI = "\u0BCD"
+    /** Zero-width characters only shape the letters. They must not cut a word in two. */
+    private val INVISIBLE = Regex("[\\u200B-\\u200D\\u2060\\uFEFF]")
+
+    /** Urdu vowel marks and the like: a child's book writes them, a speech recognizer leaves them out. */
+    private val ARABIC_MARKS = Regex("[\\u0610-\\u061A\\u064B-\\u0652\\u0656-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]")
+
+    /** [s] without the differences a recognizer cannot know about. Only touches Perso-Arabic text. */
+    fun fold(s: String): String =
+        ARABIC_MARKS.replace(s, "").replace('\u064A', '\u06CC').replace('\u0643', '\u06A9').replace('\u0647', '\u06C1')
 
     /**
      * [s] without the pulli (்). Used by the reading drill: a speech recognizer cannot hear the difference between
      * "டட்" and "டட" (and writes either), so a drill word is judged on its consonants and vowels only.
+     * The same sign of the other scripts of India is left out too.
      */
-    fun withoutPulli(s: String): String = s.replace(PULLI, "")
+    fun withoutPulli(s: String): String = s.filterNot { it in LetterSplitter.VIRAMAS }
 
     /** Splits recognizer output into words; punctuation separates words. */
     fun tokenize(text: String): List<String> {
-        val spaced = NOT_LETTER.replace(Normalizer.normalize(text, Normalizer.Form.NFC), " ").lowercase().trim()
+        val joined = INVISIBLE.replace(Normalizer.normalize(text, Normalizer.Form.NFC), "")
+        val spaced = NOT_LETTER.replace(joined, " ").lowercase().trim()
         if (spaced.isEmpty()) return emptyList()
         return spaced.split(WHITESPACE).filter { it.isNotEmpty() }
     }
@@ -59,10 +70,10 @@ object WordMatching {
     /** Identical letters (used while the recognizer may still be in the middle of the word). */
     fun isExact(spoken: String, target: String): Boolean {
         val s = key(spoken)
-        return s.isNotEmpty() && s == key(target)
+        return s.isNotEmpty() && fold(s) == fold(key(target))
     }
 
-    private fun graphemes(s: String): List<String> = TamilTextSegmenter.segmentGraphemes(s).map { it.text }
+    private fun graphemes(s: String): List<String> = TamilTextSegmenter.segmentGraphemes(fold(s)).map { it.text }
 
     private fun editDistance(a: List<String>, b: List<String>): Int {
         val dp = Array(a.size + 1) { IntArray(b.size + 1) }

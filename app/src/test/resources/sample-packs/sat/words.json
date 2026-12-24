@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "words": [
+    {
+      "id": "sat:word_1",
+      "text": "ᱫᱟᱜ",
+      "transliteration": "dak",
+      "englishMeaning": "Water",
+      "difficulty": 1,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "food",
+      "concept": "water"
+    },
+    {
+      "id": "sat:word_2",
+      "text": "ᱥᱮᱛᱟ",
+      "transliteration": "seta",
+      "englishMeaning": "Dog",
+      "difficulty": 2,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "animals",
+      "concept": "dog"
+    },
+    {
+      "id": "sat:word_3",
+      "text": "ᱯᱩᱥᱤ",
+      "transliteration": "pusi",
+      "englishMeaning": "Cat",
+      "difficulty": 2,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "animals",
+      "concept": "cat"
+    },
+    {
+      "id": "sat:word_4",
+      "text": "ᱦᱟᱠᱩ",
+      "transliteration": "haku",
+      "englishMeaning": "Fish",
+      "difficulty": 3,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "animals",
+      "concept": "fish"
+    },
+    {
+      "id": "sat:word_5",
+      "text": "ᱫᱟᱨᱮ",
+      "transliteration": "dare",
+      "englishMeaning": "Tree",
+      "difficulty": 3,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "nature",
+      "concept": "tree"
+    },
+    {
+      "id": "sat:word_6",
+      "text": "ᱚᱲᱟᱜ",
+      "transliteration": "orak",
+      "englishMeaning": "House",
+      "difficulty": 4,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "home",
+      "concept": "house"
+    },
+    {
+      "id": "sat:word_7",
+      "text": "ᱢᱮᱨᱚᱢ",
+      "transliteration": "merom",
+      "englishMeaning": "Goat",
+      "difficulty": 4,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "animals",
+      "concept": "goat"
+    },
+    {
+      "id": "sat:word_8",
+      "text": "ᱵᱟᱦᱟ",
+      "transliteration": "baha",
+      "englishMeaning": "Flower",
+      "difficulty": 5,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "nature",
+      "concept": "flower"
+    },
+    {
+      "id": "sat:word_9",
+      "text": "ᱠᱩᱞ",
+      "transliteration": "kul",
+      "englishMeaning": "Tiger",
+      "difficulty": 5,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 2,
+      "category": "animals",
+      "concept": "tiger"
+    }
+  ]
+}

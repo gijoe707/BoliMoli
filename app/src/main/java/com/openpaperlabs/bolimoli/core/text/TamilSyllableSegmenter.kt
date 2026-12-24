@@ -10,6 +10,7 @@ object TamilSyllableSegmenter {
      * Splits Tamil text into phonetic syllables (Asai).
      */
     fun segmentSyllables(text: String): List<String> {
+        if (!TamilTextSegmenter.hasTamil(text)) return LetterSplitter.syllables(text)
         val graphemes = TamilTextSegmenter.segmentGraphemes(text)
         if (graphemes.isEmpty()) return emptyList()
 

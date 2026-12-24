@@ -9,7 +9,8 @@
       "englishMeaning": "Lotus",
       "difficulty": 1,
       "imageKey": "",
-      "audioAssetKey": "hi_word_1"
+      "audioAssetKey": "hi_word_1",
+      "concept": "lotus"
     },
     {
       "id": "hi:word_2",
@@ -18,7 +19,8 @@
       "englishMeaning": "River",
       "difficulty": 2,
       "imageKey": "",
-      "audioAssetKey": "hi_word_2"
+      "audioAssetKey": "hi_word_2",
+      "concept": "river"
     },
     {
       "id": "hi:word_3",
@@ -27,7 +29,8 @@
       "englishMeaning": "Mother",
       "difficulty": 3,
       "imageKey": "",
-      "audioAssetKey": "hi_word_3"
+      "audioAssetKey": "hi_word_3",
+      "concept": "mother"
     },
     {
       "id": "hi:word_4",
@@ -36,7 +39,8 @@
       "englishMeaning": "Fruit",
       "difficulty": 4,
       "imageKey": "",
-      "audioAssetKey": "hi_word_4"
+      "audioAssetKey": "hi_word_4",
+      "concept": "fruit"
     },
     {
       "id": "hi:word_5",
@@ -45,7 +49,8 @@
       "englishMeaning": "Mango",
       "difficulty": 5,
       "imageKey": "",
-      "audioAssetKey": "hi_word_5"
+      "audioAssetKey": "hi_word_5",
+      "concept": "mango"
     },
     {
       "id": "hi:word_6",
@@ -54,7 +59,8 @@
       "englishMeaning": "Book",
       "difficulty": 6,
       "imageKey": "",
-      "audioAssetKey": "hi_word_6"
+      "audioAssetKey": "hi_word_6",
+      "concept": "book"
     }
   ]
 }

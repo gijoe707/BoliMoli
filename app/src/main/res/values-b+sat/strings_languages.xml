@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_lang_en">ᱤᱝᱞᱤᱥ</string>
+    <string name="ui_lang_as">ᱟᱥᱟᱢᱤᱭᱟ</string>
+    <string name="ui_lang_bn">ᱵᱟᱝᱞᱟ</string>
+    <string name="ui_lang_brx">ᱵᱚᱰᱚ</string>
+    <string name="ui_lang_doi">ᱰᱚᱜᱽᱨᱤ</string>
+    <string name="ui_lang_gu">ᱜᱩᱡᱽᱨᱟᱴᱤ</string>
+    <string name="ui_lang_hi">ᱦᱤᱱᱫᱤ</string>
+    <string name="ui_lang_kn">ᱠᱚᱱᱱᱚᱲ</string>
+    <string name="ui_lang_ks">ᱠᱟᱥᱢᱤᱨᱤ</string>
+    <string name="ui_lang_kok">ᱠᱚᱝᱠᱚᱱᱤ</string>
+    <string name="ui_lang_mai">ᱢᱚᱭᱛᱷᱤᱞᱤ</string>
+    <string name="ui_lang_ml">ᱢᱟᱞᱟᱭᱟᱞᱟᱢ</string>
+    <string name="ui_lang_mni">ᱢᱚᱱᱤᱯᱩᱨᱤ</string>
+    <string name="ui_lang_mr">ᱢᱟᱨᱟᱴᱷᱤ</string>
+    <string name="ui_lang_ne">ᱱᱮᱯᱟᱞᱤ</string>
+    <string name="ui_lang_or">ᱳᱰᱤᱭᱟ</string>
+    <string name="ui_lang_pa">ᱯᱟᱧᱡᱟᱵᱤ</string>
+    <string name="ui_lang_sa">ᱥᱚᱝᱥᱠᱨᱤᱛ</string>
+    <string name="ui_lang_sat">ᱥᱟᱱᱛᱟᱲᱤ</string>
+    <string name="ui_lang_sd">ᱥᱤᱱᱫᱷᱤ</string>
+    <string name="ui_lang_ta">ᱛᱟᱢᱤᱞ</string>
+    <string name="ui_lang_te">ᱛᱮᱞᱩᱜᱩ</string>
+    <string name="ui_lang_ur">ᱩᱨᱫᱩ</string>
+</resources>

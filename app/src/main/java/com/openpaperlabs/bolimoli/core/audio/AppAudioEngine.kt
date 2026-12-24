@@ -8,7 +8,6 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
 import java.io.File
-import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -21,6 +20,9 @@ class AppAudioEngine(
 
     private var tts: TextToSpeech? = TextToSpeech(context.applicationContext, this)
     private var isTtsReady = false
+
+    /** The phone was asked and cannot speak this language: requests end at once instead of waiting. */
+    private var isSilent = false
     private var isReleased = false
 
     /** File-synthesis requests made before the TTS engine finished initialising (main thread only). */
@@ -35,19 +37,17 @@ class AppAudioEngine(
 
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
-            val language = Locale.forLanguageTag(localeTag)
-            val result = tts?.setLanguage(language)
-            if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-                tts?.language = Locale.getDefault()
-            }
+            // Without a voice for the language the engine stays "not ready", so nothing is ever said
+            isTtsReady = tts?.let { PhoneVoice.select(it, localeTag) } ?: false
+            isSilent = !isTtsReady
             tts?.setSpeechRate(0.85f)
             tts?.setOnUtteranceProgressListener(progressListener)
-            isTtsReady = true
             val queued = pendingSynthesis.toList()
             pendingSynthesis.clear()
             queued.forEach { it() }
         } else {
             Log.e("AudioEngine", "TTS Initialization failed")
+            isSilent = true
             val queued = pendingSynthesis.toList()
             pendingSynthesis.clear()
             queued.forEach { it() } // each one reports failure because the engine is not ready
@@ -56,11 +56,11 @@ class AppAudioEngine(
 
     fun speakText(text: String) {
         val job = {
-            if (!isReleased) {
+            if (!isReleased && isTtsReady) {
                 tts?.speak(SpeechTextRules.forSpeech(text, loneConsonantCarrier, virama), TextToSpeech.QUEUE_FLUSH, null, "phonics_tts")
             }
         }
-        if (isTtsReady) {
+        if (isTtsReady || isSilent) {
             job()
         } else {
             pendingSynthesis += job
@@ -75,7 +75,7 @@ class AppAudioEngine(
         val job = {
             speakSequenceThen(listOf(text), 0L, onFinished)
         }
-        if (isTtsReady) {
+        if (isTtsReady || isSilent) {
             job()
         } else {
             pendingSynthesis += job
@@ -152,7 +152,7 @@ class AppAudioEngine(
                 synthesisCallbacks.remove(id)?.invoke(false)
             }
         }
-        if (isTtsReady) job() else pendingSynthesis += job
+        if (isTtsReady || isSilent) job() else pendingSynthesis += job
     }
 
     @Suppress("OVERRIDE_DEPRECATION")

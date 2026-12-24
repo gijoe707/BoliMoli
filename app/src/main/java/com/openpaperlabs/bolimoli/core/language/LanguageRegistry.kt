@@ -1,69 +1,57 @@
 package com.openpaperlabs.bolimoli.core.language
 
-import android.content.Context
+/** Reads a file of the curriculum folder, e.g. "index.json" or "hi/words.json". The app reads its assets. */
+fun interface PackSource {
+    fun read(path: String): String
+}
 
+/**
+ * The languages a child can learn. curriculum/index.json lists them; nothing about a language is written in Kotlin.
+ * Every function here reads files, so none of them may run on the main thread.
+ */
 object LanguageRegistry {
-    val installed = mapOf(
-        "ta" to LanguagePack(
-            id = "ta",
-            schemaVersion = 1,
-            nativeName = "தமிழ்",
-            englishName = "Tamil",
-            script = "Tamil",
-            direction = "ltr",
-            reviewStatus = "draft",
-            speech = SpeechMetadata("ta-IN", "ta-IN", loneConsonantCarrier = "இ"),
-            unitCount = 247
-        ),
-        "hi" to LanguagePack(
-            id = "hi",
-            schemaVersion = 1,
-            nativeName = "हिन्दी",
-            englishName = "Hindi",
-            script = "Devanagari",
-            direction = "ltr",
-            reviewStatus = "draft",
-            speech = SpeechMetadata("hi-IN", "hi-IN", loneConsonantCarrier = null, virama = "\u094D"),
-            unitCount = 49
-        ),
-        "te" to LanguagePack(
-            id = "te", schemaVersion = 1, nativeName = "తెలుగు", englishName = "Telugu",
-            script = "Telugu", direction = "ltr", reviewStatus = "draft",
-            speech = SpeechMetadata("te-IN", "te-IN", virama = "\u0C4D"), unitCount = 46
-        ),
-        "kn" to LanguagePack(
-            id = "kn", schemaVersion = 1, nativeName = "ಕನ್ನಡ", englishName = "Kannada",
-            script = "Kannada", direction = "ltr", reviewStatus = "draft",
-            speech = SpeechMetadata("kn-IN", "kn-IN", virama = "\u0CCD"), unitCount = 46
-        ),
-        "ml" to LanguagePack(
-            id = "ml", schemaVersion = 1, nativeName = "മലയാളം", englishName = "Malayalam",
-            script = "Malayalam", direction = "ltr", reviewStatus = "draft",
-            speech = SpeechMetadata("ml-IN", "ml-IN", virama = "\u0D4D"), unitCount = 49
-        )
-    )
+    @Volatile
+    private var source: PackSource? = null
 
-    fun get(languageId: String): LanguagePack = installed[languageId] ?: installed.getValue("ta")
+    /** The pack.json of every listed language, in picker order. Empty until [install] has run. */
+    @Volatile
+    var installed: Map<String, LanguagePack> = emptyMap()
+        private set
 
-    fun loadPack(context: Context, languageId: String): LoadedPack {
-        val safeId = if (languageId in installed) languageId else "ta"
-        val assets = context.applicationContext.assets
-        fun read(file: String): String =
-            assets.open("curriculum/$safeId/$file").bufferedReader(Charsets.UTF_8).use { it.readText() }
-        val pack = PackJsonParser.parsePackJson(read("pack.json"))
-        val units = PackJsonParser.parseUnitsJson(read("units.json"))
-        val words = PackJsonParser.parseWordsJson(read("words.json"))
-        val stories = PackJsonParser.parseStoriesJson(read("stories.json"))
-        val activities = PackJsonParser.parseActivitiesJson(read("exercises.json"))
-        val validationErrors = PackValidator.validate(pack)
-        if (validationErrors.isNotEmpty()) {
-            throw IllegalArgumentException("Invalid $safeId pack: ${validationErrors.joinToString()}")
+    val isReady: Boolean get() = installed.isNotEmpty()
+
+    fun install(packs: PackSource) {
+        val languages = PackJsonParser.parseIndexJson(packs.read("index.json"))
+        require(languages.isNotEmpty()) { "index.json lists no language" }
+        val loaded = languages.associateWith { id ->
+            PackJsonParser.parsePackJson(packs.read("$id/pack.json"))
+                .also { require(it.id == id) { "The pack in folder $id has the id ${it.id}" } }
         }
-        if (pack.unitCount != units.size) {
-            throw IllegalArgumentException("Invalid $safeId pack: unitCount ${pack.unitCount} != units ${units.size}")
-        }
-        return LoadedPack(pack, units, words, stories, activities)
+        source = packs
+        installed = loaded
     }
+
+    fun get(languageId: String): LanguagePack = installed.getValue(languageId)
+
+    fun read(path: String): String = checkNotNull(source) { "No language packs installed" }.read(path)
+
+    fun loadPack(languageId: String): LoadedPack {
+        val loaded = LoadedPack(
+            pack = get(languageId),
+            units = PackJsonParser.parseUnitsJson(read("$languageId/units.json")),
+            words = loadWords(languageId),
+            stories = PackJsonParser.parseStoriesJson(read("$languageId/stories.json")),
+            activities = PackJsonParser.parseActivitiesJson(read("$languageId/exercises.json")),
+            labels = PackJsonParser.parseLabelsJson(read("$languageId/labels.json"))
+        )
+        val errors = PackValidator.validate(loaded)
+        require(errors.isEmpty()) { "Invalid $languageId pack: ${errors.joinToString()}" }
+        return loaded
+    }
+
+    /** Only the word list, for showing meanings in another language. */
+    fun loadWords(languageId: String): List<PackWord> =
+        PackJsonParser.parseWordsJson(read("$languageId/words.json"))
 }
 
 data class LoadedPack(
@@ -71,5 +59,6 @@ data class LoadedPack(
     val units: List<PackUnit>,
     val words: List<PackWord> = emptyList(),
     val stories: List<PackStory> = emptyList(),
-    val activities: List<PackActivity> = emptyList()
+    val activities: List<PackActivity> = emptyList(),
+    val labels: PackLabels = PackLabels(emptyMap())
 )

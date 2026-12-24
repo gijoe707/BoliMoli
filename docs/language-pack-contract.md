@@ -1,25 +1,134 @@
 # Language Pack Contract v1
 
-A pack is a set of bundled JSON assets under `app/src/main/assets/curriculum/<language-id>/`.
+A pack is a folder of JSON files, `app/src/main/assets/curriculum/<language-id>/`. Adding a language, or more lessons, means adding or changing these files only. No Kotlin change is needed.
 
-## Required metadata (`pack.json`)
+The tests in `app/src/test/java/com/openpaperlabs/bolimoli/content/` loop over the folders and check every rule below. Small working examples are in `app/src/test/resources/sample-packs/` (Hindi, Urdu, Santali, Manipuri). Those are for tests only.
 
-- `schemaVersion`: integer, currently `1`
-- `id`: two- or three-letter language ID
-- `nativeName`, `englishName`, `script`, `direction`
-- `ttsLocale`, `sttLocale`
-- `reviewStatus`: `draft` or `reviewed`
-- `speechRules`: optional pack-driven carrier/virama and twin rules
+All files are UTF-8, NFC-normalised, and have `"schemaVersion": 1`. JSON must not contain code, callbacks or class names. A field marked *optional* may be left out.
 
-## Required content files
+## `index.json` (in `curriculum/`)
 
-- `units.json`: stable unit records
-- `groups.json`: ordered teaching groups
-- `words.json`: graded dictionary records
-- `stories.json`: original or public-domain stories
-- `reading-practice.json`: reading progression
-- `prompts.json`: learning-language feedback and exercise copy
-- `exercises.json`: references to shared exercise template IDs only
+```json
+{"languages": ["ta", "hi", "te", "kn", "ml"]}
+```
 
-Stable unit IDs use `<language-id>:<local-id>`. Legacy un-namespaced IDs are migrated on read.
-Exercise templates are named in shared Kotlin; JSON must not contain code, callbacks, or class names.
+The order is the order in the language picker. A language appears in the app only when it is listed here. Every folder must be listed, so do not leave a half-written folder there when you run the tests: finish it, list it, then run them.
+
+## `pack.json`
+
+| Field | Meaning |
+|---|---|
+| `id` | Same as the folder name: `as bn brx doi gu hi kn kok ks mai ml mni mr ne or pa sa sat sd ta te ur` |
+| `nativeName`, `englishName` | `nativeName` is written in the pack's own script and shown in the picker |
+| `script` | A Unicode script name: `Devanagari`, `Tamil`, `Telugu`, `Kannada`, `Malayalam`, `Bengali`, `Gujarati`, `Gurmukhi`, `Oriya`, `Arabic`, `Ol Chiki`, `Meetei Mayek`. Also accepted: `Assamese`, `Odia`, `Perso-Arabic` |
+| `direction` | `ltr` or `rtl` |
+| `ttsLocale`, `sttLocale` | For example `hi-IN`. The app asks the phone at run time whether it has them |
+| `reviewStatus` | `draft` or `reviewed`. Only a native reviewer's approval makes it `reviewed` |
+| `speechRules` | *Optional.* `loneConsonantCarrier` is `"இ"` for Tamil and `null` for every other language. `virama` is the vowel-cancelling sign, or `null` |
+| `unitCount` | Number of records in `units.json` |
+| `complete` | *Optional*, default `false`. `true` when the pack claims the full Grade 3 content. The minimum counts are enforced only then |
+| `shortfalls` | *Optional.* Minimums honestly not reached, with the real count, for example `{"vocabulary.3": 62}` |
+
+Keys for `shortfalls`: `reading.1` to `reading.3` (groups), `vocabulary.1` to `vocabulary.3` (words), `stories.1` to `stories.3` (stories of the right length), and `difficulty.1` to `difficulty.7` (words per quiz level). The number must be the real count. An entry for a minimum that is reached is an error. The minimums are in `docs/bolimoli-languages-2-content-prompt.md`.
+
+In a story, a sentence ends at `. ! ? … । ॥ ۔ ؟ ᱾ ᱿ ꯫`, and words are counted between spaces.
+
+## `units.json`: letters
+
+`{"schemaVersion": 1, "units": [ ... ]}`. The order in the file is the teaching order.
+
+| Field | Meaning |
+|---|---|
+| `id` | `<language-id>:<name>`, for example `hi:c_ka`. **Never change or reuse an id**: children's stars are saved under it. A wrong letter keeps its id when the text is corrected; a new letter gets a new id |
+| `text` | The letter |
+| `kind` | `VOWEL`, `CONSONANT`, `SYLLABLE` or `SPECIAL` (अं, अः, ஃ and so on; shown with the vowels) |
+| `transliteration` | The sound in Latin letters. Required when `complete` is true. While it is empty the lesson hides the sound line |
+| `difficulty` | 1 or more |
+| `base` | `SYLLABLE` only: the id of the consonant it belongs to |
+| `vowel` | `SYLLABLE` only: the id of the vowel. Leave it out for a form that has none, such as a Manipuri final letter (lonsum) |
+| `sampleForms` | *Optional.* The shapes of a letter that changes with its place, for example `["بـ", "ـبـ", "ـب"]` |
+| `containsOnly` | *Optional.* `true` when no word starts with this letter. The lesson then asks which word contains it |
+
+A consonant with syllables opens a family page: the consonant first, then its syllables in file order. A consonant without syllables opens its lesson directly.
+
+The word step of a lesson is made from `words.json`: one word that starts with the letter (or contains it) and up to three others that do not. "Starts with" goes by whole letters, so क्षमा starts with क्ष, not क. When there is no such word, or no wrong answer, the step is left out.
+
+There is no field for stroke data. Letters without it use free tracing.
+
+## `words.json`
+
+`{"schemaVersion": 1, "reviewStatus": "draft", "words": [ ... ]}`
+
+| Field | Meaning |
+|---|---|
+| `id` | `<language-id>:<name>`, never changed or reused |
+| `text`, `transliteration`, `englishMeaning` | The word, its sound, its meaning |
+| `difficulty` | 1 to 7: the quiz level |
+| `imageKey`, `audioAssetKey` | `""` when there is none |
+| `grade` | *Optional*, 1 to 3, default 1. Words of a category are shown in this order |
+| `category` | *Optional.* One of the ids below. Words without one stay together in "Words in this language" (`pack-vocabulary`) |
+| `concept` | *Optional.* A shared English key, for example `water` |
+
+Category ids, in the order shown: `numbers days months body_parts family animals colors flowers greetings phrases food fruits_vegetables home school nature vehicles actions describing opposites`. A category without words is not shown. The same word may not be twice in one category.
+
+**Concepts.** When the interface is in another language that has a pack, a word's meaning is the word with the same `concept` in that pack. Otherwise `englishMeaning` is shown. Write a concept in lower case with underscores (`body_parts` style): `water`, `ice_cream`. Tamil's Kotlin words get theirs from the English meaning: the part before `/` or `(`, lower case, everything else turned into `_`. "Crow / Raven" is `crow`. Use the same key to match them.
+
+## `reading-practice.json`
+
+```json
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "sections": [
+    {
+      "id": "ur:letters",
+      "titleTamil": "حروف",
+      "titleEnglish": "Letters",
+      "groups": [
+        {
+          "id": "ur:group_1",
+          "titleTamil": "پہلا گروہ",
+          "titleEnglish": "Group 1",
+          "grade": 1,
+          "letters": "ا ب پ ت",
+          "words": "آپ بابا"
+        }
+      ]
+    }
+  ]
+}
+```
+
+`titleTamil` is the title in the learning language, whichever that is; the name is kept from the Tamil file. `letters` and `words` are separated by spaces, and both are needed. `grade` is optional, default 1. `showHandwrittenReference` is optional and only for Tamil. Group ids are saved with progress: unique in the file, never changed.
+
+The first format, a `groups` list with `title` and `items`, still loads. Do not write new files in it.
+
+## `stories.json`
+
+`{"schemaVersion": 1, "reviewStatus": "draft", "stories": [{"id", "title", "grade", "text"}]}`. `grade` is `"1"`, `"2"` or `"3"`. `text` is the whole story; the app splits it into sentences and words. Stories are original, or retold in your own words.
+
+## `labels.json`
+
+Every text the app shows or speaks in the learning language. All keys are required: a missing or empty one fails the tests, and nothing falls back to another language. "Boli & Moli" stays in Latin letters.
+
+| Group | Keys | Used for |
+|---|---|---|
+| `letters` | `vowel consonant` | The sample letter on the two letter stops, for example अ and क |
+| `stops` | `vowels consonants reading vocabulary stories quiz own_text` | Learning path (short) |
+| `menu` | `home letters vowels consonants practice vocabulary grouped_reading quiz reading stories custom parents parent_dashboard switch_profile licenses lesson continue said_it practise_words` | Menus and page titles |
+| `parent` | `profiles add switch delete cancel letters_learned needs_attention today_practice weak_sounds mastery_map daily_goal music export share close active_profile new_profile edit_profile save` | Parents' page |
+| `categories` | the 19 category ids | Category titles |
+| `sections` | `consonant syllables special` | Headings on the letter pages |
+| `spoken` | `praise said_right correct accepted try_again test_done` | Short sentences the app shows or says |
+
+## `exercises.json`
+
+References to the shared exercise templates only. Copy the file from another pack; it is the same for every language.
+
+## `groups.json` and `prompts.json`
+
+The five first languages have them. The app does not read them, and a new pack does not need them.
+
+## Tamil
+
+Tamil's letters, vocabulary, quiz words and stories are in Kotlin: `CurriculumRepository`, `VOCABULARY_CATEGORIES`, `TamilDictionaryRepository` and `STORIES_LIBRARY`. Its reading practice, labels and `pack.json` are read from the pack. A `VocabularyItem` has an optional `grade`.

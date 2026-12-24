@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_lang_en">ఇంగ్లీష్</string>
+    <string name="ui_lang_as">అస్సామీస్</string>
+    <string name="ui_lang_bn">బంగ్లా</string>
+    <string name="ui_lang_brx">బోడో</string>
+    <string name="ui_lang_doi">డోగ్రి</string>
+    <string name="ui_lang_gu">గుజరాతి</string>
+    <string name="ui_lang_hi">హిందీ</string>
+    <string name="ui_lang_kn">కన్నడ</string>
+    <string name="ui_lang_ks">కాశ్మీరి</string>
+    <string name="ui_lang_kok">కొంకణి</string>
+    <string name="ui_lang_mai">మైథిలి</string>
+    <string name="ui_lang_ml">మలయాళం</string>
+    <string name="ui_lang_mni">మణిపురి</string>
+    <string name="ui_lang_mr">మరాఠీ</string>
+    <string name="ui_lang_ne">నేపాలి</string>
+    <string name="ui_lang_or">ఒడియా</string>
+    <string name="ui_lang_pa">పంజాబీ</string>
+    <string name="ui_lang_sa">సంస్కృతం</string>
+    <string name="ui_lang_sat">సంతాలి</string>
+    <string name="ui_lang_sd">సింధీ</string>
+    <string name="ui_lang_ta">తమిళము</string>
+    <string name="ui_lang_te">తెలుగు</string>
+    <string name="ui_lang_ur">ఉర్దూ</string>
+</resources>

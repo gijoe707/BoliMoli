@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "mni:v_a",
+      "text": "ꯑ",
+      "kind": "VOWEL",
+      "transliteration": "a",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:v_aa",
+      "text": "ꯑꯥ",
+      "kind": "VOWEL",
+      "transliteration": "aa",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:v_i",
+      "text": "ꯏ",
+      "kind": "VOWEL",
+      "transliteration": "i",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:v_u",
+      "text": "ꯎ",
+      "kind": "VOWEL",
+      "transliteration": "u",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:c_k",
+      "text": "ꯀ",
+      "kind": "CONSONANT",
+      "transliteration": "ka",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_kaa",
+      "text": "ꯀꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "kaa",
+      "difficulty": 1,
+      "base": "mni:c_k",
+      "vowel": "mni:v_aa"
+    },
+    {
+      "id": "mni:s_ki",
+      "text": "ꯀꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "ki",
+      "difficulty": 1,
+      "base": "mni:c_k",
+      "vowel": "mni:v_i"
+    },
+    {
+      "id": "mni:s_ku",
+      "text": "ꯀꯨ",
+      "kind": "SYLLABLE",
+      "transliteration": "ku",
+      "difficulty": 1,
+      "base": "mni:c_k",
+      "vowel": "mni:v_u"
+    },
+    {
+      "id": "mni:s_k",
+      "text": "ꯛ",
+      "kind": "SYLLABLE",
+      "transliteration": "k",
+      "difficulty": 1,
+      "base": "mni:c_k"
+    },
+    {
+      "id": "mni:c_m",
+      "text": "ꯃ",
+      "kind": "CONSONANT",
+      "transliteration": "ma",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:s_maa",
+      "text": "ꯃꯥ",
+      "kind": "SYLLABLE",
+      "transliteration": "maa",
+      "difficulty": 1,
+      "base": "mni:c_m",
+      "vowel": "mni:v_aa"
+    },
+    {
+      "id": "mni:s_mi",
+      "text": "ꯃꯤ",
+      "kind": "SYLLABLE",
+      "transliteration": "mi",
+      "difficulty": 1,
+      "base": "mni:c_m",
+      "vowel": "mni:v_i"
+    },
+    {
+      "id": "mni:s_m",
+      "text": "ꯝ",
+      "kind": "SYLLABLE",
+      "transliteration": "m",
+      "difficulty": 1,
+      "base": "mni:c_m"
+    },
+    {
+      "id": "mni:c_l",
+      "text": "ꯂ",
+      "kind": "CONSONANT",
+      "transliteration": "la",
+      "difficulty": 1
+    },
+    {
+      "id": "mni:c_s",
+      "text": "ꯁ",
+      "kind": "CONSONANT",
+      "transliteration": "sa",
+      "difficulty": 1
+    }
+  ]
+}

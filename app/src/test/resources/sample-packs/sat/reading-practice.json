@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "sections": [
+    {
+      "id": "sat:reading",
+      "titleTamil": "ᱯᱟᱲᱦᱟᱣ ᱥᱮᱪᱮᱫ",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "sat:group_1",
+          "titleTamil": "ᱯᱩᱭᱞᱩ ᱟᱠᱷᱚᱨ",
+          "titleEnglish": "First letters",
+          "grade": 1,
+          "letters": "ᱚ ᱟ ᱠ ᱠᱟ ᱢ ᱢᱟ",
+          "words": "ᱠᱩᱞ ᱫᱟᱨᱮ ᱫᱟᱜ"
+        }
+      ]
+    }
+  ]
+}

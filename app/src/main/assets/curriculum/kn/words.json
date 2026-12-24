@@ -9,7 +9,8 @@
       "englishMeaning": "Flower",
       "difficulty": 1,
       "imageKey": "",
-      "audioAssetKey": "kn_word_1"
+      "audioAssetKey": "kn_word_1",
+      "concept": "flower"
     },
     {
       "id": "kn:word_2",
@@ -18,7 +19,8 @@
       "englishMeaning": "River",
       "difficulty": 2,
       "imageKey": "",
-      "audioAssetKey": "kn_word_2"
+      "audioAssetKey": "kn_word_2",
+      "concept": "river"
     },
     {
       "id": "kn:word_3",
@@ -27,7 +29,8 @@
       "englishMeaning": "Mother",
       "difficulty": 3,
       "imageKey": "",
-      "audioAssetKey": "kn_word_3"
+      "audioAssetKey": "kn_word_3",
+      "concept": "mother"
     },
     {
       "id": "kn:word_4",
@@ -36,7 +39,8 @@
       "englishMeaning": "Fruit",
       "difficulty": 4,
       "imageKey": "",
-      "audioAssetKey": "kn_word_4"
+      "audioAssetKey": "kn_word_4",
+      "concept": "fruit"
     },
     {
       "id": "kn:word_5",
@@ -45,7 +49,8 @@
       "englishMeaning": "Leaf",
       "difficulty": 5,
       "imageKey": "",
-      "audioAssetKey": "kn_word_5"
+      "audioAssetKey": "kn_word_5",
+      "concept": "leaf"
     },
     {
       "id": "kn:word_6",
@@ -54,7 +59,8 @@
       "englishMeaning": "Book",
       "difficulty": 6,
       "imageKey": "",
-      "audioAssetKey": "kn_word_6"
+      "audioAssetKey": "kn_word_6",
+      "concept": "book"
     }
   ]
 }

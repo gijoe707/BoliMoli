@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "stories": [
+    {
+      "id": "sat:story_1",
+      "title": "ᱚᱲᱟᱜ",
+      "grade": "1",
+      "text": "ᱱᱚᱣᱟ ᱫᱚ ᱚᱲᱟᱜ ᱠᱟᱱᱟ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱫᱟᱨᱮ ᱠᱟᱱᱟ᱾ ᱱᱩᱭ ᱫᱚ ᱥᱮᱛᱟ ᱠᱟᱱᱟᱭ᱾"
+    }
+  ]
+}

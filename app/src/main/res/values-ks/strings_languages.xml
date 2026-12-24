@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_lang_en">اَنگیٖزۍ</string>
+    <string name="ui_lang_as">اسٲمۍ</string>
+    <string name="ui_lang_bn">بَنگٲلۍ</string>
+    <string name="ui_lang_brx">بوڈو</string>
+    <string name="ui_lang_doi">ڈوگری</string>
+    <string name="ui_lang_gu">گُجرٲتی</string>
+    <string name="ui_lang_hi">ہِندی</string>
+    <string name="ui_lang_kn">کَنَڑ</string>
+    <string name="ui_lang_ks">کٲشُر</string>
+    <string name="ui_lang_kok">کونکَنی</string>
+    <string name="ui_lang_mai">میتَھلی</string>
+    <string name="ui_lang_ml">مٔلیالَم</string>
+    <string name="ui_lang_mni">مَنیپوٗری</string>
+    <string name="ui_lang_mr">مَرٲٹھۍ</string>
+    <string name="ui_lang_ne">نیپٲلۍ</string>
+    <string name="ui_lang_or">اۆرِیا</string>
+    <string name="ui_lang_pa">پَنجٲبۍ</string>
+    <string name="ui_lang_sa">سَنسکرٕت</string>
+    <string name="ui_lang_sat">سَنتالی</string>
+    <string name="ui_lang_sd">سِندی</string>
+    <string name="ui_lang_ta">تَمِل</string>
+    <string name="ui_lang_te">تیلگوٗ</string>
+    <string name="ui_lang_ur">اُردوٗ</string>
+</resources>

@@ -3,6 +3,29 @@ package com.openpaperlabs.bolimoli.core.language
 import org.json.JSONObject
 
 object PackJsonParser {
+    /** Language ids of curriculum/index.json, in picker order. */
+    fun parseIndexJson(json: String): List<String> {
+        val languages = JSONObject(json).getJSONArray("languages")
+        return List(languages.length()) { languages.getString(it) }
+    }
+
+    fun parseLabelsJson(json: String): PackLabels {
+        val root = JSONObject(json)
+        val missing = ArrayList<String>()
+        val groups = PackLabels.REQUIRED.mapValues { (group, keys) ->
+            val texts = root.optJSONObject(group) ?: JSONObject()
+            keys.associateWith { key ->
+                (texts.text(key) ?: "").also { if (it.isBlank()) missing += "$group.$key" }
+            }
+        }
+        require(missing.isEmpty()) { "labels.json has no text for ${missing.joinToString()}" }
+        return PackLabels(groups)
+    }
+
+    /** The text under [key], or null when it is missing, null or blank. optString turns null into the text "null". */
+    private fun JSONObject.text(key: String): String? =
+        if (isNull(key)) null else optString(key).ifBlank { null }
+
     fun parsePackJson(json: String): LanguagePack {
         val root = JSONObject(json)
         val speech = root.optJSONObject("speechRules") ?: JSONObject()
@@ -18,11 +41,15 @@ object PackJsonParser {
             speech = SpeechMetadata(
                 ttsLocale = root.getString("ttsLocale"),
                 sttLocale = root.getString("sttLocale"),
-                loneConsonantCarrier = speech.optString("loneConsonantCarrier").ifBlank { null },
-                virama = speech.optString("virama").ifBlank { null },
+                loneConsonantCarrier = speech.text("loneConsonantCarrier"),
+                virama = speech.text("virama"),
                 direction = direction
             ),
-            unitCount = root.optInt("unitCount")
+            unitCount = root.optInt("unitCount"),
+            complete = root.optBoolean("complete"),
+            shortfalls = root.optJSONObject("shortfalls")?.let { counts ->
+                counts.keys().asSequence().associateWith { counts.getInt(it) }
+            }.orEmpty()
         )
     }
 
@@ -36,7 +63,13 @@ object PackJsonParser {
                 text = unit.getString("text"),
                 kind = unit.getString("kind"),
                 transliteration = unit.optString("transliteration"),
-                difficulty = unit.optInt("difficulty", 1)
+                difficulty = unit.optInt("difficulty", 1),
+                base = unit.text("base"),
+                vowel = unit.text("vowel"),
+                sampleForms = unit.optJSONArray("sampleForms")?.let { forms ->
+                    List(forms.length()) { forms.getString(it) }
+                }.orEmpty(),
+                containsOnly = unit.optBoolean("containsOnly")
             )
         }
     }
@@ -53,7 +86,10 @@ object PackJsonParser {
                 englishMeaning = word.optString("englishMeaning"),
                 difficulty = word.optInt("difficulty", 1),
                 imageKey = word.optString("imageKey"),
-                audioAssetKey = word.optString("audioAssetKey")
+                audioAssetKey = word.optString("audioAssetKey"),
+                grade = word.optInt("grade", 1),
+                category = word.text("category"),
+                concept = word.text("concept")
             )
         }
     }

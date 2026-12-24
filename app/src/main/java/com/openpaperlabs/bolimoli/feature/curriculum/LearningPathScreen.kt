@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.core.language.PackLabels
+import com.openpaperlabs.bolimoli.ui.nav.LocalPackLabels
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -89,13 +91,11 @@ fun LearningPathScreen(
     dailyGoalMinutes: Int = 15,
     /** The seven stops in drawing order, from [PathProgress.stops]. */
     stopProgress: List<ItemProgress>,
-    learningLanguageId: String = "ta",
-    pathUnits: List<com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit>? = null,
-    sampleWord: String? = null,
-    sampleStory: String? = null,
-    learningLanguageTitle: String = "தமிழ் கற்போம்",
-    vowelCountLabel: String = "Vowels",
-    consonantCountLabel: String = "Consonants",
+    /** The other scripts use the fonts of the phone. */
+    usesTamilFont: Boolean,
+    learningLanguageTitle: String,
+    vowelCountLabel: String,
+    consonantCountLabel: String,
     onOpenVowels: () -> Unit,
     onOpenConsonants: () -> Unit,
     onStartReadAloud: () -> Unit,
@@ -113,8 +113,8 @@ fun LearningPathScreen(
         0f
     }
     val isGoalHit = minutesLearnedToday >= dailyGoalMinutes
-    val marks = pathMarks(learningLanguageId, pathUnits, sampleWord, sampleStory)
-    val scriptFont = if (learningLanguageId == "ta") {
+    val marks = pathMarks(LocalPackLabels.current)
+    val scriptFont = if (usesTamilFont) {
         com.openpaperlabs.bolimoli.ui.theme.KidsTamil
     } else {
         androidx.compose.ui.text.font.FontFamily.Default
@@ -331,56 +331,14 @@ private data class PathMarks(
     val customTitle: String
 )
 
-private data class ScriptStops(
-    val vowelTitle: String,
-    val consonantTitle: String,
-    val readingTitle: String,
-    val wordTitle: String,
-    val storyTitle: String,
-    val quizTitle: String,
-    val customTitle: String
+private fun pathMarks(labels: PackLabels) = PathMarks(
+    vowelIcon = labels.letter("vowel"),
+    vowelTitle = labels.stop("vowels"),
+    consonantIcon = labels.letter("consonant"),
+    consonantTitle = labels.stop("consonants"),
+    readingTitle = labels.stop("reading"),
+    wordTitle = labels.stop("vocabulary"),
+    storyTitle = labels.stop("stories"),
+    quizTitle = labels.stop("quiz"),
+    customTitle = labels.stop("own_text")
 )
-
-private val SCRIPT_STOPS = mapOf(
-    "hi" to ScriptStops("स्वर", "व्यंजन", "पठन", "शब्द", "कहानी", "परीक्षा", "मेरा लेख"),
-    "te" to ScriptStops("అచ్చు", "హల్లు", "చదువు", "పదాలు", "కథలు", "పరీక్ష", "నా రాత"),
-    "kn" to ScriptStops("ಅಚ್ಚು", "ವ್ಯಂಜನ", "ಓದು", "ಪದಗಳು", "ಕಥೆಗಳು", "ಪರೀಕ್ಷೆ", "ನನ್ನ ಬರಹ"),
-    "ml" to ScriptStops("സ്വരം", "വ്യഞ്ജനം", "വായന", "പദങ്ങൾ", "കഥകൾ", "പരീക്ഷ", "എന്റെ എഴുത്ത്")
-)
-
-private fun pathMarks(
-    languageId: String,
-    pathUnits: List<com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit>?,
-    sampleWord: String?,
-    sampleStory: String?
-): PathMarks {
-    if (languageId == "ta" || pathUnits.isNullOrEmpty()) {
-        return PathMarks(
-            vowelIcon = "அ", vowelTitle = "உயிர்",
-            consonantIcon = "க", consonantTitle = "மெய்",
-            readingTitle = "வாசிப்பு",
-            wordTitle = "சொற்கள்",
-            storyTitle = "கதைகள்",
-            quizTitle = "சோதனை",
-            customTitle = "என் உரை"
-        )
-    }
-    val vowelIcon = pathUnits.firstOrNull {
-        it.kind == com.openpaperlabs.bolimoli.core.curriculum.UnitKind.UYIR
-    }?.text ?: "அ"
-    val consonantIcon = pathUnits.firstOrNull {
-        it.kind == com.openpaperlabs.bolimoli.core.curriculum.UnitKind.MEI
-    }?.text ?: vowelIcon
-    val script = SCRIPT_STOPS[languageId]
-    return PathMarks(
-        vowelIcon = vowelIcon,
-        vowelTitle = script?.vowelTitle ?: vowelIcon,
-        consonantIcon = consonantIcon,
-        consonantTitle = script?.consonantTitle ?: consonantIcon,
-        readingTitle = script?.readingTitle ?: sampleWord ?: vowelIcon,
-        wordTitle = script?.wordTitle ?: sampleWord ?: consonantIcon,
-        storyTitle = script?.storyTitle ?: sampleStory ?: vowelIcon,
-        quizTitle = script?.quizTitle ?: "?",
-        customTitle = script?.customTitle ?: sampleWord ?: consonantIcon
-    )
-}

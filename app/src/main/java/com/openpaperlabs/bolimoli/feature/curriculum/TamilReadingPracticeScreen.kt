@@ -1,5 +1,8 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.platform.LocalConfiguration
+import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
 import com.openpaperlabs.bolimoli.ui.nav.needsInterfaceLine
 import android.content.Context
 import androidx.compose.foundation.Image
@@ -62,21 +65,8 @@ import com.openpaperlabs.bolimoli.ui.theme.KidsStarRow
 /** The made-up words of a group are shown this many to a row (a row is one "sentence" of the read-along reader). */
 private const val WORDS_PER_ROW = 6
 
-/** The reading practice content of a language. The home path uses it too, to know which groups exist. */
-fun loadReadingPractice(context: Context, languageId: String, languagePack: LoadedPack?): TamilReadingPracticePack =
-    if (languagePack == null) {
-        TamilReadingPracticeRepository.load(context, languageId)
-    } else {
-        TamilReadingPracticeRepository.load(
-            context = context,
-            languageId = languageId,
-            availableUnits = languagePack.units.map { it.text },
-            availableWords = languagePack.words.map { it.text }
-        )
-    }
-
 /**
- * Reading practice, built from the Tamil reading practice sheet (assets/curriculum/ta/reading-practice.json).
+ * Reading practice, built from the reading-practice.json of the learning language.
  *
  * Per group, two steps - both work the way the story reader works (one tap on the microphone, it keeps listening,
  * green = read right and on to the next, yellow = try again):
@@ -85,17 +75,13 @@ fun loadReadingPractice(context: Context, languageId: String, languagePack: Load
  */
 @Composable
 fun TamilReadingPracticeScreen(
-    languageId: String = "ta",
-    languagePack: LoadedPack? = null,
+    pack: TamilReadingPracticePack,
+    usesTamilFont: Boolean = true,
     speechLocale: String = "ta-IN",
     modifier: Modifier = Modifier,
     progress: ProgressState = ProgressState(),
     onStarsEarned: (key: String, stars: Int) -> Unit = { _, _ -> }
 ) {
-    val context = LocalContext.current
-    val pack = remember(languageId, languagePack) {
-        loadReadingPractice(context, languageId, languagePack)
-    }
     val groups = remember(pack) { pack.sections.flatMap { it.groups } }
     var selectedGroupId by rememberSaveable { mutableStateOf<String?>(null) }
     var isWordPhase by rememberSaveable(selectedGroupId) { mutableStateOf(false) }
@@ -159,6 +145,7 @@ fun TamilReadingPracticeScreen(
                     items(section.groups, key = { it.id }) { group ->
                         GroupCard(
                             group = group,
+                            interfaceTitle = groupTitle(pack, group),
                             done = PathProgress.readingGroup(progress, group.id).done,
                             letterStars = PathProgress.activity(progress, ActivityKeys.drill(group.id)).stars,
                             wordStars = PathProgress.activity(progress, ActivityKeys.words(group.id)).stars,
@@ -172,16 +159,18 @@ fun TamilReadingPracticeScreen(
             }
         } else {
             Column {
-                Text(
-                    text = selectedGroup.titleTamil,
-                    fontFamily = KidsTamil,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 20.sp,
-                    color = BoliTextPrimaryLight
-                )
+                LearningDirection {
+                    Text(
+                        text = selectedGroup.titleTamil,
+                        fontFamily = KidsTamil,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 20.sp,
+                        color = BoliTextPrimaryLight
+                    )
+                }
                 if (needsInterfaceLine()) {
                     Text(
-                        selectedGroup.titleEnglish.let { readingTitle(it) },
+                        groupTitle(pack, selectedGroup),
                         fontFamily = KidsLatin,
                         fontSize = 14.sp,
                         color = BoliTextSecondaryLight
@@ -192,7 +181,7 @@ fun TamilReadingPracticeScreen(
             Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(if (isWordPhase) R.string.ui_word_practice else R.string.ui_letter_practice),
-                fontFamily = if (languageId == "ta") KidsTamil else KidsLatin,
+                fontFamily = if (usesTamilFont) KidsTamil else KidsLatin,
                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,
                 color = BoliTextPrimaryLight
@@ -272,6 +261,7 @@ private fun wordRows(group: TamilReadingPracticeGroup): List<ReadAloudSentence> 
 @Composable
 private fun GroupCard(
     group: TamilReadingPracticeGroup,
+    interfaceTitle: String,
     done: Boolean,
     letterStars: Int,
     wordStars: Int,
@@ -284,31 +274,37 @@ private fun GroupCard(
     ) {
         Column(Modifier.fillMaxWidth()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    group.titleTamil,
-                    fontFamily = KidsTamil,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    color = BoliTextPrimaryLight,
-                    modifier = Modifier.weight(1f)
-                )
+                Box(Modifier.weight(1f)) {
+                    LearningDirection {
+                        Text(
+                            group.titleTamil,
+                            fontFamily = KidsTamil,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 18.sp,
+                            color = BoliTextPrimaryLight
+                        )
+                    }
+                }
                 if (done) KidsDoneTick()
             }
             if (needsInterfaceLine()) {
                 Text(
-                    group.titleEnglish.let { readingTitle(it) },
+                    interfaceTitle,
                     fontFamily = KidsLatin,
                     fontSize = 14.sp,
                     color = BoliTextSecondaryLight
                 )
             }
             Spacer(Modifier.height(6.dp))
-            Text(
-                group.letters.joinToString("  "),
-                fontFamily = KidsTamil,
-                fontSize = 20.sp,
-                color = BoliPurple
-            )
+            LearningDirection {
+                Text(
+                    group.letters.joinToString("  "),
+                    fontFamily = KidsTamil,
+                    fontSize = 20.sp,
+                    color = BoliPurple,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
             Text(
                 text = stringResource(R.string.ui_letters_words, group.letters.size, group.words.size),
                 fontFamily = KidsLatin,
@@ -322,22 +318,37 @@ private fun GroupCard(
     }
 }
 
-/** The names in the reading sheets are English; this gives them in the interface language. */
+/** The names in the reading sheets are English; this gives them in the interface language. Null: not a known name. */
 @Composable
-private fun readingTitle(english: String): String = when {
+private fun knownTitle(english: String): String? = when {
+    LocalConfiguration.current.locales[0].language == "en" -> english
     english.endsWith(SERIES) -> stringResource(R.string.ui_series, english.removeSuffix(SERIES))
     english.startsWith(GROUP) -> stringResource(R.string.ui_group_n, english.removePrefix(GROUP))
     english == "Consonant groups" -> stringResource(R.string.ui_groups)
     english == "Independent vowels" -> stringResource(R.string.ui_ind_vowels)
     english == "Vowels and vowel-sign series" -> stringResource(R.string.ui_vowels_series)
     english == "Reading practice" -> stringResource(R.string.ui_menu_grouped_reading)
-    else -> english
+    else -> null
+}
+
+/** A group whose name has no translation is called by its grade and its place in that grade. */
+@Composable
+private fun groupTitle(pack: TamilReadingPracticePack, group: TamilReadingPracticeGroup): String {
+    // The first format has one title only, in the learning language
+    if (group.titleEnglish == group.titleTamil) return group.titleTamil
+    val sameGrade = pack.sections.flatMap { it.groups }.filter { it.grade == group.grade }
+    return knownTitle(group.titleEnglish)
+        ?: "${stringResource(R.string.ui_grade, "${group.grade}")} - ${sameGrade.indexOf(group) + 1}"
 }
 
 @Composable
 private fun bothTitles(learning: String, english: String): String {
-    val own = readingTitle(english)
-    return if (!needsInterfaceLine()) learning else if (own == learning || learning == english) own else "$learning  ·  $own"
+    val own = knownTitle(english)
+    return when {
+        !needsInterfaceLine() || own == null -> learning
+        own == learning || learning == english -> own
+        else -> "$learning  ·  $own"
+    }
 }
 
 private const val SERIES = " vowel-sign series"

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "stories": [
+    {
+      "id": "hi:story_1",
+      "title": "किताब",
+      "grade": "1",
+      "text": "यह मीरा है। मीरा के पास किताब है। किताब कहाँ है? वह मेज़ पर है!"
+    }
+  ]
+}

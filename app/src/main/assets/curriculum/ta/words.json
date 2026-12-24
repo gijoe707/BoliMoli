@@ -6,55 +6,61 @@
       "id": "ta:word_1",
       "text": "மரம்",
       "transliteration": "",
-      "englishMeaning": "Draft meaning",
+      "englishMeaning": "Tree",
       "difficulty": 1,
       "imageKey": "",
-      "audioAssetKey": "ta_word_1"
+      "audioAssetKey": "ta_word_1",
+      "concept": "tree"
     },
     {
       "id": "ta:word_2",
       "text": "ஏணி",
       "transliteration": "",
-      "englishMeaning": "Draft meaning",
+      "englishMeaning": "Ladder",
       "difficulty": 2,
       "imageKey": "",
-      "audioAssetKey": "ta_word_2"
+      "audioAssetKey": "ta_word_2",
+      "concept": "ladder"
     },
     {
       "id": "ta:word_3",
       "text": "பூ",
       "transliteration": "",
-      "englishMeaning": "Draft meaning",
+      "englishMeaning": "Flower",
       "difficulty": 3,
       "imageKey": "",
-      "audioAssetKey": "ta_word_3"
+      "audioAssetKey": "ta_word_3",
+      "concept": "flower"
     },
     {
       "id": "ta:word_4",
       "text": "கை",
       "transliteration": "",
-      "englishMeaning": "Draft meaning",
+      "englishMeaning": "Hand",
       "difficulty": 4,
       "imageKey": "",
-      "audioAssetKey": "ta_word_4"
+      "audioAssetKey": "ta_word_4",
+      "concept": "hand"
     },
     {
       "id": "ta:word_5",
       "text": "ஆறு",
       "transliteration": "",
-      "englishMeaning": "Draft meaning",
+      "englishMeaning": "River",
       "difficulty": 5,
       "imageKey": "",
-      "audioAssetKey": "ta_word_5"
+      "audioAssetKey": "ta_word_5",
+      "concept": "river"
     },
     {
       "id": "ta:word_6",
-      "text": "மரம்",
+      "text": "மாம்பழம்",
       "transliteration": "",
-      "englishMeaning": "Draft meaning",
+      "englishMeaning": "Mango",
       "difficulty": 6,
       "imageKey": "",
-      "audioAssetKey": "ta_word_6"
+      "audioAssetKey": "ta_word_6",
+      "concept": "mango"
     }
   ]
 }

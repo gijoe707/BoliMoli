@@ -58,6 +58,11 @@ class SpeechRecognizerEngine(
 
     fun startListening() {
         if (isListening) return
+        val recognizer = speechRecognizer
+        if (recognizer == null) {
+            onStateChanged(SpeechState.Error(context.getString(R.string.ui_speech_unavailable)))
+            return
+        }
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, localeTag)
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, localeTag)
@@ -82,7 +87,7 @@ class SpeechRecognizerEngine(
             }
         }
         try {
-            speechRecognizer?.startListening(intent)
+            recognizer.startListening(intent)
             isListening = true
             onStateChanged(SpeechState.Listening)
         } catch (e: Exception) {
@@ -125,6 +130,8 @@ class SpeechRecognizerEngine(
             SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> context.getString(R.string.ui_mic_permission)
             SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> context.getString(R.string.ui_mic_unavailable)
             SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> context.getString(R.string.ui_speech_network)
+            SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED, SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE ->
+                context.getString(R.string.ui_speech_unavailable)
             SpeechRecognizer.ERROR_CLIENT -> context.getString(R.string.ui_speech_error, error)
             else -> context.getString(R.string.ui_speech_error, error)
         }
@@ -385,8 +392,9 @@ class SpeechRecognizerEngine(
             tamilForms: Set<String>,
             latinForms: Set<String>
         ): Boolean {
-            val hasTamil = token.any { it in '\u0B80'..'\u0BFF' }
-            if (hasTamil) {
+            // Any script but Latin: Tamil, Devanagari, Arabic, Ol Chiki ...
+            val isOwnScript = token.any { it.isLetter() && Character.UnicodeScript.of(it.code) != Character.UnicodeScript.LATIN }
+            if (isOwnScript) {
                 // e.g. "அ", "அஅ" (elongated / repeated). Every grapheme must be the target sound.
                 val graphemes = TamilTextSegmenter.segmentGraphemes(token)
                 return graphemes.isNotEmpty() &&
@@ -451,8 +459,8 @@ class SpeechRecognizerEngine(
          */
         fun isMatch(spoken: String, target: String, tolerance: Float = 0.70f): Boolean {
             if (spoken.isBlank() || target.isBlank()) return false
-            val spokenGraphemes = TamilTextSegmenter.segmentGraphemes(spoken).map { it.text }
-            val targetGraphemes = TamilTextSegmenter.segmentGraphemes(target).map { it.text }
+            val spokenGraphemes = TamilTextSegmenter.segmentGraphemes(WordMatching.fold(spoken)).map { it.text }
+            val targetGraphemes = TamilTextSegmenter.segmentGraphemes(WordMatching.fold(target)).map { it.text }
 
             if (spokenGraphemes == targetGraphemes) return true
 

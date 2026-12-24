@@ -12,7 +12,9 @@ data class DictionaryWord(
     val transliteration: String,
     val illustration: String = "",
     val audioKey: String = "",
-    private val difficultyLevelOverride: Int? = null
+    private val difficultyLevelOverride: Int? = null,
+    /** Shared English key, e.g. "water". Finds the meaning in the interface language. */
+    val concept: String? = conceptKey(meaningEnglish)
 ) {
     /**
      * Exact visual Tamil grapheme count (e.g., "அம்மா" -> [அ, ம், மா] -> 3 graphemes)
@@ -190,7 +192,7 @@ object TamilDictionaryRepository {
         DictionaryWord("சக்கரம்", "சுழலும் உருளை", "Wheel", "sakkaram", "wheel", "sakkaram_sound"),
         DictionaryWord("ஆலமரம்", "பெரிய நிழல் தரும் மரம்", "Banyan Tree", "aalamaram", "banyan_tree", "aalamaram_sound"),
         DictionaryWord("உண்டியல்", "பணம் சேமிக்கும் பெட்டி", "Piggy Bank", "undiyal", "piggy_bank", "undiyal_sound"),
-        DictionaryWord("வெங்காயம்", "சமையல் காய்கறி", "Vengayam", "vengaayam", "", "vengaayam_sound"),
+        DictionaryWord("வெங்காயம்", "சமையல் காய்கறி", "Onion", "vengaayam", "", "vengaayam_sound"),
         DictionaryWord("வகுப்பறை", "பாடம் கற்கும் அறை", "Classroom", "vakupparai", "", "vakupparai_sound"),
 
         // =====================================================================================

@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
 import com.openpaperlabs.bolimoli.ui.nav.needsInterfaceLine
 import com.openpaperlabs.bolimoli.R
 import androidx.compose.ui.res.stringResource
@@ -144,8 +145,9 @@ fun ReadAloudScreen(
     onOpenLesson: ((String) -> Unit)? = null,
     readingPosition: Int = 0,
     onReadingPositionChange: (Int) -> Unit = {},
-    stories: List<ReadAloudStory>? = null,
-    languageName: String = "Tamil",
+    stories: List<ReadAloudStory>,
+    /** The stories have a title and a summary for the interface language (only the built-in Tamil ones do). */
+    hasEnglishText: Boolean,
     reviewStatus: String = "approved",
     speechLocale: String = "ta-IN",
     progress: ProgressState = ProgressState(),
@@ -156,7 +158,7 @@ fun ReadAloudScreen(
     onReadingStatsChange: (ReadingStats) -> Unit = {},
     onStoryCompleted: (storyId: String, stars: Int) -> Unit = { _, _ -> }
 ) {
-    val storyLibrary = stories ?: STORIES_LIBRARY
+    val storyLibrary = stories
     var selectedStory by rememberSaveable(stateSaver = androidx.compose.runtime.saveable.Saver(
         save = { it?.id },
         restore = { id -> storyLibrary.find { it.id == id } }
@@ -180,12 +182,14 @@ fun ReadAloudScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                selectedStory?.let { Text(text = it.titleTamil, style = BoliText.tamilTitle) }
+                selectedStory?.let {
+                    LearningDirection { Text(text = it.titleTamil, style = BoliText.tamilTitle, modifier = Modifier.fillMaxWidth()) }
+                }
                 if (selectedStory == null || needsInterfaceLine()) {
                     Text(
                         text = when {
                             selectedStory != null -> storyTitle(selectedStory!!)
-                            stories == null -> stringResource(R.string.ui_story_pick_grade)
+                            hasEnglishText -> stringResource(R.string.ui_story_pick_grade)
                             else -> stringResource(R.string.ui_story_pick)
                         },
                         fontSize = 14.sp,
@@ -341,12 +345,15 @@ private fun StoryCard(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                Text(
-                    text = story.titleTamil,
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = BoliTextPrimaryLight
-                )
+                LearningDirection {
+                    Text(
+                        text = story.titleTamil,
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = BoliTextPrimaryLight,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
 
                 if (needsInterfaceLine()) {
                     Text(

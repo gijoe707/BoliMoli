@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
+import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
 import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
@@ -111,9 +113,10 @@ fun LetterDrillPlayer(
     }
 
     val context = LocalContext.current
+    val curriculum = LocalCurriculum.current
     val audioEngine = remember(speechLocale) { AppAudioEngine(context, speechLocale) }
     val controller = remember(letters, speechLocale) {
-        LetterDrillController(context, audioEngine, letters, speechLocale)
+        LetterDrillController(context, audioEngine, letters, curriculum, speechLocale)
     }
 
     DisposableEffect(controller) {
@@ -246,43 +249,45 @@ fun LetterDrillPlayer(
 
                         Spacer(modifier = Modifier.height(20.dp))
 
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            letters.forEachIndexed { index, letter ->
-                                val status = controller.statuses[index]
-                                val isNext = index == controller.position
-                                val background = when {
-                                    status == WordStatus.WRONG -> DRILL_YELLOW_BACKGROUND
-                                    status == WordStatus.CORRECT -> DRILL_GREEN_BACKGROUND
-                                    status == WordStatus.SKIPPED -> Color.Transparent
-                                    isNext -> BoliPurpleContainer
-                                    else -> BoliChipIdle
-                                }
-                                val foreground = when (status) {
-                                    WordStatus.WRONG -> DRILL_YELLOW_TEXT
-                                    WordStatus.CORRECT -> DRILL_GREEN_TEXT
-                                    WordStatus.SKIPPED -> BoliTextSecondaryLight
-                                    else -> if (isNext) BoliPurpleDark else BoliTextPrimaryLight
-                                }
-                                Surface(
-                                    modifier = Modifier.clickable { controller.speakLetter(index) },
-                                    shape = RoundedCornerShape(12.dp),
-                                    color = background
-                                ) {
-                                    Text(
-                                        text = letter,
-                                        fontSize = 24.sp,
-                                        fontWeight = if (status == WordStatus.CORRECT || status == WordStatus.WRONG) {
-                                            FontWeight.Bold
-                                        } else {
-                                            FontWeight.Medium
-                                        },
-                                        color = foreground,
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
-                                    )
+                        LearningDirection {
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                letters.forEachIndexed { index, letter ->
+                                    val status = controller.statuses[index]
+                                    val isNext = index == controller.position
+                                    val background = when {
+                                        status == WordStatus.WRONG -> DRILL_YELLOW_BACKGROUND
+                                        status == WordStatus.CORRECT -> DRILL_GREEN_BACKGROUND
+                                        status == WordStatus.SKIPPED -> Color.Transparent
+                                        isNext -> BoliPurpleContainer
+                                        else -> BoliChipIdle
+                                    }
+                                    val foreground = when (status) {
+                                        WordStatus.WRONG -> DRILL_YELLOW_TEXT
+                                        WordStatus.CORRECT -> DRILL_GREEN_TEXT
+                                        WordStatus.SKIPPED -> BoliTextSecondaryLight
+                                        else -> if (isNext) BoliPurpleDark else BoliTextPrimaryLight
+                                    }
+                                    Surface(
+                                        modifier = Modifier.clickable { controller.speakLetter(index) },
+                                        shape = RoundedCornerShape(12.dp),
+                                        color = background
+                                    ) {
+                                        Text(
+                                            text = letter,
+                                            fontSize = 24.sp,
+                                            fontWeight = if (status == WordStatus.CORRECT || status == WordStatus.WRONG) {
+                                                FontWeight.Bold
+                                            } else {
+                                                FontWeight.Medium
+                                            },
+                                            color = foreground,
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                        )
+                                    }
                                 }
                             }
                         }

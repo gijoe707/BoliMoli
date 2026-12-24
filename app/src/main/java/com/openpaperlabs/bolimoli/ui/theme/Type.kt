@@ -147,5 +147,8 @@ val Typography = Typography(
     // Relative, because screens set larger sizes on top of this style and Tamil vowel signs need the room
     bodyLarge = BoliText.body.copy(fontFamily = KidsTamil, fontWeight = FontWeight.Medium, lineHeight = 1.45.em).uncoloured(),
     bodyMedium = BoliText.caption.copy(fontFamily = KidsTamil).uncoloured(),
+    // Material's own 16 sp over 12 sp, as a ratio: a text field's label moves between this style and bodyLarge, and
+    // Compose cannot mix the two units
+    bodySmall = Typography().bodySmall.copy(lineHeight = (16f / 12f).em),
     labelLarge = BoliText.button
 )

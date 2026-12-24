@@ -1,5 +1,9 @@
 package com.openpaperlabs.bolimoli.ui.nav
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import com.openpaperlabs.bolimoli.ui.theme.TryAgainInk
+import com.openpaperlabs.bolimoli.ui.theme.TryAgainContainer
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.res.Configuration
@@ -74,11 +78,6 @@ import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
 import com.openpaperlabs.bolimoli.ui.theme.KidsTamilDisplay
 import com.openpaperlabs.bolimoli.ui.theme.StopGlyph
 
-data class InterfaceLanguageOption(val tag: String, val name: String)
-
-/** The language the child is learning. Exercise titles and buttons read this. */
-val LocalLearningLanguageId = staticCompositionLocalOf { "ta" }
-
 /**
  * Labels are shown twice: in the learning language and in the interface language.
  * When both are the same language, the second line would only repeat the first.
@@ -89,7 +88,7 @@ fun needsInterfaceLine(): Boolean =
 
 @Composable
 fun learningLine(label: MenuLabel): String =
-    AppMenu.learningLabel(LocalLearningLanguageId.current, label)
+    LocalPackLabels.current.menu(label.key)
 
 /**
  * Strings follow [languageTag] even when the activity has not recreated yet.
@@ -164,9 +163,12 @@ private val interfaceLanguageTags = listOf(
     "ml", "mni", "mr", "ne", "or", "pa", "sa", "sat", "sd", "ta", "te", "ur"
 )
 
+/** The interface is written in Meetei Mayek, but Android names Manipuri in Bengali letters. */
+private val ownNames = mapOf("mni" to "ꯃꯩꯇꯩꯂꯣꯟ")
+
 val interfaceLanguageOptions = interfaceLanguageTags.map { tag ->
     val locale = Locale.forLanguageTag(tag)
-    InterfaceLanguageOption(tag, locale.getDisplayLanguage(locale))
+    InterfaceLanguageOption(tag, ownNames[tag] ?: locale.getDisplayLanguage(locale))
 }
 
 fun interfaceLanguageName(languageTag: String): String =
@@ -292,9 +294,9 @@ fun AppDrawerContent(
     currentScreen: AppScreen,
     profileName: String? = null,
     profileAvatar: String? = null,
-    learningLanguageName: String = "Tamil",
-    learningLanguageId: String = "ta",
-    onLearningLanguageChange: () -> Unit = {},
+    learningLanguageName: String,
+    learningLanguageId: String,
+    onLearningLanguageChange: (String) -> Unit = {},
     interfaceLanguageTag: String = "",
     onInterfaceLanguageChange: (String) -> Unit = {},
     onNavigate: (AppScreen) -> Unit
@@ -302,6 +304,8 @@ fun AppDrawerContent(
     val highlighted = AppMenu.highlightFor(currentScreen)
     var expandedId by remember { mutableStateOf(AppMenu.sectionIdFor(currentScreen)) }
     var showInterfaceLanguageDialog by remember { mutableStateOf(false) }
+    var showLearningLanguageDialog by remember { mutableStateOf(false) }
+    val labels = LocalPackLabels.current
     // Open the section that holds the page the child is on
     LaunchedEffect(currentScreen) { expandedId = AppMenu.sectionIdFor(currentScreen) }
 
@@ -343,7 +347,7 @@ fun AppDrawerContent(
                         }
                     },
                     selected = false,
-                    onClick = onLearningLanguageChange,
+                    onClick = { showLearningLanguageDialog = true },
                     modifier = Modifier.padding(horizontal = 12.dp)
                 )
                 NavigationDrawerItem(
@@ -368,10 +372,10 @@ fun AppDrawerContent(
             }
 
             NavigationDrawerItem(
-                icon = { DestinationIcon(AppMenu.home, learningLanguageId) },
+                icon = { DestinationIcon(AppMenu.home) },
                 label = {
                     DestinationLabel(
-                        AppMenu.learningLabel(learningLanguageId, AppMenu.home.label),
+                        labels.menu(AppMenu.home.label.key),
                         stringResource(AppMenu.home.titleRes)
                     )
                 },
@@ -383,7 +387,7 @@ fun AppDrawerContent(
             AppMenu.sections.forEach { section ->
                 val expanded = expandedId == section.id
                 SectionHeader(
-                    titleLearning = AppMenu.learningLabel(learningLanguageId, section.label),
+                    titleLearning = labels.menu(section.label.key),
                     titleInterface = stringResource(section.titleRes),
                     expanded = expanded,
                     onClick = { expandedId = if (expanded) null else section.id }
@@ -392,10 +396,10 @@ fun AppDrawerContent(
                     Column {
                         section.items.forEach { item ->
                             NavigationDrawerItem(
-                                icon = { DestinationIcon(item, learningLanguageId) },
+                                icon = { DestinationIcon(item) },
                                 label = {
                                     DestinationLabel(
-                                        AppMenu.learningLabel(learningLanguageId, item.label),
+                                        labels.menu(item.label.key),
                                         stringResource(item.titleRes)
                                     )
                                 },
@@ -412,9 +416,24 @@ fun AppDrawerContent(
         }
     }
 
+    if (showLearningLanguageDialog) {
+        LanguagePickerDialog(
+            title = stringResource(R.string.ui_learning_language),
+            options = learningLanguageOptions(),
+            selectedTag = learningLanguageId,
+            onDismiss = { showLearningLanguageDialog = false },
+            onSelect = {
+                showLearningLanguageDialog = false
+                onLearningLanguageChange(it)
+            }
+        )
+    }
+
     if (showInterfaceLanguageDialog) {
-        InterfaceLanguageDialog(
-            selectedTag = interfaceLanguageTag,
+        LanguagePickerDialog(
+            title = stringResource(R.string.ui_interface_language),
+            options = interfaceLanguageOptions,
+            selectedTag = interfaceLanguageTag.ifBlank { "en" },
             onDismiss = { showInterfaceLanguageDialog = false },
             onSelect = {
                 showInterfaceLanguageDialog = false
@@ -422,47 +441,6 @@ fun AppDrawerContent(
             }
         )
     }
-}
-
-@Composable
-fun InterfaceLanguageDialog(
-    selectedTag: String,
-    onDismiss: () -> Unit,
-    onSelect: (String) -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.ui_interface_language)) },
-        text = {
-            Column {
-                Column(
-                    modifier = Modifier
-                        .heightIn(max = 420.dp)
-                        .verticalScroll(rememberScrollState())
-                ) {
-                    interfaceLanguageOptions.forEach { option ->
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            RadioButton(
-                                selected = selectedTag == option.tag,
-                                onClick = { onSelect(option.tag) }
-                            )
-                            Text(
-                                text = option.name,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .clickable { onSelect(option.tag) }
-                            )
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(android.R.string.cancel))
-            }
-        }
-    )
 }
 
 @Composable
@@ -508,9 +486,9 @@ private fun SectionHeader(
 }
 
 @Composable
-private fun DestinationIcon(destination: MenuDestination, learningLanguageId: String) {
+private fun DestinationIcon(destination: MenuDestination) {
     Box(Modifier.size(32.dp), contentAlignment = Alignment.Center) {
-        StopGlyph(AppMenu.iconFor(destination.screen, learningLanguageId), tint = BoliPurple, size = 26.dp)
+        StopGlyph(AppMenu.iconFor(destination.screen, LocalPackLabels.current), tint = BoliPurple, size = 26.dp)
     }
 }
 
@@ -527,4 +505,19 @@ private fun DestinationLabel(titleLearning: String, titleInterface: String) {
             )
         }
     }
+}
+
+/** One line under the top bar when the phone has no voice for the learning language. */
+@Composable
+fun NoVoiceNote(languageName: String, modifier: Modifier = Modifier) {
+    Text(
+        text = stringResource(R.string.ui_no_voice, languageName),
+        style = BoliText.caption,
+        color = TryAgainInk,
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .background(TryAgainContainer, RoundedCornerShape(12.dp))
+            .padding(horizontal = 12.dp, vertical = 6.dp)
+    )
 }

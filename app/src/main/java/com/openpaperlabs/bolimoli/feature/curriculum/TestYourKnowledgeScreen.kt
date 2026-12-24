@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
+import com.openpaperlabs.bolimoli.ui.nav.LocalMeanings
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -47,8 +49,6 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.openpaperlabs.bolimoli.core.audio.AppAudioEngine
 import com.openpaperlabs.bolimoli.core.curriculum.DictionaryWord
-import com.openpaperlabs.bolimoli.core.curriculum.TamilDictionaryRepository
-import com.openpaperlabs.bolimoli.core.language.PackWord
 import com.openpaperlabs.bolimoli.core.speech.SpeechRecognizerEngine
 import com.openpaperlabs.bolimoli.core.speech.SpeechState
 import com.openpaperlabs.bolimoli.core.mascot.KiliCoach
@@ -92,11 +92,14 @@ fun TestYourKnowledgeScreen(
     /** [finished] is false for the score saved after each word, true once the whole test is done. */
     onActivityCompleted: (stars: Int, finished: Boolean) -> Unit = { _, _ -> },
     speechLocale: String = "ta-IN",
-    packWords: List<PackWord>? = null,
+    content: LanguageContent,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val usesTamilContent = packWords == null
+    val usesTamilContent = content.isTamil
+    val labels = content.labels
+    val meanings = LocalMeanings.current
+    fun meaningOf(word: DictionaryWord): String = meanings.of(word.concept, word.meaningEnglish)
 
     // Audio Engine
     val audioEngine = remember(speechLocale) { AppAudioEngine(context, speechLocale) }
@@ -124,12 +127,7 @@ fun TestYourKnowledgeScreen(
     }
 
     // Dynamic Continuous Test Set (picking random words from each difficulty level 1 to 7)
-    var testWords by remember(packWords) {
-        mutableStateOf(
-            packWords?.let { PackExerciseContent.testWords(it) }
-                ?: TamilDictionaryRepository.generateRandomTestSet(wordsPerLevel = 2)
-        )
-    }
+    var testWords by remember(content) { mutableStateOf(content.quizWords()) }
 
     var currentWordIndex by remember { mutableIntStateOf(0) }
     val currentWord = testWords.getOrNull(currentWordIndex)
@@ -167,7 +165,7 @@ fun TestYourKnowledgeScreen(
     var speechPassed by remember(currentWord) { mutableStateOf(false) }
     val kiliPlan = remember(currentWord) { KiliCoach.planForWord(currentWord.wordTamil) }
     LaunchedEffect(speechPassed) {
-        if (speechPassed) kili.cheer(if (usesTamilContent) "மிகச் சிறப்பு!" else context.getString(R.string.ui_great_job))
+        if (speechPassed) kili.cheer(labels.spoken("praise"))
     }
 
     // Score & Progress State
@@ -198,7 +196,7 @@ fun TestYourKnowledgeScreen(
                                 speechPassed = true
                                 totalStars += 1
                             }
-                            audioEngine.speakText(if (usesTamilContent) "மிகச் சிறப்பு!" else "Great job!")
+                            audioEngine.speakText(labels.spoken("praise"))
                         }
                     }
                 }
@@ -219,16 +217,9 @@ fun TestYourKnowledgeScreen(
     }
 
     // Meaning Test Choices (1 correct + 3 distractors)
-    val meaningChoices = remember(currentWord) {
-        val distractors = if (packWords == null) {
-            TamilDictionaryRepository.getDistractorsForWord(currentWord, 3)
-        } else {
-            PackExerciseContent.dictionaryWords(packWords)
-                .filter { it.wordTamil != currentWord.wordTamil }
-                .shuffled()
-                .take(3)
-        }
-        (listOf(currentWord) + distractors).shuffled()
+    val meaningChoices = remember(currentWord, meanings) {
+        // Tamil shows its own explanation of the word, with the meaning under it
+        content.quizChoices(currentWord) { it.meaningTamil.ifBlank { meaningOf(it) } }
     }
     var selectedMeaningChoice by remember { mutableStateOf<DictionaryWord?>(null) }
     var meaningPassed by remember { mutableStateOf(false) }
@@ -247,16 +238,12 @@ fun TestYourKnowledgeScreen(
         } else {
             onActivityCompleted(finishStars, true)
             isTestComplete = true
-            audioEngine.speakText(
-                if (usesTamilContent) "வாழ்த்துகள்! தொடர் சோதனையை வெற்றிகரமாக நிறைவு செய்தீர்கள்!"
-                else "Congratulations! You completed the test."
-            )
+            audioEngine.speakText(labels.spoken("test_done"))
         }
     }
 
     fun restartTestWithNewRandomWords() {
-        testWords = packWords?.let { PackExerciseContent.testWords(it) }
-            ?: TamilDictionaryRepository.generateRandomTestSet(wordsPerLevel = 2)
+        testWords = content.quizWords()
         currentWordIndex = 0
         speechState = SpeechState.Idle
         speechPassed = false
@@ -408,13 +395,15 @@ fun TestYourKnowledgeScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.Center
                             ) {
-                                Text(
-                                    text = currentWord.wordTamil,
-                                    fontFamily = KidsTamil,
-                                    fontSize = 32.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = BoliTextPrimaryLight
-                                )
+                                LearningDirection {
+                                    Text(
+                                        text = currentWord.wordTamil,
+                                        fontFamily = KidsTamil,
+                                        fontSize = 32.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = BoliTextPrimaryLight
+                                    )
+                                }
                                 Spacer(modifier = Modifier.width(12.dp))
                                 KidsIconButton(
                                     icon = Icons.AutoMirrored.Filled.VolumeUp,
@@ -539,9 +528,7 @@ fun TestYourKnowledgeScreen(
                                         speechPassed = true
                                         usedSelfCheck = true
                                         totalStars += 1
-                                        audioEngine.speakText(
-                                            context.getString(R.string.ui_accepted)
-                                        )
+                                        audioEngine.speakText(labels.spoken("accepted"))
                                     },
                                     container = Color.White,
                                     lip = StageLip,
@@ -597,9 +584,9 @@ fun TestYourKnowledgeScreen(
                                 isSelected && !isCorrect -> KidsAnswer.Wrong
                                 else -> KidsAnswer.Idle
                             }
-                            val label = option.meaningTamil.ifBlank { option.meaningEnglish }
+                            val label = option.meaningTamil.ifBlank { meaningOf(option) }
                             val subtext = if (option.meaningTamil.isNotBlank()) {
-                                option.meaningEnglish.takeIf { it.isNotBlank() }
+                                meaningOf(option).takeIf { it.isNotBlank() }
                             } else {
                                 null
                             }
@@ -616,13 +603,9 @@ fun TestYourKnowledgeScreen(
                                                 meaningPassed = true
                                                 totalStars += 1
                                             }
-                                            audioEngine.speakText(
-                                                context.getString(R.string.ui_correct)
-                                            )
+                                            audioEngine.speakText(labels.spoken("correct"))
                                         } else {
-                                            audioEngine.speakText(
-                                                context.getString(R.string.ui_retry)
-                                            )
+                                            audioEngine.speakText(labels.spoken("try_again"))
                                         }
                                     }
                                 }

@@ -1,6 +1,5 @@
 package com.openpaperlabs.bolimoli.core.curriculum
 
-import android.content.Context
 import java.text.Normalizer
 import org.json.JSONArray
 import org.json.JSONObject
@@ -23,20 +22,24 @@ data class TamilReadingPracticeGroup(
     val titleEnglish: String,
     val letters: List<String>,
     val words: List<String>,
-    val showHandwrittenReference: Boolean
+    val showHandwrittenReference: Boolean,
+    val grade: Int = 1
 )
 
 object TamilReadingPracticeRepository {
     private const val SUPPORTED_SCHEMA_VERSION = 1
 
-    fun load(
-        context: Context,
-        languageId: String = "ta",
+    /**
+     * Reads a reading-practice.json. The present format has sections with groups. The first format had only groups,
+     * without separate letters and words; [availableUnits], [availableWords] and [sectionTitle] fill the gaps.
+     */
+    fun parse(
+        source: String,
+        languageId: String,
+        sectionTitle: String,
         availableUnits: List<String> = emptyList(),
         availableWords: List<String> = emptyList()
     ): TamilReadingPracticePack {
-        val assetPath = "curriculum/$languageId/reading-practice.json"
-        val source = context.assets.open(assetPath).bufferedReader(Charsets.UTF_8).use { it.readText() }
         val root = JSONObject(source)
         val schemaVersion = root.getInt("schemaVersion")
         require(schemaVersion == SUPPORTED_SCHEMA_VERSION) {
@@ -72,7 +75,7 @@ object TamilReadingPracticeRepository {
                 listOf(
                     TamilReadingPracticeSection(
                         id = languageId,
-                        titleTamil = "Reading practice",
+                        titleTamil = sectionTitle,
                         titleEnglish = "Reading practice",
                         groups = groups
                     )
@@ -97,14 +100,15 @@ object TamilReadingPracticeRepository {
                         titleEnglish = group.requiredText("titleEnglish"),
                         letters = letters,
                         words = words,
-                        showHandwrittenReference = group.getBoolean("showHandwrittenReference")
+                        showHandwrittenReference = group.optBoolean("showHandwrittenReference"),
+                        grade = group.optInt("grade", 1)
                     )
                 }
             )
         }
         require(sections.isNotEmpty()) { "$languageId reading practice pack has no sections" }
         val groupIds = sections.flatMap { it.groups }.map { it.id }
-        require(groupIds.size == groupIds.distinct().size) { "Tamil reading practice group IDs must be unique" }
+        require(groupIds.size == groupIds.distinct().size) { "$languageId reading practice group IDs must be unique" }
         return TamilReadingPracticePack(reviewStatus, sections)
     }
 

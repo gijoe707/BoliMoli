@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
+import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
 import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
@@ -83,7 +85,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import com.openpaperlabs.bolimoli.core.audio.AppAudioEngine
-import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
 import com.openpaperlabs.bolimoli.core.text.TamilSyllableSegmenter
 import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
 import com.openpaperlabs.bolimoli.core.text.TamilTransliteration
@@ -282,24 +283,26 @@ fun ReadAlongPlayer(
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            FlowRow(
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalArrangement = Arrangement.spacedBy(10.dp),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                var wordOffset = blockFirstWordIndex
-                                blockSentences.forEach { s ->
-                                    s.words.forEach { word ->
-                                        val global = wordOffset
-                                        wordOffset++
-                                        ReadAlongWordChip(
-                                            word = word,
-                                            status = controller.statuses[global],
-                                            isNext = global == controller.position,
-                                            isDemo = global == controller.demoWord,
-                                            fontSize = wordFontSize,
-                                            onClick = { controller.onWordTapped(global) }
-                                        )
+                            LearningDirection {
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    var wordOffset = blockFirstWordIndex
+                                    blockSentences.forEach { s ->
+                                        s.words.forEach { word ->
+                                            val global = wordOffset
+                                            wordOffset++
+                                            ReadAlongWordChip(
+                                                word = word,
+                                                status = controller.statuses[global],
+                                                isNext = global == controller.position,
+                                                isDemo = global == controller.demoWord,
+                                                fontSize = wordFontSize,
+                                                onClick = { controller.onWordTapped(global) }
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -426,6 +429,7 @@ private fun WordBreakdownDialog(
     onOpenLesson: ((String) -> Unit)? = null,
     onDismiss: () -> Unit
 ) {
+    val curriculum = LocalCurriculum.current
     val graphemes = remember(state.word) { TamilTextSegmenter.segmentGraphemes(state.word) }
     val syllables = remember(state.word) { TamilSyllableSegmenter.segmentSyllables(state.word) }
     val transliteration = remember(graphemes) { TamilTransliteration.transliterateWord(graphemes) }
@@ -537,53 +541,55 @@ private fun WordBreakdownDialog(
                             modifier = Modifier.fillMaxWidth()
                         )
                         Spacer(modifier = Modifier.height(12.dp))
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            graphemes.forEach { g ->
-                                val unitId = remember(g.text) { CurriculumRepository.findUnitIdForLetter(g.text) }
-                                Surface(
-                                    shape = RoundedCornerShape(16.dp),
-                                    color = BoliPurpleContainer,
-                                    shadowElevation = 2.dp,
-                                    modifier = Modifier.clickable { onPlayPart(g.text) }
-                                ) {
-                                    Column(
-                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                        LearningDirection {
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                graphemes.forEach { g ->
+                                    val unitId = remember(g.text) { curriculum.unitIdForLetter(g.text) }
+                                    Surface(
+                                        shape = RoundedCornerShape(16.dp),
+                                        color = BoliPurpleContainer,
+                                        shadowElevation = 2.dp,
+                                        modifier = Modifier.clickable { onPlayPart(g.text) }
                                     ) {
-                                        Text(
-                                            text = g.text,
-                                            fontSize = 28.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            color = BoliPurpleDark
-                                        )
-                                        if (g.transliteration.isNotBlank()) {
+                                        Column(
+                                            horizontalAlignment = Alignment.CenterHorizontally,
+                                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                                        ) {
                                             Text(
-                                                text = g.transliteration,
-                                                fontSize = 14.sp,
-                                                color = BoliPurple
+                                                text = g.text,
+                                                fontSize = 28.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = BoliPurpleDark
                                             )
-                                        }
-                                        if (unitId != null && onOpenLesson != null) {
-                                            Spacer(modifier = Modifier.height(6.dp))
-                                            Surface(
-                                                shape = RoundedCornerShape(8.dp),
-                                                color = BoliPurple,
-                                                modifier = Modifier.clickable {
-                                                    onDismiss()
-                                                    onOpenLesson(unitId)
-                                                }
-                                            ) {
+                                            if (g.transliteration.isNotBlank()) {
                                                 Text(
-                                                    text = stringResource(R.string.ui_practice),
+                                                    text = g.transliteration,
                                                     fontSize = 14.sp,
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = Color.White,
-                                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                                    color = BoliPurple
                                                 )
+                                            }
+                                            if (unitId != null && onOpenLesson != null) {
+                                                Spacer(modifier = Modifier.height(6.dp))
+                                                Surface(
+                                                    shape = RoundedCornerShape(8.dp),
+                                                    color = BoliPurple,
+                                                    modifier = Modifier.clickable {
+                                                        onDismiss()
+                                                        onOpenLesson(unitId)
+                                                    }
+                                                ) {
+                                                    Text(
+                                                        text = stringResource(R.string.ui_practice),
+                                                        fontSize = 14.sp,
+                                                        fontWeight = FontWeight.Bold,
+                                                        color = Color.White,
+                                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                                    )
+                                                }
                                             }
                                         }
                                     }
@@ -600,25 +606,27 @@ private fun WordBreakdownDialog(
                             modifier = Modifier.fillMaxWidth()
                         )
                         Spacer(modifier = Modifier.height(12.dp))
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            syllables.forEach { syl ->
-                                Surface(
-                                    shape = RoundedCornerShape(16.dp),
-                                    color = BoliPurpleContainer,
-                                    shadowElevation = 2.dp,
-                                    modifier = Modifier.clickable { onPlayPart(syl) }
-                                ) {
-                                    Text(
-                                        text = syl,
-                                        fontSize = 24.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = BoliPurpleDark,
-                                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
-                                    )
+                        LearningDirection {
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                syllables.forEach { syl ->
+                                    Surface(
+                                        shape = RoundedCornerShape(16.dp),
+                                        color = BoliPurpleContainer,
+                                        shadowElevation = 2.dp,
+                                        modifier = Modifier.clickable { onPlayPart(syl) }
+                                    ) {
+                                        Text(
+                                            text = syl,
+                                            fontSize = 24.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = BoliPurpleDark,
+                                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
+                                        )
+                                    }
                                 }
                             }
                         }

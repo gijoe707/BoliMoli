@@ -1,5 +1,10 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
+import com.openpaperlabs.bolimoli.ui.nav.LocalLearningLanguageId
+import com.openpaperlabs.bolimoli.ui.nav.LanguagePickerDialog
+import com.openpaperlabs.bolimoli.ui.nav.learningLanguageOptions
+import com.openpaperlabs.bolimoli.ui.nav.languageName
 import com.openpaperlabs.bolimoli.ui.nav.needsInterfaceLine
 import com.openpaperlabs.bolimoli.ui.theme.BoliDanger
 import com.openpaperlabs.bolimoli.ui.theme.BoliDangerDark
@@ -54,8 +59,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -83,10 +86,7 @@ import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
 import com.openpaperlabs.bolimoli.ui.nav.learningLine
-import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
 import com.openpaperlabs.bolimoli.core.profile.ChildProfile
-import com.openpaperlabs.bolimoli.core.language.LanguageRegistry
-import com.openpaperlabs.bolimoli.core.language.LanguageIds
 import com.openpaperlabs.bolimoli.feature.mascot.KILI_ASPECT
 import com.openpaperlabs.bolimoli.feature.mascot.KiliMascot
 import com.openpaperlabs.bolimoli.feature.mascot.KiliMood
@@ -123,15 +123,19 @@ fun ParentDashboardScreen(
     val activeProfile = profiles.firstOrNull { it.id == activeProfileId }
     val profileName = activeProfile?.name ?: "—"
 
+    val units = LocalCurriculum.current.units
+
     // Generate mastery grid dynamically based on actual completedUnitIds and starsByUnit
-    val allMasteryGrid = remember(completedUnitIds, starsByUnit) { buildMasteryGrid(completedUnitIds, starsByUnit) }
+    val allMasteryGrid = remember(units, completedUnitIds, starsByUnit) {
+        buildMasteryGrid(units, completedUnitIds, starsByUnit)
+    }
 
     val weakSounds = remember(allMasteryGrid) {
         allMasteryGrid.filter { it.status == MasteryStatus.NEEDS_PRACTICE }.take(8)
     }
 
-    val totalMastered = completedUnitIds.size.coerceAtMost(CurriculumRepository.ALL_UNITS.size)
-    val totalUnits = CurriculumRepository.ALL_UNITS.size
+    val totalMastered = units.count { it.id in completedUnitIds }
+    val totalUnits = units.size
     // Real completion of the course (the app does not track per-answer accuracy yet)
     val completionPercent = if (totalUnits == 0) 0 else (totalMastered * 100) / totalUnits
 
@@ -285,15 +289,10 @@ fun ParentDashboardScreen(
                     elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
                 ) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        val learningChoices = LanguageIds.learningOrder.map { languageId ->
-                            val pack = LanguageRegistry.get(languageId)
-                            InterfaceLanguageOption(languageId, "${pack.nativeName} / ${pack.englishName}")
-                        }
-                        ParentLanguageDropdown(
+                        ParentLanguageChoice(
                             title = stringResource(R.string.ui_learning_language),
-                            selectedTag = activeProfile?.learningLanguageId
-                                ?.takeIf { id -> learningChoices.any { it.tag == id } } ?: "ta",
-                            options = learningChoices,
+                            selectedTag = LocalLearningLanguageId.current,
+                            options = remember { learningLanguageOptions() },
                             onSelect = onLearningLanguageChange
                         )
                     }
@@ -309,9 +308,9 @@ fun ParentDashboardScreen(
                         modifier = Modifier.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        ParentLanguageDropdown(
+                        ParentLanguageChoice(
                             title = stringResource(R.string.ui_interface_language),
-                            selectedTag = interfaceLanguageTag,
+                            selectedTag = interfaceLanguageTag.ifBlank { "en" },
                             options = interfaceLanguageOptions,
                             onSelect = onInterfaceLanguageChange
                         )
@@ -640,7 +639,7 @@ fun ParentDashboardScreen(
                     }
                 }
 
-                // 247-Letter Mastery Heat Map Grid
+                // Mastery map of every letter
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(20.dp),
@@ -871,14 +870,14 @@ private fun masteryFilterLabel(filter: MasteryFilter): String = when (filter) {
 }
 
 @Composable
-private fun ParentLanguageDropdown(
+private fun ParentLanguageChoice(
     title: String,
     selectedTag: String,
     options: List<InterfaceLanguageOption>,
     onSelect: (String) -> Unit
 ) {
-    var expanded by remember { mutableStateOf(false) }
-    val selectedName = options.firstOrNull { it.tag == selectedTag }?.name ?: options.first().name
+    var choosing by remember { mutableStateOf(false) }
+    val selected = options.firstOrNull { it.tag == selectedTag } ?: options.first()
 
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
@@ -887,32 +886,28 @@ private fun ParentLanguageDropdown(
             fontWeight = FontWeight.Bold,
             fontFamily = KidsTamil
         )
-        Box {
-            OutlinedButton(
-                modifier = Modifier.fillMaxWidth(),
-                onClick = { expanded = true }
-            ) {
-                Text(
-                    selectedName,
-                    modifier = Modifier.weight(1f),
-                    fontFamily = KidsTamil
-                )
-                Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null)
-            }
-            DropdownMenu(
-                expanded = expanded,
-                onDismissRequest = { expanded = false }
-            ) {
-                options.forEach { option ->
-                    DropdownMenuItem(
-                        text = { Text(option.name, fontFamily = KidsTamil) },
-                        onClick = {
-                            expanded = false
-                            onSelect(option.tag)
-                        }
-                    )
-                }
-            }
+        OutlinedButton(
+            modifier = Modifier.fillMaxWidth(),
+            onClick = { choosing = true }
+        ) {
+            Text(
+                listOf(selected.name, languageName(selected.tag)).distinct().joinToString(" / "),
+                modifier = Modifier.weight(1f),
+                fontFamily = KidsTamil
+            )
+            Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null)
         }
+    }
+    if (choosing) {
+        LanguagePickerDialog(
+            title = title,
+            options = options,
+            selectedTag = selected.tag,
+            onDismiss = { choosing = false },
+            onSelect = {
+                choosing = false
+                onSelect(it)
+            }
+        )
     }
 }

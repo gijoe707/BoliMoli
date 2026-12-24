@@ -1,5 +1,9 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.core.curriculum.conceptKey
+import com.openpaperlabs.bolimoli.core.language.VocabularyCategoryIds
+import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
+import com.openpaperlabs.bolimoli.ui.nav.LocalMeanings
 import com.openpaperlabs.bolimoli.ui.nav.needsInterfaceLine
 import android.Manifest
 import android.content.pm.PackageManager
@@ -70,7 +74,6 @@ import com.openpaperlabs.bolimoli.core.speech.SpeechState
 import com.openpaperlabs.bolimoli.core.mascot.KiliCoach
 import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperRow
 import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperState
-import com.openpaperlabs.bolimoli.core.language.PackWord
 import com.openpaperlabs.bolimoli.feature.readaloud.EarnedStars
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadingStats
 import com.openpaperlabs.bolimoli.feature.readaloud.StatsRecorder
@@ -93,7 +96,11 @@ data class VocabularyItem(
     val tamil: String,
     val english: String,
     val transliteration: String,
-    val emoji: String
+    val emoji: String,
+    /** Shared English key, e.g. "lion". Finds the meaning in the interface language. */
+    val concept: String? = conceptKey(english),
+    /** 1 to 3. Words of a category are shown in this order. */
+    val grade: Int = 1
 )
 
 val VOCABULARY_CATEGORIES = listOf(
@@ -267,14 +274,14 @@ fun VocabularySpeechScreen(
     onWordSpoken: (categoryId: String, word: String, heardByMicrophone: Boolean) -> Unit = { _, _, _ -> },
     progress: ProgressState = ProgressState(),
     speechLocale: String = "ta-IN",
-    packWords: List<PackWord>? = null,
+    content: LanguageContent,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val audioEngine = remember(speechLocale) { AppAudioEngine(context, speechLocale) }
-    val categories = remember(packWords) {
-        packWords?.let(PackExerciseContent::vocabularyCategories) ?: VOCABULARY_CATEGORIES
-    }
+    val categories = content.categories
+    val labels = content.labels
+    val meanings = LocalMeanings.current
     var selectedCategory by remember { mutableStateOf<VocabularyCategory?>(null) }
 
     // One run through a category: which words were said, and the score for them.
@@ -324,7 +331,7 @@ fun VocabularySpeechScreen(
     // Kili the parrot: touch her for help with the word (spell it, then in parts, then whole); she cheers on a pass
     val kili = remember { KiliHelperState(audioEngine) }
     LaunchedEffect(isPassed) {
-        if (isPassed) kili.cheer(if (packWords == null) "மிகச் சிறப்பு!" else context.getString(R.string.ui_great_job))
+        if (isPassed) kili.cheer(labels.spoken("praise"))
     }
 
     val speechEngine = remember(currentItem) {
@@ -348,7 +355,7 @@ fun VocabularySpeechScreen(
                             isPassed = true
                             wordSpoken(currentCategory, currentItem, heardByMicrophone = true)
                             speechStatusText = context.getString(R.string.ui_recognized, currentItem.tamil)
-                            audioEngine.speakText(if (packWords == null) "சரியாக சொன்னாய்!" else "Great job!")
+                            audioEngine.speakText(labels.spoken("said_right"))
                         } else {
                             score.mistake()
                             speechStatusText = context.getString(R.string.ui_heard_retry, speechState.topMatch)
@@ -406,10 +413,12 @@ fun VocabularySpeechScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = if (packWords == null) currentCategory.titleTamil else stringResource(R.string.ui_menu_vocabulary),
-                    style = BoliText.tamilTitle
-                )
+                LearningDirection {
+                    Text(
+                        text = currentCategory.titleTamil,
+                        style = BoliText.tamilTitle
+                    )
+                }
                 if (needsInterfaceLine()) {
                     Text(
                         text = categoryTitle(currentCategory),
@@ -515,14 +524,16 @@ fun VocabularySpeechScreen(
                     Spacer(modifier = Modifier.height(24.dp))
 
                     val tamilFontSize = if (currentCategory.id == "phrases" || currentItem.tamil.length > 12) 24.sp else 48.sp
-                    Text(
-                        text = currentItem.tamil,
-                        fontSize = tamilFontSize,
-                        fontWeight = FontWeight.Bold,
-                        fontFamily = KidsTamil,
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                        color = if (isPassed) BoliSuccessInk else BoliPurpleDark
-                    )
+                    LearningDirection {
+                        Text(
+                            text = currentItem.tamil,
+                            fontSize = tamilFontSize,
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = KidsTamil,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            color = if (isPassed) BoliSuccessInk else BoliPurpleDark
+                        )
+                    }
 
                     Spacer(modifier = Modifier.height(8.dp))
 
@@ -539,7 +550,7 @@ fun VocabularySpeechScreen(
                     Spacer(modifier = Modifier.height(4.dp))
 
                     Text(
-                        text = currentItem.english,
+                        text = meanings.of(currentItem.concept, currentItem.english),
                         fontFamily = KidsLatin,
                         fontSize = 18.sp,
                         color = BoliTextSecondaryLight
@@ -704,14 +715,16 @@ private fun CategoryCard(
         ) {
             Text(text = category.iconEmoji, fontSize = 40.sp)
             Spacer(modifier = Modifier.height(12.dp))
-            Text(
-                text = if (category.id == "pack-vocabulary") stringResource(R.string.ui_menu_vocabulary) else category.titleTamil,
-                fontFamily = KidsTamil,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-                color = BoliPurpleDark,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-            )
+            LearningDirection {
+                Text(
+                    text = category.titleTamil,
+                    fontFamily = KidsTamil,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = BoliPurpleDark,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                )
+            }
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = stringResource(R.string.ui_word_count, category.items.size),
@@ -745,7 +758,16 @@ private fun categoryTitle(category: VocabularyCategory): String {
         "flowers" -> R.string.ui_cat_flowers
         "greetings" -> R.string.ui_cat_greetings
         "phrases" -> R.string.ui_cat_phrases
-        "pack-vocabulary" -> R.string.ui_cat_pack
+        "food" -> R.string.ui_cat_food
+        "fruits_vegetables" -> R.string.ui_cat_fruits_vegetables
+        "home" -> R.string.ui_cat_home
+        "school" -> R.string.ui_cat_school
+        "nature" -> R.string.ui_cat_nature
+        "vehicles" -> R.string.ui_cat_vehicles
+        "actions" -> R.string.ui_cat_actions
+        "describing" -> R.string.ui_cat_describing
+        "opposites" -> R.string.ui_cat_opposites
+        VocabularyCategoryIds.COMMON -> R.string.ui_cat_pack
         else -> return category.titleEnglish
     }
     return stringResource(title)

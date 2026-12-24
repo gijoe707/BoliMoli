@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "sat",
+  "nativeName": "ᱥᱟᱱᱛᱟᱲᱤ",
+  "englishName": "Santali",
+  "script": "Ol Chiki",
+  "direction": "ltr",
+  "ttsLocale": "sat-IN",
+  "sttLocale": "sat-IN",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "virama": null,
+    "loneConsonantCarrier": null,
+    "shortLongTwins": []
+  },
+  "unitCount": 14
+}

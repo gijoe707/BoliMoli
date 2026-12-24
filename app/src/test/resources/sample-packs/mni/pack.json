@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "mni",
+  "nativeName": "ꯃꯩꯇꯩꯂꯣꯟ",
+  "englishName": "Manipuri",
+  "script": "Meetei Mayek",
+  "direction": "ltr",
+  "ttsLocale": "mni-IN",
+  "sttLocale": "mni-IN",
+  "reviewStatus": "draft",
+  "speechRules": {
+    "virama": "꯭",
+    "loneConsonantCarrier": null,
+    "shortLongTwins": []
+  },
+  "unitCount": 15
+}

@@ -1,30 +1,49 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
 import com.openpaperlabs.bolimoli.core.curriculum.DictionaryWord
+import com.openpaperlabs.bolimoli.core.language.PackLabels
 import com.openpaperlabs.bolimoli.core.language.PackStory
 import com.openpaperlabs.bolimoli.core.language.PackWord
+import com.openpaperlabs.bolimoli.core.language.VocabularyCategoryIds
+import com.openpaperlabs.bolimoli.core.text.SentenceSplitter
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadAloudSentence
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadAloudStory
 
 object PackExerciseContent {
-    fun vocabularyCategories(words: List<PackWord>): List<VocabularyCategory> =
-        if (words.isEmpty()) emptyList() else listOf(
-            VocabularyCategory(
-                id = "pack-vocabulary",
-                titleTamil = "Vocabulary",
-                titleEnglish = "Words in this language",
-                iconEmoji = "📚",
-                description = "Practice words in the selected learning language",
-                items = words.map { word ->
-                    VocabularyItem(
-                        tamil = word.text,
-                        english = word.englishMeaning,
-                        transliteration = word.transliteration,
-                        emoji = "🔤"
-                    )
-                }
-            )
-        )
+    /**
+     * The words by category, in the order of [VocabularyCategoryIds.ALL] and, inside a category, by grade. Words without
+     * a category stay together in one of their own, at the end. [labels] names the categories in the learning language.
+     */
+    fun vocabularyCategories(words: List<PackWord>, labels: PackLabels? = null): List<VocabularyCategory> {
+        val byCategory = words.groupBy { it.category ?: VocabularyCategoryIds.COMMON }
+        return (VocabularyCategoryIds.ALL + VocabularyCategoryIds.COMMON).mapNotNull { id ->
+            byCategory[id]?.let { found ->
+                val common = id == VocabularyCategoryIds.COMMON
+                VocabularyCategory(
+                    id = id,
+                    titleTamil = labels?.let { if (common) it.menu("vocabulary") else it.category(id) }.orEmpty(),
+                    titleEnglish = "",
+                    iconEmoji = CATEGORY_EMOJI[id] ?: "📚",
+                    description = "",
+                    items = found.sortedBy { it.grade }.map { word ->
+                        VocabularyItem(
+                            tamil = word.text,
+                            english = word.englishMeaning,
+                            transliteration = word.transliteration,
+                            emoji = CATEGORY_EMOJI[id] ?: "🔤",
+                            concept = word.concept,
+                            grade = word.grade
+                        )
+                    }
+                )
+            }
+        }
+    }
+
+    private val CATEGORY_EMOJI: Map<String, String> = VOCABULARY_CATEGORIES.associate { it.id to it.iconEmoji } + mapOf(
+        "food" to "🍚", "fruits_vegetables" to "🥭", "home" to "🏠", "school" to "🏫", "nature" to "🌳",
+        "vehicles" to "🚌", "actions" to "🏃", "describing" to "✨", "opposites" to "↔️"
+    )
 
     fun dictionaryWords(words: List<PackWord>): List<DictionaryWord> =
         words.map { word ->
@@ -35,7 +54,8 @@ object PackExerciseContent {
                 transliteration = word.transliteration,
                 illustration = word.imageKey,
                 audioKey = word.audioAssetKey,
-                difficultyLevelOverride = word.difficulty.coerceIn(1, 7)
+                difficultyLevelOverride = word.difficulty.coerceIn(1, 7),
+                concept = word.concept
             )
         }
 
@@ -49,9 +69,7 @@ object PackExerciseContent {
 
     fun stories(stories: List<PackStory>): List<ReadAloudStory> =
         stories.map { story ->
-            val sentences = story.text
-                .split(Regex("(?<=[.!?।॥])\\s+"))
-                .filter(String::isNotBlank)
+            val sentences = SentenceSplitter.split(story.text)
                 .mapIndexed { index, text ->
                     ReadAloudSentence(
                         id = "${story.id}:sentence:$index",

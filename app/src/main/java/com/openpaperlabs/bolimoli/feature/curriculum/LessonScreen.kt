@@ -1,5 +1,11 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.core.curriculum.MeaningLookup
+import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
+import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
+import com.openpaperlabs.bolimoli.ui.nav.LocalHasVoice
+import com.openpaperlabs.bolimoli.ui.nav.LocalMeanings
+import com.openpaperlabs.bolimoli.ui.nav.LocalPackLabels
 import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
@@ -50,6 +56,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -90,7 +97,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.openpaperlabs.bolimoli.core.audio.AppAudioEngine
-import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
 import com.openpaperlabs.bolimoli.core.curriculum.ExerciseType
 import com.openpaperlabs.bolimoli.core.curriculum.LessonExercise
 import com.openpaperlabs.bolimoli.core.curriculum.UnitKind
@@ -112,7 +118,6 @@ import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperState
 @Composable
 fun LessonScreen(
     unitId: String,
-    packUnit: PhonicsUnit? = null,
     speechLocale: String = "ta-IN",
     speechCarrier: String? = "இ",
     speechVirama: String? = "\u0BCD",
@@ -136,23 +141,18 @@ fun LessonScreen(
         }
     }
 
-    val exercises = remember(unitId, packUnit, context) {
-        packUnit?.let { unit ->
-            listOf(
-                LessonExercise("ex_${unit.id}_precursor", ExerciseType.PRECURSOR_HEAR_SOUND, unit, context.getString(R.string.ui_pack_listen, unit.text), emptyList()),
-                LessonExercise(
-                    "ex_${unit.id}_listening",
-                    ExerciseType.LISTENING_SKILL_TEST,
-                    unit,
-                    context.getString(R.string.ui_pack_choose, unit.text),
-                    listOf(com.openpaperlabs.bolimoli.core.curriculum.ExerciseOption("correct_${unit.id}", unit.text, isCorrect = true))
-                ),
-                LessonExercise("ex_${unit.id}_reading", ExerciseType.READING_SKILL_TEST, unit, context.getString(R.string.ui_pack_which, unit.text), listOf(com.openpaperlabs.bolimoli.core.curriculum.ExerciseOption("correct_read_${unit.id}", unit.text, isCorrect = true))),
-                LessonExercise("ex_${unit.id}_writing_guided", ExerciseType.WRITING_SKILL_TEST, unit, context.getString(R.string.ui_pack_trace, unit.text)),
-                LessonExercise("ex_${unit.id}_writing_freehand", ExerciseType.FREEHAND_WRITING_TEST, unit, context.getString(R.string.ui_pack_write, unit.text)),
-                LessonExercise("ex_${unit.id}_speech", ExerciseType.SAY_LETTER, unit, context.getString(R.string.ui_pack_say, unit.text))
+    val curriculum = LocalCurriculum.current
+    val hasVoice = LocalHasVoice.current
+    val meanings = LocalMeanings.current
+    // The steps stay as they were when the lesson opened, even if a voice is installed meanwhile
+    val steps = remember(unitId) { curriculum.exercisesFor(unitId, hasVoice) }
+    val exercises = remember(steps, context, meanings) {
+        steps.map { step ->
+            step.copy(
+                promptText = lessonPrompt(context, step, meanings),
+                options = step.options.map { it.copy(subtext = if (it.subtext.isBlank()) "" else meanings.of(it.concept, it.subtext)) }
             )
-        } ?: CurriculumRepository.getExercisesForUnit(unitId).map { it.copy(promptText = lessonPrompt(context, it)) }
+        }
     }
     var currentIndex by remember { mutableIntStateOf(0) }
     var selectedOptionId by remember { mutableStateOf<String?>(null) }
@@ -388,7 +388,7 @@ fun HearAndSeeView(
         Spacer(modifier = Modifier.height(24.dp))
 
         Text(
-            text = stringResource(R.string.ui_keyword, exercise.targetUnit.keywordTamil, exercise.targetUnit.keywordEnglish),
+            text = stringResource(R.string.ui_keyword, exercise.targetUnit.keywordTamil, exercise.targetUnit.startingWords.firstOrNull()?.let { LocalMeanings.current.of(it.concept, it.wordEnglish) } ?: exercise.targetUnit.keywordEnglish),
             fontSize = 20.sp,
             fontWeight = FontWeight.Medium,
             color = BoliTextSecondaryLight
@@ -443,13 +443,15 @@ fun ListenAndTapView(
                     isSelected && isCorrectFeedback == false -> KidsAnswer.Wrong
                     else -> KidsAnswer.Idle
                 }
-                KidsChoiceTile(
-                    label = option.text,
-                    subtext = option.subtext,
-                    state = state,
-                    shakeTrigger = if (state == KidsAnswer.Wrong) 1 else 0,
-                    onClick = { onSelectOption(option) }
-                )
+                LearningDirection {
+                    KidsChoiceTile(
+                        label = option.text,
+                        subtext = option.subtext,
+                        state = state,
+                        shakeTrigger = if (state == KidsAnswer.Wrong) 1 else 0,
+                        onClick = { onSelectOption(option) }
+                    )
+                }
             }
         }
     }
@@ -571,14 +573,15 @@ fun PrecursorSoundView(
 
         Card(
             modifier = Modifier
-                .size(200.dp)
+                .width(200.dp)
                 .clickable { onPlaySound() },
             shape = RoundedCornerShape(32.dp),
             colors = CardDefaults.cardColors(containerColor = BoliPurpleContainer),
             elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
         ) {
             Box(
-                modifier = Modifier.fillMaxSize(),
+                // Taller scripts, such as Urdu, need more than the usual square
+                modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp).padding(vertical = 8.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -588,12 +591,14 @@ fun PrecursorSoundView(
                         fontWeight = FontWeight.Bold,
                         color = BoliPurpleDark
                     )
-                    Text(
-                        text = exercise.targetUnit.phonicsSound,
-                        fontSize = 24.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = BoliPurple
-                    )
+                    if (exercise.targetUnit.phonicsSound.isNotBlank()) {
+                        Text(
+                            text = exercise.targetUnit.phonicsSound,
+                            fontSize = 24.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = BoliPurple
+                        )
+                    }
                     Spacer(modifier = Modifier.height(8.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.PlayArrow, contentDescription = null, tint = BoliPurple)
@@ -675,7 +680,7 @@ fun SingleLetterMeaningView(
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
-                    text = singleWord?.meaningEnglish ?: "",
+                    text = singleWord?.let { LocalMeanings.current.of(it.concept, it.meaningEnglish) }.orEmpty(),
                     fontSize = 20.sp,
                     color = BoliTextSecondaryLight
                 )
@@ -699,6 +704,8 @@ fun VocabularyWordSpeechView(
     onSpeechPass: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
+    val cheer = LocalPackLabels.current.spoken("praise")
+    val saidRight = LocalPackLabels.current.spoken("said_right")
     val word = exercise.targetWord ?: exercise.targetUnit.startingWords.firstOrNull()
     val targetWordText = word?.wordTamil ?: exercise.targetUnit.keywordTamil
 
@@ -711,7 +718,7 @@ fun VocabularyWordSpeechView(
     // Kili: touch her for help with this word (spell it, then in parts, then the whole word); she cheers on a pass
     val kili = remember { KiliHelperState(audioEngine) }
     val kiliPlan = remember(targetWordText) { KiliCoach.planForWord(targetWordText) }
-    LaunchedEffect(isPassed) { if (isPassed) kili.cheer("மிகச் சிறப்பு!") }
+    LaunchedEffect(isPassed) { if (isPassed) kili.cheer(cheer) }
 
     val speechEngine = remember(exercise.id, targetWordText) {
         SpeechRecognizerEngine(context = context, localeTag = speechLocale) { speechState ->
@@ -730,7 +737,7 @@ fun VocabularyWordSpeechView(
                     if (isAccurate) {
                         isPassed = true
                         speechStatusText = context.getString(R.string.ui_recognized, targetWordText)
-                        audioEngine.speakText("சரியாக சொன்னாய்!")
+                        audioEngine.speakText(saidRight)
                         onSpeechPass(false)
                     } else {
                         speechStatusText = context.getString(R.string.ui_heard_retry, speechState.topMatch)
@@ -850,7 +857,7 @@ fun VocabularyWordSpeechView(
 
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = word?.wordEnglish ?: exercise.targetUnit.keywordEnglish,
+                    text = word?.let { LocalMeanings.current.of(it.concept, it.wordEnglish) } ?: exercise.targetUnit.keywordEnglish,
                     fontSize = 18.sp,
                     color = BoliTextSecondaryLight
                 )
@@ -934,6 +941,10 @@ fun SayLetterView(
     onSpeechPass: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
+    val cheer = LocalPackLabels.current.spoken("praise")
+    val saidRight = LocalPackLabels.current.spoken("said_right")
+    val curriculum = LocalCurriculum.current
+    val hasVoice = LocalHasVoice.current
     var isListening by remember { mutableStateOf(false) }
     var speechStatusText by remember { mutableStateOf(context.getString(R.string.ui_tap_mic_sound)) }
     var isPassed by remember { mutableStateOf(false) }
@@ -947,7 +958,7 @@ fun SayLetterView(
     val unit = exercise.targetUnit
     // The sound is judged against how TTS says this letter AND how it says its sibling letters (minus its short/long twin)
     val peerUnits = remember(unit.id) {
-        SoundSiblings.comparisonPeers(unit, CurriculumRepository.poolFor(unit))
+        SoundSiblings.comparisonPeers(unit, curriculum.poolFor(unit))
     }
     val soundRecorder = remember { IsolatedSoundRecorder() }
     val mainHandler = remember { Handler(Looper.getMainLooper()) }
@@ -955,7 +966,7 @@ fun SayLetterView(
     // Kili: touch her for help with this letter (its sound, then an example word); she cheers when the sound is accepted
     val kili = remember { KiliHelperState(audioEngine) }
     val kiliPlan = remember(unit.id) { KiliCoach.planForLetter(unit.text, unit.keywordTamil) }
-    LaunchedEffect(isPassed) { if (isPassed) kili.cheer("மிகச் சிறப்பு!") }
+    LaunchedEffect(isPassed) { if (isPassed) kili.cheer(cheer) }
 
     // Build the TTS reference sounds (this letter first, then its siblings) in the background
     LaunchedEffect(unit.id) {
@@ -992,14 +1003,14 @@ fun SayLetterView(
                         speechStatusText = if (match == SoundMatch.EXACT) {
                             context.getString(R.string.ui_recognized, heard)
                         } else {
-                            context.getString(R.string.ui_good_heard, heard, exercise.targetUnit.phonicsSound)
+                            context.getString(R.string.ui_good_heard, heard, exercise.targetUnit.soundLabel)
                         }
-                        audioEngine.speakText("சரியாக சொன்னாய்!")
+                        audioEngine.speakText(saidRight)
                         onSpeechPass(false)
                     } else {
                         // Show top 3 candidates so we can diagnose what ASR returned
                         val topCandidates = speechState.candidates.take(3).joinToString(", ") { "'$it'" }
-                        speechStatusText = context.getString(R.string.ui_heard_speak, topCandidates, exercise.targetUnit.phonicsSound)
+                        speechStatusText = context.getString(R.string.ui_heard_speak, topCandidates, exercise.targetUnit.soundLabel)
                     }
                 }
                 is SpeechState.Error -> {
@@ -1034,12 +1045,12 @@ fun SayLetterView(
         when (result.verdict) {
             AcousticSoundMatcher.Verdict.MATCH -> {
                 isPassed = true
-                speechStatusText = context.getString(R.string.ui_sound_matches, unit.phonicsSound)
-                audioEngine.speakText("சரியாக சொன்னாய்!")
+                speechStatusText = context.getString(R.string.ui_sound_matches, unit.soundLabel)
+                audioEngine.speakText(saidRight)
                 onSpeechPass(false)
             }
             AcousticSoundMatcher.Verdict.NO_MATCH ->
-                startWordFallback(context.getString(R.string.ui_no_match, unit.phonicsSound))
+                startWordFallback(context.getString(R.string.ui_no_match, unit.soundLabel))
             AcousticSoundMatcher.Verdict.NOT_VOICED ->
                 startWordFallback(context.getString(R.string.ui_not_voiced))
             AcousticSoundMatcher.Verdict.TOO_QUIET,
@@ -1063,7 +1074,7 @@ fun SayLetterView(
         audioEngine.stop() // don't record our own TTS voice
         isListening = true
         isRecordingSound = true
-        speechStatusText = context.getString(R.string.ui_listening_sound, unit.phonicsSound)
+        speechStatusText = context.getString(R.string.ui_listening_sound, unit.soundLabel)
         soundRecorder.start(
             onSpeechStarted = { speechStatusText = context.getString(R.string.ui_hearing) }
         ) { outcome ->
@@ -1153,7 +1164,7 @@ fun SayLetterView(
         // Target Letter Card
         Card(
             modifier = Modifier
-                .size(180.dp)
+                .width(180.dp)
                 .clickable { audioEngine.speakText(exercise.targetUnit.text) },
             shape = RoundedCornerShape(32.dp),
             colors = CardDefaults.cardColors(
@@ -1162,7 +1173,7 @@ fun SayLetterView(
             elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
         ) {
             Box(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 180.dp).padding(vertical = 4.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -1197,15 +1208,18 @@ fun SayLetterView(
         val soundCheckReady = referenceTick >= 0 &&
                 ReferenceSoundBank.get(unit) != null &&
                 ReferenceSoundBank.available(peerUnits).size >= AcousticSoundMatcher.MIN_PEERS
-        Text(
-            text = if (soundCheckReady) {
-                stringResource(R.string.ui_sound_ready)
-            } else {
-                stringResource(R.string.ui_sound_preparing)
-            },
-            fontSize = 14.sp,
-            color = BoliTextSecondaryLight
-        )
+        // Without a voice there is nothing to compare the child with, so there is nothing to wait for
+        if (hasVoice) {
+            Text(
+                text = if (soundCheckReady) {
+                    stringResource(R.string.ui_sound_ready)
+                } else {
+                    stringResource(R.string.ui_sound_preparing)
+                },
+                fontSize = 14.sp,
+                color = BoliTextSecondaryLight
+            )
+        }
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -1280,18 +1294,19 @@ fun SayLetterView(
     }
 }
 
-/** The task line of a Tamil lesson step, in the interface language. */
-private fun lessonPrompt(context: android.content.Context, exercise: LessonExercise): String {
+/** The task line of a lesson step, in the interface language. */
+private fun lessonPrompt(context: android.content.Context, exercise: LessonExercise, meanings: MeaningLookup): String {
     val unit = exercise.targetUnit
     return when (exercise.type) {
-        ExerciseType.PRECURSOR_HEAR_SOUND -> context.getString(R.string.ui_prompt_sound, unit.phonicsSound)
+        ExerciseType.PRECURSOR_HEAR_SOUND -> context.getString(R.string.ui_prompt_sound, unit.soundLabel)
         ExerciseType.LISTENING_SKILL_TEST -> context.getString(R.string.ui_prompt_listen)
-        ExerciseType.READING_SKILL_TEST -> context.getString(R.string.ui_prompt_word, unit.text)
+        ExerciseType.READING_SKILL_TEST ->
+            context.getString(if (exercise.asksContains) R.string.ui_prompt_word_contains else R.string.ui_prompt_word, unit.text)
         ExerciseType.WRITING_SKILL_TEST -> context.getString(R.string.ui_prompt_trace, unit.text)
         ExerciseType.FREEHAND_WRITING_TEST -> context.getString(R.string.ui_prompt_write, unit.text)
-        ExerciseType.SPEECH_PRECURSOR_TEST -> context.getString(R.string.ui_prompt_say, unit.phonicsSound)
+        ExerciseType.SPEECH_PRECURSOR_TEST -> context.getString(R.string.ui_prompt_say, unit.soundLabel)
         ExerciseType.SINGLE_LETTER_MEANING_TEST -> exercise.singleLetterWord?.let {
-            context.getString(R.string.ui_prompt_meaning, it.letter, it.meaningEnglish, it.meaningTamil)
+            context.getString(R.string.ui_prompt_meaning, it.letter, meanings.of(it.concept, it.meaningEnglish), it.meaningTamil)
         } ?: exercise.promptText
         else -> exercise.promptText
     }

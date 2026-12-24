@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_lang_en">અંગ્રેજી</string>
+    <string name="ui_lang_as">આસામી</string>
+    <string name="ui_lang_bn">બાંગ્લા</string>
+    <string name="ui_lang_brx">બોડો</string>
+    <string name="ui_lang_doi">ડોગ્રી</string>
+    <string name="ui_lang_gu">ગુજરાતી</string>
+    <string name="ui_lang_hi">હિન્દી</string>
+    <string name="ui_lang_kn">કન્નડ</string>
+    <string name="ui_lang_ks">કાશ્મીરી</string>
+    <string name="ui_lang_kok">કોંકણી</string>
+    <string name="ui_lang_mai">મૈથિલી</string>
+    <string name="ui_lang_ml">મલયાલમ</string>
+    <string name="ui_lang_mni">મણિપુરી</string>
+    <string name="ui_lang_mr">મરાઠી</string>
+    <string name="ui_lang_ne">નેપાળી</string>
+    <string name="ui_lang_or">ઉડિયા</string>
+    <string name="ui_lang_pa">પંજાબી</string>
+    <string name="ui_lang_sa">સંસ્કૃત</string>
+    <string name="ui_lang_sat">સંતાલી</string>
+    <string name="ui_lang_sd">સિંધી</string>
+    <string name="ui_lang_ta">તમિલ</string>
+    <string name="ui_lang_te">તેલુગુ</string>
+    <string name="ui_lang_ur">ઉર્દૂ</string>
+</resources>

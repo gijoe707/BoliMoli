@@ -72,6 +72,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -309,7 +310,10 @@ fun KidsButton(
                 Text(
                     text = label,
                     color = if (enabled) contentColor else DisabledInk,
-                    style = BoliText.button.copy(fontFamily = KidsTamil, fontSize = 16.sp, lineHeight = 24.sp),
+                    // Its own direction, so that "!" ends an Urdu line on the left
+                    style = BoliText.button.copy(
+                        fontFamily = KidsTamil, fontSize = 16.sp, lineHeight = 24.sp, textDirection = TextDirection.Content
+                    ),
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -626,12 +630,14 @@ fun KidsLetterTile(
                         onTextLayout = { if (it.didOverflowWidth && letterSize > 20.sp) letterSize *= 0.9f }
                     )
                 }
-                Text(
-                    text = phonics,
-                    style = BoliText.caption.copy(fontFamily = KidsTamil),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+                if (phonics.isNotBlank()) {
+                    Text(
+                        text = phonics,
+                        style = BoliText.caption.copy(fontFamily = KidsTamil),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
         }
         // On the rim of the tile, so the marks never cover the letter

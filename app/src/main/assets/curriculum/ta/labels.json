@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "அ",
+    "consonant": "க"
+  },
+  "stops": {
+    "vowels": "உயிர்",
+    "consonants": "மெய்",
+    "reading": "வாசிப்பு",
+    "vocabulary": "சொற்கள்",
+    "stories": "கதைகள்",
+    "quiz": "சோதனை",
+    "own_text": "என் உரை"
+  },
+  "menu": {
+    "home": "முகப்பு",
+    "letters": "எழுத்துகள்",
+    "vowels": "உயிர் எழுத்துகள்",
+    "consonants": "மெய் எழுத்துகள்",
+    "practice": "பயிற்சி",
+    "vocabulary": "வார்த்தை உச்சரிப்பு",
+    "grouped_reading": "வாசிப்புப் பயிற்சி",
+    "quiz": "அறிவு சோதனை",
+    "reading": "வாசிப்பு",
+    "stories": "கதை வாசித்தல்",
+    "custom": "உரை வாசிப்பு",
+    "parents": "பெற்றோர் மற்றும் தகவல்",
+    "parent_dashboard": "பெற்றோர் பகுதி",
+    "switch_profile": "சுயவிவரத்தை மாற்று",
+    "licenses": "உரிமங்கள்",
+    "lesson": "பாடம்",
+    "continue": "தொடரவும்",
+    "said_it": "நான் சொன்னேன்",
+    "practise_words": "சொல் பயிற்சி"
+  },
+  "parent": {
+    "profiles": "சுயவிவரங்கள்",
+    "add": "சேர்",
+    "switch": "மாற்று",
+    "delete": "நீக்கு",
+    "cancel": "ரத்து",
+    "letters_learned": "கற்ற எழுத்துகள்",
+    "needs_attention": "கவனிக்க வேண்டும்",
+    "today_practice": "இன்றைய பயிற்சி",
+    "weak_sounds": "கவனிக்க வேண்டிய ஒலிகள்",
+    "mastery_map": "தேர்ச்சி வரைபடம்",
+    "daily_goal": "தினசரி இலக்கு",
+    "music": "பின்னணி இசை",
+    "export": "அறிக்கை பகிர்தல்",
+    "share": "பகிர்",
+    "close": "மூடு",
+    "active_profile": "செயலில் உள்ள மாணவர்",
+    "new_profile": "புதிய சுயவிவரம்",
+    "edit_profile": "சுயவிவரத்தைத் திருத்து",
+    "save": "சேமி"
+  },
+  "categories": {
+    "numbers": "எண்கள்",
+    "days": "வாரத்தின் நாட்கள்",
+    "months": "தமிழ் மாதங்கள்",
+    "body_parts": "உடலின் உறுப்புகள்",
+    "family": "உறவுகள்",
+    "animals": "விலங்குகள் & பறவைகள்",
+    "colors": "நிறங்கள்",
+    "flowers": "மலர்கள்",
+    "greetings": "வணக்கம் & வாழ்த்துகள்",
+    "phrases": "சொலவடைகள் & பழமொழிகள்",
+    "food": "உணவு",
+    "fruits_vegetables": "பழங்களும் காய்கறிகளும்",
+    "home": "வீட்டில்",
+    "school": "பள்ளியில்",
+    "nature": "இயற்கை",
+    "vehicles": "வாகனங்கள்",
+    "actions": "செயல் சொற்கள்",
+    "describing": "பண்புச் சொற்கள்",
+    "opposites": "எதிர்ச்சொற்கள்"
+  },
+  "sections": {
+    "consonant": "மெய்",
+    "syllables": "உயிர்மெய்",
+    "special": "ஆய்த எழுத்து"
+  },
+  "spoken": {
+    "praise": "மிகச் சிறப்பு!",
+    "said_right": "சரியாக சொன்னாய்!",
+    "correct": "சரி!",
+    "accepted": "உச்சரிப்பு ஏற்கப்பட்டது!",
+    "try_again": "மீண்டும் முயலுங்கள்",
+    "test_done": "வாழ்த்துகள்! தொடர் சோதனையை வெற்றிகரமாக நிறைவு செய்தீர்கள்!"
+  }
+}

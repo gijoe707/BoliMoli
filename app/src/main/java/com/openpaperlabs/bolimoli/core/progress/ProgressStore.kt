@@ -2,6 +2,7 @@ package com.openpaperlabs.bolimoli.core.progress
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.openpaperlabs.bolimoli.core.language.VocabularyCategoryIds
 import java.time.LocalDate
 
 /**
@@ -140,6 +141,34 @@ object ProgressLogic {
      */
     fun restoreCompletedActivities(saved: Set<String>, stars: Map<String, Int>): Set<String> =
         saved + stars.filter { (key, value) -> value > 0 && key != ActivityKeys.QUIZ }.keys
+
+    /**
+     * Pack words used to be in one common category. This moves "said" and "heard" words to the categories they are in
+     * now, so no finished word is lost. A category in which every word was already said is finished too; it gets no
+     * new stars, and the stars of the old category stay in the total.
+     *
+     * @param categoriesByWord the categories each word of the language is in now
+     */
+    fun moveOldVocabulary(state: ProgressState, categoriesByWord: Map<String, List<String>>): ProgressState {
+        val common = VocabularyCategoryIds.COMMON
+        var keys = state.completedActivityKeys
+        val touched = mutableSetOf<String>()
+        for (prefix in listOf(ActivityKeys.WORD_SAID_PREFIX, ActivityKeys.WORD_HEARD_PREFIX)) {
+            val old = "$prefix${common}_"
+            keys.filter { it.startsWith(old) }.forEach { key ->
+                val word = key.removePrefix(old)
+                val homes = categoriesByWord[word].orEmpty()
+                if (homes.isNotEmpty() && common !in homes) {
+                    keys = keys - key + homes.map { "$prefix${it}_$word" }
+                    touched += homes
+                }
+            }
+        }
+        if (touched.isEmpty()) return state
+        val words = categoriesByWord.flatMap { (word, homes) -> homes.map { it to word } }.groupBy({ it.first }, { it.second })
+        val finished = touched.filter { id -> words.getValue(id).all { ActivityKeys.wordSaid(id, it) in keys } }
+        return state.copy(completedActivityKeys = keys + finished.map(ActivityKeys::vocabulary))
+    }
 
     fun addStudySeconds(state: ProgressState, seconds: Int, today: Long): ProgressState {
         val capped = seconds.coerceAtMost(MAX_LESSON_VISIT_SECONDS)

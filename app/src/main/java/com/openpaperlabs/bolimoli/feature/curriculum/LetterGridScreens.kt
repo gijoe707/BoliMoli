@@ -1,5 +1,10 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
+import com.openpaperlabs.bolimoli.ui.nav.InterfaceDirection
+import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
+import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
+import com.openpaperlabs.bolimoli.ui.nav.LocalPackLabels
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -52,23 +57,23 @@ import com.openpaperlabs.bolimoli.ui.theme.kidsSky
 private const val GRID_COLUMNS = 4
 
 // ---------------------------------------------------------------------------------------------
-// Page 1: Vowels (12 uyir + ஃ aytham)
+// Page 1: Vowels (in Tamil: 12 uyir + ஃ aytham)
 // ---------------------------------------------------------------------------------------------
 
-/** Vowels on their own page. Each tile opens that letter's own exercise set. */
+/** Vowels on their own page, then the special letters. Each tile opens that letter's own exercise set. */
 @Composable
 fun VowelsScreen(
     onBack: () -> Unit,
     onOpenUnit: (unitId: String) -> Unit,
     progress: ProgressState = ProgressState(),
-    packUnits: List<PhonicsUnit>? = null,
-    titleTamil: String = "உயிர் எழுத்துகள்",
-    subtitle: String = stringResource(R.string.ui_tap_to_practise),
     modifier: Modifier = Modifier
 ) {
-    val vowels = packUnits?.filter { it.kind == UnitKind.UYIR || it.kind == UnitKind.AYTHAM }
-        ?: CurriculumRepository.VOWEL_UNITS
-    val nextUp = nextUnitId(progress, if (packUnits == null) vowels + CurriculumRepository.UNIT_AYTHAM else vowels)
+    val page = LocalCurriculum.current.vowelsPage
+    val (special, vowels) = page.partition { it.kind == UnitKind.AYTHAM }
+    val nextUp = nextUnitId(progress, page)
+    // Tamil's one special letter has a name of its own; in a pack they are signs such as the anusvara
+    val isAytham = special.singleOrNull()?.id == CurriculumRepository.UNIT_AYTHAM.id
+    val specialTitle = LocalPackLabels.current.section("special")
     GridPage(
         modifier = modifier
     ) {
@@ -80,55 +85,50 @@ fun VowelsScreen(
                 bobbing = unit.id == nextUp
             )
         }
-        if (packUnits == null) {
+        if (isAytham) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                SectionLabel(titleTamil = "ஆய்த எழுத்து", subtitle = stringResource(R.string.ui_aytham))
+                SectionLabel(titleTamil = specialTitle, subtitle = stringResource(R.string.ui_aytham))
             }
-            item(key = CurriculumRepository.UNIT_AYTHAM.id) {
-                UnitTile(
-                    unit = CurriculumRepository.UNIT_AYTHAM,
-                    onClick = { onOpenUnit(CurriculumRepository.UNIT_AYTHAM.id) },
-                    progress = PathProgress.unit(progress, CurriculumRepository.UNIT_AYTHAM.id),
-                    bobbing = CurriculumRepository.UNIT_AYTHAM.id == nextUp
-                )
-            }
+        }
+        items(special, key = { it.id }) { unit ->
+            UnitTile(
+                unit = unit,
+                onClick = { onOpenUnit(unit.id) },
+                progress = PathProgress.unit(progress, unit.id),
+                bobbing = unit.id == nextUp
+            )
         }
     }
 }
 
 // ---------------------------------------------------------------------------------------------
-// Page 2: Consonants (18) - a grid of grids. Each tile opens that consonant's own page.
+// Page 2: Consonants - a grid of grids. A tile opens that consonant's own page, or its lesson when
+// the consonant has no vowel-sign forms.
 // ---------------------------------------------------------------------------------------------
 
 @Composable
 fun ConsonantsScreen(
     onBack: () -> Unit,
     onOpenFamily: (familyIndex: Int) -> Unit,
-    packUnits: List<PhonicsUnit>? = null,
+    onOpenUnit: (unitId: String) -> Unit,
     progress: ProgressState = ProgressState(),
-    onOpenPackUnit: (unitId: String) -> Unit = {},
-    titleTamil: String = "மெய் எழுத்துகள்",
     modifier: Modifier = Modifier
 ) {
-    val consonants = packUnits?.filter { it.kind == UnitKind.MEI }
-    val families = CurriculumRepository.CONSONANT_FAMILIES
+    val families = LocalCurriculum.current.families
     val familyProgress = families.map { family -> PathProgress.units(progress, family.units.map { it.id }) }
-    val nextUnit = consonants?.let { nextUnitId(progress, it) }
     val nextFamily = PathProgress.nextUp(familyProgress)
     GridPage(
         modifier = modifier
     ) {
-        if (consonants != null) {
-            items(consonants, key = { it.id }) { unit ->
+        itemsIndexed(families, key = { _, family -> family.index }) { position, family ->
+            if (family.uyirmei.isEmpty()) {
                 UnitTile(
-                    unit = unit,
-                    onClick = { onOpenPackUnit(unit.id) },
-                    progress = PathProgress.unit(progress, unit.id),
-                    bobbing = unit.id == nextUnit
+                    unit = family.mei,
+                    onClick = { onOpenUnit(family.mei.id) },
+                    progress = familyProgress[position],
+                    bobbing = position == nextFamily
                 )
-            }
-        } else {
-            itemsIndexed(families, key = { _, family -> family.index }) { position, family ->
+            } else {
                 FamilyTile(
                     family = family,
                     onClick = { onOpenFamily(family.index) },
@@ -152,20 +152,22 @@ fun ConsonantFamilyScreen(
     progress: ProgressState = ProgressState(),
     modifier: Modifier = Modifier
 ) {
-    val family = CurriculumRepository.getFamily(familyIndex)
+    val family = LocalCurriculum.current.family(familyIndex)
     if (family == null) {
         // Shouldn't happen (index comes from the consonant grid); fall back instead of crashing.
         LaunchedEffect(Unit) { onBack() }
         return
     }
-    val ordered = listOf(family.mei) + family.uyirmei
-    val nextUp = nextUnitId(progress, ordered)
+    val nextUp = nextUnitId(progress, family.units)
+    val labels = LocalPackLabels.current
+    // Only the Tamil letter carries a pulli; the consonants of the other languages stand for a whole syllable
+    val consonantNote = if (family.mei.text.endsWith(TamilTextSegmenter.PULLI)) R.string.ui_consonant_pulli else R.string.ui_menu_consonants
 
     GridPage(
         modifier = modifier
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
-            SectionLabel(titleTamil = "${family.mei.text}  ·  மெய்", subtitle = stringResource(R.string.ui_consonant_pulli))
+            SectionLabel(titleTamil = "${family.mei.text}  ·  ${labels.section("consonant")}", subtitle = stringResource(consonantNote))
         }
         item(key = family.mei.id) {
             UnitTile(
@@ -175,8 +177,10 @@ fun ConsonantFamilyScreen(
                 bobbing = family.mei.id == nextUp
             )
         }
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            SectionLabel(titleTamil = "உயிர்மெய்", subtitle = stringResource(R.string.ui_consonant_vowels, family.uyirmei.size))
+        if (family.uyirmei.isNotEmpty()) {
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                SectionLabel(titleTamil = labels.section("syllables"), subtitle = stringResource(R.string.ui_consonant_vowels, family.uyirmei.size))
+            }
         }
         items(family.uyirmei, key = { it.id }) { unit ->
             UnitTile(
@@ -208,15 +212,18 @@ private fun GridPage(
             .kidsSky()
             .padding(16.dp)
     ) {
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(if (wide) 6 else GRID_COLUMNS),
-            // Room for the marks on the rim of the first and last row
-            contentPadding = PaddingValues(vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.fillMaxSize(),
-            content = content
-        )
+        // The letters start on the side where the learning language starts to read
+        LearningDirection {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(if (wide) 6 else GRID_COLUMNS),
+                // Room for the marks on the rim of the first and last row
+                contentPadding = PaddingValues(vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.fillMaxSize(),
+                content = content
+            )
+        }
     }
 }
 
@@ -227,10 +234,12 @@ private fun SectionLabel(titleTamil: String, subtitle: String) {
             text = titleTamil,
             style = BoliText.tamilTitle
         )
-        Text(
-            text = subtitle,
-            style = BoliText.caption
-        )
+        InterfaceDirection {
+            Text(
+                text = subtitle,
+                style = BoliText.caption
+            )
+        }
     }
 }
 
@@ -272,7 +281,7 @@ private fun FamilyTile(
 ) {
     KidsLetterTile(
         letter = family.mei.text,
-        phonics = "${family.mei.phonicsSound} · ${family.units.size}",
+        phonics = listOf(leftToRight(family.mei.phonicsSound), "${family.units.size}").filter { it.isNotBlank() }.joinToString(" · "),
         face = BoliConsonantContainer,
         ink = BoliConsonantText,
         lip = BoliConsonantLip,
@@ -283,3 +292,6 @@ private fun FamilyTile(
         modifier = modifier
     )
 }
+
+/** Keeps "/b/" together when it stands in a right-to-left line. */
+private fun leftToRight(text: String): String = if (text.isBlank()) text else "\u2066$text\u2069"

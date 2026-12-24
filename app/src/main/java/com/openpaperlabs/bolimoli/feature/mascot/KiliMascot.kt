@@ -1,7 +1,10 @@
 package com.openpaperlabs.bolimoli.feature.mascot
 
+import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
 import com.openpaperlabs.bolimoli.core.mascot.KiliCoach
 import com.openpaperlabs.bolimoli.R
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -342,23 +345,25 @@ fun KiliBubble(speech: KiliSpeech?, note: String?, modifier: Modifier = Modifier
                     color = BoliTextSecondaryLight
                 )
                 Spacer(modifier = Modifier.height(4.dp))
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    speech.parts.forEachIndexed { index, part ->
-                        val active = index == speech.activePart
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = if (active) BoliStarGold else BoliChipIdle
-                        ) {
-                            Text(
-                                text = part,
-                                fontSize = if (active) 24.sp else 24.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = if (active) BoliStarInk else BoliPurpleDark,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                            )
+                LearningDirection {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        speech.parts.forEachIndexed { index, part ->
+                            val active = index == speech.activePart
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = if (active) BoliStarGold else BoliChipIdle
+                            ) {
+                                Text(
+                                    text = part,
+                                    fontSize = if (active) 24.sp else 24.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (active) BoliStarInk else BoliPurpleDark,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                )
+                            }
                         }
                     }
                 }
@@ -366,6 +371,7 @@ fun KiliBubble(speech: KiliSpeech?, note: String?, modifier: Modifier = Modifier
                 Text(
                     text = note,
                     fontSize = 16.sp,
+                    style = LocalTextStyle.current.copy(textDirection = TextDirection.Content),
                     fontWeight = FontWeight.Bold,
                     color = BoliSuccessInk
                 )

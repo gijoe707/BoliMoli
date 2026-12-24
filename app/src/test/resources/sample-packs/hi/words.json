@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "words": [
+    {
+      "id": "hi:word_1",
+      "text": "आम",
+      "transliteration": "aam",
+      "englishMeaning": "Mango",
+      "difficulty": 1,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "fruits_vegetables",
+      "concept": "mango"
+    },
+    {
+      "id": "hi:word_2",
+      "text": "इमली",
+      "transliteration": "imlii",
+      "englishMeaning": "Tamarind",
+      "difficulty": 2,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 2,
+      "category": "fruits_vegetables",
+      "concept": "tamarind"
+    },
+    {
+      "id": "hi:word_3",
+      "text": "किताब",
+      "transliteration": "kitaab",
+      "englishMeaning": "Book",
+      "difficulty": 2,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "school",
+      "concept": "book"
+    },
+    {
+      "id": "hi:word_4",
+      "text": "कमल",
+      "transliteration": "kamal",
+      "englishMeaning": "Lotus",
+      "difficulty": 3,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "flowers",
+      "concept": "lotus"
+    },
+    {
+      "id": "hi:word_5",
+      "text": "मछली",
+      "transliteration": "machhlii",
+      "englishMeaning": "Fish",
+      "difficulty": 3,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 2,
+      "category": "animals",
+      "concept": "fish"
+    },
+    {
+      "id": "hi:word_6",
+      "text": "पानी",
+      "transliteration": "paanii",
+      "englishMeaning": "Water",
+      "difficulty": 4,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "food",
+      "concept": "water"
+    },
+    {
+      "id": "hi:word_7",
+      "text": "लड़का",
+      "transliteration": "ladkaa",
+      "englishMeaning": "Boy",
+      "difficulty": 4,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 2,
+      "category": "family",
+      "concept": "boy"
+    },
+    {
+      "id": "hi:word_8",
+      "text": "क्षमा",
+      "transliteration": "kshamaa",
+      "englishMeaning": "Sorry",
+      "difficulty": 5,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 3,
+      "category": "greetings",
+      "concept": "sorry"
+    },
+    {
+      "id": "hi:word_9",
+      "text": "अनार",
+      "transliteration": "anaar",
+      "englishMeaning": "Pomegranate",
+      "difficulty": 5,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "fruits_vegetables",
+      "concept": "pomegranate"
+    },
+    {
+      "id": "hi:word_10",
+      "text": "मीठा",
+      "transliteration": "miithaa",
+      "englishMeaning": "Sweet",
+      "difficulty": 6,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 2,
+      "category": "describing",
+      "concept": "sweet"
+    }
+  ]
+}

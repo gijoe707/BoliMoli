@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import androidx.compose.ui.text.style.TextDirection
 import com.openpaperlabs.bolimoli.R
 import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
@@ -168,7 +169,8 @@ fun CustomTextReaderScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 220.dp),
-                    textStyle = TextStyle(fontFamily = KidsTamil, fontSize = 20.sp, lineHeight = 30.sp),
+                    // The child may paste text of any script
+                    textStyle = TextStyle(fontFamily = KidsTamil, fontSize = 20.sp, lineHeight = 30.sp, textDirection = TextDirection.Content),
                     placeholder = { Text(stringResource(R.string.ui_paste_placeholder), fontSize = 20.sp) },
                     shape = RoundedCornerShape(16.dp),
                     colors = kidsFieldColors()
@@ -250,6 +252,7 @@ fun CustomTextReaderScreen(
         val distinct = remember(draftText) { extractDistinctLetters(draftText) }
         LetterSoundReviewDialog(
             distinctLetters = distinct,
+            speechLocale = speechLocale,
             onStartReading = {
                 showReviewDialog = false
                 restartScore()

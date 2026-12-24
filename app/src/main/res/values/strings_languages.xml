@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_lang_en">English</string>
+    <string name="ui_lang_as">Assamese</string>
+    <string name="ui_lang_bn">Bangla</string>
+    <string name="ui_lang_brx">Bodo</string>
+    <string name="ui_lang_doi">Dogri</string>
+    <string name="ui_lang_gu">Gujarati</string>
+    <string name="ui_lang_hi">Hindi</string>
+    <string name="ui_lang_kn">Kannada</string>
+    <string name="ui_lang_ks">Kashmiri</string>
+    <string name="ui_lang_kok">Konkani</string>
+    <string name="ui_lang_mai">Maithili</string>
+    <string name="ui_lang_ml">Malayalam</string>
+    <string name="ui_lang_mni">Manipuri</string>
+    <string name="ui_lang_mr">Marathi</string>
+    <string name="ui_lang_ne">Nepali</string>
+    <string name="ui_lang_or">Odia</string>
+    <string name="ui_lang_pa">Punjabi</string>
+    <string name="ui_lang_sa">Sanskrit</string>
+    <string name="ui_lang_sat">Santali</string>
+    <string name="ui_lang_sd">Sindhi</string>
+    <string name="ui_lang_ta">Tamil</string>
+    <string name="ui_lang_te">Telugu</string>
+    <string name="ui_lang_ur">Urdu</string>
+</resources>

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "hi:v_a",
+      "text": "अ",
+      "kind": "VOWEL",
+      "transliteration": "a",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:v_aa",
+      "text": "आ",
+      "kind": "VOWEL",
+      "transliteration": "aa",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:v_i",
+      "text": "इ",
+      "kind": "VOWEL",
+      "transliteration": "i",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:v_ii",
+      "text": "ई",
+      "kind": "VOWEL",
+      "transliteration": "ii",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:c_ka",
+      "text": "क",
+      "kind": "CONSONANT",
+      "transliteration": "ka",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:s_kaa",
+      "text": "का",
+      "kind": "SYLLABLE",
+      "transliteration": "kaa",
+      "difficulty": 1,
+      "base": "hi:c_ka",
+      "vowel": "hi:v_aa"
+    },
+    {
+      "id": "hi:s_ki",
+      "text": "कि",
+      "kind": "SYLLABLE",
+      "transliteration": "ki",
+      "difficulty": 1,
+      "base": "hi:c_ka",
+      "vowel": "hi:v_i"
+    },
+    {
+      "id": "hi:s_kii",
+      "text": "की",
+      "kind": "SYLLABLE",
+      "transliteration": "kii",
+      "difficulty": 1,
+      "base": "hi:c_ka",
+      "vowel": "hi:v_ii"
+    },
+    {
+      "id": "hi:c_ma",
+      "text": "म",
+      "kind": "CONSONANT",
+      "transliteration": "ma",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:s_maa",
+      "text": "मा",
+      "kind": "SYLLABLE",
+      "transliteration": "maa",
+      "difficulty": 1,
+      "base": "hi:c_ma",
+      "vowel": "hi:v_aa"
+    },
+    {
+      "id": "hi:s_mi",
+      "text": "मि",
+      "kind": "SYLLABLE",
+      "transliteration": "mi",
+      "difficulty": 1,
+      "base": "hi:c_ma",
+      "vowel": "hi:v_i"
+    },
+    {
+      "id": "hi:s_mii",
+      "text": "मी",
+      "kind": "SYLLABLE",
+      "transliteration": "mii",
+      "difficulty": 1,
+      "base": "hi:c_ma",
+      "vowel": "hi:v_ii"
+    },
+    {
+      "id": "hi:c_nga",
+      "text": "ङ",
+      "kind": "CONSONANT",
+      "transliteration": "nga",
+      "difficulty": 1
+    },
+    {
+      "id": "hi:c_dda",
+      "text": "ड़",
+      "kind": "CONSONANT",
+      "transliteration": "rda",
+      "difficulty": 1,
+      "containsOnly": true
+    },
+    {
+      "id": "hi:c_ksha",
+      "text": "क्ष",
+      "kind": "CONSONANT",
+      "transliteration": "ksha",
+      "difficulty": 1
+    }
+  ]
+}

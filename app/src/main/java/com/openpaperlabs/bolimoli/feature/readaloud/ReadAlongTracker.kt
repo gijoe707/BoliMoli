@@ -231,8 +231,8 @@ class ReadAlongTracker(
      * middle of the word ([wordDone] false) only identical letters fit; afterwards close is good enough.
      */
     private fun score(spoken: String, target: String, wordDone: Boolean): Float {
-        var s = WordMatching.key(spoken)
-        var t = WordMatching.key(target)
+        var s = WordMatching.fold(WordMatching.key(spoken))
+        var t = WordMatching.fold(WordMatching.key(target))
         if (ignorePulli) {
             s = WordMatching.withoutPulli(s)
             t = WordMatching.withoutPulli(t)

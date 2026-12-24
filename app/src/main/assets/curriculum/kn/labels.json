@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "ಅ",
+    "consonant": "ಕ"
+  },
+  "stops": {
+    "vowels": "ಅಚ್ಚು",
+    "consonants": "ವ್ಯಂಜನ",
+    "reading": "ಓದು",
+    "vocabulary": "ಪದಗಳು",
+    "stories": "ಕಥೆಗಳು",
+    "quiz": "ಪರೀಕ್ಷೆ",
+    "own_text": "ನನ್ನ ಬರಹ"
+  },
+  "menu": {
+    "home": "ಮುಖಪುಟ",
+    "letters": "ಅಕ್ಷರಗಳು",
+    "vowels": "ಸ್ವರಗಳು",
+    "consonants": "ವ್ಯಂಜನಗಳು",
+    "practice": "ಅಭ್ಯಾಸ",
+    "vocabulary": "ಪದಗಳು ಮತ್ತು ಉಚ್ಚಾರ",
+    "grouped_reading": "ಓದುವ ಅಭ್ಯಾಸ",
+    "quiz": "ಜ್ಞಾನ ಪರೀಕ್ಷೆ",
+    "reading": "ಓದು",
+    "stories": "ಕಥೆ ಓದುವಿಕೆ",
+    "custom": "ನಿಮ್ಮ ಬರಹ",
+    "parents": "ಪೋಷಕರು ಮತ್ತು ಮಾಹಿತಿ",
+    "parent_dashboard": "ಪೋಷಕರ ವಿಭಾಗ",
+    "switch_profile": "ಪ್ರೊಫೈಲ್ ಬದಲಿಸಿ",
+    "licenses": "ಪರವಾನಗಿಗಳು",
+    "lesson": "ಪಾಠ",
+    "continue": "ಮುಂದುವರಿಸಿ",
+    "said_it": "ನಾನು ಹೇಳಿದೆ",
+    "practise_words": "ಪದ ಅಭ್ಯಾಸ"
+  },
+  "parent": {
+    "profiles": "ಪ್ರೊಫೈಲ್‌ಗಳು",
+    "add": "ಸೇರಿಸಿ",
+    "switch": "ಬದಲಿಸಿ",
+    "delete": "ಅಳಿಸಿ",
+    "cancel": "ರದ್ದು",
+    "letters_learned": "ಕಲಿತ ಅಕ್ಷರಗಳು",
+    "needs_attention": "ಗಮನಿಸಿ",
+    "today_practice": "ಇಂದಿನ ಅಭ್ಯಾಸ",
+    "weak_sounds": "ದುರ್ಬಲ ಧ್ವನಿಗಳು",
+    "mastery_map": "ಪ್ರಾವೀಣ್ಯ ನಕ್ಷೆ",
+    "daily_goal": "ದೈನಂದಿನ ಗುರಿ",
+    "music": "ಹಿನ್ನೆಲೆ ಸಂಗೀತ",
+    "export": "ವರದಿ ಹಂಚಿ",
+    "share": "ಹಂಚಿ",
+    "close": "ಮುಚ್ಚಿ",
+    "active_profile": "ಸಕ್ರಿಯ ಪ್ರೊಫೈಲ್",
+    "new_profile": "ಹೊಸ ಪ್ರೊಫೈಲ್",
+    "edit_profile": "ಪ್ರೊಫೈಲ್ ಸಂಪಾದಿಸಿ",
+    "save": "ಉಳಿಸಿ"
+  },
+  "categories": {
+    "numbers": "ಸಂಖ್ಯೆಗಳು",
+    "days": "ವಾರದ ದಿನಗಳು",
+    "months": "ತಿಂಗಳುಗಳು",
+    "body_parts": "ದೇಹದ ಭಾಗಗಳು",
+    "family": "ಕುಟುಂಬ",
+    "animals": "ಪ್ರಾಣಿಗಳು ಮತ್ತು ಹಕ್ಕಿಗಳು",
+    "colors": "ಬಣ್ಣಗಳು",
+    "flowers": "ಹೂವುಗಳು",
+    "greetings": "ಶುಭಾಶಯಗಳು",
+    "phrases": "ಗಾದೆಗಳು",
+    "food": "ಆಹಾರ",
+    "fruits_vegetables": "ಹಣ್ಣುಗಳು ಮತ್ತು ತರಕಾರಿಗಳು",
+    "home": "ಮನೆಯಲ್ಲಿ",
+    "school": "ಶಾಲೆಯಲ್ಲಿ",
+    "nature": "ಪ್ರಕೃತಿ",
+    "vehicles": "ವಾಹನಗಳು",
+    "actions": "ಕ್ರಿಯಾ ಪದಗಳು",
+    "describing": "ವರ್ಣನೆಯ ಪದಗಳು",
+    "opposites": "ವಿರುದ್ಧ ಪದಗಳು"
+  },
+  "sections": {
+    "consonant": "ವ್ಯಂಜನ",
+    "syllables": "ಕಾಗುಣಿತ",
+    "special": "ವಿಶೇಷ ಅಕ್ಷರ"
+  },
+  "spoken": {
+    "praise": "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ!",
+    "said_right": "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ!",
+    "correct": "ಸರಿ!",
+    "accepted": "ಉಚ್ಚಾರ ಸರಿ!",
+    "try_again": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+    "test_done": "ಪರೀಕ್ಷೆ ಮುಗಿಯಿತು!"
+  }
+}

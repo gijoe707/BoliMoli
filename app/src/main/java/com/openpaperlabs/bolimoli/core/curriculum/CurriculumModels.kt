@@ -10,7 +10,8 @@ data class SingleLetterWord(
     val letter: String,
     val meaningTamil: String,
     val meaningEnglish: String,
-    val transliteration: String
+    val transliteration: String,
+    val concept: String? = conceptKey(meaningEnglish)
 )
 
 /**
@@ -24,7 +25,9 @@ data class StartingSoundWord(
     val transliteration: String,
     val syllables: List<String> = emptyList(),
     /** Key of the programmatically drawn picture (see WordIllustration), e.g. "crow", "mother_baby" */
-    val illustration: String = ""
+    val illustration: String = "",
+    /** Shared English key, e.g. "ship". Finds the meaning in the interface language. */
+    val concept: String? = null
 )
 
 data class PhonicsUnit(
@@ -39,7 +42,10 @@ data class PhonicsUnit(
     val singleLetterWord: SingleLetterWord? = null,
     val startingWords: List<StartingSoundWord> = emptyList(),
     val description: String = ""
-)
+) {
+    /** How a task line names the sound: "/ka/", or the letter itself while its transliteration is not known. */
+    val soundLabel: String get() = phonicsSound.ifBlank { text }
+}
 
 enum class ExerciseType {
     PRECURSOR_HEAR_SOUND,       // Listen to precursor isolated sound
@@ -61,7 +67,9 @@ data class ExerciseOption(
     val id: String,
     val text: String,
     val subtext: String = "",
-    val isCorrect: Boolean = false
+    val isCorrect: Boolean = false,
+    /** For a word: finds its meaning in the interface language. [subtext] is the English one. */
+    val concept: String? = null
 )
 
 /**
@@ -77,7 +85,9 @@ data class LessonExercise(
     val options: List<ExerciseOption> = emptyList(),
     val templateStrokes: List<List<NormalizedPoint>> = emptyList(),
     val targetWord: StartingSoundWord? = null,
-    val singleLetterWord: SingleLetterWord? = null
+    val singleLetterWord: SingleLetterWord? = null,
+    /** The word step asks which word contains the letter, because no word starts with it. */
+    val asksContains: Boolean = false
 )
 
 data class LetterGroup(
@@ -92,6 +102,7 @@ data class LetterGroup(
 /**
  * One consonant and everything built from it: the mei (e.g. க்) plus its 12 uyirmei forms
  * (க, கா, கி, கீ, கு, கூ, கெ, கே, கை, கொ, கோ, கௌ) = 13 letters, each with its own exercise set.
+ * In another language [mei] is the plain consonant and [uyirmei] its vowel-sign forms; a pack may have none.
  *
  * @param index 1-based position of the consonant in the Tamil alphabet order (க் = 1 ... ன் = 18)
  */

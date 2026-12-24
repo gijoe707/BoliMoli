@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "sat:v_o",
+      "text": "ᱚ",
+      "kind": "VOWEL",
+      "transliteration": "o",
+      "difficulty": 1
+    },
+    {
+      "id": "sat:v_a",
+      "text": "ᱟ",
+      "kind": "VOWEL",
+      "transliteration": "a",
+      "difficulty": 1
+    },
+    {
+      "id": "sat:v_i",
+      "text": "ᱤ",
+      "kind": "VOWEL",
+      "transliteration": "i",
+      "difficulty": 1
+    },
+    {
+      "id": "sat:v_u",
+      "text": "ᱩ",
+      "kind": "VOWEL",
+      "transliteration": "u",
+      "difficulty": 1
+    },
+    {
+      "id": "sat:c_k",
+      "text": "ᱠ",
+      "kind": "CONSONANT",
+      "transliteration": "k",
+      "difficulty": 1
+    },
+    {
+      "id": "sat:s_ka",
+      "text": "ᱠᱟ",
+      "kind": "SYLLABLE",
+      "transliteration": "ka",
+      "difficulty": 1,
+      "base": "sat:c_k",
+      "vowel": "sat:v_a"
+    },
+    {
+      "id": "sat:s_ki",
+      "text": "ᱠᱤ",
+      "kind": "SYLLABLE",
+      "transliteration": "ki",
+      "difficulty": 1,
+      "base": "sat:c_k",
+      "vowel": "sat:v_i"
+    },
+    {
+      "id": "sat:s_ku",
+      "text": "ᱠᱩ",
+      "kind": "SYLLABLE",
+      "transliteration": "ku",
+      "difficulty": 1,
+      "base": "sat:c_k",
+      "vowel": "sat:v_u"
+    },
+    {
+      "id": "sat:c_m",
+      "text": "ᱢ",
+      "kind": "CONSONANT",
+      "transliteration": "m",
+      "difficulty": 1
+    },
+    {
+      "id": "sat:s_ma",
+      "text": "ᱢᱟ",
+      "kind": "SYLLABLE",
+      "transliteration": "ma",
+      "difficulty": 1,
+      "base": "sat:c_m",
+      "vowel": "sat:v_a"
+    },
+    {
+      "id": "sat:s_mi",
+      "text": "ᱢᱤ",
+      "kind": "SYLLABLE",
+      "transliteration": "mi",
+      "difficulty": 1,
+      "base": "sat:c_m",
+      "vowel": "sat:v_i"
+    },
+    {
+      "id": "sat:s_mu",
+      "text": "ᱢᱩ",
+      "kind": "SYLLABLE",
+      "transliteration": "mu",
+      "difficulty": 1,
+      "base": "sat:c_m",
+      "vowel": "sat:v_u"
+    },
+    {
+      "id": "sat:c_d",
+      "text": "ᱫ",
+      "kind": "CONSONANT",
+      "transliteration": "d",
+      "difficulty": 1
+    },
+    {
+      "id": "sat:c_rr",
+      "text": "ᱲ",
+      "kind": "CONSONANT",
+      "transliteration": "rr",
+      "difficulty": 1,
+      "containsOnly": true
+    }
+  ]
+}

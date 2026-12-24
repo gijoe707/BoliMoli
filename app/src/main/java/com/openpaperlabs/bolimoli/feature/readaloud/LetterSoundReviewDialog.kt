@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
+import com.openpaperlabs.bolimoli.ui.nav.LocalPackLabels
 import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
@@ -71,7 +73,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import com.openpaperlabs.bolimoli.core.audio.AppAudioEngine
-import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
 import com.openpaperlabs.bolimoli.core.speech.SpeechRecognizerEngine
 import com.openpaperlabs.bolimoli.core.speech.SpeechState
 import com.openpaperlabs.bolimoli.core.text.TamilLetterType
@@ -85,21 +86,25 @@ enum class ReviewMode {
 }
 
 /**
- * Extracts distinct Tamil letters from [text].
+ * The different letters of [text], of any script but Latin.
  */
 fun extractDistinctLetters(text: String): List<String> {
     if (text.isBlank()) return emptyList()
     val graphemes = TamilTextSegmenter.segmentGraphemes(text)
     return graphemes
-        .filter { it.type != TamilLetterType.OTHER && it.text.trim().isNotEmpty() }
+        .filter { it.text.isNotBlank() && (it.type != TamilLetterType.OTHER || isOwnLetter(it.text)) }
         .map { it.text.trim() }
         .distinct()
 }
+
+private fun isOwnLetter(text: String): Boolean =
+    Character.isLetter(text.codePointAt(0)) && Character.UnicodeScript.of(text.codePointAt(0)) != Character.UnicodeScript.LATIN
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LetterSoundReviewDialog(
     distinctLetters: List<String>,
+    speechLocale: String,
     onStartReading: () -> Unit,
     onOpenLesson: ((String) -> Unit)? = null,
     onDismiss: () -> Unit
@@ -110,7 +115,9 @@ fun LetterSoundReviewDialog(
     }
 
     val context = LocalContext.current
-    val audioEngine = remember { AppAudioEngine(context) }
+    val audioEngine = remember(speechLocale) { AppAudioEngine(context, speechLocale) }
+    val curriculum = LocalCurriculum.current
+    val saidRight = LocalPackLabels.current.spoken("said_right")
 
     var reviewMode by remember { mutableStateOf(ReviewMode.SPEECH_TEST_1BY1) }
     var currentIndex by remember { mutableIntStateOf(0) }
@@ -128,6 +135,7 @@ fun LetterSoundReviewDialog(
         SpeechRecognizerEngine(
             context = context,
             isolatedSound = true,
+            localeTag = speechLocale,
             biasingStrings = distinctLetters
         ) { speechState ->
             when (speechState) {
@@ -151,7 +159,7 @@ fun LetterSoundReviewDialog(
                             passedLetters.add(currentLetter)
                         }
                         speechStatusText = context.getString(R.string.ui_recognized, currentLetter)
-                        audioEngine.speakText("சரியாக சொன்னாய்!")
+                        audioEngine.speakText(saidRight)
                     } else {
                         speechStatusText = context.getString(R.string.ui_heard_retry, speechState.topMatch)
                     }
@@ -380,7 +388,7 @@ fun LetterSoundReviewDialog(
                                 }
 
                                 val unitId = remember(currentLetter) {
-                                    CurriculumRepository.findUnitIdForLetter(currentLetter)
+                                    curriculum.unitIdForLetter(currentLetter)
                                 }
                                 if (unitId != null && onOpenLesson != null) {
                                     Spacer(modifier = Modifier.height(12.dp))

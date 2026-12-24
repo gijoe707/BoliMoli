@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "sections": [
+    {
+      "id": "hi:reading",
+      "titleTamil": "पढ़ने का अभ्यास",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "hi:group_1",
+          "titleTamil": "पहले अक्षर",
+          "titleEnglish": "First letters",
+          "grade": 1,
+          "letters": "अ आ क का कि म मा",
+          "words": "कम मकान काम"
+        }
+      ]
+    }
+  ]
+}

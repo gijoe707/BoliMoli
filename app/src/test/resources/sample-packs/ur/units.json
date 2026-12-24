@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "ur:v_alif",
+      "text": "ا",
+      "kind": "VOWEL",
+      "transliteration": "a",
+      "difficulty": 1
+    },
+    {
+      "id": "ur:v_aa",
+      "text": "آ",
+      "kind": "VOWEL",
+      "transliteration": "aa",
+      "difficulty": 1
+    },
+    {
+      "id": "ur:v_ye",
+      "text": "ی",
+      "kind": "VOWEL",
+      "transliteration": "ii",
+      "difficulty": 1
+    },
+    {
+      "id": "ur:v_vao",
+      "text": "و",
+      "kind": "VOWEL",
+      "transliteration": "o",
+      "difficulty": 1
+    },
+    {
+      "id": "ur:v_bari_ye",
+      "text": "ے",
+      "kind": "VOWEL",
+      "transliteration": "e",
+      "difficulty": 1
+    },
+    {
+      "id": "ur:c_be",
+      "text": "ب",
+      "kind": "CONSONANT",
+      "transliteration": "b",
+      "difficulty": 1,
+      "sampleForms": [
+        "بـ",
+        "ـبـ",
+        "ـب"
+      ]
+    },
+    {
+      "id": "ur:s_baa",
+      "text": "با",
+      "kind": "SYLLABLE",
+      "transliteration": "baa",
+      "difficulty": 1,
+      "base": "ur:c_be",
+      "vowel": "ur:v_alif"
+    },
+    {
+      "id": "ur:s_bii",
+      "text": "بی",
+      "kind": "SYLLABLE",
+      "transliteration": "bii",
+      "difficulty": 1,
+      "base": "ur:c_be",
+      "vowel": "ur:v_ye"
+    },
+    {
+      "id": "ur:s_bo",
+      "text": "بو",
+      "kind": "SYLLABLE",
+      "transliteration": "bo",
+      "difficulty": 1,
+      "base": "ur:c_be",
+      "vowel": "ur:v_vao"
+    },
+    {
+      "id": "ur:s_be",
+      "text": "بے",
+      "kind": "SYLLABLE",
+      "transliteration": "be",
+      "difficulty": 1,
+      "base": "ur:c_be",
+      "vowel": "ur:v_bari_ye"
+    },
+    {
+      "id": "ur:c_kaaf",
+      "text": "ک",
+      "kind": "CONSONANT",
+      "transliteration": "k",
+      "difficulty": 1,
+      "sampleForms": [
+        "کـ",
+        "ـکـ",
+        "ـک"
+      ]
+    },
+    {
+      "id": "ur:s_kaa",
+      "text": "کا",
+      "kind": "SYLLABLE",
+      "transliteration": "kaa",
+      "difficulty": 1,
+      "base": "ur:c_kaaf",
+      "vowel": "ur:v_alif"
+    },
+    {
+      "id": "ur:s_kii",
+      "text": "کی",
+      "kind": "SYLLABLE",
+      "transliteration": "kii",
+      "difficulty": 1,
+      "base": "ur:c_kaaf",
+      "vowel": "ur:v_ye"
+    },
+    {
+      "id": "ur:s_ko",
+      "text": "کو",
+      "kind": "SYLLABLE",
+      "transliteration": "ko",
+      "difficulty": 1,
+      "base": "ur:c_kaaf",
+      "vowel": "ur:v_vao"
+    },
+    {
+      "id": "ur:s_ke",
+      "text": "کے",
+      "kind": "SYLLABLE",
+      "transliteration": "ke",
+      "difficulty": 1,
+      "base": "ur:c_kaaf",
+      "vowel": "ur:v_bari_ye"
+    },
+    {
+      "id": "ur:c_pe",
+      "text": "پ",
+      "kind": "CONSONANT",
+      "transliteration": "p",
+      "difficulty": 1
+    },
+    {
+      "id": "ur:c_phe",
+      "text": "پھ",
+      "kind": "CONSONANT",
+      "transliteration": "ph",
+      "difficulty": 1
+    },
+    {
+      "id": "ur:c_siin",
+      "text": "س",
+      "kind": "CONSONANT",
+      "transliteration": "s",
+      "difficulty": 1
+    },
+    {
+      "id": "ur:c_rre",
+      "text": "ڑ",
+      "kind": "CONSONANT",
+      "transliteration": "rr",
+      "difficulty": 1,
+      "containsOnly": true
+    }
+  ]
+}

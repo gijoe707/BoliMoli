@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "words": [
+    {
+      "id": "ur:word_1",
+      "text": "آم",
+      "transliteration": "aam",
+      "englishMeaning": "Mango",
+      "difficulty": 1,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "fruits_vegetables",
+      "concept": "mango"
+    },
+    {
+      "id": "ur:word_2",
+      "text": "بکری",
+      "transliteration": "bakrii",
+      "englishMeaning": "Goat",
+      "difficulty": 2,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "animals",
+      "concept": "goat"
+    },
+    {
+      "id": "ur:word_3",
+      "text": "بلی",
+      "transliteration": "billii",
+      "englishMeaning": "Cat",
+      "difficulty": 2,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "animals",
+      "concept": "cat"
+    },
+    {
+      "id": "ur:word_4",
+      "text": "کتاب",
+      "transliteration": "kitaab",
+      "englishMeaning": "Book",
+      "difficulty": 3,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "school",
+      "concept": "book"
+    },
+    {
+      "id": "ur:word_5",
+      "text": "پانی",
+      "transliteration": "paanii",
+      "englishMeaning": "Water",
+      "difficulty": 3,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "food",
+      "concept": "water"
+    },
+    {
+      "id": "ur:word_6",
+      "text": "پھول",
+      "transliteration": "phuul",
+      "englishMeaning": "Flower",
+      "difficulty": 4,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "nature",
+      "concept": "flower"
+    },
+    {
+      "id": "ur:word_7",
+      "text": "سیب",
+      "transliteration": "seb",
+      "englishMeaning": "Apple",
+      "difficulty": 4,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "fruits_vegetables",
+      "concept": "apple"
+    },
+    {
+      "id": "ur:word_8",
+      "text": "لڑکا",
+      "transliteration": "larkaa",
+      "englishMeaning": "Boy",
+      "difficulty": 5,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 2,
+      "category": "family",
+      "concept": "boy"
+    },
+    {
+      "id": "ur:word_9",
+      "text": "گھر",
+      "transliteration": "ghar",
+      "englishMeaning": "House",
+      "difficulty": 5,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 1,
+      "category": "home",
+      "concept": "house"
+    },
+    {
+      "id": "ur:word_10",
+      "text": "انڈا",
+      "transliteration": "andaa",
+      "englishMeaning": "Egg",
+      "difficulty": 6,
+      "imageKey": "",
+      "audioAssetKey": "",
+      "grade": 2,
+      "category": "food",
+      "concept": "egg"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "అ",
+    "consonant": "క"
+  },
+  "stops": {
+    "vowels": "అచ్చు",
+    "consonants": "హల్లు",
+    "reading": "చదువు",
+    "vocabulary": "పదాలు",
+    "stories": "కథలు",
+    "quiz": "పరీక్ష",
+    "own_text": "నా రాత"
+  },
+  "menu": {
+    "home": "ముఖపుట",
+    "letters": "అక్షరాలు",
+    "vowels": "అచ్చులు",
+    "consonants": "హల్లులు",
+    "practice": "అభ్యాసం",
+    "vocabulary": "పదాలు మరియు ఉచ్చారణ",
+    "grouped_reading": "చదువు అభ్యాసం",
+    "quiz": "జ్ఞాన పరీక్ష",
+    "reading": "చదువు",
+    "stories": "కథలు చదవడం",
+    "custom": "మీ పాఠం",
+    "parents": "తల్లిదండ్రులు మరియు సమాచారం",
+    "parent_dashboard": "తల్లిదండ్రుల విభాగం",
+    "switch_profile": "ప్రొఫైల్ మార్చండి",
+    "licenses": "లైసెన్సులు",
+    "lesson": "పాఠం",
+    "continue": "కొనసాగించండి",
+    "said_it": "నేను చెప్పాను",
+    "practise_words": "పదాల అభ్యాసం"
+  },
+  "parent": {
+    "profiles": "ప్రొఫైల్‌లు",
+    "add": "చేర్చు",
+    "switch": "మార్చు",
+    "delete": "తొలగించు",
+    "cancel": "రద్దు",
+    "letters_learned": "నేర్చిన అక్షరాలు",
+    "needs_attention": "గమనించండి",
+    "today_practice": "నేటి అభ్యాసం",
+    "weak_sounds": "బలహీన ధ్వనులు",
+    "mastery_map": "నైపుణ్య పటం",
+    "daily_goal": "రోజువారీ లక్ష్యం",
+    "music": "నేపథ్య సంగీతం",
+    "export": "నివేదిక పంచుకోండి",
+    "share": "పంచుకోండి",
+    "close": "మూసివేయి",
+    "active_profile": "చురుకైన ప్రొఫైల్",
+    "new_profile": "కొత్త ప్రొఫైల్",
+    "edit_profile": "ప్రొఫైల్ మార్చండి",
+    "save": "సేవ్ చేయండి"
+  },
+  "categories": {
+    "numbers": "అంకెలు",
+    "days": "వారం రోజులు",
+    "months": "నెలలు",
+    "body_parts": "శరీర భాగాలు",
+    "family": "కుటుంబం",
+    "animals": "జంతువులు, పక్షులు",
+    "colors": "రంగులు",
+    "flowers": "పూలు",
+    "greetings": "పలకరింపులు",
+    "phrases": "సామెతలు",
+    "food": "ఆహారం",
+    "fruits_vegetables": "పండ్లు, కూరగాయలు",
+    "home": "ఇంట్లో",
+    "school": "బడిలో",
+    "nature": "ప్రకృతి",
+    "vehicles": "వాహనాలు",
+    "actions": "పనిని తెలిపే పదాలు",
+    "describing": "గుణాన్ని తెలిపే పదాలు",
+    "opposites": "వ్యతిరేక పదాలు"
+  },
+  "sections": {
+    "consonant": "హల్లు",
+    "syllables": "గుణింతం",
+    "special": "ప్రత్యేక అక్షరం"
+  },
+  "spoken": {
+    "praise": "చాలా బాగుంది!",
+    "said_right": "చాలా బాగుంది!",
+    "correct": "సరైనది!",
+    "accepted": "పలికింది సరే!",
+    "try_again": "మళ్లీ ప్రయత్నించండి",
+    "test_done": "పరీక్ష పూర్తయింది!"
+  }
+}

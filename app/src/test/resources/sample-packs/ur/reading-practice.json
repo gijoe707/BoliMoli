@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "sections": [
+    {
+      "id": "ur:reading",
+      "titleTamil": "پڑھنے کی مشق",
+      "titleEnglish": "Reading practice",
+      "groups": [
+        {
+          "id": "ur:group_1",
+          "titleTamil": "پہلے حروف",
+          "titleEnglish": "First letters",
+          "grade": 1,
+          "letters": "ا ب با بی ک کا",
+          "words": "بابا کب باب"
+        }
+      ]
+    }
+  ]
+}

@@ -2,9 +2,8 @@ package com.openpaperlabs.bolimoli.core.curriculum
 
 import java.text.Normalizer
 import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
-import kotlin.math.abs
 
-object CurriculumRepository {
+object CurriculumRepository : Curriculum {
 
     private const val PULLI = "\u0BCD"
 
@@ -20,7 +19,7 @@ object CurriculumRepository {
     private fun w(
         tamil: String, english: String, start: String, translit: String,
         syllables: List<String>, illustration: String
-    ) = StartingSoundWord(tamil, english, start, translit, syllables, illustration)
+    ) = StartingSoundWord(tamil, english, start, translit, syllables, illustration, conceptKey(english))
 
     // =====================================================================================
     // WORD BANK  (illustration = key of the drawn picture in WordIllustrations.kt)
@@ -352,6 +351,12 @@ object CurriculumRepository {
 
     fun getUnit(unitId: String): PhonicsUnit? = UNITS_BY_ID[unitId]
 
+    override val vowelsPage: List<PhonicsUnit> get() = VOWEL_UNITS + UNIT_AYTHAM
+    override val families: List<ConsonantFamily> get() = CONSONANT_FAMILIES
+    override val units: List<PhonicsUnit> get() = ALL_UNITS
+    override fun unit(unitId: String): PhonicsUnit? = getUnit(unitId)
+    override fun unitIdForLetter(letter: String): String? = findUnitIdForLetter(letter)
+
     /** Finds the unitId corresponding to a Tamil letter or grapheme cluster string. */
     fun findUnitIdForLetter(letterText: String): String? {
         if (letterText.isBlank()) return null
@@ -378,13 +383,13 @@ object CurriculumRepository {
      * -> (single-letter-word meaning, where the letter is itself a word).
      */
     fun getExercisesForUnit(unitId: String): List<LessonExercise> =
-        getUnit(unitId)?.let { buildUnitExercises(it) } ?: emptyList()
+        exercisesFor(unitId)
 
     /**
      * Sibling letters of the same kind. Used as the wrong-answer pool of the multiple-choice tests (the child must
      * discriminate similar sounds) and as the comparison set of the acoustic speech check.
      */
-    fun poolFor(unit: PhonicsUnit): List<PhonicsUnit> = when (unit.kind) {
+    override fun poolFor(unit: PhonicsUnit): List<PhonicsUnit> = when (unit.kind) {
         UnitKind.UYIR, UnitKind.AYTHAM -> VOWEL_UNITS
         UnitKind.MEI -> CONSONANT_FAMILIES.map { it.mei }
         UnitKind.UYIRMEI -> CONSONANT_FAMILIES
@@ -393,101 +398,24 @@ object CurriculumRepository {
             ?: emptyList()
     }
 
-    private fun optionsFor(unit: PhonicsUnit, prefix: String): List<ExerciseOption> {
-        val pool = poolFor(unit)
-        val idx = pool.indexOfFirst { it.id == unit.id }.coerceAtLeast(0)
-        val distractors = pool
-            .filter { it.id != unit.id }
-            .sortedBy { abs(pool.indexOf(it) - idx) }
-            .take(2)
-        val all = listOf(unit) + distractors
-        // Rotate so the correct answer isn't always first (aytham isn't in its pool, so give it a fixed offset)
-        val shift = (if (pool.any { it.id == unit.id }) idx else 1) % all.size
-        val ordered = all.drop(shift) + all.take(shift)
-        return ordered.mapIndexed { n, u ->
-            ExerciseOption("${prefix}_${unit.id}_$n", u.text, "", isCorrect = u.id == unit.id)
-        }
+    override fun exercisesFor(unitId: String, hasVoice: Boolean): List<LessonExercise> {
+        val unit = getUnit(unitId) ?: return emptyList()
+        // Words of the sibling letters first, then any other word
+        val siblings = poolFor(unit).filter { it.id != unit.id }.mapNotNull { it.startingWords.firstOrNull() }
+        return LessonBuilder.build(
+            unit = unit,
+            pool = poolFor(unit),
+            words = siblings + WORD_BANK,
+            matcher = TamilLetterMatcher,
+            strokes = strokesFor(unit.id),
+            hasVoice = hasVoice
+        )
     }
+}
 
-    private fun wordOptionsFor(unit: PhonicsUnit, prefix: String): List<ExerciseOption> {
-        val targetWord = unit.startingWords.firstOrNull()
-        val targetText = targetWord?.wordTamil ?: unit.keywordTamil
-        val targetSubtext = targetWord?.wordEnglish ?: unit.keywordEnglish
-
-        val pool = poolFor(unit)
-        val distractors = pool
-            .filter { it.id != unit.id }
-            .take(3)
-            .map { distUnit ->
-                val w = distUnit.startingWords.firstOrNull()
-                val text = w?.wordTamil ?: distUnit.keywordTamil
-                val subtext = w?.wordEnglish ?: distUnit.keywordEnglish
-                ExerciseOption("${prefix}_${unit.id}_${distUnit.id}", text, subtext, isCorrect = false)
-            }
-
-        val correctOption = ExerciseOption("${prefix}_${unit.id}_correct", targetText, targetSubtext, isCorrect = true)
-        val allOptions = (listOf(correctOption) + distractors).distinctBy { it.text }
-
-        val shift = (unit.text.hashCode().let { if (it < 0) -it else it }) % allOptions.size
-        return allOptions.drop(shift) + allOptions.take(shift)
-    }
-
-    private fun buildUnitExercises(unit: PhonicsUnit): List<LessonExercise> {
-        val list = mutableListOf<LessonExercise>()
-
-        list += LessonExercise(
-            id = "ex_${unit.id}_precursor",
-            type = ExerciseType.PRECURSOR_HEAR_SOUND,
-            targetUnit = unit,
-            promptText = "Precursor Sound: Listen to the isolated letter sound ${unit.phonicsSound}"
-        )
-        list += LessonExercise(
-            id = "ex_${unit.id}_listening",
-            type = ExerciseType.LISTENING_SKILL_TEST,
-            targetUnit = unit,
-            promptText = "Skill 1 (Listening): Listen to the sound and pick the letter you hear",
-            options = optionsFor(unit, "listen")
-        )
-        list += LessonExercise(
-            id = "ex_${unit.id}_reading",
-            type = ExerciseType.READING_SKILL_TEST,
-            targetUnit = unit,
-            promptText = "Skill 2 (Word Association): Which word starts with the letter '${unit.text}'?",
-            options = wordOptionsFor(unit, "word")
-        )
-
-        val strokes = strokesFor(unit.id)
-        list += LessonExercise(
-            id = "ex_${unit.id}_writing_guided",
-            type = ExerciseType.WRITING_SKILL_TEST,
-            targetUnit = unit,
-            promptText = "Skill 3 (Guided Tracing): Trace the letter '${unit.text}' along the template outline",
-            templateStrokes = strokes
-        )
-        list += LessonExercise(
-            id = "ex_${unit.id}_writing_freehand",
-            type = ExerciseType.FREEHAND_WRITING_TEST,
-            targetUnit = unit,
-            promptText = "Skill 4 (Freehand Practice): Write '${unit.text}' on your own without a template!"
-        )
-
-        list += LessonExercise(
-            id = "ex_${unit.id}_speech",
-            type = ExerciseType.SPEECH_PRECURSOR_TEST,
-            targetUnit = unit,
-            promptText = "Skill 5 (Speech): Say the letter sound ${unit.phonicsSound}, or one of the example words"
-        )
-
-        unit.singleLetterWord?.let { single ->
-            list += LessonExercise(
-                id = "ex_${unit.id}_single_meaning",
-                type = ExerciseType.SINGLE_LETTER_MEANING_TEST,
-                targetUnit = unit,
-                singleLetterWord = single,
-                promptText = "Single-Letter Word Meaning (ஓரெழுத்து ஒருமொழி): '${single.letter}' means ${single.meaningEnglish} (${single.meaningTamil})"
-            )
-        }
-
-        return list
-    }
+/** Tamil letters are whole graphemes: "காகம்" starts with கா, not with க. */
+private object TamilLetterMatcher : LetterMatcher {
+    private fun letters(word: String) = TamilTextSegmenter.segmentGraphemes(word).map { it.text }
+    override fun startsWith(word: String, unit: PhonicsUnit) = letters(word).firstOrNull() == unit.text
+    override fun contains(word: String, unit: PhonicsUnit) = unit.text in letters(word)
 }

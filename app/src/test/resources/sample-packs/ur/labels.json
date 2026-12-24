@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "letters": {
+    "vowel": "ا",
+    "consonant": "ب"
+  },
+  "stops": {
+    "vowels": "مصوتے",
+    "consonants": "مصمتے",
+    "reading": "پڑھائی",
+    "vocabulary": "الفاظ",
+    "stories": "کہانیاں پڑھیں",
+    "quiz": "علم کی جانچ",
+    "own_text": "اپنا متن پڑھیں"
+  },
+  "menu": {
+    "home": "گھر",
+    "letters": "حروف",
+    "vowels": "مصوتے",
+    "consonants": "مصمتے",
+    "practice": "مشق",
+    "vocabulary": "الفاظ اور تلفظ",
+    "grouped_reading": "پڑھنے کی مشق",
+    "quiz": "علم کی جانچ",
+    "reading": "پڑھائی",
+    "stories": "کہانیاں پڑھیں",
+    "custom": "اپنا متن پڑھیں",
+    "parents": "والدین اور معلومات",
+    "parent_dashboard": "والدین کا ڈیش بورڈ",
+    "switch_profile": "پروفائل تبدیل کریں",
+    "licenses": "لائسنس",
+    "lesson": "سبق",
+    "said_it": "میں نے کہا!",
+    "practise_words": "لفظوں کی مشق",
+    "continue": "جاری رکھیں"
+  },
+  "parent": {
+    "profiles": "پروفائل",
+    "add": "شامل کریں",
+    "switch": "بدلیں",
+    "delete": "حذف کریں",
+    "cancel": "منسوخ",
+    "letters_learned": "سیکھے حروف",
+    "needs_attention": "توجہ دیں",
+    "today_practice": "آج کی مشق",
+    "weak_sounds": "کمزور آوازیں",
+    "mastery_map": "مہارت کا نقشہ",
+    "daily_goal": "روزانہ ہدف",
+    "music": "پس منظر کی موسیقی",
+    "export": "رپورٹ بانٹیں",
+    "share": "بانٹیں",
+    "close": "بند کریں",
+    "active_profile": "فعال پروفائل",
+    "new_profile": "نیا پروفائل",
+    "edit_profile": "پروفائل میں ترمیم",
+    "save": "محفوظ کریں"
+  },
+  "categories": {
+    "numbers": "گنتی (1 - 10)",
+    "days": "ہفتے کے دن",
+    "months": "مہینے",
+    "body_parts": "جسم کے حصے",
+    "family": "خاندان",
+    "animals": "جانور اور پرندے",
+    "colors": "رنگ",
+    "flowers": "پھول",
+    "greetings": "سلام دعا",
+    "phrases": "کہاوتیں",
+    "food": "کھانا",
+    "fruits_vegetables": "پھل اور سبزیاں",
+    "home": "گھر میں",
+    "school": "اسکول میں",
+    "nature": "قدرت",
+    "vehicles": "گاڑیاں",
+    "actions": "کام بتانے والے الفاظ",
+    "describing": "خوبی بتانے والے الفاظ",
+    "opposites": "الٹے الفاظ"
+  },
+  "sections": {
+    "consonant": "مصمتے",
+    "syllables": "لفظ کے حصے",
+    "special": "حروف"
+  },
+  "spoken": {
+    "praise": "شاباش!",
+    "said_right": "شاباش!",
+    "correct": "ہو گیا",
+    "accepted": "تلفظ درست ہے!",
+    "try_again": "دوبارہ کوشش کریں",
+    "test_done": "امتحان مکمل!"
+  }
+}

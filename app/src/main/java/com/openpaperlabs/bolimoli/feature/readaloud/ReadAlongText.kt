@@ -1,6 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
 import com.openpaperlabs.bolimoli.core.speech.WordMatching
+import com.openpaperlabs.bolimoli.core.text.SentenceSplitter
 
 /**
  * Turns pasted text into reading chunks: one chunk is shown at a time, so long sentences are cut into pieces a child
@@ -19,9 +20,7 @@ object ReadAlongText {
     /** A last chunk shorter than this is joined to the one before it. */
     private const val MIN_TAIL_WORDS = 3
 
-    // whitespace after . ! ? । … (optionally followed by a closing quote or bracket)
-    private val SENTENCE_END = Regex("(?<=[.!?।…][\"'”’)]{0,2})\\s+")
-    private val SOFT_BREAK_END = Regex("[,;:،]$")
+    private val SOFT_BREAK_END = Regex("[,;:،؛]$")
     private val WHITESPACE = Regex("\\s+")
 
     fun toSentences(text: String): List<ReadAloudSentence> {
@@ -29,7 +28,7 @@ object ReadAlongText {
         for (line in text.lines()) {
             val trimmed = line.trim()
             if (trimmed.isEmpty()) continue
-            for (piece in trimmed.split(SENTENCE_END)) {
+            for (piece in SentenceSplitter.split(trimmed)) {
                 val words = piece.trim().split(WHITESPACE).filter { it.isNotEmpty() }
                 // Nothing that can be read aloud (just "..." or "-"): not worth a card.
                 if (words.none { WordMatching.key(it).isNotEmpty() }) continue

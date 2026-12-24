@@ -47,11 +47,17 @@ object TamilTextSegmenter {
         "ௌ" to "ஔ"
     )
 
+    private val TAMIL = '\u0B80'..'\u0BFF'
+
+    fun hasTamil(text: String): Boolean = text.any { it in TAMIL }
+
     /**
-     * Splits Tamil text into grapheme clusters (individual visual Tamil letters).
+     * Splits text into the letters a child sees. Tamil letters are also classified; text of another script is
+     * split by [LetterSplitter].
      */
     fun segmentGraphemes(text: String): List<TamilGrapheme> {
         if (text.isBlank()) return emptyList()
+        if (!hasTamil(text)) return LetterSplitter.split(text).map(::classifyGrapheme)
 
         val normalized = Normalizer.normalize(text, Normalizer.Form.NFC)
         val iterator = BreakIterator.getCharacterInstance(Locale("ta", "IN"))

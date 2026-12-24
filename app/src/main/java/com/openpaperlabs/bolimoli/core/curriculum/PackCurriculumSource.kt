@@ -19,8 +19,8 @@ object PackCurriculumSource {
                 text = unit.text,
                 kind = kind,
                 transliteration = unit.transliteration,
-                phonicsSound = "/${unit.transliteration}/",
-                keywordTamil = unit.text,
+                phonicsSound = if (unit.transliteration.isBlank()) "" else "/${unit.transliteration}/",
+                keywordTamil = "",
                 keywordEnglish = "",
                 audioKey = "pack_${pack.pack.id}_$localId",
                 description = "${pack.pack.englishName} ${unit.kind.lowercase()} unit"

@@ -1,6 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
-import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
+import com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit
 
 enum class MasteryStatus {
     MASTERED,      // Green (>= 2 stars or completed)
@@ -25,15 +25,16 @@ data class DailyUsageStat(
 )
 
 /**
- * One entry per letter (all 247), built from completed units and earned stars.
+ * One entry per letter of the learning language, built from completed units and earned stars.
  * Letters are marked NEEDS_PRACTICE only if attempted and struggled (1 star).
  * Unattempted letters are marked NOT_STARTED.
  */
 fun buildMasteryGrid(
+    units: List<PhonicsUnit>,
     completedUnitIds: Set<String>,
     starsByUnit: Map<String, Int> = emptyMap()
 ): List<LetterMasteryItem> =
-    CurriculumRepository.ALL_UNITS.map { unit ->
+    units.map { unit ->
         val stars = starsByUnit[unit.id]
         val isCompleted = completedUnitIds.contains(unit.id)
         val status = when {

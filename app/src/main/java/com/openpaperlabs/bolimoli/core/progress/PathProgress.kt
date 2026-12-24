@@ -25,6 +25,9 @@ object ActivityKeys {
     /** The word was finished, by microphone or by "I said it!". Kept in the done set only, it adds no stars. */
     fun wordSaid(categoryId: String, word: String) = "said_${local(categoryId)}_$word"
 
+    const val WORD_SAID_PREFIX = "said_"
+    const val WORD_HEARD_PREFIX = "heard_"
+
     /** The word was accepted by the microphone. */
     fun wordHeard(categoryId: String, word: String) = "heard_${local(categoryId)}_$word"
 }

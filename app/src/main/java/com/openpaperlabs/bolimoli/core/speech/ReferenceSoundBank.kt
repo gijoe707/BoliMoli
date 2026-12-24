@@ -56,7 +56,7 @@ object ReferenceSoundBank {
         fun next(index: Int) {
             if (index >= todo.size) return
             val unit = todo[index]
-            val file = File(cacheDir, "ref_sound_${unit.id}.wav")
+            val file = File(cacheDir, "ref_sound_${unit.id.replace(':', '_')}.wav")
             audio.synthesizeToFile(unit.text, file) { ok ->
                 worker.execute {
                     try {

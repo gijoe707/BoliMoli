@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "letters": {
+    "vowel": "अ",
+    "consonant": "क"
+  },
+  "stops": {
+    "vowels": "स्वर",
+    "consonants": "व्यंजन",
+    "reading": "पठन",
+    "vocabulary": "शब्द",
+    "stories": "कहानी",
+    "quiz": "परीक्षा",
+    "own_text": "मेरा लेख"
+  },
+  "menu": {
+    "home": "मुखपृष्ठ",
+    "letters": "अक्षर",
+    "vowels": "स्वर",
+    "consonants": "व्यंजन",
+    "practice": "अभ्यास",
+    "vocabulary": "शब्द और उच्चारण",
+    "grouped_reading": "पढ़ने का अभ्यास",
+    "quiz": "ज्ञान परीक्षा",
+    "reading": "पठन",
+    "stories": "कहानी पढ़ना",
+    "custom": "अपना पाठ पढ़ें",
+    "parents": "माता-पिता और जानकारी",
+    "parent_dashboard": "अभिभावक भाग",
+    "switch_profile": "प्रोफ़ाइल बदलें",
+    "licenses": "लाइसेंस",
+    "lesson": "पाठ",
+    "continue": "जारी रखें",
+    "said_it": "मैंने कहा",
+    "practise_words": "शब्द अभ्यास"
+  },
+  "parent": {
+    "profiles": "प्रोफ़ाइल",
+    "add": "जोड़ें",
+    "switch": "बदलें",
+    "delete": "हटाएँ",
+    "cancel": "रद्द करें",
+    "letters_learned": "सीखे अक्षर",
+    "needs_attention": "ध्यान दें",
+    "today_practice": "आज का अभ्यास",
+    "weak_sounds": "कमज़ोर ध्वनियाँ",
+    "mastery_map": "निपुणता नक्शा",
+    "daily_goal": "दैनिक लक्ष्य",
+    "music": "पृष्ठभूमि संगीत",
+    "export": "रिपोर्ट साझा करें",
+    "share": "साझा करें",
+    "close": "बंद करें",
+    "active_profile": "सक्रिय प्रोफ़ाइल",
+    "new_profile": "नई प्रोफ़ाइल",
+    "edit_profile": "प्रोफ़ाइल बदलें",
+    "save": "सहेजें"
+  },
+  "categories": {
+    "numbers": "संख्याएँ",
+    "days": "सप्ताह के दिन",
+    "months": "महीने",
+    "body_parts": "शरीर के अंग",
+    "family": "परिवार",
+    "animals": "पशु और पक्षी",
+    "colors": "रंग",
+    "flowers": "फूल",
+    "greetings": "अभिवादन",
+    "phrases": "कहावतें",
+    "food": "खाना",
+    "fruits_vegetables": "फल और सब्ज़ियाँ",
+    "home": "घर में",
+    "school": "विद्यालय में",
+    "nature": "प्रकृति",
+    "vehicles": "वाहन",
+    "actions": "काम बताने वाले शब्द",
+    "describing": "गुण बताने वाले शब्द",
+    "opposites": "उलटे शब्द"
+  },
+  "sections": {
+    "consonant": "व्यंजन",
+    "syllables": "बारहखड़ी",
+    "special": "विशेष अक्षर"
+  },
+  "spoken": {
+    "praise": "बहुत बढ़िया!",
+    "said_right": "बहुत बढ़िया!",
+    "correct": "सही!",
+    "accepted": "उच्चारण स्वीकार हुआ!",
+    "try_again": "फिर कोशिश करें",
+    "test_done": "परीक्षा पूरी हुई!"
+  }
+}
