@@ -5,7 +5,6 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -14,6 +13,7 @@ import com.openpaperlabs.bolimoli.core.audio.AppAudioEngine
 import com.openpaperlabs.bolimoli.core.mascot.KiliCoach
 import com.openpaperlabs.bolimoli.core.speech.StreamingSpeechListener
 import com.openpaperlabs.bolimoli.core.speech.WordMatching
+import com.openpaperlabs.bolimoli.core.speech.speechLog
 import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperState
 
 enum class MicState {
@@ -217,7 +217,7 @@ class ReadAlongController(
         if (released || micState != MicState.LISTENING) return
         handler.removeCallbacks(settleTask)
         lastHeard = candidates
-        Log.d(TAG, "heard final=$isFinal $candidates (next: '${words.getOrNull(tracker.position)}')")
+        speechLog(TAG) { "heard final=$isFinal $candidates (next: '${words.getOrNull(tracker.position)}')" }
         applyHeard(candidates, complete = isFinal)
         if (!isFinal && micState == MicState.LISTENING && !tracker.isBlocked) {
             handler.postDelayed(settleTask, SETTLE_MS)
@@ -362,7 +362,7 @@ class ReadAlongController(
 
     /** The word at [index] was said wrongly: record miss count; keep mic listening continuously without prompting. */
     private fun helpWith(index: Int, heard: String) {
-        Log.d(TAG, "wrong: expected '${words[index]}', heard '$heard'")
+        speechLog(TAG) { "wrong: expected '${words[index]}', heard '$heard'" }
         val misses = (missCounts[index] ?: 0) + 1
         missCounts[index] = misses
         mistakes++

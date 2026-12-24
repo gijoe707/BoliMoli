@@ -1,6 +1,6 @@
 # BoliMoli tasks
 
-The only task list. Statuses were checked against the code on 2026-12-24 (135 unit tests, all passing).
+The only task list. Statuses were checked against the code on 2026-12-24 (136 unit tests, all passing).
 `[x]` done, `[~]` partly done, `[ ]` not started.
 
 ## What is pending, in short
@@ -26,10 +26,10 @@ The only task list. Statuses were checked against the code on 2026-12-24 (135 un
 - [x] App name BoliMoli, launcher icon
 - [x] 512 px icon, 1024 x 500 feature graphic and five phone screenshots, in [store/](store/). The screenshots are from a debug build on an emulator
 - [ ] Tablet screenshots (the app has no tablet layout yet)
-- [ ] Short and full description in Tamil and English, category, contact email. Mention "works fully offline" only after the offline checks pass
+- [~] Short and full description in Tamil and English and category are drafted in [store/listing.md](store/listing.md). Missing: contact email and a check of the Tamil. Mention "works fully offline" only after the offline checks pass
 
 ### Policy
-- [ ] Privacy policy at a public address: microphone use, what is stored on the phone, no ads, no trackers
+- [~] Privacy policy drafted in [store/privacy-policy.md](store/privacy-policy.md). Missing: contact email, date and a public address
 - [ ] Data safety form, and target audience and Families declarations
 - [ ] Confirm that having no parental gate is allowed, including the "Share report" action
 - [ ] Music licence: the background track is CC BY-SA 3.0. Replace it or confirm compliance

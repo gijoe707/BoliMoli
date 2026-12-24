@@ -5,7 +5,6 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -24,6 +23,7 @@ import com.openpaperlabs.bolimoli.core.speech.SoundSiblings
 import com.openpaperlabs.bolimoli.core.speech.SpeechRecognizerEngine
 import com.openpaperlabs.bolimoli.core.speech.StreamingSpeechListener
 import com.openpaperlabs.bolimoli.core.speech.WordMatching
+import com.openpaperlabs.bolimoli.core.speech.speechLog
 import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperState
 import java.text.Normalizer
 
@@ -216,7 +216,7 @@ class LetterDrillController(
                             peers = peerRefs,
                             requireVoicing = unit.kind == UnitKind.UYIR // as in the lessons
                         )
-                        Log.d(TAG, "'${unit.text}' -> ${result.verdict}: ${result.detail}")
+                        speechLog(TAG) { "'${unit.text}' -> ${result.verdict}: ${result.detail}" }
                         handler.post {
                             if (!released && token == attempt) onAcousticVerdict(index, result.verdict)
                         }
@@ -283,7 +283,7 @@ class LetterDrillController(
         if (index != position || index !in letters.indices) return
         val unit = units[index]
         val match = SpeechRecognizerEngine.evaluateIsolatedSound(candidates, unit)
-        Log.d(TAG, "'${unit.text}' heard $candidates -> $match")
+        speechLog(TAG) { "'${unit.text}' heard $candidates -> $match" }
         if (match != SoundMatch.NONE) markCorrect(index) else markWrong(index)
     }
 

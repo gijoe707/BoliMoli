@@ -7,7 +7,6 @@ import android.os.Bundle
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
-import android.util.Log
 import com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit
 import com.openpaperlabs.bolimoli.core.audio.TamilSpeechText
 import java.text.Normalizer
@@ -148,7 +147,7 @@ class SpeechRecognizerEngine(
         val topMatch = matches.firstOrNull() ?: ""
         val confidence = scores?.firstOrNull() ?: 0.8f
 
-        Log.d(TAG, "onResults: candidates=$matches, scores=${scores?.toList()}")
+        speechLog(TAG) { "onResults: candidates=$matches, scores=${scores?.toList()}" }
 
         onStateChanged(SpeechState.Recognized(candidates = matches, topMatch = topMatch, confidence = confidence))
     }
@@ -226,24 +225,24 @@ class SpeechRecognizerEngine(
             val tamilForms = acceptedTamilForms(target)
             val latinForms = acceptedLatinForms(unit)
 
-            Log.d(TAG, "isIsolatedSoundMatch: target='$target' tamilForms=$tamilForms latinForms=$latinForms")
-            Log.d(TAG, "  candidates: $candidates")
+            speechLog(TAG) { "isIsolatedSoundMatch: target='$target' tamilForms=$tamilForms latinForms=$latinForms" }
+            speechLog(TAG) { "  candidates: $candidates" }
 
             for (cand in candidates) {
                 val tokens = tokenize(cand)
                 if (tokens.isEmpty()) continue
                 if (tokens.size > MAX_REPEATS) {
-                    Log.d(TAG, "  reject (too many tokens, looks like a phrase): '$cand'")
+                    speechLog(TAG) { "  reject (too many tokens, looks like a phrase): '$cand'" }
                     continue
                 }
                 if (tokens.all { isSingleSoundToken(it, tamilForms, latinForms) }) {
-                    Log.d(TAG, "  MATCH isolated sound: '$cand' tokens=$tokens")
+                    speechLog(TAG) { "  MATCH isolated sound: '$cand' tokens=$tokens" }
                     return true
                 }
-                Log.d(TAG, "  reject (not just the target sound): '$cand' tokens=$tokens")
+                speechLog(TAG) { "  reject (not just the target sound): '$cand' tokens=$tokens" }
             }
 
-            Log.d(TAG, "  → FAILED: no candidate was the bare sound '$target'")
+            speechLog(TAG) { "  → FAILED: no candidate was the bare sound '$target'" }
             return false
         }
 
@@ -311,7 +310,7 @@ class SpeechRecognizerEngine(
                     }
                 }
             }
-            Log.d(TAG, "  lenient fallback: no match for $candidates")
+            speechLog(TAG) { "  lenient fallback: no match for $candidates" }
             return false
         }
 

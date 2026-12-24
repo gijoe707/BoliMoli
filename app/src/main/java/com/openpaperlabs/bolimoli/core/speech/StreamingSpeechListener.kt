@@ -267,7 +267,7 @@ class StreamingSpeechListener(
             if (heard.isNotEmpty()) {
                 failures = 0
                 quickEnds = 0
-                Log.d(TAG, "final: $heard")
+                speechLog(TAG) { "final: $heard" }
                 callbacks.onHeard(heard, true)
             }
             // The app may have paused or stopped us while handling the words (a wrong word, the end of the text).
@@ -281,7 +281,7 @@ class StreamingSpeechListener(
             if (heard.isNotEmpty()) {
                 failures = 0
                 quickEnds = 0
-                Log.d(TAG, "segment: $heard")
+                speechLog(TAG) { "segment: $heard" }
                 callbacks.onHeard(heard, true)
             }
             if (live() && wanted && !paused) callbacks.onTranscriptStarted()
@@ -294,7 +294,7 @@ class StreamingSpeechListener(
 
         override fun onError(error: Int) {
             if (!live()) return
-            Log.d(TAG, "error $error")
+            speechLog(TAG) { "error $error" }
             when (error) {
                 SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> {
                     // Nobody spoke, or nothing usable was heard: normal while reading. Quietly listen again,

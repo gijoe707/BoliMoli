@@ -39,7 +39,6 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Handler
 import android.os.Looper
-import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -111,6 +110,7 @@ import com.openpaperlabs.bolimoli.core.speech.SoundSiblings
 import com.openpaperlabs.bolimoli.core.speech.SpeechState
 import com.openpaperlabs.bolimoli.feature.tracing.TracingCanvas
 import com.openpaperlabs.bolimoli.core.mascot.KiliCoach
+import com.openpaperlabs.bolimoli.core.speech.speechLog
 import com.openpaperlabs.bolimoli.feature.mascot.KiliCheer
 import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperRow
 import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperState
@@ -1091,7 +1091,7 @@ fun SayLetterView(
                             peers = peerRefs,
                             requireVoicing = unit.kind == UnitKind.UYIR // vowels are always voiced; consonants may not be
                         )
-                        Log.d("SoundMatch", "'${unit.text}' -> ${result.verdict}: ${result.detail}")
+                        speechLog("SoundMatch") { "'${unit.text}' -> ${result.verdict}: ${result.detail}" }
                         mainHandler.post { onAcousticResult(result) }
                     }.start()
                 }
