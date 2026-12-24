@@ -67,6 +67,8 @@ import com.openpaperlabs.bolimoli.feature.curriculum.VocabularySpeechScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.VowelsScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.TestYourKnowledgeScreen
 import com.openpaperlabs.bolimoli.feature.licenses.LicensesScreen
+import com.openpaperlabs.bolimoli.feature.onboarding.OnboardingChoices
+import com.openpaperlabs.bolimoli.feature.onboarding.OnboardingScreen
 import com.openpaperlabs.bolimoli.feature.parent.ParentDashboardScreen
 import com.openpaperlabs.bolimoli.feature.profile.ProfileSelectScreen
 import com.openpaperlabs.bolimoli.feature.readaloud.CustomTextReaderScreen
@@ -77,7 +79,8 @@ import com.openpaperlabs.bolimoli.feature.readaloud.ReadingStats
 import com.openpaperlabs.bolimoli.ui.theme.BoliMoliTheme
 
 enum class AppScreen {
-    PROFILE_SELECT,     // "who is learning?" - shown at launch when there are 0 or 2+ profiles
+    ONBOARDING,         // shown at launch until there is a child
+    PROFILE_SELECT,     // "who is learning?" - shown at launch when there are 2+ profiles
     LEARNING_PATH,
     VOWELS,             // grid of 12 vowels + ஃ
     CONSONANTS,         // grid of 18 consonants
@@ -95,7 +98,8 @@ enum class AppScreen {
 }
 
 /** Nothing is spoken on these, so they need no note about a missing voice. */
-private val SCREENS_WITHOUT_SPEECH = setOf(AppScreen.PROFILE_SELECT, AppScreen.PARENT_DASHBOARD, AppScreen.LICENSES)
+private val SCREENS_WITHOUT_SPEECH =
+    setOf(AppScreen.ONBOARDING, AppScreen.PROFILE_SELECT, AppScreen.PARENT_DASHBOARD, AppScreen.LICENSES)
 
 class MainActivity : AppCompatActivity() {
     private lateinit var backgroundMusic: BackgroundMusicPlayer
@@ -147,13 +151,15 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
     val profileStore = remember { ProfileStore(context) }
     var profiles by remember { mutableStateOf(profileStore.loadProfiles()) }
     // Who is learning. Survives rotation, but NOT a fresh launch: with 2+ profiles the app asks every time.
-    // Exactly one profile is entered straight away; none means the picker invites the parent to create one.
+    // Exactly one profile is entered straight away; none means the onboarding makes the first one.
     var activeProfileId by rememberSaveable { mutableStateOf<String?>(ProfileLogic.autoSelectId(profiles)) }
     val activeProfile = profiles.firstOrNull { it.id == activeProfileId }
 
+    fun screenWithoutChild() = if (profiles.isEmpty()) AppScreen.ONBOARDING else AppScreen.PROFILE_SELECT
+
     // Navigation state survives rotation; the lesson itself still restarts.
     var currentScreen by rememberSaveable {
-        mutableStateOf(if (activeProfileId == null) AppScreen.PROFILE_SELECT else AppScreen.LEARNING_PATH)
+        mutableStateOf(if (activeProfileId == null) screenWithoutChild() else AppScreen.LEARNING_PATH)
     }
     var activeUnitId by rememberSaveable { mutableStateOf<String?>(null) }
     var activeFamilyIndex by rememberSaveable { mutableStateOf(1) }
@@ -235,10 +241,19 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
         currentScreen = AppScreen.LEARNING_PATH
     }
 
-    fun createProfile(name: String, avatar: String, openIt: Boolean) {
-        val created = profileStore.createProfile(name, avatar)
+    fun createProfile(name: String, avatar: String) {
+        profileStore.createProfile(name, avatar)
         profiles = profileStore.loadProfiles()
-        if (openIt) selectProfile(created.id)
+    }
+
+    fun finishOnboarding(choices: OnboardingChoices) {
+        val child = profileStore.createProfile(choices.name, choices.avatar)
+        profileStore.updateLearningLanguage(child.id, choices.learningLanguageId)
+        ProgressStore(context, child.id, choices.learningLanguageId).run {
+            save(load().copy(dailyGoalMinutes = choices.dailyGoalMinutes))
+        }
+        profiles = profileStore.loadProfiles()
+        selectProfile(child.id)
     }
 
     fun editProfile(id: String, name: String, avatar: String) {
@@ -255,7 +270,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                 selectProfile(onlyOne)
             } else {
                 activeProfileId = null
-                currentScreen = AppScreen.PROFILE_SELECT
+                currentScreen = screenWithoutChild()
             }
         }
     }
@@ -275,10 +290,10 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
         }
     }
 
-    // Safety net: without an active profile the only place to be is the picker
+    // Safety net: without an active profile the only places to be are the onboarding and the picker
     LaunchedEffect(activeProfile, currentScreen) {
-        if (activeProfile == null && currentScreen != AppScreen.PROFILE_SELECT) {
-            currentScreen = AppScreen.PROFILE_SELECT
+        if (activeProfile == null) {
+            currentScreen = screenWithoutChild()
         }
     }
 
@@ -337,11 +352,12 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
         }
     }
 
-    // Background music plays on the main (learning path) page and on the profile picker.
-    // Both use the same player, so it carries on without a break when a profile is chosen.
+    // Background music plays on the main (learning path) page, the onboarding and the profile picker.
+    // They use the same player, so it carries on without a break when a profile is chosen.
     LaunchedEffect(currentScreen, backgroundMusic) {
         backgroundMusic?.setWantedOnScreen(
-            currentScreen == AppScreen.LEARNING_PATH || currentScreen == AppScreen.PROFILE_SELECT
+            currentScreen == AppScreen.LEARNING_PATH || currentScreen == AppScreen.PROFILE_SELECT ||
+                currentScreen == AppScreen.ONBOARDING
         )
     }
     // Music is allowed only if the parent setting is on AND the child has not muted it
@@ -366,11 +382,15 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
     }
 
     // System back goes up one level instead of leaving the app.
-    // On the picker with nobody signed in there is nowhere to go back to, so back leaves the app.
-    BackHandler(
-        enabled = currentScreen != AppScreen.LEARNING_PATH &&
-            !(currentScreen == AppScreen.PROFILE_SELECT && activeProfile == null)
-    ) {
+    // On the picker with nobody signed in, and on the first onboarding step, there is nowhere to go back to,
+    // so back leaves the app.
+    val showBack = when (currentScreen) {
+        AppScreen.LEARNING_PATH -> false
+        AppScreen.PROFILE_SELECT -> activeProfile != null
+        AppScreen.ONBOARDING -> chromeBack.override != null
+        else -> true
+    }
+    BackHandler(enabled = showBack) {
         leaveScreen()
     }
 
@@ -387,8 +407,6 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
         AppScreen.LICENSES -> SkyVariant.Plain
         else -> SkyVariant.Day
     }
-    val showBack = currentScreen != AppScreen.LEARNING_PATH &&
-        !(currentScreen == AppScreen.PROFILE_SELECT && activeProfile == null)
     androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
         SkyScene(skyVariant, Modifier.fillMaxSize())
         androidx.compose.runtime.CompositionLocalProvider(
@@ -460,11 +478,22 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
         containerColor = androidx.compose.ui.graphics.Color.Transparent
     ) { innerPadding ->
         when (currentScreen) {
+            AppScreen.ONBOARDING -> {
+                OnboardingScreen(
+                    interfaceLanguageTag = interfaceLanguageTag,
+                    onInterfaceLanguageChange = { languageTag ->
+                        interfaceLanguageTag = languageTag
+                        profileStore.saveInterfaceLanguage(languageTag)
+                    },
+                    onFinish = { choices -> finishOnboarding(choices) },
+                    modifier = Modifier.padding(innerPadding)
+                )
+            }
+
             AppScreen.PROFILE_SELECT -> {
                 ProfileSelectScreen(
                     profiles = profiles,
                     onSelect = { id -> selectProfile(id) },
-                    onCreateFirst = { name, avatar -> createProfile(name, avatar, openIt = true) },
                     // Only when a child is already active (parent chose "Switch profile")
                     onCancel = if (activeProfile != null) {
                         { currentScreen = AppScreen.LEARNING_PATH }
@@ -799,7 +828,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                         interfaceLanguageTag = languageTag
                         profileStore.saveInterfaceLanguage(languageTag)
                     },
-                    onCreateProfile = { name, avatar -> createProfile(name, avatar, openIt = false) },
+                    onCreateProfile = { name, avatar -> createProfile(name, avatar) },
                     onEditProfile = { id, name, avatar -> editProfile(id, name, avatar) },
                     onDeleteProfile = { id -> deleteProfile(id) },
                     onSwitchProfile = { currentScreen = AppScreen.PROFILE_SELECT },

@@ -753,7 +753,7 @@ fun ParentDashboardScreen(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            listOf(5, 10, 15, 20).forEach { mins ->
+                            com.openpaperlabs.bolimoli.core.progress.ProgressState.GOAL_CHOICES.forEach { mins ->
                                 val isSelected = (dailyGoalMinutes == mins)
                                 Button(
                                     onClick = { onDailyGoalChange(mins) },

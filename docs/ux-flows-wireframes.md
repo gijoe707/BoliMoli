@@ -1,5 +1,7 @@
 # UX Flows and Wireframes
 
+Early wireframes. The status table at the end says what is built; where they differ from the app, [ui-design-system.md](ui-design-system.md) wins. Open work is in [TASKS.md](TASKS.md).
+
 ## UX Principles
 
 - Lead with **listen, look, say, act** rather than text instructions.
@@ -362,11 +364,14 @@ All settings should expose the same behavior in both phone and tablet layouts.
 |---|---|
 | Profile picker, create / edit / delete / switch | Built |
 | Parent dashboard (no PIN) with profiles card | Built |
-| Free jumping: letter grids, quiz, stories, custom reader | Built |
+| Free jumping: letter grids, vocabulary, quiz, stories, custom reader | Built |
+| Home path with lands, daily goal, streak and the next stop bouncing | Built |
+| Letter Songs and Everyday Talk | Built |
+| Interface and learning language pickers | Built, in the menu |
 | Grouped Tamil reading practice (letters then words) | Built; source content review pending |
-| Locked learning path | Planned |
-| Onboarding (language, mic explanation, daily goal) | Not built |
+| Locked learning path | Not built; still to be decided |
+| Onboarding (language, mic explanation, daily goal) | Built: welcome with app language, learning language, child's name and picture, daily goal, microphone. No age band, language exposure or baseline check |
 | Settings screen (incl. offline mode) | Not built |
-| Reward screen after a lesson | Not built |
+| Finish page after a lesson | Built with stars and confetti; streak, goal and stickers are not on it |
 | Bottom navigation | Planned (drawer menu today) |
 | Tablet two-pane layouts | Not built |

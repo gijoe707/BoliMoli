@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First launch. AI draft, not yet checked by a native speaker. -->
+<resources>
+    <string name="ui_onboarding_welcome">BoliMoli च तुंदा सुआगत ऐ!</string>
+    <string name="ui_onboarding_about">22 भारती भाशाएं च अक्खर, शब्द, क्हानियां ते गीत।</string>
+    <string name="ui_onboarding_minutes">%1$d मिंट</string>
+    <string name="ui_onboarding_microphone">बच्चा पढ़दा ऐ तां शब्द जांचने आस्तै ऐप सुनदा ऐ। मेहरबानी करियै माइक्रोफोन दी इजाजत देओ।</string>
+    <string name="ui_onboarding_allow">माइक्रोफोन दी इजाजत देओ</string>
+    <string name="ui_onboarding_later">अजें नेईं</string>
+</resources>

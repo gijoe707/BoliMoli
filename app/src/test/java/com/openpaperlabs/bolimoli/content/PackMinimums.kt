@@ -4,7 +4,7 @@ import com.openpaperlabs.bolimoli.core.curriculum.TamilDictionaryRepository
 import com.openpaperlabs.bolimoli.feature.curriculum.LanguageContent
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadAloudStory
 
-/** What a pack that says "complete" must hold. The numbers are those of docs/bolimoli-languages-2-content-prompt.md. */
+/** What a pack that says "complete" must hold. The numbers are those of docs/language-pack-contract.md. */
 object PackMinimums {
     private const val WORDS_PER_GRADE = 80
     private const val WORDS_PER_LEVEL = 10

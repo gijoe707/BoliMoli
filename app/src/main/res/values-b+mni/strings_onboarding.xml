@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First launch. AI draft, not yet checked by a native speaker. -->
+<resources>
+    <string name="ui_onboarding_welcome">BoliMoli ꯗ ꯇꯔꯥꯝꯅ ꯑꯣꯛꯆꯔꯤ!</string>
+    <string name="ui_onboarding_about">ꯚꯥꯔꯇꯀꯤ ꯂꯣꯟ 22 ꯗ ꯃꯌꯦꯛ, ꯋꯥꯍꯩ, ꯋꯥꯔꯤ ꯑꯃꯁꯨꯡ ꯏꯁꯩ꯫</string>
+    <string name="ui_onboarding_minutes">%1$d ꯃꯤꯅꯤꯠ</string>
+    <string name="ui_onboarding_microphone">ꯑꯉꯥꯡꯅ ꯄꯥꯕ ꯃꯇꯃꯗ ꯋꯥꯍꯩ ꯌꯦꯡꯅꯕ ꯑꯦꯞ ꯑꯁꯤꯅ ꯇꯥꯏ꯫ ꯆꯥꯟꯕꯤꯗꯨꯅ ꯃꯥꯏꯛꯔꯣꯐꯣꯟ ꯌꯥꯕꯤꯌꯨ꯫</string>
+    <string name="ui_onboarding_allow">ꯃꯥꯏꯛꯔꯣꯐꯣꯟ ꯌꯥꯕꯤꯌꯨ</string>
+    <string name="ui_onboarding_later">ꯍꯧꯖꯤꯛ ꯅꯠꯇꯦ</string>
+</resources>

@@ -70,7 +70,6 @@ import com.openpaperlabs.bolimoli.ui.theme.kidsFieldColors
 fun ProfileSelectScreen(
     profiles: List<ChildProfile>,
     onSelect: (String) -> Unit,
-    onCreateFirst: (name: String, avatar: String) -> Unit,
     onCancel: (() -> Unit)?,
     modifier: Modifier = Modifier
 ) {
@@ -79,7 +78,6 @@ fun ProfileSelectScreen(
     val progressById = remember(profiles) {
         profiles.associate { it.id to ProgressStore(context, it.id, it.learningLanguageId).load() }
     }
-    var showCreate by remember { mutableStateOf(false) }
 
     KidsEnter {
         Column(
@@ -112,48 +110,20 @@ fun ProfileSelectScreen(
             }
             Spacer(modifier = Modifier.height(16.dp))
 
-            if (profiles.isEmpty()) {
-                KidsCard(modifier = Modifier.fillMaxWidth()) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(
-                            text = "வரவேற்கிறோம்!",
-                            fontFamily = KidsTamil,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 24.sp,
-                            color = BoliTextPrimaryLight
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Text(
-                            text = stringResource(R.string.ui_create_profile_hint),
-                            fontFamily = KidsLatin,
-                            fontSize = 16.sp,
-                            color = BoliTextSecondaryLight,
-                            textAlign = TextAlign.Center
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
-                        KidsButton(
-                            label = stringResource(R.string.ui_create_profile),
-                            onClick = { showCreate = true },
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                    }
-                }
-            } else {
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    modifier = Modifier.weight(1f)
-                ) {
-                    items(profiles, key = { it.id }) { profile ->
-                        val state = progressById[profile.id]
-                        ProfileCard(
-                            profile = profile,
-                            stars = state?.totalStars ?: 0,
-                            streak = state?.let { ProgressLogic.displayStreak(it, today) } ?: 0,
-                            onClick = { onSelect(profile.id) }
-                        )
-                    }
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(2),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.weight(1f)
+            ) {
+                items(profiles, key = { it.id }) { profile ->
+                    val state = progressById[profile.id]
+                    ProfileCard(
+                        profile = profile,
+                        stars = state?.totalStars ?: 0,
+                        streak = state?.let { ProgressLogic.displayStreak(it, today) } ?: 0,
+                        onClick = { onSelect(profile.id) }
+                    )
                 }
             }
 
@@ -169,18 +139,6 @@ fun ProfileSelectScreen(
                 )
             }
         }
-    }
-
-    if (showCreate) {
-        ProfileEditorDialog(
-            initial = null,
-            existing = profiles,
-            onSave = { name, avatar ->
-                showCreate = false
-                onCreateFirst(name, avatar)
-            },
-            onDismiss = { showCreate = false }
-        )
     }
 }
 
@@ -288,31 +246,7 @@ fun ProfileEditorDialog(
                     colors = kidsFieldColors(),
                     modifier = Modifier.fillMaxWidth()
                 )
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        stringResource(R.string.ui_picture),
-                        fontFamily = KidsTamil,
-                        fontSize = 16.sp,
-                        color = BoliTextSecondaryLight
-                    )
-                    ProfileLogic.AVATARS.chunked(4).forEach { rowAvatars ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            rowAvatars.forEach { emoji ->
-                                val selected = emoji == avatar
-                                KidsDepth(
-                                    container = if (selected) BoliPurpleContainer else BoliChipIdle,
-                                    lip = if (selected) BoliPurpleLip else StageLip,
-                                    circleSize = 56.dp,
-                                    lipThickness = 5.dp,
-                                    onClick = { avatar = emoji },
-                                    contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
-                                ) {
-                                    Text(emoji, fontSize = 28.sp)
-                                }
-                            }
-                        }
-                    }
-                }
+                AvatarPicker(selected = avatar, onSelect = { avatar = it })
             }
         },
         confirmButton = {
@@ -334,4 +268,34 @@ fun ProfileEditorDialog(
             )
         }
     )
+}
+
+/** The pictures a child can have. */
+@Composable
+fun AvatarPicker(selected: String, onSelect: (String) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            stringResource(R.string.ui_picture),
+            fontFamily = KidsTamil,
+            fontSize = 16.sp,
+            color = BoliTextSecondaryLight
+        )
+        ProfileLogic.AVATARS.chunked(4).forEach { rowAvatars ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                rowAvatars.forEach { emoji ->
+                    val chosen = emoji == selected
+                    KidsDepth(
+                        container = if (chosen) BoliPurpleContainer else BoliChipIdle,
+                        lip = if (chosen) BoliPurpleLip else StageLip,
+                        circleSize = 56.dp,
+                        lipThickness = 5.dp,
+                        onClick = { onSelect(emoji) },
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
+                    ) {
+                        Text(emoji, fontSize = 28.sp)
+                    }
+                }
+            }
+        }
+    }
 }

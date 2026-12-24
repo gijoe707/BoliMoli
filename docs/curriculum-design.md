@@ -1,5 +1,7 @@
 # Curriculum Design
 
+The teaching method and the Tamil order. The file format is in [language-pack-contract.md](language-pack-contract.md), content per language in [language-status.md](language-status.md), open work in [TASKS.md](TASKS.md).
+
 ## Curriculum Principles
 
 - Teach **sound and meaning before letter-name terminology**.
@@ -9,7 +11,9 @@
 - Expose grapheme boundaries to the learner as syllable units, not as individual Unicode code points.
 - Mark pronunciation and grouping decisions as **teacher review required** until approved.
 
-## Two Ways to Learn (both valid)
+## Two Ways to Learn
+
+Today the home path guides the child to the first unfinished stop, and everything can be opened at any time. The locked path below is a design that is not built; whether it is still wanted is an open decision.
 
 | Mode | How it works |
 |---|---|
@@ -78,8 +82,6 @@ Keep three concerns distinct:
 - Android string resources localize app interface chrome and generic UI labels.
 - Bundled, versioned JSON language packs contain learning content: units, teaching order, words and meanings, reading prompts/options, stories, and references to supported exercise templates/assets.
 - Shared Kotlin code owns exercise types/renderers, answer evaluation, distractor selection rules, lesson sequencing, and progression behavior. JSON selects and supplies content for these behaviors; it must not encode executable behavior.
-
-For the first migration, encode all content currently needed by the Tamil sequence, load Tamil through the language-pack repository, and compare the produced lesson content/order with the current app before adding another language.
 
 ### Letter Formation
 
@@ -166,21 +168,6 @@ Create 200-300 approved child-friendly words in equal progression rather than on
 
 Each bank item requires approved Tamil text, transliteration, segment split, meaning, image asset, audio asset, difficulty, and teacher-review status. Example strings must not be treated as validated curriculum content until native review.
 
-## Language-Pack Content Format
-
-Use bundled JSON assets, with one versioned pack per learning language. This is preferable to Android string resources for curriculum data because units, relationships, lesson order, meanings, and exercise content are structured and validated together; string resources remain responsible for interface localization. Keep the pack offline and load it through a repository/registry so a selected learning language determines the content source.
-
-The pack contract should include:
-
-- Stable language and content IDs, script/locale metadata, and a schema version.
-- Units and teaching groups with ordering and prerequisites.
-- Words, meanings, syllable/grapheme representations, stories, and reading prompts.
-- References to supported exercise template IDs, with target content, prompt text, and language-specific answer/distractor content.
-- Asset keys for audio, images, fonts, and tracing data where applicable.
-- Review status and explicit validation of required fields and cross-references.
-
-Keep exercise types, lesson order, and correctness/scoring rules in shared code. Do not store implementation class names or executable rules in JSON. Invalid schema versions, duplicate IDs, missing required content, and dangling references must be reported explicitly. See `task.multi-language.artifact.md` for the staged implementation checklist and next task.
-
 ## Grouped Tamil Reading Practice
 
 ### Requirement
@@ -195,101 +182,6 @@ Add a separate, optional reading-practice activity that follows the original `23
 - Show the selected handwritten vowel-sign figure from the original chart during vowel-series letter practice as a visual reference. It is an aid, not a tracing template or a claim that the worksheet's spelling has been validated.
 - Bundle the activity offline and expose it from both the learning path and Practice menu.
 - Imported worksheet words remain draft content until checked by a Tamil teacher. The re-formatted sheet may contain transcription or spelling errors.
-
-### Implementation checklist
-
-- `[x]` Extract the six numbered consonant groups, independent vowels, vowel series, and word lists into a versioned JSON asset.
-- `[x]` Add a validating Android repository and shared Tamil grapheme tap-to-type practice for letters followed by words.
-- `[x]` Add the activity to the learning path/menu and show a cropped handwritten vowel-sign figure in the vowel-series drill.
-- `[ ]` Native Tamil teacher review of every imported letter form and word; correct any transcription errors before treating the pack as approved.
-- `[ ]` Device review of keyboard sizing, text scaling, and the handwritten figure in portrait and landscape.
-
-## Example Unit Content Shape
-
-```json
-{
-  "schemaVersion": 1,
-  "locale": "ta-IN",
-  "reviewStatus": "draft",
-  "units": [
-    {
-      "id": "unit-ka",
-      "kind": "uyirmei",
-      "text": "க",
-      "baseConsonant": "க்",
-      "vowelSign": "அ",
-      "tamilSegments": ["க்", "அ"],
-      "graphemeClusters": ["க"],
-      "syllables": ["க"],
-      "transliteration": "ka",
-      "meaningTamil": "",
-      "meaningEnglish": "",
-      "keywordImage": "content/images/ka.webp",
-      "audio": {
-        "unit": "content/audio/ka-unit.wav",
-        "word": null,
-        "feedback": null
-      },
-      "difficulty": 1,
-      "prerequisites": ["vowel-a"],
-      "teacherReview": "pending"
-    }
-  ],
-  "words": [
-    {
-      "id": "word-example",
-      "text": "",
-      "transliteration": "",
-      "graphemeClusters": [],
-      "syllables": [],
-      "difficulty": 1,
-      "meaningEnglish": "",
-      "meaningTamil": "",
-      "image": "content/images/example.webp",
-      "audio": "content/audio/example.wav",
-      "exampleSentence": null,
-      "prerequisites": [],
-      "tags": [],
-      "tricky": false,
-      "teacherReview": "pending"
-    }
-  ],
-  "lessons": [
-    {
-      "id": "lesson-group-1",
-      "title": "",
-      "unitIds": [],
-      "prerequisites": [],
-      "exerciseTemplateIds": [],
-      "unlock": {
-        "accuracy": 0.80,
-        "requiredExercises": 5
-      }
-    }
-  ],
-  "thresholdProfiles": {
-    "default": {
-      "accuracyThreshold": 0.80,
-      "minimumAttempts": 5,
-      "newItemsPerSession": 3,
-      "maxFailuresBeforeEaseOff": 3,
-      "successStreakForStepUp": 5,
-      "retryLimitBeforeMarkReview": 3
-    }
-  }
-}
-```
-
-## Data Validation
-
-Reject content when:
-
-- Required audio or image is missing.
-- Tamil text is not NFC-normalized.
-- Grapheme clusters disagree with the segmentation utility.
-- A unit has no native-teacher review status.
-- A lesson references an unknown prerequisite or unit.
-- A word or sentence has a transliteration but no approved meaning.
 
 ## Items Requiring Native Review
 
@@ -306,19 +198,14 @@ Reject content when:
 | Area | Design | Current build |
 |---|---|---|
 | Lesson | 8 steps | 5 steps: precursor sound, listening test, reading test, tracing, speech test |
-| Learning order | 16 groups, locked unlocking | Free jumping built (letter grids, quiz, stories, custom reader); locked path still to build |
-| Levels | 7 levels: units, words, phrases, sentences, stories | Quiz levels 1-7+ by word length; Grade 1-3 stories; phrase and sentence levels not built |
+| Learning order | 16 groups, locked unlocking | Free jumping built; home path bounces the first unfinished stop; no locks |
+| Levels | 7 levels: units, words, phrases, sentences, stories | Quiz levels 1-7+; Grade 1-3 words, reading groups and stories; everyday phrases. No comprehension questions |
 | Exercise mix | 8 exercise types by share | Partly built; audit against the table pending |
-| Word bank | 200-300 approved words with image and audio | Tamil dictionary repository grouped by grapheme length; count and assets to be checked |
+| Word bank | 200-300 approved words with image and audio | At least 240 words in every language, all drafts; no recordings |
+| Songs | A short song per letter | Built, spoken as a chant by the phone's voice; some letters only in a recap song |
 | Tricky words | Separate reviewed list | Not built |
 | Teacher review | Required for all units and words | Pending |
-| Content storage | Versioned, validated JSON | Existing core curriculum remains Kotlin; grouped reading practice is bundled JSON |
+| Content storage | Versioned, validated JSON | Built for 21 languages; Tamil letters, words and stories are still in Kotlin |
 | Adaptive engine | Spaced repetition and ease-off rules | Not built |
 
-## Open Questions
-
-1. Should the first course start with vowels or with a mixed vowel/consonant sequence?
-2. Does the family prefer Indian, Sri Lankan, or a neutral modern Tamil recording style?
-3. What motor-skill level should count as successful tracing?
-4. Are there classroom or curriculum standards that the lesson sequence must follow?
-5. Should the initial 200-300 word bank include exact numbers by difficulty, or should content expansion happen after a pilot?
+Open questions are listed in [TASKS.md](TASKS.md#open).

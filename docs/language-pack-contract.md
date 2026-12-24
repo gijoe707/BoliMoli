@@ -6,6 +6,29 @@ The tests in `app/src/test/java/com/openpaperlabs/bolimoli/content/` loop over t
 
 All files are UTF-8, NFC-normalised, and have `"schemaVersion": 1`. JSON must not contain code, callbacks or class names. A field marked *optional* may be left out.
 
+## Adding a language
+
+1. Write the files below in a new folder. Take letters from a published primer or Unicode CLDR data, and do not copy another language's list, even when the script is the same.
+2. Mark everything `draft`. Never claim recordings or stroke data that do not exist. Write stories and songs yourself; do not copy from textbooks, film songs or existing rhymes.
+3. Set `complete: true` when the minimums are met. Record an honest shortfall instead of filling gaps with guesses.
+4. Add the language to `index.json` and run `./gradlew :app:testDebugUnitTest --rerun`. Never weaken a test to make content pass.
+5. Check on screen: path, a lesson, a family, reading practice, words, a Grade 3 story, quiz. Look for empty boxes, cut-off text and wrong direction. Try it with the network off.
+6. Write `docs/review/<id>.md` for a native speaker, with the doubtful items first, and add the language to `docs/language-status.md`.
+
+A new interface language also needs a `values-*` folder with every text, and an entry in `locales_config.xml`. `tools/sync_locale_strings.py` only copies missing keys of `strings.xml` in English; `InterfaceLanguageTest` fails until they are translated.
+
+## Minimum content
+
+Enforced by `PackMinimums` when `complete` is true.
+
+| Section | Grade 1 | Grade 2 | Grade 3 |
+|---|---|---|---|
+| Reading groups | 8: letters, then short words without signs | 8: one or two vowel signs each | 6: joined letters, longer words, look-alike sounds |
+| Words | 80 | 80 | 80 |
+| Stories | 5 of 4 to 6 sentences, 3 to 5 words each | 5 of 6 to 10 sentences, 5 to 8 words each | 5 of 10 to 15 sentences, 7 to 12 words each |
+
+Also at least 10 words for each quiz level 1 to 7, and a transliteration for every letter. Songs and phrases have no minimum: aim for one song per vowel, 4 to 8 lines each, and the same phrase concepts as Tamil.
+
 ## `index.json` (in `curriculum/`)
 
 ```json
@@ -29,7 +52,7 @@ The order is the order in the language picker. A language appears in the app onl
 | `complete` | *Optional*, default `false`. `true` when the pack claims the full Grade 3 content. The minimum counts are enforced only then |
 | `shortfalls` | *Optional.* Minimums honestly not reached, with the real count, for example `{"vocabulary.3": 62}` |
 
-Keys for `shortfalls`: `reading.1` to `reading.3` (groups), `vocabulary.1` to `vocabulary.3` (words), `stories.1` to `stories.3` (stories of the right length), and `difficulty.1` to `difficulty.7` (words per quiz level). The number must be the real count. An entry for a minimum that is reached is an error. The minimums are in `docs/bolimoli-languages-2-content-prompt.md`.
+Keys for `shortfalls`: `reading.1` to `reading.3` (groups), `vocabulary.1` to `vocabulary.3` (words), `stories.1` to `stories.3` (stories of the right length), and `difficulty.1` to `difficulty.7` (words per quiz level). The number must be the real count. An entry for a minimum that is reached is an error. The minimums are under "Minimum content" below.
 
 In a story, a sentence ends at `. ! ? … । ॥ ۔ ؟ ᱾ ᱿ ꯫`, and words are counted between spaces.
 

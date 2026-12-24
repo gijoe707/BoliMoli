@@ -40,6 +40,24 @@ class ProgressLogicTest {
         // Miss 2 days -> streak resets to 0
         val laterDay = nextDay + 3
         assertEquals(0, ProgressLogic.displayStreak(state, laterDay))
+
+        // Back again -> a new streak, not the old one
+        state = ProgressLogic.recordLessonCompleted(state, "unit_i", stars = 3, usedSelfCheck = false, today = laterDay)
+        assertEquals(1, ProgressLogic.displayStreak(state, laterDay))
+        state = ProgressLogic.addStudySeconds(state, 60, laterDay)
+        assertEquals(1, ProgressLogic.displayStreak(state, laterDay))
+        state = ProgressLogic.addStudySeconds(state, 60, laterDay + 1)
+        assertEquals(2, ProgressLogic.displayStreak(state, laterDay + 1))
+    }
+
+    @Test
+    fun timeAndGoalSavedPerLanguageBecomeOnePerChild() {
+        assertEquals(
+            mapOf(1000L to 150, 1001L to 60),
+            ProgressLogic.mergeSeconds(listOf(mapOf(1000L to 120), emptyMap(), mapOf(1000L to 30, 1001L to 60)))
+        )
+        assertEquals(20, ProgressLogic.mergeGoal(listOf(15, 20, 5)))
+        assertEquals(15, ProgressLogic.mergeGoal(listOf(15, 15)))
     }
 
     @Test

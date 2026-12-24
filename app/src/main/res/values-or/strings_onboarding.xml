@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First launch. AI draft, not yet checked by a native speaker. -->
+<resources>
+    <string name="ui_onboarding_welcome">BoliMoli କୁ ସ୍ୱାଗତ!</string>
+    <string name="ui_onboarding_about">22ଟି ଭାରତୀୟ ଭାଷାରେ ଅକ୍ଷର, ଶବ୍ଦ, ଗପ ଓ ଗୀତ।</string>
+    <string name="ui_onboarding_minutes">%1$d ମିନିଟ</string>
+    <string name="ui_onboarding_microphone">ପିଲା ପଢ଼ିବା ବେଳେ ଶବ୍ଦ ଯାଞ୍ଚ କରିବାକୁ ଆପ୍ ଶୁଣେ। ଦୟାକରି ମାଇକ୍ରୋଫୋନକୁ ଅନୁମତି ଦିଅନ୍ତୁ।</string>
+    <string name="ui_onboarding_allow">ମାଇକ୍ରୋଫୋନକୁ ଅନୁମତି ଦିଅନ୍ତୁ</string>
+    <string name="ui_onboarding_later">ଏବେ ନୁହେଁ</string>
+</resources>

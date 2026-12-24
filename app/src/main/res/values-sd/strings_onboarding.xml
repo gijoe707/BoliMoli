@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First launch. AI draft, not yet checked by a native speaker. -->
+<resources>
+    <string name="ui_onboarding_welcome">BoliMoli ۾ ڀليڪار!</string>
+    <string name="ui_onboarding_about">22 ڀارتي ٻولين ۾ اکر، لفظ، ڪهاڻيون ۽ گيت.</string>
+    <string name="ui_onboarding_minutes">%1$d منٽ</string>
+    <string name="ui_onboarding_microphone">ٻار پڙهي ٿو ته لفظ جاچڻ لاءِ ايپ ٻڌي ٿي. مهرباني ڪري مائڪروفون جي اجازت ڏيو.</string>
+    <string name="ui_onboarding_allow">مائڪروفون جي اجازت ڏيو</string>
+    <string name="ui_onboarding_later">هاڻي نه</string>
+</resources>

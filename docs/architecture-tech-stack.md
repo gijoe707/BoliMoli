@@ -1,4 +1,6 @@
-# Architecture and Tech-Stack Proposal
+# Architecture and Tech Stack
+
+The table "Current Build vs This Proposal" describes the app as it is. The rest is the longer-term design. Open work is in [TASKS.md](TASKS.md).
 
 ## Recommendation
 
@@ -11,21 +13,22 @@ This is the preferred option because speech, accessibility, text segmentation, t
 - **Offline:** every feature must work 100% offline. Any online feature (cloud speech, downloadable content packs, backup) is optional and used only if the user chooses it.
 - **No parent PIN and no parental gate.** The parent area opens directly.
 - **No ads, trackers, analytics or crash reporting.**
-- **Two learning modes, both valid:** a locked Duolingo-style learning path, and free jumping to any letter or activity.
+- **Free jumping to any letter or activity always stays available.** Whether to add a locked path is still open.
 
 ## Current Build vs This Proposal
 
 | Area | Proposal | Current build |
 |---|---|---|
 | Modules | `feature:*` / `core:*` Gradle modules | Single `app` module organised by packages (`core`, `feature`, `ui`) |
-| Navigation | Compose Navigation, single activity | Single activity, enum-based screen state in `TamilPhonicsApp`, drawer menu |
-| State | ViewModels, MVI for read-aloud | State held in `TamilPhonicsApp` (`remember` / `rememberSaveable`); no ViewModels yet |
-| Storage | Room + DataStore | SharedPreferences: one progress file per profile, plus one file for the profile list and device settings |
+| Navigation | Compose Navigation, single activity | Single activity, enum-based screen state in `MainActivity.kt`, drawer menu |
+| State | ViewModels, MVI for read-aloud | State held in composables in `MainActivity.kt`; no ViewModels yet |
+| Storage | Room + DataStore | SharedPreferences: one progress file per profile and language, one shared file per profile for the streak, daily goal and minutes, and one for the profile list and device settings |
 | Profiles | Local profiles with a parent PIN | Local profiles (name + emoji avatar), no PIN by decision |
-| Content | Bundled, versioned, validated JSON language packs; shared lesson/exercise behavior in Kotlin | Curriculum and exercise construction defined in Kotlin (`CurriculumRepository`) |
-| Audio | Recorded assets first, TTS fallback, provider interface | Reference sound bank and Android TTS (`ta-IN`); no provider interface yet |
-| Speech | `SpeechRecognizer` behind a provider interface | `SpeechRecognizerEngine` / `StreamingSpeechListener` plus on-device `AcousticSoundMatcher` and the "I said it" fallback; no provider interface yet |
-| Adaptive engine | Spaced repetition with attempt records | Not built; progress stores best stars, streak, completed letters and study time |
+| Content | Bundled, versioned, validated JSON language packs; shared lesson/exercise behavior in Kotlin | 22 JSON packs, loaded by `LanguageRegistry` and checked by `PackValidator`. Lessons are built by the shared `LessonBuilder`. Tamil letters, words and stories are still in Kotlin |
+| Interface language | Android string resources, independent of the learning language | Built: English and 22 languages through per-app locales |
+| Audio | Recorded assets first, TTS fallback, provider interface | Android TTS in the pack's locale (`AppAudioEngine`, `PhoneVoice`), and reference sounds made from it; a missing voice is never replaced by another language's. No recordings and no provider interface yet |
+| Speech | `SpeechRecognizer` behind a provider interface | `SpeechRecognizerEngine` / `StreamingSpeechListener` plus on-device `AcousticSoundMatcher` and the "I said it!" fallback; offline recognition is preferred (`EXTRA_PREFER_OFFLINE`); no provider interface |
+| Adaptive engine | Spaced repetition with attempt records | Not built; progress stores best stars, streak, finished letters and activities, and study time |
 | Dependency injection | Yes | None |
 | Tests | JVM, Room, Compose UI, accessibility, speech samples | JVM unit tests only |
 
@@ -59,11 +62,11 @@ This is the preferred option because speech, accessibility, text segmentation, t
 
 - Keep the user's interface-language preference separate from the learner profile's learning-language selection.
 - Let the user select any of India's 22 Eighth Schedule languages from Settings; persist the choice and apply it throughout the app.
-- Put all app-authored interface text in Android `strings.xml` resources. Use the base English resources and Tamil resources as the initial fully translated sets; maintain matching keys in all other supported locale resource sets, using tracked English fallbacks until native translations are ready after UI stabilization.
+- Put all app-authored interface text in Android `strings.xml` resources. Every locale has every text, and new texts are translated in all 22 languages in the same change. All translations are drafts until a native speaker has reviewed them.
 - Resolve app locale changes through Android's per-app language support with compatibility for the supported Android versions. A locale change affects interface text only, not curriculum, learner progress, or speech locale.
 - Track resource-key parity and test formatting/plurals, accessibility labels, restart persistence, and RTL layout.
 
-The supported-language list, translation rollout, implementation checklist, and required user-approval gate are in `task.multi-language.artifact.md`.
+The state of each translation is in [language-status.md](language-status.md).
 
 ## Offline-First Data
 
@@ -72,52 +75,13 @@ The supported-language list, translation rollout, implementation checklist, and 
 - Store learning-language curriculum in bundled, versioned JSON assets, separate from Android string resources used to localize interface labels.
 - Load the selected language pack through a repository/registry. Pack data provides units, teaching order, words/meanings, reading prompts, stories, and references to supported exercise templates/assets.
 - Keep lesson sequencing, exercise types/renderers, answer evaluation, and progression rules in shared Kotlin code. Every language uses the same reading-based teaching method; only curriculum content and script-specific services vary.
-- Start by moving Tamil into the pack format and verify its current lesson order/content as a regression baseline before adding another language.
+- Load only the active pack, plus the word list of the interface language for meanings, and never on the main thread.
+- Learning text runs in its own direction, whichever way the interface runs.
 - Import content into Room for local progress or keep the JSON as the source and Room as runtime cache.
 - Use repository APIs that can later accept remote content.
 - Cache optional cloud assets only after a successful download and integrity check.
 
-The staged language-pack plan, acceptance criteria, and next implementation task are tracked in `task.multi-language.artifact.md`. Its content contract is detailed in `curriculum-design.md`.
-
-## Core Data Model
-
-```json
-{
-  "schemaVersion": 1,
-  "units": [
-    {
-      "id": "uyirmei-ka",
-      "kind": "uyirmei",
-      "text": "க",
-      "baseConsonant": "க்",
-      "vowelSign": "அ",
-      "nativeSegments": ["க்", "அ"],
-      "pronunciationKey": "ka",
-      "imageKey": "kaar",
-      "audioAssetKey": "unit_uyirmei_k",
-      "difficulty": 1,
-      "tags": ["early", "common"]
-    }
-  ],
-  "words": [
-    {
-      "id": "word-kai",
-      "text": "கை",
-      "transliteration": "kai",
-      "nativeSegments": [],
-      "syllables": ["கை"],
-      "difficulty": 1,
-      "englishMeaning": "hand",
-      "tamilMeaning": "",
-      "imageKey": "hand",
-      "audioAssetKey": "word_kai",
-      "exampleSentence": null
-    }
-  ]
-}
-```
-
-The segmentation fields must be produced by the tested grapheme utility, not hand-maintained. Review Tamil fields requiring linguistic judgment with a native teacher.
+The file format is in [language-pack-contract.md](language-pack-contract.md).
 
 ## TTS and Audio
 
@@ -195,16 +159,10 @@ Room should store append-only attempt records and derived progress state. The ad
 ## Assumptions
 
 - Android-only first release, with phones and tablets.
-- Tamil UI and English helper text.
+- Interface in English or any of the 22 languages.
 - Indian Tamil is the default audio dialect until the user chooses otherwise.
 - The MVP is free and ad-free.
 - Every feature works 100% offline; online extras are optional and the user's choice.
 - Multiple child profiles are local to the device.
 
-## Open Questions
-
-1. Does “fully offline” include speech recognition, or is limited cloud recognition acceptable? **Answered: everything must work 100% offline; cloud is optional and opt-in.**
-2. Is Indian Tamil or Sri Lankan Tamil the expected spoken standard?
-3. Who owns and approves the native-speaker recordings and curriculum?
-4. Should profiles use a shared parent PIN or separate per-profile PINs? **Answered: no parent PIN.**
-5. Are A/B and subscription models excluded, or only ads?
+Open questions are listed in [TASKS.md](TASKS.md#open).

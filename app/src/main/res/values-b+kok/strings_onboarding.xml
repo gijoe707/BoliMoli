@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First launch. AI draft, not yet checked by a native speaker. -->
+<resources>
+    <string name="ui_onboarding_welcome">BoliMoli त तुमकां येवकार!</string>
+    <string name="ui_onboarding_about">22 भारतीय भाशांनी अक्षरां, उतरां, काणयो आनी गितां.</string>
+    <string name="ui_onboarding_minutes">%1$d मिनटां</string>
+    <string name="ui_onboarding_microphone">भुरगें वाचता तेन्ना उतरां तपासपाक ऍप आयकता. उपकार करून मायक्रोफोनाक परवानगी दियात.</string>
+    <string name="ui_onboarding_allow">मायक्रोफोनाक परवानगी दियात</string>
+    <string name="ui_onboarding_later">आतां नाका</string>
+</resources>

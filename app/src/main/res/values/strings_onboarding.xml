@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First launch. -->
+<resources>
+    <string name="ui_onboarding_welcome">Welcome to BoliMoli!</string>
+    <string name="ui_onboarding_about">Letters, words, stories and songs in 22 Indian languages.</string>
+    <string name="ui_onboarding_minutes">%1$d minutes</string>
+    <string name="ui_onboarding_microphone">The app listens while your child reads, to check the words. Please allow the microphone.</string>
+    <string name="ui_onboarding_allow">Allow microphone</string>
+    <string name="ui_onboarding_later">Not now</string>
+</resources>

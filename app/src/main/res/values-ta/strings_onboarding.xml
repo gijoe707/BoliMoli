@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First launch. AI draft, not yet checked by a native speaker. -->
+<resources>
+    <string name="ui_onboarding_welcome">BoliMoli-க்கு வரவேற்கிறோம்!</string>
+    <string name="ui_onboarding_about">22 இந்திய மொழிகளில் எழுத்துகள், சொற்கள், கதைகள், பாடல்கள்.</string>
+    <string name="ui_onboarding_minutes">%1$d நிமிடங்கள்</string>
+    <string name="ui_onboarding_microphone">குழந்தை படிக்கும்போது சொற்களைச் சரிபார்க்க ஆப் கேட்கிறது. மைக்ரோஃபோனை அனுமதிக்கவும்.</string>
+    <string name="ui_onboarding_allow">மைக்ரோஃபோனை அனுமதி</string>
+    <string name="ui_onboarding_later">இப்போது வேண்டாம்</string>
+</resources>

@@ -103,7 +103,7 @@ object AppMenu {
     /** Interface-language title for the top bar, or null when the bar shows no title. */
     @StringRes
     fun chromeTitleRes(screen: AppScreen): Int? = when (screen) {
-        AppScreen.LEARNING_PATH, AppScreen.PROFILE_SELECT -> null
+        AppScreen.LEARNING_PATH, AppScreen.PROFILE_SELECT, AppScreen.ONBOARDING -> null
         AppScreen.CONSONANT_FAMILY -> R.string.ui_menu_consonants
         AppScreen.LESSON -> R.string.ui_menu_lesson
         else -> allDestinations.firstOrNull { it.screen == screen }?.titleRes

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First launch. AI draft, not yet checked by a native speaker. -->
+<resources>
+    <string name="ui_onboarding_welcome">BoliMoliলৈ স্বাগতম!</string>
+    <string name="ui_onboarding_about">২২টা ভাৰতীয় ভাষাত আখৰ, শব্দ, সাধু আৰু গান।</string>
+    <string name="ui_onboarding_minutes">%1$d মিনিট</string>
+    <string name="ui_onboarding_microphone">শিশুৱে পঢ়োঁতে শব্দবোৰ মিলাবলৈ এপে শুনে। অনুগ্ৰহ কৰি মাইক্ৰ’ফোনৰ অনুমতি দিয়ক।</string>
+    <string name="ui_onboarding_allow">মাইক্ৰ’ফোনৰ অনুমতি দিয়ক</string>
+    <string name="ui_onboarding_later">এতিয়া নহয়</string>
+</resources>
