@@ -48,9 +48,16 @@ class ReadAlongTracker(
     initialPosition: Int = 0,
     private val tolerance: Float = WordMatching.DEFAULT_TOLERANCE,
     /** Reading drill: compare words without their pulli (the recognizer cannot hear it). */
-    private val ignorePulli: Boolean = false
+    private val ignorePulli: Boolean = false,
+    /** Song lyrics: how strictly each word is judged. Empty means every word counts. */
+    private val grading: List<WordGrading> = emptyList(),
+    /** Other spellings the recognizer may use for a word, by [WordMatching.key]. */
+    private val writtenForms: Map<String, List<String>> = emptyMap()
 ) {
-    private val keys: List<String> = words.map { WordMatching.key(it) }
+    // A word that is only sung has nothing to judge, like a dash
+    private val keys: List<String> = words.mapIndexed { index, word ->
+        if (grading.getOrNull(index) == WordGrading.SUNG) "" else WordMatching.key(word)
+    }
     private val status = MutableList(words.size) { WordStatus.PENDING }
 
     /** Index of the next word to read (== [size] when everything has been read). */
@@ -160,17 +167,29 @@ class ReadAlongTracker(
             val token = tokens[i]
             val tokenDone = i < tokens.size - 1 || lastWordComplete
 
+            // Lone letters in a song are easily missed by the recognizer: go on to whichever of them, or the word
+            // after them, was heard.
+            val lenientStart = isLenient(p)
+            if (lenientStart) {
+                val run = lenientRun(p)
+                val found = run.firstOrNull { fits(tokens, i, it, lastWordComplete) }
+                if (found != null) {
+                    run.takeWhile { it != found }.forEach { correct += it }
+                    p = found
+                }
+            }
+
             // How could this token be read? Take the best fit, so that a glued "அம்மாகை" is not taken for a
             // slightly wrong "அம்மா", and a plain "அம்மா" is not taken for a badly glued "அம்மாகை".
             var kind = 0
             var best = -1f
             // 1. the word itself
-            val direct = score(token, keys[p], tokenDone)
+            val direct = scoreWord(token, p, tokenDone)
             if (direct > best) { best = direct; kind = 1 }
             // 2. the recognizer split the word in two ("தண் ணீர்")
             if (i + 1 < tokens.size) {
                 val joinedDone = i + 1 < tokens.size - 1 || lastWordComplete
-                val split = score(token + tokens[i + 1], keys[p], joinedDone)
+                val split = scoreWord(token + tokens[i + 1], p, joinedDone)
                 if (split > best) { best = split; kind = 2 }
             }
             // 3. the recognizer glued this word to the next one ("அம்மாகை")
@@ -192,7 +211,12 @@ class ReadAlongTracker(
                 continue
             }
             // 4. the child said the previous word again: not a mistake
-            if (lastCorrect >= 0 && score(token, keys[lastCorrect], tokenDone) >= 0f) {
+            if (lastCorrect >= 0 && scoreWord(token, lastCorrect, tokenDone) >= 0f) {
+                i++
+                continue
+            }
+            // A lone letter is never wrong
+            if (lenientStart && tokenDone) {
                 i++
                 continue
             }
@@ -225,6 +249,30 @@ class ReadAlongTracker(
         if (isFinished) events += ReadAlongEvent.Finished
         return events
     }
+
+    private fun isLenient(index: Int) = grading.getOrNull(index) == WordGrading.LENIENT
+
+    /** The lone letters from [from] on, and the first word after them. */
+    private fun lenientRun(from: Int): List<Int> {
+        val run = ArrayList<Int>()
+        var k = from
+        while (k < keys.size) {
+            run += k
+            if (!isLenient(k)) break
+            k = nextReadable(k + 1)
+        }
+        return run
+    }
+
+    private fun fits(tokens: List<String>, at: Int, index: Int, lastWordComplete: Boolean): Boolean {
+        fun done(last: Int) = last < tokens.size - 1 || lastWordComplete
+        return scoreWord(tokens[at], index, done(at)) >= 0f ||
+            (at + 1 < tokens.size && scoreWord(tokens[at] + tokens[at + 1], index, done(at + 1)) >= 0f)
+    }
+
+    /** [score] against the word at [index] or, when it fits better, another spelling of it. */
+    private fun scoreWord(spoken: String, index: Int, wordDone: Boolean): Float =
+        (listOf(keys[index]) + writtenForms[keys[index]].orEmpty()).maxOf { score(spoken, it, wordDone) }
 
     /**
      * How well [spoken] fits [target]: 0..1, or -1 when it does not fit. While the recognizer may still be in the

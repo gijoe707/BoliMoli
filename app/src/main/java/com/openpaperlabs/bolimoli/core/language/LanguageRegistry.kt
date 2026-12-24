@@ -3,6 +3,13 @@ package com.openpaperlabs.bolimoli.core.language
 /** Reads a file of the curriculum folder, e.g. "index.json" or "hi/words.json". The app reads its assets. */
 fun interface PackSource {
     fun read(path: String): String
+
+    /** Null when the pack does not have this optional file. */
+    fun readOrNull(path: String): String? = try {
+        read(path)
+    } catch (_: java.io.IOException) {
+        null
+    }
 }
 
 /**
@@ -35,6 +42,9 @@ object LanguageRegistry {
 
     fun read(path: String): String = checkNotNull(source) { "No language packs installed" }.read(path)
 
+    private fun readOrNull(path: String): String? =
+        checkNotNull(source) { "No language packs installed" }.readOrNull(path)
+
     fun loadPack(languageId: String): LoadedPack {
         val loaded = LoadedPack(
             pack = get(languageId),
@@ -42,7 +52,9 @@ object LanguageRegistry {
             words = loadWords(languageId),
             stories = PackJsonParser.parseStoriesJson(read("$languageId/stories.json")),
             activities = PackJsonParser.parseActivitiesJson(read("$languageId/exercises.json")),
-            labels = PackJsonParser.parseLabelsJson(read("$languageId/labels.json"))
+            labels = PackJsonParser.parseLabelsJson(read("$languageId/labels.json")),
+            songs = readOrNull("$languageId/songs.json")?.let(PackJsonParser::parseSongsJson),
+            talk = loadTalk(languageId)
         )
         val errors = PackValidator.validate(loaded)
         require(errors.isEmpty()) { "Invalid $languageId pack: ${errors.joinToString()}" }
@@ -52,6 +64,10 @@ object LanguageRegistry {
     /** Only the word list, for showing meanings in another language. */
     fun loadWords(languageId: String): List<PackWord> =
         PackJsonParser.parseWordsJson(read("$languageId/words.json"))
+
+    /** Null when the pack has no phrases. */
+    fun loadTalk(languageId: String): PackTalk? =
+        readOrNull("$languageId/phrases.json")?.let(PackJsonParser::parsePhrasesJson)
 }
 
 data class LoadedPack(
@@ -60,5 +76,9 @@ data class LoadedPack(
     val words: List<PackWord> = emptyList(),
     val stories: List<PackStory> = emptyList(),
     val activities: List<PackActivity> = emptyList(),
-    val labels: PackLabels = PackLabels(emptyMap())
+    val labels: PackLabels = PackLabels(emptyMap()),
+    /** Null when the pack has no songs.json; the section is hidden then. */
+    val songs: PackSongs? = null,
+    /** Null when the pack has no phrases.json; the section is hidden then. */
+    val talk: PackTalk? = null
 )

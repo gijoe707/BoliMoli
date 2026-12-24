@@ -3,6 +3,7 @@ package com.openpaperlabs.bolimoli.content
 import com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit
 import com.openpaperlabs.bolimoli.core.curriculum.LessonExercise
 import com.openpaperlabs.bolimoli.core.curriculum.ExerciseType
+import com.openpaperlabs.bolimoli.core.language.PackSong
 import com.openpaperlabs.bolimoli.feature.curriculum.LanguageContent
 import java.lang.Character.UnicodeScript
 
@@ -31,14 +32,23 @@ object PackRules {
             content.categories.flatMap { c -> c.items.map { c.id to it.tamil } } +
             content.stories.flatMap { s -> s.sentences.map { s.id to it.text } } +
             content.reading.sections.flatMap { it.groups }.flatMap { g -> (g.letters + g.words + g.titleTamil).map { g.id to it } } +
-            loaded.labels.allTexts().map { "labels.json" to it }
+            loaded.labels.allTexts().map { "labels.json" to it } +
+            loaded.songs?.songs.orEmpty().flatMap { s ->
+                (s.letters + s.title + s.lines.filter { it != PackSong.REPEAT }).map { s.id to it }
+            } +
+            loaded.talk?.groups.orEmpty().flatMap { g ->
+                g.phrases.flatMap { p -> listOfNotNull(p.spoken, p.written, p.say).map { p.id to it } } + (g.id to g.title)
+            }
         return texts.mapNotNull { (id, text) ->
             foreign(text, script).takeIf { it.isNotEmpty() }?.let { "$id: $it in $text" }
         }
     }
 
     fun ids(content: LanguageContent): List<String> =
-        content.loaded.run { units.map { it.id } + words.map { it.id } + stories.map { it.id } }
+        content.loaded.run {
+            units.map { it.id } + words.map { it.id } + stories.map { it.id } + songs?.songs.orEmpty().map { it.id } +
+                talk?.groups.orEmpty().flatMap { g -> g.phrases.map { it.id } + g.id }
+        }
 
     fun repeatedWords(content: LanguageContent): List<String> {
         val inFile = content.loaded.words.groupBy { it.category }.flatMap { (category, words) -> repeats("$category", words.map { it.text }) }

@@ -107,6 +107,55 @@ The first format, a `groups` list with `title` and `items`, still loads. Do not 
 
 `{"schemaVersion": 1, "reviewStatus": "draft", "stories": [{"id", "title", "grade", "text"}]}`. `grade` is `"1"`, `"2"` or `"3"`. `text` is the whole story; the app splits it into sentences and words. Stories are original, or retold in your own words.
 
+## `songs.json` (optional)
+
+Short songs for the letters. A pack without this file has no Letter Songs section.
+
+```json
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "writtenForms": {"உக்காந்து": ["உட்கார்ந்து"]},
+  "songs": [
+    {"id": "ta:song_a", "letters": ["அ"], "title": "அம்மா அப்பா", "audioAssetKey": "", "lines": ["அம்மா வந்தா இந்தப் பக்கம்"]}
+  ]
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `letters` | One letter, or several for a recap song |
+| `lines` | One entry per line. `{repeat}` alone on a line is shown as a repeat sign and never sung or read |
+| `audioAssetKey` | A recording in the pack's `audio/` folder, for example `song_a.mp3`. While it is `""`, the phone's voice chants the song |
+| `writtenForms` | *Optional.* Everyday spellings in the lyrics, and how a speech recognizer may write them. Both count as right |
+
+How strictly words are judged follows from the text: the same letter or syllable three or more times in a row (`ஆ ஆ ஆ ஆ`) is only sung, and other lone letters are never marked wrong.
+
+## `phrases.json` (optional)
+
+What people really say at home. A pack without this file has no Everyday Talk section.
+
+```json
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {"id": "ta:talk_home", "key": "home", "title": "வீட்டில்", "phrases": [
+      {"id": "ta:p_did_you_eat", "concept": "did_you_eat", "spoken": "சாப்டியா?", "written": "சாப்பிட்டாயா?", "englishMeaning": "Did you eat?"}
+    ]}
+  ]
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `key` | `home play school greetings feelings`. The heading in the interface language |
+| `concept` | Made from `englishMeaning` by the rule above, and unique in the file. When the interface language has a pack with the same concept, its `spoken` form is shown as the meaning; otherwise `englishMeaning` |
+| `written` | *Optional.* The form used in books, when it is different. The microphone accepts both |
+| `say` | *Optional.* Given to the voice when it says `spoken` wrongly |
+
+Song and phrase ids are saved with progress: never changed or reused. All text is NFC.
+
 ## `labels.json`
 
 Every text the app shows or speaks in the learning language. All keys are required: a missing or empty one fails the tests, and nothing falls back to another language. "Boli & Moli" stays in Latin letters.
@@ -115,7 +164,7 @@ Every text the app shows or speaks in the learning language. All keys are requir
 |---|---|---|
 | `letters` | `vowel consonant` | The sample letter on the two letter stops, for example अ and क |
 | `stops` | `vowels consonants reading vocabulary stories quiz own_text` | Learning path (short) |
-| `menu` | `home letters vowels consonants practice vocabulary grouped_reading quiz reading stories custom parents parent_dashboard switch_profile licenses lesson continue said_it practise_words` | Menus and page titles |
+| `menu` | `home letters vowels consonants practice vocabulary grouped_reading quiz reading stories custom parents parent_dashboard switch_profile licenses lesson continue said_it practise_words songs talk` | Menus and page titles |
 | `parent` | `profiles add switch delete cancel letters_learned needs_attention today_practice weak_sounds mastery_map daily_goal music export share close active_profile new_profile edit_profile save` | Parents' page |
 | `categories` | the 19 category ids | Category titles |
 | `sections` | `consonant syllables special` | Headings on the letter pages |

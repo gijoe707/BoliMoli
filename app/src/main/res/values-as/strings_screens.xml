@@ -195,4 +195,11 @@
     <string name="ui_kili_example">উদাহৰণ শব্দ</string>
     <string name="ui_licence_tap">পঢ়িবলৈ এটা চুওক</string>
     <string name="ui_licence_error">অনুজ্ঞাপত্ৰৰ লেখা খুলিব পৰা নগ’ল।</string>
+    <string name="ui_menu_songs">বৰ্ণৰ গীত</string>
+    <string name="ui_menu_talk">দৈনন্দিন কথা</string>
+    <string name="ui_sing">গোৱা</string>
+    <string name="ui_stop">ৰখোৱা</string>
+    <string name="ui_book_form">কিতাপত: %1$s</string>
+    <string name="ui_talk_play">খেলা</string>
+    <string name="ui_talk_feelings">অনুভূতি</string>
 </resources>

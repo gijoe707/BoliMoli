@@ -9,8 +9,10 @@ import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Insights
+import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.QuestionMark
+import androidx.compose.material.icons.rounded.RecordVoiceOver
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,6 +44,8 @@ sealed interface StopIcon {
         val Reading = Vector(Icons.AutoMirrored.Rounded.MenuBook)
         val Vocabulary = Vector(Icons.AutoMirrored.Rounded.Chat)
         val Stories = BookStack
+        val Songs = Vector(Icons.Rounded.MusicNote)
+        val Talk = Vector(Icons.Rounded.RecordVoiceOver)
         val Quiz = Vector(Icons.Rounded.QuestionMark)
         val OwnText = Vector(Icons.Rounded.EditNote)
         val Home = Vector(Icons.Rounded.Home)

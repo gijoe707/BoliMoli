@@ -11,7 +11,7 @@ enum class MenuLabel {
     HOME, LETTERS, VOWELS, CONSONANTS, PRACTICE, VOCABULARY,
     GROUPED_READING, QUIZ, READING, STORIES, CUSTOM, PARENTS,
     PARENT_DASHBOARD, SWITCH_PROFILE, LICENSES, LESSON, CONTINUE, SAID_IT,
-    PRACTISE_WORDS;
+    PRACTISE_WORDS, SONGS, TALK;
 
     /** Its key in the "menu" group of labels.json. */
     val key: String = name.lowercase()
@@ -41,13 +41,15 @@ object AppMenu {
             id = "letters", label = MenuLabel.LETTERS, titleRes = R.string.ui_menu_letters,
             items = listOf(
                 MenuDestination(AppScreen.VOWELS, MenuLabel.VOWELS, R.string.ui_menu_vowels),
-                MenuDestination(AppScreen.CONSONANTS, MenuLabel.CONSONANTS, R.string.ui_menu_consonants)
+                MenuDestination(AppScreen.CONSONANTS, MenuLabel.CONSONANTS, R.string.ui_menu_consonants),
+                MenuDestination(AppScreen.SONGS, MenuLabel.SONGS, R.string.ui_menu_songs)
             )
         ),
         MenuSection(
             id = "practice", label = MenuLabel.PRACTICE, titleRes = R.string.ui_practice,
             items = listOf(
                 MenuDestination(AppScreen.VOCABULARY_SPEECH, MenuLabel.VOCABULARY, R.string.ui_menu_vocabulary),
+                MenuDestination(AppScreen.TALK, MenuLabel.TALK, R.string.ui_menu_talk),
                 MenuDestination(AppScreen.TAMIL_READING_PRACTICE, MenuLabel.GROUPED_READING, R.string.ui_menu_grouped_reading),
                 MenuDestination(AppScreen.TEST_KNOWLEDGE, MenuLabel.QUIZ, R.string.ui_menu_quiz)
             )
@@ -77,6 +79,8 @@ object AppMenu {
             AppScreen.TAMIL_READING_PRACTICE -> StopIcon.Reading
             AppScreen.VOCABULARY_SPEECH -> StopIcon.Vocabulary
             AppScreen.READ_ALOUD -> StopIcon.Stories
+            AppScreen.SONGS -> StopIcon.Songs
+            AppScreen.TALK -> StopIcon.Talk
             AppScreen.TEST_KNOWLEDGE -> StopIcon.Quiz
             AppScreen.CUSTOM_READER -> StopIcon.OwnText
             AppScreen.PARENT_DASHBOARD -> StopIcon.ParentDashboard

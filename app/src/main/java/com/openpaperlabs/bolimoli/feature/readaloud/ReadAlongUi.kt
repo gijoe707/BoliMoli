@@ -136,7 +136,12 @@ fun ReadAlongPlayer(
     initialStats: ReadingStats = ReadingStats(),
     onStatsChanged: ((ReadingStats) -> Unit)? = null,
     /** Set for stories: called with the stars earned when the last word is read. */
-    onStarsEarned: ((Int) -> Unit)? = null
+    onStarsEarned: ((Int) -> Unit)? = null,
+    /** Songs: how strictly each word is judged, and other spellings of the lyrics (see [ReadAlongTracker]). */
+    grading: List<WordGrading> = emptyList(),
+    writtenForms: Map<String, List<String>> = emptyMap(),
+    /** Songs: every line starts on a row of its own. */
+    lineByLine: Boolean = false
 ) {
     if (sentences.isEmpty()) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -157,7 +162,9 @@ fun ReadAlongPlayer(
             drillMode,
             speechLocale,
             initialStats,
-            onStatsChanged
+            onStatsChanged,
+            grading,
+            writtenForms
         )
     }
 
@@ -284,16 +291,19 @@ fun ReadAlongPlayer(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             LearningDirection {
-                                FlowRow(
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    var wordOffset = blockFirstWordIndex
-                                    blockSentences.forEach { s ->
-                                        s.words.forEach { word ->
-                                            val global = wordOffset
-                                            wordOffset++
+                                val rows = if (lineByLine) blockSentences.map { listOf(it) } else listOf(blockSentences)
+                                var rowStart = blockFirstWordIndex
+                                rows.forEach { row ->
+                                    val firstOfRow = rowStart
+                                    val rowWords = row.flatMap { it.words }
+                                    rowStart += rowWords.size
+                                    FlowRow(
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        rowWords.forEachIndexed { indexInRow, word ->
+                                            val global = firstOfRow + indexInRow
                                             ReadAlongWordChip(
                                                 word = word,
                                                 status = controller.statuses[global],
@@ -865,7 +875,7 @@ private fun PartyBurst(progress: Float, modifier: Modifier = Modifier) {
     }
 }
 
-private tailrec fun Context.findLifecycleOwner(): LifecycleOwner? = when (this) {
+internal tailrec fun Context.findLifecycleOwner(): LifecycleOwner? = when (this) {
     is LifecycleOwner -> this
     is ContextWrapper -> baseContext.findLifecycleOwner()
     else -> null

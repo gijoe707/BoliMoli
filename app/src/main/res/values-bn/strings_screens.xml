@@ -195,4 +195,11 @@
     <string name="ui_kili_example">উদাহরণ শব্দ</string>
     <string name="ui_licence_tap">পড়তে একটি ছোঁও</string>
     <string name="ui_licence_error">লাইসেন্সের লেখা খোলা গেল না।</string>
+    <string name="ui_menu_songs">বর্ণের গান</string>
+    <string name="ui_menu_talk">রোজকার কথা</string>
+    <string name="ui_sing">গাও</string>
+    <string name="ui_stop">থামাও</string>
+    <string name="ui_book_form">বইয়ে: %1$s</string>
+    <string name="ui_talk_play">খেলা</string>
+    <string name="ui_talk_feelings">অনুভূতি</string>
 </resources>

@@ -26,7 +26,7 @@ class PackLabels(private val groups: Map<String, Map<String, String>>) {
             "menu" to listOf(
                 "home", "letters", "vowels", "consonants", "practice", "vocabulary", "grouped_reading", "quiz",
                 "reading", "stories", "custom", "parents", "parent_dashboard", "switch_profile", "licenses", "lesson",
-                "continue", "said_it", "practise_words"
+                "continue", "said_it", "practise_words", "songs", "talk"
             ),
             "parent" to listOf(
                 "profiles", "add", "switch", "delete", "cancel", "letters_learned", "needs_attention",

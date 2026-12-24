@@ -108,6 +108,57 @@ object PackJsonParser {
         }
     }
 
+    fun parseSongsJson(json: String): PackSongs {
+        val root = JSONObject(json)
+        val songs = root.getJSONArray("songs")
+        val forms = root.optJSONObject("writtenForms")
+        return PackSongs(
+            reviewStatus = root.getString("reviewStatus"),
+            songs = List(songs.length()) { index ->
+                val song = songs.getJSONObject(index)
+                PackSong(
+                    id = song.getString("id"),
+                    letters = song.texts("letters"),
+                    title = song.getString("title"),
+                    audioAssetKey = song.optString("audioAssetKey"),
+                    lines = song.texts("lines")
+                )
+            },
+            writtenForms = forms?.keys()?.asSequence()?.associateWith { forms.texts(it) }.orEmpty()
+        )
+    }
+
+    fun parsePhrasesJson(json: String): PackTalk {
+        val root = JSONObject(json)
+        val groups = root.getJSONArray("groups")
+        return PackTalk(
+            reviewStatus = root.getString("reviewStatus"),
+            groups = List(groups.length()) { index ->
+                val group = groups.getJSONObject(index)
+                val phrases = group.getJSONArray("phrases")
+                PackPhraseGroup(
+                    id = group.getString("id"),
+                    key = group.getString("key"),
+                    title = group.getString("title"),
+                    phrases = List(phrases.length()) {
+                        val phrase = phrases.getJSONObject(it)
+                        PackPhrase(
+                            id = phrase.getString("id"),
+                            concept = phrase.getString("concept"),
+                            spoken = phrase.getString("spoken"),
+                            written = phrase.text("written"),
+                            englishMeaning = phrase.getString("englishMeaning"),
+                            say = phrase.text("say")
+                        )
+                    }
+                )
+            }
+        )
+    }
+
+    private fun JSONObject.texts(key: String): List<String> =
+        getJSONArray(key).let { array -> List(array.length()) { array.getString(it) } }
+
     fun parseActivitiesJson(json: String): List<PackActivity> {
         val root = JSONObject(json)
         val activities = root.optJSONArray("activities") ?: return emptyList()

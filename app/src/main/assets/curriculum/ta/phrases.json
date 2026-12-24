@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft",
+  "groups": [
+    {
+      "id": "ta:talk_home",
+      "key": "home",
+      "title": "வீட்டில்",
+      "phrases": [
+        {
+          "id": "ta:p_did_you_eat",
+          "concept": "did_you_eat",
+          "spoken": "சாப்டியா?",
+          "written": "சாப்பிட்டாயா?",
+          "englishMeaning": "Did you eat?"
+        },
+        {
+          "id": "ta:p_i_m_hungry",
+          "concept": "i_m_hungry",
+          "spoken": "பசிக்குது",
+          "written": "பசிக்கிறது",
+          "englishMeaning": "I'm hungry"
+        },
+        {
+          "id": "ta:p_give_me_water",
+          "concept": "give_me_water",
+          "spoken": "தண்ணி குடு",
+          "written": "தண்ணீர் கொடு",
+          "englishMeaning": "Give me water"
+        },
+        {
+          "id": "ta:p_i_want_a_little_more",
+          "concept": "i_want_a_little_more",
+          "spoken": "இன்னும் கொஞ்சம் வேணும்",
+          "written": "இன்னும் கொஞ்சம் வேண்டும்",
+          "englishMeaning": "I want a little more"
+        },
+        {
+          "id": "ta:p_i_don_t_want_it",
+          "concept": "i_don_t_want_it",
+          "spoken": "எனக்கு வேணாம்",
+          "written": "எனக்கு வேண்டாம்",
+          "englishMeaning": "I don't want it"
+        },
+        {
+          "id": "ta:p_i_m_sleepy",
+          "concept": "i_m_sleepy",
+          "spoken": "தூக்கம் வருது",
+          "written": "தூக்கம் வருகிறது",
+          "englishMeaning": "I'm sleepy"
+        }
+      ]
+    },
+    {
+      "id": "ta:talk_play",
+      "key": "play",
+      "title": "விளையாட்டு",
+      "phrases": [
+        {
+          "id": "ta:p_what_are_you_doing",
+          "concept": "what_are_you_doing",
+          "spoken": "என்ன பண்ற?",
+          "written": "என்ன செய்கிறாய்?",
+          "englishMeaning": "What are you doing?"
+        },
+        {
+          "id": "ta:p_will_you_come_and_play",
+          "concept": "will_you_come_and_play",
+          "spoken": "விளையாட வரியா?",
+          "written": "விளையாட வருகிறாயா?",
+          "englishMeaning": "Will you come and play?"
+        },
+        {
+          "id": "ta:p_come_with_me",
+          "concept": "come_with_me",
+          "spoken": "என் கூட வா",
+          "written": "என்னுடன் வா",
+          "englishMeaning": "Come with me"
+        },
+        {
+          "id": "ta:p_this_is_mine",
+          "concept": "this_is_mine",
+          "spoken": "இது என்னோடது",
+          "written": "இது என்னுடையது",
+          "englishMeaning": "This is mine"
+        },
+        {
+          "id": "ta:p_wait_a_bit",
+          "concept": "wait_a_bit",
+          "spoken": "கொஞ்சம் இரு",
+          "written": "கொஞ்சம் காத்திரு",
+          "englishMeaning": "Wait a bit"
+        },
+        {
+          "id": "ta:p_go_carefully",
+          "concept": "go_carefully",
+          "spoken": "பாத்து போ",
+          "written": "பார்த்துப் போ",
+          "englishMeaning": "Go carefully"
+        }
+      ]
+    },
+    {
+      "id": "ta:talk_school",
+      "key": "school",
+      "title": "பள்ளியில்",
+      "phrases": [
+        {
+          "id": "ta:p_i_don_t_understand",
+          "concept": "i_don_t_understand",
+          "spoken": "புரியல",
+          "written": "புரியவில்லை",
+          "englishMeaning": "I don't understand"
+        },
+        {
+          "id": "ta:p_i_don_t_know",
+          "concept": "i_don_t_know",
+          "spoken": "தெரியல",
+          "written": "தெரியவில்லை",
+          "englishMeaning": "I don't know"
+        },
+        {
+          "id": "ta:p_please_say_it_again",
+          "concept": "please_say_it_again",
+          "spoken": "இன்னொரு தடவ சொல்லுங்க",
+          "written": "இன்னொரு முறை சொல்லுங்கள்",
+          "englishMeaning": "Please say it again"
+        },
+        {
+          "id": "ta:p_i_need_the_toilet",
+          "concept": "i_need_the_toilet",
+          "spoken": "பாத்ரூம் போகணும்",
+          "written": "கழிவறைக்குப் போக வேண்டும்",
+          "englishMeaning": "I need the toilet"
+        },
+        {
+          "id": "ta:p_i_ve_finished",
+          "concept": "i_ve_finished",
+          "spoken": "முடிச்சிட்டேன்",
+          "written": "முடித்துவிட்டேன்",
+          "englishMeaning": "I've finished"
+        }
+      ]
+    },
+    {
+      "id": "ta:talk_greetings",
+      "key": "greetings",
+      "title": "வணக்கம்",
+      "phrases": [
+        {
+          "id": "ta:p_how_are_you",
+          "concept": "how_are_you",
+          "spoken": "எப்டி இருக்கீங்க?",
+          "written": "எப்படி இருக்கிறீர்கள்?",
+          "englishMeaning": "How are you?"
+        },
+        {
+          "id": "ta:p_i_m_fine",
+          "concept": "i_m_fine",
+          "spoken": "நல்லா இருக்கேன்",
+          "written": "நன்றாக இருக்கிறேன்",
+          "englishMeaning": "I'm fine"
+        },
+        {
+          "id": "ta:p_bye_i_ll_be_back",
+          "concept": "bye_i_ll_be_back",
+          "spoken": "போயிட்டு வரேன்",
+          "written": "போய் வருகிறேன்",
+          "englishMeaning": "Bye, I'll be back"
+        },
+        {
+          "id": "ta:p_see_you_later",
+          "concept": "see_you_later",
+          "spoken": "அப்புறம் பாக்கலாம்",
+          "written": "பிறகு பார்க்கலாம்",
+          "englishMeaning": "See you later"
+        }
+      ]
+    },
+    {
+      "id": "ta:talk_feelings",
+      "key": "feelings",
+      "title": "உணர்வுகள்",
+      "phrases": [
+        {
+          "id": "ta:p_it_hurts",
+          "concept": "it_hurts",
+          "spoken": "வலிக்குது",
+          "written": "வலிக்கிறது",
+          "englishMeaning": "It hurts"
+        },
+        {
+          "id": "ta:p_i_m_scared",
+          "concept": "i_m_scared",
+          "spoken": "பயமா இருக்கு",
+          "written": "பயமாக இருக்கிறது",
+          "englishMeaning": "I'm scared"
+        },
+        {
+          "id": "ta:p_i_like_it_a_lot",
+          "concept": "i_like_it_a_lot",
+          "spoken": "ரொம்ப புடிச்சிருக்கு",
+          "written": "மிகவும் பிடித்திருக்கிறது",
+          "englishMeaning": "I like it a lot"
+        }
+      ]
+    }
+  ]
+}

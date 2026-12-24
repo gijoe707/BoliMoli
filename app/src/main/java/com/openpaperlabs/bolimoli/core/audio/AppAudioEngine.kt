@@ -40,7 +40,7 @@ class AppAudioEngine(
             // Without a voice for the language the engine stays "not ready", so nothing is ever said
             isTtsReady = tts?.let { PhoneVoice.select(it, localeTag) } ?: false
             isSilent = !isTtsReady
-            tts?.setSpeechRate(0.85f)
+            tts?.setSpeechRate(NORMAL_RATE)
             tts?.setOnUtteranceProgressListener(progressListener)
             val queued = pendingSynthesis.toList()
             pendingSynthesis.clear()
@@ -80,6 +80,23 @@ class AppAudioEngine(
         } else {
             pendingSynthesis += job
         }
+    }
+
+    /**
+     * Speaks one line of a song higher or lower and slower than normal. The voice cannot sing a melody; lines of
+     * changing pitch sound like a chant. The engine takes pitch and rate when a request is queued, so they are back
+     * to normal at once and no other speech is changed.
+     */
+    fun chantThen(text: String, pitch: Float, rate: Float, onFinished: (Boolean) -> Unit) {
+        val job = {
+            tts?.setPitch(pitch)
+            tts?.setSpeechRate(rate)
+            speakSequenceThen(listOf(text), 0L, onFinished)
+            tts?.setPitch(1f)
+            tts?.setSpeechRate(NORMAL_RATE)
+            Unit
+        }
+        if (isTtsReady || isSilent) job() else pendingSynthesis += job
     }
 
     /**
@@ -204,5 +221,9 @@ class AppAudioEngine(
         val speech = speechCallbacks.values.toList()
         speechCallbacks.clear()
         speech.forEach { callback -> mainHandler.post { callback(false) } }
+    }
+
+    private companion object {
+        const val NORMAL_RATE = 0.85f
     }
 }

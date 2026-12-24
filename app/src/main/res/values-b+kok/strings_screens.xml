@@ -195,4 +195,11 @@
     <string name="ui_kili_example">देखीचो शब्द</string>
     <string name="ui_licence_tap">वाचपाक एकाक हात लायात</string>
     <string name="ui_licence_error">परवान्याचो मजकूर उगडूंक मेळ्ळो ना.</string>
+    <string name="ui_menu_songs">अक्षरगितां</string>
+    <string name="ui_menu_talk">दिसपट्टें उलोवप</string>
+    <string name="ui_sing">गाय</string>
+    <string name="ui_stop">थांबय</string>
+    <string name="ui_book_form">पुस्तकांत: %1$s</string>
+    <string name="ui_talk_play">खेळ</string>
+    <string name="ui_talk_feelings">भावना</string>
 </resources>

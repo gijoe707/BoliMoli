@@ -87,8 +87,10 @@ class LanguageContent(
             // The word itself is no explanation of the word
             interfaceLanguageId == learningLanguageId -> MeaningLookup.ENGLISH
             interfaceLanguageId !in LanguageRegistry.installed -> MeaningLookup.ENGLISH
-            interfaceLanguageId == LanguageIds.TAMIL -> tamilMeanings()
+            interfaceLanguageId == LanguageIds.TAMIL ->
+                tamilMeanings().withPhrases(LanguageRegistry.loadTalk(interfaceLanguageId))
             else -> MeaningLookup.from(LanguageRegistry.loadWords(interfaceLanguageId))
+                .withPhrases(LanguageRegistry.loadTalk(interfaceLanguageId))
         }
 
         fun tamilMeanings(): MeaningLookup = MeaningLookup.of(

@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.core.language
 
+import java.text.Normalizer
+
 object PackValidator {
     private val UNIT_KINDS = setOf("VOWEL", "CONSONANT", "SYLLABLE", "SPECIAL")
 
@@ -23,7 +25,9 @@ object PackValidator {
         if (loaded.pack.unitCount != loaded.units.size) {
             errors += "unitCount ${loaded.pack.unitCount} != units ${loaded.units.size}"
         }
-        val ids = loaded.units.map { it.id } + loaded.words.map { it.id } + loaded.stories.map { it.id }
+        val ids = loaded.units.map { it.id } + loaded.words.map { it.id } + loaded.stories.map { it.id } +
+            loaded.songs?.songs.orEmpty().map { it.id } +
+            loaded.talk?.groups.orEmpty().flatMap { group -> listOf(group.id) + group.phrases.map { it.id } }
         ids.groupingBy { it }.eachCount().filterValues { it > 1 }.keys.forEach { errors += "Id used twice: $it" }
         ids.filterNot { it.startsWith("$id:") }.forEach { errors += "Id does not start with $id: $it" }
 
@@ -45,6 +49,45 @@ object PackValidator {
         loaded.stories.forEach { story ->
             if (story.grade !in setOf("1", "2", "3")) errors += "Grade ${story.grade} of ${story.id}"
         }
+        loaded.songs?.let { errors += songErrors(it) }
+        loaded.talk?.let { errors += talkErrors(it) }
         return errors
     }
+
+    private fun songErrors(book: PackSongs): List<String> = buildList {
+        if (book.reviewStatus !in REVIEW) add("Invalid reviewStatus ${book.reviewStatus} in songs.json")
+        if (book.songs.isEmpty()) add("songs.json has no songs")
+        book.songs.forEach { song ->
+            if (song.letters.isEmpty()) add("No letters in ${song.id}")
+            if (song.lines.none { it != PackSong.REPEAT }) add("No lines in ${song.id}")
+            (song.letters + song.title + song.lines).forEach { textError(song.id, it)?.let(::add) }
+        }
+        book.writtenForms.forEach { (word, forms) ->
+            (forms + word).forEach { textError("writtenForms", it)?.let(::add) }
+        }
+    }
+
+    private fun talkErrors(talk: PackTalk): List<String> = buildList {
+        if (talk.reviewStatus !in REVIEW) add("Invalid reviewStatus ${talk.reviewStatus} in phrases.json")
+        if (talk.groups.isEmpty()) add("phrases.json has no groups")
+        talk.groups.forEach { group ->
+            if (group.key !in PackPhraseGroup.KEYS) add("Unknown key ${group.key} of ${group.id}")
+            if (group.phrases.isEmpty()) add("No phrases in ${group.id}")
+            textError(group.id, group.title)?.let(::add)
+            group.phrases.forEach { phrase ->
+                listOfNotNull(phrase.spoken, phrase.written, phrase.say, phrase.englishMeaning, phrase.concept)
+                    .forEach { textError(phrase.id, it)?.let(::add) }
+            }
+        }
+        talk.groups.flatMap { it.phrases }.groupingBy { it.concept }.eachCount().filterValues { it > 1 }.keys
+            .forEach { add("Concept used twice in phrases.json: $it") }
+    }
+
+    private fun textError(id: String, text: String): String? = when {
+        text.isBlank() -> "Empty text in $id"
+        !Normalizer.isNormalized(text, Normalizer.Form.NFC) -> "Not NFC in $id: $text"
+        else -> null
+    }
+
+    private val REVIEW = setOf("draft", "reviewed")
 }

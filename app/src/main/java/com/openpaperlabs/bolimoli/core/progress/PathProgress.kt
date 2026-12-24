@@ -28,6 +28,11 @@ object ActivityKeys {
     const val WORD_SAID_PREFIX = "said_"
     const val WORD_HEARD_PREFIX = "heard_"
 
+    fun song(songId: String) = "song_" + local(songId).removePrefix("song_")
+
+    /** An everyday phrase that was said. Kept in the done set only, it adds no stars. */
+    fun phrase(phraseId: String) = "phrase_" + local(phraseId).removePrefix("p_")
+
     /** The word was accepted by the microphone. */
     fun wordHeard(categoryId: String, word: String) = "heard_${local(categoryId)}_$word"
 }
@@ -62,7 +67,7 @@ object PathProgress {
         return ItemProgress(finished.isNotEmpty(), finished.maxOfOrNull { state.starsByActivity[it] ?: 0 } ?: 0)
     }
 
-    /** The seven stops of the home path, in the order they are drawn. */
+    /** The seven stops every language has, in the order they are drawn, and then the optional songs and talk stops. */
     fun stops(
         state: ProgressState,
         vowelIds: List<String>,
@@ -70,7 +75,9 @@ object PathProgress {
         readingGroupIds: List<String>,
         vocabularyCategoryIds: List<String>,
         storyIds: List<String>,
-        hasQuiz: Boolean
+        hasQuiz: Boolean,
+        songIds: List<String> = emptyList(),
+        phraseIds: List<String> = emptyList()
     ): List<ItemProgress> = listOf(
         units(state, vowelIds),
         units(state, consonantIds),
@@ -78,7 +85,9 @@ object PathProgress {
         group(vocabularyCategoryIds.map { activity(state, ActivityKeys.vocabulary(it)) }),
         group(storyIds.map { activity(state, ActivityKeys.story(it)) }),
         if (hasQuiz) activity(state, ActivityKeys.QUIZ) else group(emptyList()),
-        ownText(state)
+        ownText(state),
+        group(songIds.map { activity(state, ActivityKeys.song(it)) }),
+        group(phraseIds.map { activity(state, ActivityKeys.phrase(it)) })
     )
 
     /** The item that bounces: the first unfinished one. Null when there is nothing left to do. */

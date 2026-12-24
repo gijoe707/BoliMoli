@@ -47,7 +47,10 @@ class ReadAlongController(
     private val drillMode: Boolean = false,
     localeTag: String = "ta-IN",
     initialStats: ReadingStats = ReadingStats(),
-    private val onStatsChanged: ((ReadingStats) -> Unit)? = null
+    private val onStatsChanged: ((ReadingStats) -> Unit)? = null,
+    /** Songs: see [ReadAlongTracker]. */
+    grading: List<WordGrading> = emptyList(),
+    writtenForms: Map<String, List<String>> = emptyMap()
 ) : StreamingSpeechListener.Callbacks {
 
     private var mistakes = initialStats.mistakes
@@ -98,7 +101,9 @@ class ReadAlongController(
         sentences.forEachIndexed { i, s -> out[i] = next; next += s.words.size }
     }
 
-    private val tracker = ReadAlongTracker(words, initialPosition, ignorePulli = drillMode)
+    private val tracker = ReadAlongTracker(
+        words, initialPosition, ignorePulli = drillMode, grading = grading, writtenForms = writtenForms
+    )
     private val handler = Handler(Looper.getMainLooper())
     private val listener = StreamingSpeechListener(context, this, localeTag)
 

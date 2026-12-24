@@ -119,6 +119,11 @@ object ProgressLogic {
         )
     }
 
+    fun recordPhraseSaid(state: ProgressState, phraseId: String, today: Long): ProgressState {
+        val touched = touchActive(state, today)
+        return touched.copy(completedActivityKeys = touched.completedActivityKeys + ActivityKeys.phrase(phraseId))
+    }
+
     /** Remembers one spoken vocabulary word. Self-check finishes the word but never counts as heard. */
     fun recordWordSpoken(
         state: ProgressState,

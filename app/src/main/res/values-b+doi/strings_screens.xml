@@ -195,4 +195,11 @@
     <string name="ui_kili_example">मसाल दा शब्द</string>
     <string name="ui_licence_tap">पढ़ने लेई कुसै गी छूहो</string>
     <string name="ui_licence_error">लाइसेंस दा लेख नेईं खु\'ल्लेआ।</string>
+    <string name="ui_menu_songs">अक्खरें दे गीत</string>
+    <string name="ui_menu_talk">रोजै दियां गल्लां</string>
+    <string name="ui_sing">गाओ</string>
+    <string name="ui_stop">रोको</string>
+    <string name="ui_book_form">कताबै च: %1$s</string>
+    <string name="ui_talk_play">खेढ</string>
+    <string name="ui_talk_feelings">भावनां</string>
 </resources>

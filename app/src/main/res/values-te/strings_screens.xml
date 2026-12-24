@@ -195,4 +195,11 @@
     <string name="ui_kili_example">ఉదాహరణ పదం</string>
     <string name="ui_licence_tap">చదవడానికి ఒకటి తాకండి</string>
     <string name="ui_licence_error">లైసెన్స్ పాఠం తెరవలేకపోయాం.</string>
+    <string name="ui_menu_songs">అక్షరాల పాటలు</string>
+    <string name="ui_menu_talk">రోజువారీ మాటలు</string>
+    <string name="ui_sing">పాడు</string>
+    <string name="ui_stop">ఆపు</string>
+    <string name="ui_book_form">పుస్తకంలో: %1$s</string>
+    <string name="ui_talk_play">ఆట</string>
+    <string name="ui_talk_feelings">భావాలు</string>
 </resources>

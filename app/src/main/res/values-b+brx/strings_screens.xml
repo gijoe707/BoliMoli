@@ -195,4 +195,11 @@
     <string name="ui_kili_example">बिदिन्थि सोदोब</string>
     <string name="ui_licence_tap">फरायनो मोनसे नारसि</string>
     <string name="ui_licence_error">लाइसेन्सनि लिरनायखौ खेवनो हायाखै।</string>
+    <string name="ui_menu_songs">हांखोनि मेथाइ</string>
+    <string name="ui_menu_talk">सानफ्रोमनि बाथ्रा</string>
+    <string name="ui_sing">रोजाब</string>
+    <string name="ui_stop">थाद\'</string>
+    <string name="ui_book_form">बिजाबाव: %1$s</string>
+    <string name="ui_talk_play">गेलेनाय</string>
+    <string name="ui_talk_feelings">मोनदांथि</string>
 </resources>

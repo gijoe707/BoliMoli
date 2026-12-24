@@ -195,4 +195,11 @@
     <string name="ui_kili_example">مثال جو لفظ</string>
     <string name="ui_licence_tap">پڙهڻ لاءِ ڪنهن کي ڇهو</string>
     <string name="ui_licence_error">لائسنس جو متن نه کليو.</string>
+    <string name="ui_menu_songs">اکرن جا گيت</string>
+    <string name="ui_menu_talk">روزاني ڳالهيون</string>
+    <string name="ui_sing">ڳايو</string>
+    <string name="ui_stop">روڪيو</string>
+    <string name="ui_book_form">ڪتاب ۾: %1$s</string>
+    <string name="ui_talk_play">راند</string>
+    <string name="ui_talk_feelings">احساس</string>
 </resources>

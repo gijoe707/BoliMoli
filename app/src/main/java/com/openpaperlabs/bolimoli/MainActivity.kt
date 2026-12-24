@@ -71,6 +71,8 @@ import com.openpaperlabs.bolimoli.feature.parent.ParentDashboardScreen
 import com.openpaperlabs.bolimoli.feature.profile.ProfileSelectScreen
 import com.openpaperlabs.bolimoli.feature.readaloud.CustomTextReaderScreen
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadAloudScreen
+import com.openpaperlabs.bolimoli.feature.songs.SongsScreen
+import com.openpaperlabs.bolimoli.feature.talk.TalkScreen
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadingStats
 import com.openpaperlabs.bolimoli.ui.theme.BoliMoliTheme
 
@@ -84,6 +86,8 @@ enum class AppScreen {
     READ_ALOUD,
     CUSTOM_READER,      // paste your own text and read along
     VOCABULARY_SPEECH,
+    SONGS,              // a short song for each letter: hear it sung, then read it
+    TALK,               // everyday phrases as people really say them
     TEST_KNOWLEDGE,     // test speech + meaning based on 1 to 7+ letter word levels
     TAMIL_READING_PRACTICE,
     PARENT_DASHBOARD,   // parent/teacher analytics dashboard, profile management
@@ -294,8 +298,19 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
             readingGroupIds = content.reading.sections.flatMap { it.groups }.map { it.id },
             vocabularyCategoryIds = content.categories.map { it.id },
             storyIds = content.stories.map { it.id },
-            hasQuiz = content.hasQuiz
+            hasQuiz = content.hasQuiz,
+            songIds = content.loaded.songs?.songs.orEmpty().map { it.id },
+            phraseIds = content.loaded.talk?.groups.orEmpty().flatMap { it.phrases }.map { it.id }
         )
+    }
+
+    // Songs and phrases are optional in a pack
+    val hiddenScreens = buildSet {
+        if (content.loaded.songs == null) add(AppScreen.SONGS)
+        if (content.loaded.talk == null) add(AppScreen.TALK)
+    }
+    LaunchedEffect(hiddenScreens, currentScreen) {
+        if (currentScreen in hiddenScreens) currentScreen = AppScreen.LEARNING_PATH
     }
 
     // Real time spent in lessons: counted from opening a lesson until leaving it
@@ -311,6 +326,8 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                 screenForTimer == AppScreen.READ_ALOUD ||
                 screenForTimer == AppScreen.CUSTOM_READER ||
                 screenForTimer == AppScreen.VOCABULARY_SPEECH ||
+                screenForTimer == AppScreen.SONGS ||
+                screenForTimer == AppScreen.TALK ||
                 screenForTimer == AppScreen.TEST_KNOWLEDGE ||
                 screenForTimer == AppScreen.TAMIL_READING_PRACTICE
             ) {
@@ -404,6 +421,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     interfaceLanguageTag = languageTag
                     profileStore.saveInterfaceLanguage(languageTag)
                 },
+                hiddenScreens = hiddenScreens,
                 onNavigate = { target ->
                     currentScreen = target
                     scope.launch { drawerState.close() }
@@ -495,6 +513,12 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     },
                     onStartTamilReadingPractice = {
                         currentScreen = AppScreen.TAMIL_READING_PRACTICE
+                    },
+                    onOpenSongs = if (AppScreen.SONGS in hiddenScreens) null else {
+                        { currentScreen = AppScreen.SONGS }
+                    },
+                    onOpenTalk = if (AppScreen.TALK in hiddenScreens) null else {
+                        { currentScreen = AppScreen.TALK }
                     },
                     onOpenParentDashboard = {
                         currentScreen = AppScreen.PARENT_DASHBOARD
@@ -670,6 +694,38 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                         progress = progress,
                         speechLocale = content.pack.speech.ttsLocale,
                         content = content,
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+            }
+
+            AppScreen.SONGS -> content.loaded.songs?.let { songs ->
+                key(activeLearningLanguageId) {
+                    SongsScreen(
+                        book = songs,
+                        languageId = activeLearningLanguageId,
+                        speech = content.pack.speech,
+                        progress = progress,
+                        onSongRead = { songId, stars -> awardStars(ActivityKeys.song(songId), stars) },
+                        onOpenLesson = { unitId ->
+                            activeUnitId = unitId
+                            lessonReturnScreen = AppScreen.SONGS
+                            currentScreen = AppScreen.LESSON
+                        },
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+            }
+
+            AppScreen.TALK -> content.loaded.talk?.let { talk ->
+                key(activeLearningLanguageId) {
+                    TalkScreen(
+                        talk = talk,
+                        speech = content.pack.speech,
+                        progress = progress,
+                        onPhraseSaid = { phraseId ->
+                            commit(ProgressLogic.recordPhraseSaid(progress, phraseId, ProgressLogic.today()))
+                        },
                         modifier = Modifier.padding(innerPadding)
                     )
                 }

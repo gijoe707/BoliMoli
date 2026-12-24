@@ -299,6 +299,8 @@ fun AppDrawerContent(
     onLearningLanguageChange: (String) -> Unit = {},
     interfaceLanguageTag: String = "",
     onInterfaceLanguageChange: (String) -> Unit = {},
+    /** Sections the pack of this language does not have. */
+    hiddenScreens: Set<AppScreen> = emptySet(),
     onNavigate: (AppScreen) -> Unit
 ) {
     val highlighted = AppMenu.highlightFor(currentScreen)
@@ -394,7 +396,7 @@ fun AppDrawerContent(
                 )
                 AnimatedVisibility(visible = expanded) {
                     Column {
-                        section.items.forEach { item ->
+                        section.items.filterNot { it.screen in hiddenScreens }.forEach { item ->
                             NavigationDrawerItem(
                                 icon = { DestinationIcon(item) },
                                 label = {

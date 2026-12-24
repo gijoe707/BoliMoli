@@ -195,4 +195,11 @@
     <string name="ui_kili_example">مِثالُک لَفٕظ</string>
     <string name="ui_licence_tap">پَرنہٕ خٲطرٕ اَکِس اَتھہٕ لٲگِو</string>
     <string name="ui_licence_error">لائسنسُک مَتن ہیوٚک نہٕ کھُلِتھ۔</string>
+    <string name="ui_menu_songs">حَرفَن ہِنٛدؠ گیت</string>
+    <string name="ui_menu_talk">دۄہدِشچ کَتھ</string>
+    <string name="ui_sing">گیو</string>
+    <string name="ui_stop">بَند کٔرِو</string>
+    <string name="ui_book_form">کِتابہِ مَنٛز: %1$s</string>
+    <string name="ui_talk_play">گِنٛدُن</string>
+    <string name="ui_talk_feelings">اِحساس</string>
 </resources>

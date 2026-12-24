@@ -195,4 +195,11 @@
     <string name="ui_kili_example">எடுத்துக்காட்டுச் சொல்</string>
     <string name="ui_licence_tap">படிக்க ஒன்றைத் தொடுங்கள்</string>
     <string name="ui_licence_error">உரிம உரையைத் திறக்க முடியவில்லை.</string>
+    <string name="ui_menu_songs">எழுத்துப் பாடல்கள்</string>
+    <string name="ui_menu_talk">அன்றாடப் பேச்சு</string>
+    <string name="ui_sing">பாடு</string>
+    <string name="ui_stop">நிறுத்து</string>
+    <string name="ui_book_form">புத்தக வடிவம்: %1$s</string>
+    <string name="ui_talk_play">விளையாட்டு</string>
+    <string name="ui_talk_feelings">உணர்வுகள்</string>
 </resources>

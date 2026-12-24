@@ -195,4 +195,11 @@
     <string name="ui_kili_example">ᱫᱟᱹᱭᱠᱟᱹ ᱟᱹᱲᱟᱹ</string>
     <string name="ui_licence_tap">ᱯᱟᱲᱦᱟᱣ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫᱴᱟᱝ ᱡᱚᱴᱮᱫ ᱢᱮ</string>
     <string name="ui_licence_error">ᱞᱟᱭᱥᱮᱱᱥ ᱨᱮᱱᱟᱜ ᱚᱞ ᱵᱟᱝ ᱡᱷᱤᱡ ᱞᱮᱱᱟ᱾</string>
+    <string name="ui_menu_songs">ᱪᱤᱠᱤ ᱥᱮᱨᱮᱧ</string>
+    <string name="ui_menu_talk">ᱫᱤᱱᱟᱹᱢ ᱨᱚᱲ</string>
+    <string name="ui_sing">ᱥᱮᱨᱮᱧ ᱢᱮ</string>
+    <string name="ui_stop">ᱛᱤᱸᱜᱩᱱ ᱢᱮ</string>
+    <string name="ui_book_form">ᱯᱩᱛᱷᱤ ᱨᱮ: %1$s</string>
+    <string name="ui_talk_play">ᱠᱷᱮᱞ</string>
+    <string name="ui_talk_feelings">ᱢᱚᱱᱮ ᱵᱷᱟᱵ</string>
 </resources>

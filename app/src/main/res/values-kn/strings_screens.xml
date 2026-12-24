@@ -195,4 +195,11 @@
     <string name="ui_kili_example">ಉದಾಹರಣೆ ಪದ</string>
     <string name="ui_licence_tap">ಓದಲು ಒಂದನ್ನು ಮುಟ್ಟಿ</string>
     <string name="ui_licence_error">ಪರವಾನಗಿ ಬರಹ ತೆರೆಯಲಿಲ್ಲ.</string>
+    <string name="ui_menu_songs">ಅಕ್ಷರ ಹಾಡುಗಳು</string>
+    <string name="ui_menu_talk">ದಿನನಿತ್ಯದ ಮಾತು</string>
+    <string name="ui_sing">ಹಾಡು</string>
+    <string name="ui_stop">ನಿಲ್ಲಿಸು</string>
+    <string name="ui_book_form">ಪುಸ್ತಕದಲ್ಲಿ: %1$s</string>
+    <string name="ui_talk_play">ಆಟ</string>
+    <string name="ui_talk_feelings">ಭಾವನೆಗಳು</string>
 </resources>

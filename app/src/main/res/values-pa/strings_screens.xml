@@ -195,4 +195,11 @@
     <string name="ui_kili_example">ਉਦਾਹਰਨ ਸ਼ਬਦ</string>
     <string name="ui_licence_tap">ਪੜ੍ਹਨ ਲਈ ਕਿਸੇ ਨੂੰ ਛੂਹੋ</string>
     <string name="ui_licence_error">ਲਾਇਸੈਂਸ ਦੀ ਲਿਖਤ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕੀ।</string>
+    <string name="ui_menu_songs">ਅੱਖਰ ਗੀਤ</string>
+    <string name="ui_menu_talk">ਰੋਜ਼ ਦੀ ਬੋਲਚਾਲ</string>
+    <string name="ui_sing">ਗਾਓ</string>
+    <string name="ui_stop">ਰੋਕੋ</string>
+    <string name="ui_book_form">ਕਿਤਾਬ ਵਿੱਚ: %1$s</string>
+    <string name="ui_talk_play">ਖੇਡ</string>
+    <string name="ui_talk_feelings">ਭਾਵਨਾਵਾਂ</string>
 </resources>

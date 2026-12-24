@@ -195,4 +195,11 @@
     <string name="ui_kili_example">उदाहरण शब्द</string>
     <string name="ui_licence_tap">वाचण्यासाठी एकाला स्पर्श करा</string>
     <string name="ui_licence_error">परवान्याचा मजकूर उघडता आला नाही.</string>
+    <string name="ui_menu_songs">अक्षरगीते</string>
+    <string name="ui_menu_talk">रोजचे बोलणे</string>
+    <string name="ui_sing">गा</string>
+    <string name="ui_stop">थांबवा</string>
+    <string name="ui_book_form">पुस्तकात: %1$s</string>
+    <string name="ui_talk_play">खेळ</string>
+    <string name="ui_talk_feelings">भावना</string>
 </resources>

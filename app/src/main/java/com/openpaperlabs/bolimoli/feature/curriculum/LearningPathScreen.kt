@@ -78,7 +78,7 @@ private data class MapLand(
 )
 
 /**
- * Home map. The seven activities stay one tap away (free jumping).
+ * Home map. All activities stay one tap away (free jumping).
  * Lands, from [strings_lands.xml]: vowels, consonants, joining (reading + words),
  * letter porch (stories), playground (quiz + own text).
  */
@@ -89,7 +89,7 @@ fun LearningPathScreen(
     currentStreak: Int,
     minutesLearnedToday: Int = 0,
     dailyGoalMinutes: Int = 15,
-    /** The seven stops in drawing order, from [PathProgress.stops]. */
+    /** From [PathProgress.stops]. */
     stopProgress: List<ItemProgress>,
     /** The other scripts use the fonts of the phone. */
     usesTamilFont: Boolean,
@@ -103,6 +103,9 @@ fun LearningPathScreen(
     onStartVocabularySpeech: () -> Unit,
     onStartTestKnowledge: () -> Unit,
     onStartTamilReadingPractice: () -> Unit,
+    /** Null when the language has no songs or phrases: the stop is left out. */
+    onOpenSongs: (() -> Unit)? = null,
+    onOpenTalk: (() -> Unit)? = null,
     onOpenParentDashboard: () -> Unit,
     onOpenLicenses: () -> Unit = {},
     modifier: Modifier = Modifier
@@ -122,8 +125,11 @@ fun LearningPathScreen(
     val lands = listOf(
         MapLand(
             title = stringResource(R.string.land_vowels_name),
-            stops = listOf(
-                PathStop(StopIcon.Letter(marks.vowelIcon), marks.vowelTitle, vowelCountLabel, stopProgress[0], onOpenVowels, scriptFont)
+            stops = listOfNotNull(
+                PathStop(StopIcon.Letter(marks.vowelIcon), marks.vowelTitle, vowelCountLabel, stopProgress[0], onOpenVowels, scriptFont),
+                onOpenSongs?.let {
+                    PathStop(StopIcon.Songs, marks.songTitle, stringResource(R.string.ui_menu_songs), stopProgress[7], it, scriptFont)
+                }
             )
         ),
         MapLand(
@@ -141,8 +147,11 @@ fun LearningPathScreen(
         ),
         MapLand(
             title = stringResource(R.string.land_script_name),
-            stops = listOf(
-                PathStop(StopIcon.Stories, marks.storyTitle, stringResource(R.string.ui_stop_stories), stopProgress[4], onStartReadAloud, scriptFont)
+            stops = listOfNotNull(
+                PathStop(StopIcon.Stories, marks.storyTitle, stringResource(R.string.ui_stop_stories), stopProgress[4], onStartReadAloud, scriptFont),
+                onOpenTalk?.let {
+                    PathStop(StopIcon.Talk, marks.talkTitle, stringResource(R.string.ui_menu_talk), stopProgress[8], it, scriptFont)
+                }
             )
         ),
         MapLand(
@@ -328,7 +337,9 @@ private data class PathMarks(
     val wordTitle: String,
     val storyTitle: String,
     val quizTitle: String,
-    val customTitle: String
+    val customTitle: String,
+    val songTitle: String,
+    val talkTitle: String
 )
 
 private fun pathMarks(labels: PackLabels) = PathMarks(
@@ -340,5 +351,7 @@ private fun pathMarks(labels: PackLabels) = PathMarks(
     wordTitle = labels.stop("vocabulary"),
     storyTitle = labels.stop("stories"),
     quizTitle = labels.stop("quiz"),
-    customTitle = labels.stop("own_text")
+    customTitle = labels.stop("own_text"),
+    songTitle = labels.menu("songs"),
+    talkTitle = labels.menu("talk")
 )
