@@ -49,6 +49,9 @@ object OnDeviceSpeech {
     private val refused = mutableSetOf<String>()
 
     private val models = mutableStateMapOf<String, SpeechModel>()
+
+    /** The download under way for each language. */
+    private val downloads = mutableMapOf<String, Download>()
     private val main = Handler(Looper.getMainLooper())
 
     /** Compose state: a screen that reads it is redrawn when it changes. */
@@ -94,12 +97,15 @@ object OnDeviceSpeech {
         main.postDelayed(close, CHECK_LIFETIME_MS)
     }
 
-    /** Download the model of [localeTag]; [model] tells how it goes. */
+    /**
+     * Download the model of [localeTag]; [model] tells how it goes. The phone is always asked, whatever it said
+     * before: its answer can be wrong, and a download can stall. A download under way is started over.
+     */
     fun download(context: Context, localeTag: String) {
-        if (model(localeTag) is SpeechModel.Downloading) return
+        downloads.remove(localeTag)?.stop()
         val recognizer = open(context, localeTag) ?: return
         models[localeTag] = SpeechModel.Downloading(null)
-        Download(context.applicationContext, recognizer, localeTag).start()
+        Download(context.applicationContext, recognizer, localeTag).also { downloads[localeTag] = it }.start()
     }
 
     /** One download. It keeps its recognizer until the model is there, it fails, or it takes too long. */
@@ -118,14 +124,8 @@ object OnDeviceSpeech {
 
         fun start() {
             main.postDelayed(timeout, DOWNLOAD_LIFETIME_MS)
-            ask(context, recognizer, localeTag) { support ->
-                when {
-                    over -> Unit
-                    support?.installedOnDeviceLanguages?.has(localeTag) == true -> finish(SpeechModel.Installed)
-                    support != null && !support.offers(localeTag) -> finish(SpeechModel.Unsupported)
-                    else -> request()
-                }
-            }
+            // The answer is not used: asking first only makes sure the recognizer is connected
+            ask(context, recognizer, localeTag) { if (!over) request() }
         }
 
         private fun request() {
@@ -159,10 +159,16 @@ object OnDeviceSpeech {
 
         private fun finish(result: SpeechModel) {
             if (over) return
+            stop()
+            downloads.remove(localeTag)
+            if (result == SpeechModel.Installed) installed(localeTag) else models[localeTag] = result
+        }
+
+        /** Stop listening for the end of this download. */
+        fun stop() {
             over = true
             main.removeCallbacks(timeout)
             main.removeCallbacks(poll)
-            if (result == SpeechModel.Installed) installed(localeTag) else models[localeTag] = result
             destroy(recognizer)
         }
     }

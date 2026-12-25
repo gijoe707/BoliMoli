@@ -38,6 +38,7 @@ The only task list. Statuses were checked against the code on 2026-12-24 (136 un
 
 ### First run and errors
 - [x] Microphone permission: onboarding explains it before the system prompt and offers "Not now"; a refusal shows a message and "I said it!" still works
+- [x] Offline speech data: onboarding and the Parent page always show "Download speech data", which forces a new request even if the phone says the data is installed or a download is stuck
 - [~] Missing voice: the app shows a note, leaves out the listening step and never uses another language's voice. It does not yet help the parent install the voice
 - [ ] Missing speech recognition: tell the parent and point to "I said it!"
 

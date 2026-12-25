@@ -59,7 +59,10 @@ fun OfflineSpeechOffer(localeTag: String, onClose: () -> Unit) {
     }
 }
 
-/** Says whether speech of [localeTag] works without internet, and downloads what it needs. */
+/**
+ * Says whether speech of [localeTag] works without internet, and downloads what it needs. The download button is
+ * always there, so a parent can force a download when the phone's answer is wrong or a download has stalled.
+ */
 @Composable
 fun OfflineSpeechSetting(localeTag: String, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -69,8 +72,6 @@ fun OfflineSpeechSetting(localeTag: String, modifier: Modifier = Modifier) {
         OnDeviceSpeech.download(context, localeTag)
     }
     LaunchedEffect(localeTag) { OnDeviceSpeech.check(context, localeTag) }
-    if (model == SpeechModel.Unknown) return
-
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -95,20 +96,19 @@ fun OfflineSpeechSetting(localeTag: String, modifier: Modifier = Modifier) {
         if (model is SpeechModel.Downloading) {
             if (percent == null) LinearProgressIndicator(Modifier.fillMaxWidth(), color = BoliPurple)
             else LinearProgressIndicator({ percent / 100f }, Modifier.fillMaxWidth(), color = BoliPurple)
-        } else if (model != SpeechModel.Installed && model != SpeechModel.Unsupported) {
-            KidsButton(
-                label = stringResource(R.string.ui_offline_speech_download),
-                onClick = {
-                    val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
-                        PackageManager.PERMISSION_GRANTED
-                    if (granted) OnDeviceSpeech.download(context, localeTag)
-                    else askForMicrophone.launch(Manifest.permission.RECORD_AUDIO)
-                },
-                container = BoliPurpleContainer,
-                lip = StageLip,
-                contentColor = BoliPurple,
-                fillWidth = true
-            )
         }
+        KidsButton(
+            label = stringResource(R.string.ui_offline_speech_download),
+            onClick = {
+                val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
+                    PackageManager.PERMISSION_GRANTED
+                if (granted) OnDeviceSpeech.download(context, localeTag)
+                else askForMicrophone.launch(Manifest.permission.RECORD_AUDIO)
+            },
+            container = BoliPurpleContainer,
+            lip = StageLip,
+            contentColor = BoliPurple,
+            fillWidth = true
+        )
     }
 }
