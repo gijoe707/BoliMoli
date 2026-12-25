@@ -69,6 +69,7 @@
     <string name="ui_sound_preparing">Getting the sound check ready (saying a word works too)</string>
     <string name="ui_mic_unavailable">The microphone is not available. Check that no other app is using it.</string>
     <string name="ui_speech_unavailable">Speech recognition is not available on this device. Use the \"I said it!\" button.</string>
+    <string name="ui_getting_ready" translatable="false">Getting ready. Wait before you speak.</string>
     <string name="ui_speech_none">No speech recognized. Please speak clearly or tap \"I said it!\"</string>
     <string name="ui_speech_network">Network issue. Use the \"I said it!\" button.</string>
     <string name="ui_speech_error">Speech recognition stopped (error %1$d). Use the \"I said it!\" button.</string>

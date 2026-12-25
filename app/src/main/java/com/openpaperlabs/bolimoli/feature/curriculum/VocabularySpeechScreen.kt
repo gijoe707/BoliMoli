@@ -552,7 +552,12 @@ val VOCABULARY_CATEGORIES = listOf(
 )
 
 /** What the word card needs from whatever listens: a recognizer, or the offline check. */
-private class WordListener(val startListening: () -> Unit, val stopListening: () -> Unit, val destroy: () -> Unit)
+private class WordListener(
+    val startListening: () -> Unit,
+    val stopListening: () -> Unit,
+    val destroy: () -> Unit,
+    val warmUp: () -> Unit = {}
+)
 
 @Composable
 fun VocabularySpeechScreen(
@@ -666,14 +671,20 @@ fun VocabularySpeechScreen(
             }
             if (offlineCheck) {
                 val words = categories.flatMap { category -> category.items.map { it.tamil } }
-                val checker = OfflineWordChecker(context, audioEngine, speechLocale, currentItem.tamil, words, onState)
-                WordListener(checker::startListening, checker::stopListening, checker::destroy)
+                val checker = OfflineWordChecker(
+                    context, audioEngine, speechLocale, currentItem.tamil, words,
+                    onPreparing = { speechStatusText = context.getString(R.string.ui_getting_ready) },
+                    onState = onState
+                )
+                WordListener(checker::startListening, checker::stopListening, checker::destroy, checker::warmUp)
             } else {
                 val recognizer = SpeechRecognizerEngine(context = context, localeTag = speechLocale, onStateChanged = onState)
                 WordListener(recognizer::startListening, recognizer::stopListening, recognizer::destroy)
             }
         }
     }
+
+    LaunchedEffect(speechEngine) { speechEngine?.warmUp?.invoke() }
 
     DisposableEffect(speechEngine) {
         onDispose {

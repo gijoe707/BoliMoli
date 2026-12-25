@@ -25,39 +25,57 @@ class OfflineWordChecker(
     private val localeTag: String,
     private val word: String,
     others: List<String>,
+    private val onPreparing: () -> Unit = {},
     private val onState: (SpeechState) -> Unit
 ) {
-    /** The same others every time for a word, so that a second try is judged like the first. */
-    private val peers = others.filter { it != word }.distinct().shuffled(kotlin.random.Random(word.hashCode())).take(PEERS)
+    /** Nearly the same set for every word, so that most references are built once and then reused. */
+    private val peers = others.distinct().sortedBy { it.hashCode() }.filter { it != word }.take(PEERS)
+    private var preparing = false
+    private var whenReady: (() -> Unit)? = null
     private val recorder = IsolatedSoundRecorder()
     private val main = Handler(Looper.getMainLooper())
     private var busy = false
     private var closed = false
 
+    /** Builds the references before the child asks for them. */
+    fun warmUp() {
+        if (preparing || closed) return
+        preparing = true
+        prepare(listOf(word) + peers, 0) {
+            preparing = false
+            whenReady?.also { whenReady = null }?.invoke()
+        }
+    }
+
     fun startListening() {
         if (busy || closed) return
         busy = true
-        onState(SpeechState.Processing)
         // The references first: once the child is asked to speak, the answer should come quickly
-        prepare(listOf(word) + peers, 0) {
-            if (closed || !busy) return@prepare
+        if ((listOf(word) + peers).any { reference(it) == null }) onPreparing()
+        whenReady = ready@{
+            if (closed || !busy) return@ready
             if (reference(word) == null || peers.count { reference(it) != null } < AcousticSoundMatcher.MIN_PEERS) {
                 fail("The phone voice for this language is not ready. Install it in the text-to-speech settings.")
-                return@prepare
+                return@ready
             }
             audio.stop()
             onState(SpeechState.Listening)
             recorder.start { outcome ->
                 when (outcome) {
                     is IsolatedSoundRecorder.Outcome.Captured -> judge(outcome.samples)
-                    IsolatedSoundRecorder.Outcome.NoSpeech -> answer(accepted = false)
+                    IsolatedSoundRecorder.Outcome.NoSpeech -> {
+                        if (BuildConfig.SAVE_SPEECH) note("${System.currentTimeMillis()}\t$word\tno speech heard")
+                        answer(accepted = false)
+                    }
                     is IsolatedSoundRecorder.Outcome.Failed -> fail(outcome.message)
                 }
             }
         }
+        warmUp()
     }
 
     fun stopListening() {
+        whenReady = null
         busy = false
         recorder.cancel()
     }
@@ -117,11 +135,20 @@ class OfflineWordChecker(
         }
     }
 
+    private fun note(line: String) {
+        try {
+            val dir = File(context.filesDir, "speech_test/$localeTag").apply { mkdirs() }
+            File(dir, "scores.tsv").appendText("$line\n")
+        } catch (e: Exception) {
+            Log.w(TAG, "could not note the attempt", e)
+        }
+    }
+
     private fun reference(text: String) = references["$localeTag/$text"]
 
     /** Synthesizes the missing references one at a time, then calls [done]. A failed one is left out. */
     private fun prepare(words: List<String>, index: Int, done: () -> Unit) {
-        if (closed || !busy) return
+        if (closed) return
         if (index >= words.size) return done()
         val text = words[index]
         if (reference(text) != null) return prepare(words, index + 1, done)
