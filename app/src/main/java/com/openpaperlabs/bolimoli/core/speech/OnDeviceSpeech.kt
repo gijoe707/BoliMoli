@@ -152,7 +152,11 @@ object OnDeviceSpeech {
 
                 override fun onError(error: Int) {
                     Log.w(TAG, "model download failed for $localeTag: $error")
-                    finish(SpeechModel.Failed)
+                    // The phone offers no model for this language: the internet has nothing to do with it
+                    finish(
+                        if (error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED) SpeechModel.Unsupported
+                        else SpeechModel.Failed
+                    )
                 }
             })
         }

@@ -4,7 +4,7 @@ Effective date: [date of publication]
 
 BoliMoli is an app that helps children learn to read and speak Indian languages. It is published by OpenPaper Labs ("we").
 
-**In short:** BoliMoli has no accounts, ads, purchases, analytics or trackers. The app does not have permission to use the internet. What your child does in the app is stored on your device, and we do not receive it.
+**In short:** BoliMoli has no accounts, ads, purchases, analytics or trackers. The app does not have permission to use the internet, but the speech recognition service on your device may send your child's voice online (see "Microphone and voice"). What your child does in the app is stored on your device, and we do not receive it.
 
 ## Information stored on your device
 
@@ -20,8 +20,12 @@ Text that you type or paste into "Read your own text" is used for that reading a
 
 The app uses the microphone only for reading and speaking practice. Android asks for your permission first. You can refuse or withdraw it at any time, and your child can use the "I said it!" button instead.
 
-- **Single letters:** the app compares the sound on your device. The recording is held in memory, is not saved to a file and is not sent anywhere.
-- **Words and sentences:** the app uses the speech recognition service installed on your device, often one provided by Google or the device maker. BoliMoli asks that service to work offline. The service is a separate product: depending on your device and its settings, it may process audio online under its provider's privacy policy.
+- **The app's own letter check:** for many single-letter exercises, the app first compares the sound itself, on your device. This recording is held in memory, is not saved to a file and is not sent anywhere.
+- **Speech recognition:** for words and sentences, and for single letters when the app's own check cannot run or does not accept the sound, the app uses a speech recognition service installed on your device, often one provided by Google or the device maker. The service listens through the microphone and returns text to BoliMoli.
+
+**Your child's voice may be sent over the internet.** BoliMoli asks the speech recognition service to work offline, but not every device can do that for every language. When it cannot, the service may send your child's voice to its provider's servers, such as Google's, to turn it into text. BoliMoli does not receive that audio and does not control how long the provider keeps it or how it is used. The provider's privacy policy applies. For Google, see https://policies.google.com/privacy.
+
+To avoid this, you can refuse or withdraw the microphone permission.
 
 BoliMoli does not keep recordings of your child's voice.
 
