@@ -1,0 +1,153 @@
+package com.openpaperlabs.bolimoli.core.speech
+
+import android.content.Context
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import com.openpaperlabs.bolimoli.BuildConfig
+import com.openpaperlabs.bolimoli.core.audio.AppAudioEngine
+import java.io.File
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.Executors
+
+/**
+ * Checks one spoken word without a recognizer, for languages that have no offline speech: the recording is compared
+ * with what the phone's text-to-speech says for the word and for [others] (see [WordAcousticMatcher]). It only says
+ * whether the recording is more like this word than like the others.
+ *
+ * Call on the main thread. The RECORD_AUDIO permission must already be granted.
+ */
+class OfflineWordChecker(
+    private val context: Context,
+    private val audio: AppAudioEngine,
+    private val localeTag: String,
+    private val word: String,
+    others: List<String>,
+    private val onState: (SpeechState) -> Unit
+) {
+    /** The same others every time for a word, so that a second try is judged like the first. */
+    private val peers = others.filter { it != word }.distinct().shuffled(kotlin.random.Random(word.hashCode())).take(PEERS)
+    private val recorder = IsolatedSoundRecorder()
+    private val main = Handler(Looper.getMainLooper())
+    private var busy = false
+    private var closed = false
+
+    fun startListening() {
+        if (busy || closed) return
+        busy = true
+        onState(SpeechState.Processing)
+        // The references first: once the child is asked to speak, the answer should come quickly
+        prepare(listOf(word) + peers, 0) {
+            if (closed || !busy) return@prepare
+            if (reference(word) == null || peers.count { reference(it) != null } < AcousticSoundMatcher.MIN_PEERS) {
+                fail("The phone voice for this language is not ready. Install it in the text-to-speech settings.")
+                return@prepare
+            }
+            audio.stop()
+            onState(SpeechState.Listening)
+            recorder.start { outcome ->
+                when (outcome) {
+                    is IsolatedSoundRecorder.Outcome.Captured -> judge(outcome.samples)
+                    IsolatedSoundRecorder.Outcome.NoSpeech -> answer(accepted = false)
+                    is IsolatedSoundRecorder.Outcome.Failed -> fail(outcome.message)
+                }
+            }
+        }
+    }
+
+    fun stopListening() {
+        busy = false
+        recorder.cancel()
+    }
+
+    fun destroy() {
+        closed = true
+        stopListening()
+    }
+
+    private fun judge(samples: FloatArray) {
+        onState(SpeechState.Processing)
+        worker.execute {
+            val recording = WordAcousticMatcher.recordingFeatures(samples, SoundFingerprint.SAMPLE_RATE)
+            val target = reference(word)
+            var accepted = false
+            if (recording != null && target != null) {
+                val distance = WordAcousticMatcher.distance(recording, target)
+                val others = peers.mapNotNull { reference(it) }.map { WordAcousticMatcher.distance(recording, it) }
+                accepted = WordAcousticMatcher.accepts(distance, others)
+                val sorted = others.sorted()
+                if (BuildConfig.SAVE_SPEECH) {
+                    keep(samples, "accepted=$accepted target=$distance nearest=${sorted.firstOrNull()} " +
+                        "median=${sorted.getOrNull(sorted.size / 2)} rank=${1 + sorted.count { it < distance }} peers=${sorted.size}")
+                }
+            }
+            main.post { answer(accepted) }
+        }
+    }
+
+    private fun answer(accepted: Boolean) {
+        if (closed || !busy) return
+        busy = false
+        val heard = if (accepted) listOf(word) else emptyList()
+        onState(SpeechState.Recognized(heard, heard.firstOrNull().orEmpty(), if (accepted) 1f else 0f))
+    }
+
+    private fun fail(message: String) {
+        busy = false
+        onState(SpeechState.Error(message))
+    }
+
+    /** Test builds only: the recording and its score, to judge the method on real voices. */
+    private fun keep(samples: FloatArray, score: String) {
+        try {
+            val dir = File(context.filesDir, "speech_test/$localeTag").apply { mkdirs() }
+            val name = "${System.currentTimeMillis()}"
+            val data = ByteBuffer.allocate(44 + samples.size * 2).order(ByteOrder.LITTLE_ENDIAN)
+            val rate = SoundFingerprint.SAMPLE_RATE
+            data.put("RIFF".toByteArray()).putInt(36 + samples.size * 2).put("WAVEfmt ".toByteArray())
+            data.putInt(16).putShort(1).putShort(1).putInt(rate).putInt(rate * 2).putShort(2).putShort(16)
+            data.put("data".toByteArray()).putInt(samples.size * 2)
+            samples.forEach { data.putShort((it * 32767f).toInt().coerceIn(-32768, 32767).toShort()) }
+            File(dir, "$name.wav").writeBytes(data.array())
+            File(dir, "scores.tsv").appendText("$name\t$word\t$score\n")
+        } catch (e: Exception) {
+            Log.w(TAG, "could not keep the recording", e)
+        }
+    }
+
+    private fun reference(text: String) = references["$localeTag/$text"]
+
+    /** Synthesizes the missing references one at a time, then calls [done]. A failed one is left out. */
+    private fun prepare(words: List<String>, index: Int, done: () -> Unit) {
+        if (closed || !busy) return
+        if (index >= words.size) return done()
+        val text = words[index]
+        if (reference(text) != null) return prepare(words, index + 1, done)
+        val file = File(context.cacheDir, "ref_word_${System.nanoTime()}.wav")
+        audio.synthesizeToFile(text, file) { ok ->
+            worker.execute {
+                try {
+                    if (ok) {
+                        WavDecoder.decode(file.readBytes())
+                            ?.let { WordAcousticMatcher.fingerprintOf(it.samples, it.sampleRate) }
+                            ?.let { references["$localeTag/$text"] = it }
+                    }
+                } catch (e: Exception) {
+                    Log.w(TAG, "reference failed", e)
+                } finally {
+                    file.delete()
+                }
+                main.post { prepare(words, index + 1, done) }
+            }
+        }
+    }
+
+    private companion object {
+        const val TAG = "OfflineWordChecker"
+        const val PEERS = 29
+        val references = ConcurrentHashMap<String, Array<FloatArray>>()
+        val worker = Executors.newSingleThreadExecutor { r -> Thread(r, "OfflineWordChecker") }
+    }
+}

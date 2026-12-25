@@ -16,6 +16,12 @@ android {
         versionCode = 2
         versionName = "1.0.1"
 
+        // -PspeechTest builds a separate app that keeps the recordings of the offline word check, with their scores
+        val speechTest = project.hasProperty("speechTest")
+        if (speechTest) applicationIdSuffix = ".offline"
+        manifestPlaceholders["appLabel"] = if (speechTest) "BoliMoli offline test" else "@string/app_name"
+        buildConfigField("boolean", "SAVE_SPEECH", speechTest.toString())
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

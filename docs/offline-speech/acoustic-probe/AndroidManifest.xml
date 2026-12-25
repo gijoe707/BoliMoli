@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.openpaperlabs.bolimoli.acoustic">
+    <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="36" />
+    <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>
+    <application android:label="Acoustic probe" android:debuggable="true">
+        <activity android:name="probe.ProbeActivity" android:exported="true" />
+    </application>
+</manifest>
