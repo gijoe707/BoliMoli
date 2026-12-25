@@ -5,6 +5,7 @@
     <string name="ui_onboarding_about">22 भारतारि रावआव हांखो, सोदोब, सल\' आरो मेथाइ।</string>
     <string name="ui_onboarding_minutes">%1$d मिनिट</string>
     <string name="ui_onboarding_microphone">गथ\'आ फरायनाय समाव सोदोबखौ नायनो एपआ खोनायो। अननानै माइक्र\'फननि गनायथि हो।</string>
+    <string name="ui_onboarding_offline">इन्टारनेट गैयालाबानो खोनानो थाखाय, सेटआपनि उनाव मिनिट खायसे अनलाइनाव था। डिभाइसा रायनायनि डाटा डाउनलड खालामनो सोंबा, गनायथि हो।</string>
     <string name="ui_onboarding_allow">माइक्र\'फननि गनायथि हो</string>
     <string name="ui_onboarding_later">दानिया नङा</string>
 </resources>

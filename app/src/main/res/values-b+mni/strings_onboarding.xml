@@ -5,6 +5,7 @@
     <string name="ui_onboarding_about">ꯚꯥꯔꯇꯀꯤ ꯂꯣꯟ 22 ꯗ ꯃꯌꯦꯛ, ꯋꯥꯍꯩ, ꯋꯥꯔꯤ ꯑꯃꯁꯨꯡ ꯏꯁꯩ꯫</string>
     <string name="ui_onboarding_minutes">%1$d ꯃꯤꯅꯤꯠ</string>
     <string name="ui_onboarding_microphone">ꯑꯉꯥꯡꯅ ꯄꯥꯕ ꯃꯇꯃꯗ ꯋꯥꯍꯩ ꯌꯦꯡꯅꯕ ꯑꯦꯞ ꯑꯁꯤꯅ ꯇꯥꯏ꯫ ꯆꯥꯟꯕꯤꯗꯨꯅ ꯃꯥꯏꯛꯔꯣꯐꯣꯟ ꯌꯥꯕꯤꯌꯨ꯫</string>
+    <string name="ui_onboarding_offline">ꯏꯟꯇꯔꯅꯦꯠ ꯌꯥꯎꯗꯅꯥ ꯇꯥꯅꯕ, ꯁꯦꯇꯑꯞ ꯇꯧꯔꯕ ꯃꯇꯨꯡꯗ ꯃꯤꯅꯤꯠ ꯈꯔ ꯑꯣꯅꯂꯥꯏꯟꯗ ꯂꯩꯌꯨ꯫ ꯗꯤꯚꯥꯏꯁꯅ ꯁ꯭ꯄꯤꯆ ꯗꯦꯇꯥ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯅꯕ ꯍꯪꯂꯕꯗꯤ, ꯌꯥꯕꯤꯌꯨ꯫</string>
     <string name="ui_onboarding_allow">ꯃꯥꯏꯛꯔꯣꯐꯣꯟ ꯌꯥꯕꯤꯌꯨ</string>
     <string name="ui_onboarding_later">ꯍꯧꯖꯤꯛ ꯅꯠꯇꯦ</string>
 </resources>

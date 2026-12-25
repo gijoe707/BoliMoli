@@ -5,6 +5,7 @@
     <string name="ui_onboarding_about">22 ہندوستانی زبانوں میں حروف، الفاظ، کہانیاں اور گیت۔</string>
     <string name="ui_onboarding_minutes">%1$d منٹ</string>
     <string name="ui_onboarding_microphone">بچہ پڑھتا ہے تو الفاظ جانچنے کے لیے ایپ سنتی ہے۔ براہِ کرم مائیکروفون کی اجازت دیں۔</string>
+    <string name="ui_onboarding_offline">انٹرنیٹ کے بغیر سننے کے لیے، سیٹ اَپ کے بعد چند منٹ آن لائن رہیں۔ اگر ڈیوائس اسپیچ ڈیٹا ڈاؤن لوڈ کرنے کو پوچھے تو اجازت دیں۔</string>
     <string name="ui_onboarding_allow">مائیکروفون کی اجازت دیں</string>
     <string name="ui_onboarding_later">ابھی نہیں</string>
 </resources>

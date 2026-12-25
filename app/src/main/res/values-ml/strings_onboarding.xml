@@ -5,6 +5,7 @@
     <string name="ui_onboarding_about">22 ഇന്ത്യൻ ഭാഷകളിൽ അക്ഷരങ്ങളും വാക്കുകളും കഥകളും പാട്ടുകളും.</string>
     <string name="ui_onboarding_minutes">%1$d മിനിറ്റ്</string>
     <string name="ui_onboarding_microphone">കുട്ടി വായിക്കുമ്പോൾ വാക്കുകൾ പരിശോധിക്കാൻ ആപ്പ് കേൾക്കുന്നു. ദയവായി മൈക്രോഫോൺ അനുവദിക്കുക.</string>
+    <string name="ui_onboarding_offline">ഇന്റർനെറ്റ് ഇല്ലാതെ കേൾക്കാൻ, സജ്ജീകരണത്തിന് ശേഷം കുറച്ച് മിനിറ്റ് ഓൺലൈനിൽ തുടരുക. സ്പീച്ച് ഡാറ്റ ഡൗൺലോഡ് ചെയ്യാൻ ഉപകരണം ചോദിച്ചാൽ അനുവദിക്കുക.</string>
     <string name="ui_onboarding_allow">മൈക്രോഫോൺ അനുവദിക്കുക</string>
     <string name="ui_onboarding_later">ഇപ്പോൾ വേണ്ട</string>
 </resources>

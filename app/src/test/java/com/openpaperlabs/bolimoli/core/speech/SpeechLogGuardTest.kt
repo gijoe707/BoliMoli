@@ -11,6 +11,7 @@ class SpeechLogGuardTest {
     fun heardSpeechIsNeverLoggedDirectly() {
         val root = File("src/main/java/com/openpaperlabs/bolimoli")
         val files = listOf(
+            "core/speech/OnDeviceSpeech.kt",
             "core/speech/SpeechRecognizerEngine.kt",
             "core/speech/StreamingSpeechListener.kt",
             "feature/curriculum/LessonScreen.kt",

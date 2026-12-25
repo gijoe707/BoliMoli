@@ -5,6 +5,7 @@
     <string name="ui_onboarding_about">22 இந்திய மொழிகளில் எழுத்துகள், சொற்கள், கதைகள், பாடல்கள்.</string>
     <string name="ui_onboarding_minutes">%1$d நிமிடங்கள்</string>
     <string name="ui_onboarding_microphone">குழந்தை படிக்கும்போது சொற்களைச் சரிபார்க்க ஆப் கேட்கிறது. மைக்ரோஃபோனை அனுமதிக்கவும்.</string>
+    <string name="ui_onboarding_offline">இணையம் இல்லாமல் கேட்க, அமைப்பு முடிந்ததும் சில நிமிடங்கள் இணையத்தில் இருங்கள். பேச்சுத் தரவைப் பதிவிறக்கச் சாதனம் கேட்டால், ஒப்புக்கொள்ளுங்கள்.</string>
     <string name="ui_onboarding_allow">மைக்ரோஃபோனை அனுமதி</string>
     <string name="ui_onboarding_later">இப்போது வேண்டாம்</string>
 </resources>

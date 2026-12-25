@@ -5,6 +5,7 @@
     <string name="ui_onboarding_about">22 भारतीयभाषासु अक्षराणि, शब्दाः, कथाः गीतानि च।</string>
     <string name="ui_onboarding_minutes">%1$d निमेषाः</string>
     <string name="ui_onboarding_microphone">यदा बालः पठति तदा शब्दान् परीक्षितुम् अनुप्रयोगः शृणोति। कृपया ध्वनिग्राहकम् अनुमन्यताम्।</string>
+    <string name="ui_onboarding_offline">अन्तर्जालं विना श्रोतुं, व्यवस्थापनात् परं कानिचन निमेषाणि अन्तर्जाले तिष्ठतु। यदि यन्त्रं वाक्-दत्तांशम् अवतारयितुं पृच्छति तर्हि अनुमन्यताम्।</string>
     <string name="ui_onboarding_allow">ध्वनिग्राहकम् अनुमन्यताम्</string>
     <string name="ui_onboarding_later">इदानीं न</string>
 </resources>

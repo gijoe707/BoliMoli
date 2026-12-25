@@ -51,7 +51,7 @@ The only task list. Statuses were checked against the code on 2026-12-24 (136 un
 ## 2. Faults and gaps found in the code
 
 - [x] The streak starts again at 1 after a missed day
-- [x] Both recognizers ask for offline recognition (`EXTRA_PREFER_OFFLINE`). Still to check on a phone (section 4)
+- [x] Both recognizers use the on-device recognizer and request its language model, falling back to the default one (`OnDeviceSpeech`). Still to check on a phone (section 4)
 - [x] Daily goal and minutes are saved once per child; values saved per language are merged
 - [x] `WavDecoder`, `SoundSiblings` and `AcousticSoundMatcher` have tests (with synthetic sounds, not real voices)
 

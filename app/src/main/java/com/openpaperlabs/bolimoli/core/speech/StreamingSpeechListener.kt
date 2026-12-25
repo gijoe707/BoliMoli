@@ -45,6 +45,7 @@ class StreamingSpeechListener(
 
     private val main = Handler(Looper.getMainLooper())
     private var recognizer: SpeechRecognizer? = null
+    private var onDevice = false
 
     /** Changes whenever the recognizer is created or thrown away; callbacks of an old recognizer are ignored. */
     private var generation = 0
@@ -163,8 +164,8 @@ class StreamingSpeechListener(
             giveUp(context.getString(R.string.ui_speech_unavailable))
             return null
         }
-        val rec = try {
-            SpeechRecognizer.createSpeechRecognizer(context)
+        val (rec, isOnDevice) = try {
+            OnDeviceSpeech.create(context, localeTag)
         } catch (e: Exception) {
             Log.w(TAG, "createSpeechRecognizer failed", e)
             giveUp(context.getString(R.string.ui_speech_unavailable))
@@ -173,6 +174,7 @@ class StreamingSpeechListener(
         generation++
         rec.setRecognitionListener(Listener(generation))
         recognizer = rec
+        onDevice = isOnDevice
         return rec
     }
 
@@ -215,7 +217,7 @@ class StreamingSpeechListener(
         putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
         putExtra(RecognizerIntent.EXTRA_LANGUAGE, localeTag)
         putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, localeTag)
-        // Never the network: everything in the app works offline
+        // Only a hint, for when the default recognizer is in use (see OnDeviceSpeech)
         putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
         putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
         putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
@@ -295,6 +297,13 @@ class StreamingSpeechListener(
         override fun onError(error: Int) {
             if (!live()) return
             speechLog(TAG) { "error $error" }
+            // The on-device recognizer has no model for this language: carry on with the default one
+            if (onDevice && OnDeviceSpeech.isLanguageError(error)) {
+                OnDeviceSpeech.refuse(localeTag)
+                releaseRecognizer()
+                scheduleRestart(RESTART_DELAY_MS)
+                return
+            }
             when (error) {
                 SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> {
                     // Nobody spoke, or nothing usable was heard: normal while reading. Quietly listen again,

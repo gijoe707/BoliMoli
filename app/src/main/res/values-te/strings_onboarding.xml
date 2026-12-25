@@ -5,6 +5,7 @@
     <string name="ui_onboarding_about">22 భారతీయ భాషల్లో అక్షరాలు, పదాలు, కథలు, పాటలు.</string>
     <string name="ui_onboarding_minutes">%1$d నిమిషాలు</string>
     <string name="ui_onboarding_microphone">పిల్లలు చదివేటప్పుడు పదాలను సరిచూడటానికి యాప్ వింటుంది. దయచేసి మైక్రోఫోన్‌ను అనుమతించండి.</string>
+    <string name="ui_onboarding_offline">ఇంటర్నెట్ లేకుండా వినడానికి, సెటప్ తర్వాత కొన్ని నిమిషాలు ఆన్‌లైన్‌లో ఉండండి. స్పీచ్ డేటాను డౌన్‌లోడ్ చేయమని పరికరం అడిగితే, అంగీకరించండి.</string>
     <string name="ui_onboarding_allow">మైక్రోఫోన్‌ను అనుమతించండి</string>
     <string name="ui_onboarding_later">ఇప్పుడు వద్దు</string>
 </resources>

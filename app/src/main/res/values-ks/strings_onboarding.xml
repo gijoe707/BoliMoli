@@ -5,6 +5,7 @@
     <string name="ui_onboarding_about">22 ہِندوستٲنی زبانَن مَنٛز اَچھَر، لَفظ، کَتھہٕ تہٕ گیٖت۔</string>
     <string name="ui_onboarding_minutes">%1$d مِنَٹ</string>
     <string name="ui_onboarding_microphone">یێلہِ بَچہٕ پَران چھُ، ایپ چھِ لَفظ وُچھنہٕ خٲطرٕ بوزان۔ مہربٲنی کٔرِتھ دِیِو مایکروفونٕچ اِجازَت۔</string>
+    <string name="ui_onboarding_offline">اِنٹرنیٹ ورٲے بوزنہٕ خٲطرٕ، سیٹ اَپ پَتہٕ روٗزِو کینٛژن مِنٹن آن لایِن۔ اَگر ڈِوایس سپیٖچ ڈیٹا ڈاوُن لوڈ کرنُک پرٕٛژھِ، اِجازَت دِیِو۔</string>
     <string name="ui_onboarding_allow">مایکروفونٕچ اِجازَت دِیِو</string>
     <string name="ui_onboarding_later">وُنہِ نہٕ</string>
 </resources>

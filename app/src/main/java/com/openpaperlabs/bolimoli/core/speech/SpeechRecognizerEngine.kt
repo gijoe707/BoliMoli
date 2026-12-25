@@ -44,15 +44,21 @@ class SpeechRecognizerEngine(
 
     private var speechRecognizer: SpeechRecognizer? = null
     private var isListening = false
+    private var onDevice = false
 
     init {
         if (SpeechRecognizer.isRecognitionAvailable(context)) {
-            speechRecognizer = SpeechRecognizer.createSpeechRecognizer(context).apply {
-                setRecognitionListener(this@SpeechRecognizerEngine)
-            }
+            createRecognizer()
         } else {
             onStateChanged(SpeechState.Error(context.getString(R.string.ui_speech_unavailable)))
         }
+    }
+
+    private fun createRecognizer() {
+        val (recognizer, isOnDevice) = OnDeviceSpeech.create(context, localeTag)
+        recognizer.setRecognitionListener(this)
+        speechRecognizer = recognizer
+        onDevice = isOnDevice
     }
 
     fun startListening() {
@@ -65,7 +71,7 @@ class SpeechRecognizerEngine(
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, localeTag)
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, localeTag)
-            // Never the network: everything in the app works offline
+            // Only a hint, for when the default recognizer is in use (see OnDeviceSpeech)
             putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 10)
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
@@ -125,6 +131,14 @@ class SpeechRecognizerEngine(
 
     override fun onError(error: Int) {
         isListening = false
+        // The on-device recognizer has no model for this language: listen again with the default one
+        if (onDevice && speechRecognizer != null && OnDeviceSpeech.isLanguageError(error)) {
+            OnDeviceSpeech.refuse(localeTag)
+            destroy()
+            createRecognizer()
+            startListening()
+            return
+        }
         val message = when (error) {
             SpeechRecognizer.ERROR_NO_MATCH -> context.getString(R.string.ui_speech_none)
             SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> context.getString(R.string.ui_speech_none)

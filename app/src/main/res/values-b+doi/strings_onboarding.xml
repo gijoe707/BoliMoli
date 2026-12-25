@@ -5,6 +5,7 @@
     <string name="ui_onboarding_about">22 भारती भाशाएं च अक्खर, शब्द, क्हानियां ते गीत।</string>
     <string name="ui_onboarding_minutes">%1$d मिंट</string>
     <string name="ui_onboarding_microphone">बच्चा पढ़दा ऐ तां शब्द जांचने आस्तै ऐप सुनदा ऐ। मेहरबानी करियै माइक्रोफोन दी इजाजत देओ।</string>
+    <string name="ui_onboarding_offline">इंटरनेट बगैर सुनने आस्तै, सेटअप दे बाद किश मिंट ऑनलाइन रवो। जेकर डिवाइस आवाज़ दा डेटा डाउनलोड करने गी पुच्छै, तां इजाजत देओ।</string>
     <string name="ui_onboarding_allow">माइक्रोफोन दी इजाजत देओ</string>
     <string name="ui_onboarding_later">अजें नेईं</string>
 </resources>

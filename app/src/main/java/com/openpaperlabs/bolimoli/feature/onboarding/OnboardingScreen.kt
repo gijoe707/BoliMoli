@@ -144,6 +144,14 @@ fun OnboardingScreen(
                     Step.MICROPHONE -> ScrollingStep {
                         KiliMascot(mood = KiliMood.IDLE, modifier = Modifier.fillMaxWidth().height(180.dp))
                         StepText(R.string.ui_microphone, R.string.ui_onboarding_microphone)
+                        KidsCard(modifier = Modifier.fillMaxWidth()) {
+                            Text(
+                                text = stringResource(R.string.ui_onboarding_offline),
+                                style = BoliText.body,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
                     }
                 }
             }

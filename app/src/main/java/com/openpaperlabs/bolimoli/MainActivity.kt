@@ -201,6 +201,10 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
     val activeLearningLanguageId = content.id
     val meanings = rememberMeanings(interfaceLanguageTag.ifBlank { "en" }, activeLearningLanguageId)
     val hasVoice = rememberHasVoice(content.pack.speech.ttsLocale, context as? androidx.lifecycle.LifecycleOwner)
+    // Fetch the offline speech model while there is still a network
+    LaunchedEffect(content.pack.speech.sttLocale) {
+        com.openpaperlabs.bolimoli.core.speech.OnDeviceSpeech.prepare(context, content.pack.speech.sttLocale)
+    }
     val progressStore = remember(activeProfileId, activeLearningLanguageId) {
         activeProfileId?.let { ProgressStore(context, it, activeLearningLanguageId) }
     }

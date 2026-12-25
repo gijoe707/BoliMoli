@@ -5,6 +5,7 @@
     <string name="ui_onboarding_about">22 ਭਾਰਤੀ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਅੱਖਰ, ਸ਼ਬਦ, ਕਹਾਣੀਆਂ ਅਤੇ ਗੀਤ।</string>
     <string name="ui_onboarding_minutes">%1$d ਮਿੰਟ</string>
     <string name="ui_onboarding_microphone">ਬੱਚਾ ਪੜ੍ਹਦਾ ਹੈ ਤਾਂ ਸ਼ਬਦ ਜਾਂਚਣ ਲਈ ਐਪ ਸੁਣਦੀ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।</string>
+    <string name="ui_onboarding_offline">ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਸੁਣਨ ਲਈ, ਸੈੱਟਅੱਪ ਤੋਂ ਬਾਅਦ ਕੁਝ ਮਿੰਟ ਔਨਲਾਈਨ ਰਹੋ। ਜੇ ਡਿਵਾਈਸ ਸਪੀਚ ਡਾਟਾ ਡਾਊਨਲੋਡ ਕਰਨ ਲਈ ਪੁੱਛੇ, ਤਾਂ ਇਜਾਜ਼ਤ ਦਿਓ।</string>
     <string name="ui_onboarding_allow">ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
     <string name="ui_onboarding_later">ਹੁਣੇ ਨਹੀਂ</string>
 </resources>
