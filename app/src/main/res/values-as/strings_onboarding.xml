@@ -5,7 +5,13 @@
     <string name="ui_onboarding_about">২২টা ভাৰতীয় ভাষাত আখৰ, শব্দ, সাধু আৰু গান।</string>
     <string name="ui_onboarding_minutes">%1$d মিনিট</string>
     <string name="ui_onboarding_microphone">শিশুৱে পঢ়োঁতে শব্দবোৰ মিলাবলৈ এপে শুনে। অনুগ্ৰহ কৰি মাইক্ৰ’ফোনৰ অনুমতি দিয়ক।</string>
-    <string name="ui_onboarding_offline">ইণ্টাৰনেট অবিহনে শুনিবলৈ, ছেটআপৰ পিছত কেইমিনিটমান অনলাইনত থাকক। ডিভাইচে কণ্ঠৰ ডেটা ডাউনল’ড কৰিবলৈ সুধিলে অনুমতি দিয়ক।</string>
     <string name="ui_onboarding_allow">মাইক্ৰ’ফোনৰ অনুমতি দিয়ক</string>
     <string name="ui_onboarding_later">এতিয়া নহয়</string>
+    <string name="ui_offline_speech_hint">ইণ্টাৰনেট অবিহনে শুনিবলৈ, অনলাইনত থাকোঁতে কণ্ঠৰ ডেটা ডাউনল’ড কৰক।</string>
+    <string name="ui_offline_speech_download">কণ্ঠৰ ডেটা ডাউনল’ড কৰক</string>
+    <string name="ui_offline_speech_downloading">ডাউনল’ড হৈ আছে…</string>
+    <string name="ui_offline_speech_ready">ইণ্টাৰনেট অবিহনে কণ্ঠ চিনাক্তকৰণে কাম কৰে।</string>
+    <string name="ui_offline_speech_later">ডাউনল’ডটো নেপথ্যত সম্পূৰ্ণ হ’ব।</string>
+    <string name="ui_offline_speech_unsupported">এই ডিভাইচত এই ভাষাৰ অফলাইন কণ্ঠ চিনাক্তকৰণ নাই। ইণ্টাৰনেট লাগিব।</string>
+    <string name="ui_offline_speech_failed">ডাউনল’ড বিফল হ’ল। ইণ্টাৰনেট পৰীক্ষা কৰি পুনৰ চেষ্টা কৰক।</string>
 </resources>

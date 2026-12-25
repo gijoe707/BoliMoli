@@ -40,6 +40,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.openpaperlabs.bolimoli.R
+import com.openpaperlabs.bolimoli.core.language.LanguageRegistry
+import com.openpaperlabs.bolimoli.feature.speech.OfflineSpeechSetting
 import com.openpaperlabs.bolimoli.core.profile.ProfileLogic
 import com.openpaperlabs.bolimoli.core.progress.ProgressState
 import com.openpaperlabs.bolimoli.feature.mascot.KiliMascot
@@ -145,12 +147,7 @@ fun OnboardingScreen(
                         KiliMascot(mood = KiliMood.IDLE, modifier = Modifier.fillMaxWidth().height(180.dp))
                         StepText(R.string.ui_microphone, R.string.ui_onboarding_microphone)
                         KidsCard(modifier = Modifier.fillMaxWidth()) {
-                            Text(
-                                text = stringResource(R.string.ui_onboarding_offline),
-                                style = BoliText.body,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier.fillMaxWidth()
-                            )
+                            OfflineSpeechSetting(LanguageRegistry.get(learningLanguage).speech.sttLocale)
                         }
                     }
                 }

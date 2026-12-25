@@ -5,7 +5,13 @@
     <string name="ui_onboarding_about">22 ਭਾਰਤੀ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਅੱਖਰ, ਸ਼ਬਦ, ਕਹਾਣੀਆਂ ਅਤੇ ਗੀਤ।</string>
     <string name="ui_onboarding_minutes">%1$d ਮਿੰਟ</string>
     <string name="ui_onboarding_microphone">ਬੱਚਾ ਪੜ੍ਹਦਾ ਹੈ ਤਾਂ ਸ਼ਬਦ ਜਾਂਚਣ ਲਈ ਐਪ ਸੁਣਦੀ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।</string>
-    <string name="ui_onboarding_offline">ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਸੁਣਨ ਲਈ, ਸੈੱਟਅੱਪ ਤੋਂ ਬਾਅਦ ਕੁਝ ਮਿੰਟ ਔਨਲਾਈਨ ਰਹੋ। ਜੇ ਡਿਵਾਈਸ ਸਪੀਚ ਡਾਟਾ ਡਾਊਨਲੋਡ ਕਰਨ ਲਈ ਪੁੱਛੇ, ਤਾਂ ਇਜਾਜ਼ਤ ਦਿਓ।</string>
     <string name="ui_onboarding_allow">ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
     <string name="ui_onboarding_later">ਹੁਣੇ ਨਹੀਂ</string>
+    <string name="ui_offline_speech_hint">ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਸੁਣਨ ਲਈ, ਔਨਲਾਈਨ ਹੁੰਦਿਆਂ ਸਪੀਚ ਡਾਟਾ ਡਾਊਨਲੋਡ ਕਰੋ।</string>
+    <string name="ui_offline_speech_download">ਸਪੀਚ ਡਾਟਾ ਡਾਊਨਲੋਡ ਕਰੋ</string>
+    <string name="ui_offline_speech_downloading">ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="ui_offline_speech_ready">ਸਪੀਚ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਚੱਲਦੀ ਹੈ।</string>
+    <string name="ui_offline_speech_later">ਡਾਊਨਲੋਡ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਪੂਰਾ ਹੋਵੇਗਾ।</string>
+    <string name="ui_offline_speech_unsupported">ਇਸ ਡਿਵਾਈਸ ਵਿੱਚ ਇਸ ਭਾਸ਼ਾ ਲਈ ਔਫਲਾਈਨ ਸਪੀਚ ਨਹੀਂ ਹੈ। ਇੰਟਰਨੈੱਟ ਚਾਹੀਦਾ ਹੈ।</string>
+    <string name="ui_offline_speech_failed">ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋਇਆ। ਇੰਟਰਨੈੱਟ ਜਾਂਚ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
 </resources>

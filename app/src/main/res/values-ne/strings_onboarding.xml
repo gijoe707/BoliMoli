@@ -5,7 +5,13 @@
     <string name="ui_onboarding_about">22 भारतीय भाषामा अक्षर, शब्द, कथा र गीत।</string>
     <string name="ui_onboarding_minutes">%1$d मिनेट</string>
     <string name="ui_onboarding_microphone">बच्चाले पढ्दा शब्द जाँच्न एपले सुन्छ। कृपया माइक्रोफोनको अनुमति दिनुहोस्।</string>
-    <string name="ui_onboarding_offline">इन्टरनेट बिना सुन्नका लागि, सेटअपपछि केही मिनेट अनलाइन रहनुहोस्। डिभाइसले स्पिच डेटा डाउनलोड गर्न सोधेमा अनुमति दिनुहोस्।</string>
     <string name="ui_onboarding_allow">माइक्रोफोनको अनुमति दिनुहोस्</string>
     <string name="ui_onboarding_later">अहिले होइन</string>
+    <string name="ui_offline_speech_hint">इन्टरनेट बिना सुन्नका लागि, अनलाइन हुँदा स्पिच डेटा डाउनलोड गर्नुहोस्।</string>
+    <string name="ui_offline_speech_download">स्पिच डेटा डाउनलोड गर्नुहोस्</string>
+    <string name="ui_offline_speech_downloading">डाउनलोड हुँदैछ…</string>
+    <string name="ui_offline_speech_ready">स्पिच इन्टरनेट बिना चल्छ।</string>
+    <string name="ui_offline_speech_later">डाउनलोड पृष्ठभूमिमा पूरा हुनेछ।</string>
+    <string name="ui_offline_speech_unsupported">यो डिभाइसमा यो भाषाको अफलाइन स्पिच छैन। इन्टरनेट चाहिन्छ।</string>
+    <string name="ui_offline_speech_failed">डाउनलोड भएन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।</string>
 </resources>

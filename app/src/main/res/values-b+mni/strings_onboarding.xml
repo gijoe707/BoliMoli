@@ -5,7 +5,13 @@
     <string name="ui_onboarding_about">ꯚꯥꯔꯇꯀꯤ ꯂꯣꯟ 22 ꯗ ꯃꯌꯦꯛ, ꯋꯥꯍꯩ, ꯋꯥꯔꯤ ꯑꯃꯁꯨꯡ ꯏꯁꯩ꯫</string>
     <string name="ui_onboarding_minutes">%1$d ꯃꯤꯅꯤꯠ</string>
     <string name="ui_onboarding_microphone">ꯑꯉꯥꯡꯅ ꯄꯥꯕ ꯃꯇꯃꯗ ꯋꯥꯍꯩ ꯌꯦꯡꯅꯕ ꯑꯦꯞ ꯑꯁꯤꯅ ꯇꯥꯏ꯫ ꯆꯥꯟꯕꯤꯗꯨꯅ ꯃꯥꯏꯛꯔꯣꯐꯣꯟ ꯌꯥꯕꯤꯌꯨ꯫</string>
-    <string name="ui_onboarding_offline">ꯏꯟꯇꯔꯅꯦꯠ ꯌꯥꯎꯗꯅꯥ ꯇꯥꯅꯕ, ꯁꯦꯇꯑꯞ ꯇꯧꯔꯕ ꯃꯇꯨꯡꯗ ꯃꯤꯅꯤꯠ ꯈꯔ ꯑꯣꯅꯂꯥꯏꯟꯗ ꯂꯩꯌꯨ꯫ ꯗꯤꯚꯥꯏꯁꯅ ꯁ꯭ꯄꯤꯆ ꯗꯦꯇꯥ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯅꯕ ꯍꯪꯂꯕꯗꯤ, ꯌꯥꯕꯤꯌꯨ꯫</string>
     <string name="ui_onboarding_allow">ꯃꯥꯏꯛꯔꯣꯐꯣꯟ ꯌꯥꯕꯤꯌꯨ</string>
     <string name="ui_onboarding_later">ꯍꯧꯖꯤꯛ ꯅꯠꯇꯦ</string>
+    <string name="ui_offline_speech_hint">ꯏꯟꯇꯔꯅꯦꯠ ꯌꯥꯎꯗꯅꯥ ꯇꯥꯅꯕ, ꯑꯣꯅꯂꯥꯏꯟ ꯑꯣꯏꯔꯤꯉꯩꯗ ꯁ꯭ꯄꯤꯆ ꯗꯦꯇꯥ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧ꯫</string>
+    <string name="ui_offline_speech_download">ꯁ꯭ꯄꯤꯆ ꯗꯦꯇꯥ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧ</string>
+    <string name="ui_offline_speech_downloading">ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯔꯤ…</string>
+    <string name="ui_offline_speech_ready">ꯏꯟꯇꯔꯅꯦꯠ ꯌꯥꯎꯗꯅꯥ ꯁ꯭ꯄꯤꯆ ꯊꯕꯛ ꯇꯧꯏ꯫</string>
+    <string name="ui_offline_speech_later">ꯗꯥꯎꯅꯂꯣꯗ ꯑꯁꯤ ꯃꯇꯨꯡꯗ ꯂꯣꯏꯒꯅꯤ꯫</string>
+    <string name="ui_offline_speech_unsupported">ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯂꯣꯜ ꯑꯁꯤꯒꯤ ꯑꯣꯐꯂꯥꯏꯟ ꯁ꯭ꯄꯤꯆ ꯂꯩꯇꯦ꯫ ꯏꯟꯇꯔꯅꯦꯠ ꯃꯊꯧ ꯇꯥꯏ꯫</string>
+    <string name="ui_offline_speech_failed">ꯗꯥꯎꯅꯂꯣꯗ ꯃꯥꯏ ꯄꯥꯛꯇꯦ꯫ ꯏꯟꯇꯔꯅꯦꯠ ꯌꯦꯡꯗꯨꯅ ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯣꯠꯅꯧ꯫</string>
 </resources>

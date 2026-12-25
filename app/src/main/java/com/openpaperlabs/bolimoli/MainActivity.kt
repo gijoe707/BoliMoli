@@ -201,10 +201,6 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
     val activeLearningLanguageId = content.id
     val meanings = rememberMeanings(interfaceLanguageTag.ifBlank { "en" }, activeLearningLanguageId)
     val hasVoice = rememberHasVoice(content.pack.speech.ttsLocale, context as? androidx.lifecycle.LifecycleOwner)
-    // Fetch the offline speech model while there is still a network
-    LaunchedEffect(content.pack.speech.sttLocale) {
-        com.openpaperlabs.bolimoli.core.speech.OnDeviceSpeech.prepare(context, content.pack.speech.sttLocale)
-    }
     val progressStore = remember(activeProfileId, activeLearningLanguageId) {
         activeProfileId?.let { ProgressStore(context, it, activeLearningLanguageId) }
     }
@@ -282,11 +278,15 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
         }
     }
 
+    // A language just chosen outside the parent section, which shows the download itself
+    var offerSpeechFor by remember { mutableStateOf<String?>(null) }
+
     fun chooseLearningLanguage(languageId: String) {
         val profile = activeProfile ?: return
         if (languageId == profile.learningLanguageId) return
         profileStore.updateLearningLanguage(profile.id, languageId)
         profiles = profileStore.loadProfiles()
+        offerSpeechFor = languageId.takeIf { currentScreen != AppScreen.PARENT_DASHBOARD }
         activeUnitId = null
         // An open lesson or story belongs to the language before
         storyReadingPosition = 0
@@ -428,6 +428,12 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                 if (content.pack.direction == "rtl") LayoutDirection.Rtl else LayoutDirection.Ltr
         ) {
             com.openpaperlabs.bolimoli.ui.nav.InterfaceLanguageProvider(interfaceLanguageTag) {
+    offerSpeechFor?.let { languageId ->
+        com.openpaperlabs.bolimoli.feature.speech.OfflineSpeechOffer(
+            localeTag = com.openpaperlabs.bolimoli.core.language.LanguageRegistry.get(languageId).speech.sttLocale,
+            onClose = { offerSpeechFor = null }
+        )
+    }
     ModalNavigationDrawer(
         drawerState = drawerState,
         // Opened only with the menu button, so swipes never clash with tracing or scrolling

@@ -5,7 +5,13 @@
     <string name="ui_onboarding_about">Letters, words, stories and songs in 22 Indian languages.</string>
     <string name="ui_onboarding_minutes">%1$d minutes</string>
     <string name="ui_onboarding_microphone">The app listens while your child reads, to check the words. Please allow the microphone.</string>
-    <string name="ui_onboarding_offline">To listen without internet, stay online for a few minutes after setup. If your device asks to download speech data, accept it.</string>
     <string name="ui_onboarding_allow">Allow microphone</string>
     <string name="ui_onboarding_later">Not now</string>
+    <string name="ui_offline_speech_hint">To listen without internet, download the speech data while online.</string>
+    <string name="ui_offline_speech_download">Download speech data</string>
+    <string name="ui_offline_speech_downloading">Downloading…</string>
+    <string name="ui_offline_speech_ready">Speech works without internet.</string>
+    <string name="ui_offline_speech_later">The download will finish in the background.</string>
+    <string name="ui_offline_speech_unsupported">This device has no offline speech for this language. It needs internet.</string>
+    <string name="ui_offline_speech_failed">The download failed. Check the internet and try again.</string>
 </resources>

@@ -5,7 +5,13 @@
     <string name="ui_onboarding_about">22 भारतीय भाषांमध्ये अक्षरे, शब्द, गोष्टी आणि गाणी.</string>
     <string name="ui_onboarding_minutes">%1$d मिनिटे</string>
     <string name="ui_onboarding_microphone">मूल वाचत असताना शब्द तपासण्यासाठी ॲप ऐकते. कृपया मायक्रोफोनला परवानगी द्या.</string>
-    <string name="ui_onboarding_offline">इंटरनेटशिवाय ऐकण्यासाठी, सेटअपनंतर काही मिनिटे ऑनलाइन राहा. डिव्हाइसने स्पीच डेटा डाउनलोड करण्यास विचारल्यास परवानगी द्या.</string>
     <string name="ui_onboarding_allow">मायक्रोफोनला परवानगी द्या</string>
     <string name="ui_onboarding_later">आत्ता नको</string>
+    <string name="ui_offline_speech_hint">इंटरनेटशिवाय ऐकण्यासाठी, ऑनलाइन असताना स्पीच डेटा डाउनलोड करा.</string>
+    <string name="ui_offline_speech_download">स्पीच डेटा डाउनलोड करा</string>
+    <string name="ui_offline_speech_downloading">डाउनलोड होत आहे…</string>
+    <string name="ui_offline_speech_ready">स्पीच इंटरनेटशिवाय चालते.</string>
+    <string name="ui_offline_speech_later">डाउनलोड पार्श्वभूमीत पूर्ण होईल.</string>
+    <string name="ui_offline_speech_unsupported">या डिव्हाइसवर या भाषेसाठी ऑफलाइन स्पीच नाही. इंटरनेट लागेल.</string>
+    <string name="ui_offline_speech_failed">डाउनलोड झाले नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा.</string>
 </resources>

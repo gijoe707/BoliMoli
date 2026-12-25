@@ -5,7 +5,13 @@
     <string name="ui_onboarding_about">22 ഇന്ത്യൻ ഭാഷകളിൽ അക്ഷരങ്ങളും വാക്കുകളും കഥകളും പാട്ടുകളും.</string>
     <string name="ui_onboarding_minutes">%1$d മിനിറ്റ്</string>
     <string name="ui_onboarding_microphone">കുട്ടി വായിക്കുമ്പോൾ വാക്കുകൾ പരിശോധിക്കാൻ ആപ്പ് കേൾക്കുന്നു. ദയവായി മൈക്രോഫോൺ അനുവദിക്കുക.</string>
-    <string name="ui_onboarding_offline">ഇന്റർനെറ്റ് ഇല്ലാതെ കേൾക്കാൻ, സജ്ജീകരണത്തിന് ശേഷം കുറച്ച് മിനിറ്റ് ഓൺലൈനിൽ തുടരുക. സ്പീച്ച് ഡാറ്റ ഡൗൺലോഡ് ചെയ്യാൻ ഉപകരണം ചോദിച്ചാൽ അനുവദിക്കുക.</string>
     <string name="ui_onboarding_allow">മൈക്രോഫോൺ അനുവദിക്കുക</string>
     <string name="ui_onboarding_later">ഇപ്പോൾ വേണ്ട</string>
+    <string name="ui_offline_speech_hint">ഇന്റർനെറ്റ് ഇല്ലാതെ കേൾക്കാൻ, ഓൺലൈനിലായിരിക്കുമ്പോൾ സ്പീച്ച് ഡാറ്റ ഡൗൺലോഡ് ചെയ്യുക.</string>
+    <string name="ui_offline_speech_download">സ്പീച്ച് ഡാറ്റ ഡൗൺലോഡ് ചെയ്യുക</string>
+    <string name="ui_offline_speech_downloading">ഡൗൺലോഡ് ചെയ്യുന്നു…</string>
+    <string name="ui_offline_speech_ready">ഇന്റർനെറ്റ് ഇല്ലാതെ സ്പീച്ച് പ്രവർത്തിക്കും.</string>
+    <string name="ui_offline_speech_later">ഡൗൺലോഡ് പശ്ചാത്തലത്തിൽ പൂർത്തിയാകും.</string>
+    <string name="ui_offline_speech_unsupported">ഈ ഉപകരണത്തിൽ ഈ ഭാഷയ്ക്ക് ഓഫ്‌ലൈൻ സ്പീച്ച് ഇല്ല. ഇന്റർനെറ്റ് വേണം.</string>
+    <string name="ui_offline_speech_failed">ഡൗൺലോഡ് പരാജയപ്പെട്ടു. ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
 </resources>

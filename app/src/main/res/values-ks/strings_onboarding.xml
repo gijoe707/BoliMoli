@@ -5,7 +5,13 @@
     <string name="ui_onboarding_about">22 ہِندوستٲنی زبانَن مَنٛز اَچھَر، لَفظ، کَتھہٕ تہٕ گیٖت۔</string>
     <string name="ui_onboarding_minutes">%1$d مِنَٹ</string>
     <string name="ui_onboarding_microphone">یێلہِ بَچہٕ پَران چھُ، ایپ چھِ لَفظ وُچھنہٕ خٲطرٕ بوزان۔ مہربٲنی کٔرِتھ دِیِو مایکروفونٕچ اِجازَت۔</string>
-    <string name="ui_onboarding_offline">اِنٹرنیٹ ورٲے بوزنہٕ خٲطرٕ، سیٹ اَپ پَتہٕ روٗزِو کینٛژن مِنٹن آن لایِن۔ اَگر ڈِوایس سپیٖچ ڈیٹا ڈاوُن لوڈ کرنُک پرٕٛژھِ، اِجازَت دِیِو۔</string>
     <string name="ui_onboarding_allow">مایکروفونٕچ اِجازَت دِیِو</string>
     <string name="ui_onboarding_later">وُنہِ نہٕ</string>
+    <string name="ui_offline_speech_hint">اِنٹرنیٹ ورٲے بوزنہٕ خٲطرٕ، آن لایِن روٗزِتھ کٔرِو سپیٖچ ڈیٹا ڈاوُن لوڈ۔</string>
+    <string name="ui_offline_speech_download">سپیٖچ ڈیٹا ڈاوُن لوڈ کٔرِو</string>
+    <string name="ui_offline_speech_downloading">ڈاوُن لوڈ چھُ گَژھان…</string>
+    <string name="ui_offline_speech_ready">سپیٖچ چھُ اِنٹرنیٹ ورٲے کٲم کَران۔</string>
+    <string name="ui_offline_speech_later">ڈاوُن لوڈ گَژھِ پَتہٕ کَنہِ مُکَمَل۔</string>
+    <string name="ui_offline_speech_unsupported">یَتھ ڈِوایسَس منٛز چھُنہٕ اَمہِ زَبانہِ خٲطرٕ آف لایِن سپیٖچ۔ اِنٹرنیٹ چھُ ضروٗری۔</string>
+    <string name="ui_offline_speech_failed">ڈاوُن لوڈ گوٚو نہٕ۔ اِنٹرنیٹ وُچھِو تہٕ بیٚیہِ کوٗشِش کٔرِو۔</string>
 </resources>

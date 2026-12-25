@@ -5,7 +5,13 @@
     <string name="ui_onboarding_about">22 भारतीयभाषासु अक्षराणि, शब्दाः, कथाः गीतानि च।</string>
     <string name="ui_onboarding_minutes">%1$d निमेषाः</string>
     <string name="ui_onboarding_microphone">यदा बालः पठति तदा शब्दान् परीक्षितुम् अनुप्रयोगः शृणोति। कृपया ध्वनिग्राहकम् अनुमन्यताम्।</string>
-    <string name="ui_onboarding_offline">अन्तर्जालं विना श्रोतुं, व्यवस्थापनात् परं कानिचन निमेषाणि अन्तर्जाले तिष्ठतु। यदि यन्त्रं वाक्-दत्तांशम् अवतारयितुं पृच्छति तर्हि अनुमन्यताम्।</string>
     <string name="ui_onboarding_allow">ध्वनिग्राहकम् अनुमन्यताम्</string>
     <string name="ui_onboarding_later">इदानीं न</string>
+    <string name="ui_offline_speech_hint">अन्तर्जालं विना श्रोतुं, अन्तर्जाले सति वाक्-दत्तांशम् अवतारयतु।</string>
+    <string name="ui_offline_speech_download">वाक्-दत्तांशम् अवतारयतु</string>
+    <string name="ui_offline_speech_downloading">अवतार्यते…</string>
+    <string name="ui_offline_speech_ready">वाक्-अभिज्ञानम् अन्तर्जालं विना कार्यं करोति।</string>
+    <string name="ui_offline_speech_later">अवतारणं पृष्ठभूमौ समाप्तं भविष्यति।</string>
+    <string name="ui_offline_speech_unsupported">अस्मिन् यन्त्रे अस्याः भाषायाः अन्तर्जालरहितं वाक्-अभिज्ञानं नास्ति। अन्तर्जालम् आवश्यकम्।</string>
+    <string name="ui_offline_speech_failed">अवतारणं विफलम्। अन्तर्जालं परीक्ष्य पुनः प्रयततु।</string>
 </resources>

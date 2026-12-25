@@ -5,7 +5,13 @@
     <string name="ui_onboarding_about">22 ہندوستانی زبانوں میں حروف، الفاظ، کہانیاں اور گیت۔</string>
     <string name="ui_onboarding_minutes">%1$d منٹ</string>
     <string name="ui_onboarding_microphone">بچہ پڑھتا ہے تو الفاظ جانچنے کے لیے ایپ سنتی ہے۔ براہِ کرم مائیکروفون کی اجازت دیں۔</string>
-    <string name="ui_onboarding_offline">انٹرنیٹ کے بغیر سننے کے لیے، سیٹ اَپ کے بعد چند منٹ آن لائن رہیں۔ اگر ڈیوائس اسپیچ ڈیٹا ڈاؤن لوڈ کرنے کو پوچھے تو اجازت دیں۔</string>
     <string name="ui_onboarding_allow">مائیکروفون کی اجازت دیں</string>
     <string name="ui_onboarding_later">ابھی نہیں</string>
+    <string name="ui_offline_speech_hint">انٹرنیٹ کے بغیر سننے کے لیے، آن لائن ہوتے ہوئے اسپیچ ڈیٹا ڈاؤن لوڈ کریں۔</string>
+    <string name="ui_offline_speech_download">اسپیچ ڈیٹا ڈاؤن لوڈ کریں</string>
+    <string name="ui_offline_speech_downloading">ڈاؤن لوڈ ہو رہا ہے…</string>
+    <string name="ui_offline_speech_ready">اسپیچ انٹرنیٹ کے بغیر کام کرتی ہے۔</string>
+    <string name="ui_offline_speech_later">ڈاؤن لوڈ پس منظر میں مکمل ہوگا۔</string>
+    <string name="ui_offline_speech_unsupported">اس ڈیوائس میں اس زبان کے لیے آف لائن اسپیچ نہیں ہے۔ انٹرنیٹ چاہیے۔</string>
+    <string name="ui_offline_speech_failed">ڈاؤن لوڈ ناکام ہوا۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔</string>
 </resources>

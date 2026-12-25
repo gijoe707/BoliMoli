@@ -5,7 +5,13 @@
     <string name="ui_onboarding_about">22 ભારતીય ભાષાઓમાં અક્ષરો, શબ્દો, વાર્તાઓ અને ગીતો.</string>
     <string name="ui_onboarding_minutes">%1$d મિનિટ</string>
     <string name="ui_onboarding_microphone">બાળક વાંચે ત્યારે શબ્દો તપાસવા માટે ઍપ સાંભળે છે. કૃપા કરીને માઇક્રોફોનની મંજૂરી આપો.</string>
-    <string name="ui_onboarding_offline">ઇન્ટરનેટ વિના સાંભળવા માટે, સેટઅપ પછી થોડી મિનિટ ઑનલાઇન રહો. ડિવાઇસ સ્પીચ ડેટા ડાઉનલોડ કરવા પૂછે, તો મંજૂરી આપો.</string>
     <string name="ui_onboarding_allow">માઇક્રોફોનની મંજૂરી આપો</string>
     <string name="ui_onboarding_later">હમણાં નહીં</string>
+    <string name="ui_offline_speech_hint">ઇન્ટરનેટ વિના સાંભળવા માટે, ઑનલાઇન હો ત્યારે સ્પીચ ડેટા ડાઉનલોડ કરો.</string>
+    <string name="ui_offline_speech_download">સ્પીચ ડેટા ડાઉનલોડ કરો</string>
+    <string name="ui_offline_speech_downloading">ડાઉનલોડ થઈ રહ્યું છે…</string>
+    <string name="ui_offline_speech_ready">ઇન્ટરનેટ વિના સ્પીચ કામ કરે છે.</string>
+    <string name="ui_offline_speech_later">ડાઉનલોડ બેકગ્રાઉન્ડમાં પૂરું થશે.</string>
+    <string name="ui_offline_speech_unsupported">આ ડિવાઇસમાં આ ભાષા માટે ઑફલાઇન સ્પીચ નથી. ઇન્ટરનેટ જોઈશે.</string>
+    <string name="ui_offline_speech_failed">ડાઉનલોડ નિષ્ફળ થયું. ઇન્ટરનેટ તપાસીને ફરી પ્રયાસ કરો.</string>
 </resources>

@@ -5,7 +5,13 @@
     <string name="ui_onboarding_about">22 ڀارتي ٻولين ۾ اکر، لفظ، ڪهاڻيون ۽ گيت.</string>
     <string name="ui_onboarding_minutes">%1$d منٽ</string>
     <string name="ui_onboarding_microphone">ٻار پڙهي ٿو ته لفظ جاچڻ لاءِ ايپ ٻڌي ٿي. مهرباني ڪري مائڪروفون جي اجازت ڏيو.</string>
-    <string name="ui_onboarding_offline">انٽرنيٽ کان سواءِ ٻڌڻ لاءِ، سيٽ اپ کان پوءِ ڪجهه منٽ آن لائن رهو. جيڪڏهن ڊوائيس اسپيچ ڊيٽا ڊائون لوڊ ڪرڻ لاءِ پڇي، ته اجازت ڏيو.</string>
     <string name="ui_onboarding_allow">مائڪروفون جي اجازت ڏيو</string>
     <string name="ui_onboarding_later">هاڻي نه</string>
+    <string name="ui_offline_speech_hint">انٽرنيٽ کان سواءِ ٻڌڻ لاءِ، آن لائن هجڻ دوران اسپيچ ڊيٽا ڊائون لوڊ ڪريو.</string>
+    <string name="ui_offline_speech_download">اسپيچ ڊيٽا ڊائون لوڊ ڪريو</string>
+    <string name="ui_offline_speech_downloading">ڊائون لوڊ ٿي رهيو آهي…</string>
+    <string name="ui_offline_speech_ready">اسپيچ انٽرنيٽ کان سواءِ ڪم ڪري ٿي.</string>
+    <string name="ui_offline_speech_later">ڊائون لوڊ پس منظر ۾ پورو ٿيندو.</string>
+    <string name="ui_offline_speech_unsupported">هن ڊوائيس ۾ هن ٻوليءَ لاءِ آف لائن اسپيچ ناهي. انٽرنيٽ گهرجي.</string>
+    <string name="ui_offline_speech_failed">ڊائون لوڊ ناڪام ٿيو. انٽرنيٽ چيڪ ڪري ٻيهر ڪوشش ڪريو.</string>
 </resources>

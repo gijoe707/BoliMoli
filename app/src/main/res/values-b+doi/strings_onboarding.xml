@@ -5,7 +5,13 @@
     <string name="ui_onboarding_about">22 भारती भाशाएं च अक्खर, शब्द, क्हानियां ते गीत।</string>
     <string name="ui_onboarding_minutes">%1$d मिंट</string>
     <string name="ui_onboarding_microphone">बच्चा पढ़दा ऐ तां शब्द जांचने आस्तै ऐप सुनदा ऐ। मेहरबानी करियै माइक्रोफोन दी इजाजत देओ।</string>
-    <string name="ui_onboarding_offline">इंटरनेट बगैर सुनने आस्तै, सेटअप दे बाद किश मिंट ऑनलाइन रवो। जेकर डिवाइस आवाज़ दा डेटा डाउनलोड करने गी पुच्छै, तां इजाजत देओ।</string>
     <string name="ui_onboarding_allow">माइक्रोफोन दी इजाजत देओ</string>
     <string name="ui_onboarding_later">अजें नेईं</string>
+    <string name="ui_offline_speech_hint">इंटरनेट बगैर सुनने आस्तै, ऑनलाइन रौंह्‌दे होई आवाज़ दा डेटा डाउनलोड करो।</string>
+    <string name="ui_offline_speech_download">आवाज़ दा डेटा डाउनलोड करो</string>
+    <string name="ui_offline_speech_downloading">डाउनलोड होआ करदा ऐ…</string>
+    <string name="ui_offline_speech_ready">आवाज़ पन्छान इंटरनेट बगैर कम्म करदी ऐ।</string>
+    <string name="ui_offline_speech_later">डाउनलोड पिच्छें पूरा होई जाग।</string>
+    <string name="ui_offline_speech_unsupported">इस डिवाइस च इस भाशा आस्तै ऑफलाइन आवाज़ पन्छान नेईं ऐ। इंटरनेट लोड़चदा ऐ।</string>
+    <string name="ui_offline_speech_failed">डाउनलोड नेईं होआ। इंटरनेट जांचियै परतियै कोशश करो।</string>
 </resources>

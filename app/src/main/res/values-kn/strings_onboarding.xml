@@ -5,7 +5,13 @@
     <string name="ui_onboarding_about">22 ಭಾರತೀಯ ಭಾಷೆಗಳಲ್ಲಿ ಅಕ್ಷರಗಳು, ಪದಗಳು, ಕಥೆಗಳು ಮತ್ತು ಹಾಡುಗಳು.</string>
     <string name="ui_onboarding_minutes">%1$d ನಿಮಿಷಗಳು</string>
     <string name="ui_onboarding_microphone">ಮಗು ಓದುವಾಗ ಪದಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಆ್ಯಪ್ ಕೇಳುತ್ತದೆ. ದಯವಿಟ್ಟು ಮೈಕ್ರೊಫೋನ್‌ಗೆ ಅನುಮತಿ ನೀಡಿ.</string>
-    <string name="ui_onboarding_offline">ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಕೇಳಲು, ಸೆಟಪ್ ನಂತರ ಕೆಲವು ನಿಮಿಷ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿರಿ. ಸಾಧನವು ಧ್ವನಿ ಡೇಟಾ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಕೇಳಿದರೆ, ಒಪ್ಪಿಕೊಳ್ಳಿ.</string>
     <string name="ui_onboarding_allow">ಮೈಕ್ರೊಫೋನ್‌ಗೆ ಅನುಮತಿ ನೀಡಿ</string>
     <string name="ui_onboarding_later">ಈಗ ಬೇಡ</string>
+    <string name="ui_offline_speech_hint">ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಕೇಳಲು, ಆನ್‌ಲೈನ್‌ನಲ್ಲಿರುವಾಗ ಧ್ವನಿ ಡೇಟಾ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.</string>
+    <string name="ui_offline_speech_download">ಧ್ವನಿ ಡೇಟಾ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="ui_offline_speech_downloading">ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ…</string>
+    <string name="ui_offline_speech_ready">ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</string>
+    <string name="ui_offline_speech_later">ಡೌನ್‌ಲೋಡ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ.</string>
+    <string name="ui_offline_speech_unsupported">ಈ ಸಾಧನದಲ್ಲಿ ಈ ಭಾಷೆಗೆ ಆಫ್‌ಲೈನ್ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಇಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಬೇಕು.</string>
+    <string name="ui_offline_speech_failed">ಡೌನ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
 </resources>

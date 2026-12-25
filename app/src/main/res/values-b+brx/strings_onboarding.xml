@@ -5,7 +5,13 @@
     <string name="ui_onboarding_about">22 भारतारि रावआव हांखो, सोदोब, सल\' आरो मेथाइ।</string>
     <string name="ui_onboarding_minutes">%1$d मिनिट</string>
     <string name="ui_onboarding_microphone">गथ\'आ फरायनाय समाव सोदोबखौ नायनो एपआ खोनायो। अननानै माइक्र\'फननि गनायथि हो।</string>
-    <string name="ui_onboarding_offline">इन्टारनेट गैयालाबानो खोनानो थाखाय, सेटआपनि उनाव मिनिट खायसे अनलाइनाव था। डिभाइसा रायनायनि डाटा डाउनलड खालामनो सोंबा, गनायथि हो।</string>
     <string name="ui_onboarding_allow">माइक्र\'फननि गनायथि हो</string>
     <string name="ui_onboarding_later">दानिया नङा</string>
+    <string name="ui_offline_speech_hint">इन्टारनेट गैयालाबानो खोनानो थाखाय, अनलाइन थानाय समाव रायनायनि डाटा डाउनलड खालाम।</string>
+    <string name="ui_offline_speech_download">रायनायनि डाटा डाउनलड खालाम</string>
+    <string name="ui_offline_speech_downloading">डाउनलड जागासिनो दं…</string>
+    <string name="ui_offline_speech_ready">इन्टारनेट गैयालाबानो रायनाय सिनायथिया खामानि मावो।</string>
+    <string name="ui_offline_speech_later">डाउनलडआ उनथिंआव आबुं जागोन।</string>
+    <string name="ui_offline_speech_unsupported">बे डिभाइसआव बे रावनि अफलाइन रायनाय सिनायथि गैया। इन्टारनेट नांगोन।</string>
+    <string name="ui_offline_speech_failed">डाउनलड फेल जाबाय। इन्टारनेट नायनानै फिन नाजा।</string>
 </resources>

@@ -5,7 +5,13 @@
     <string name="ui_onboarding_about">22 भारतीय भाशांनी अक्षरां, उतरां, काणयो आनी गितां.</string>
     <string name="ui_onboarding_minutes">%1$d मिनटां</string>
     <string name="ui_onboarding_microphone">भुरगें वाचता तेन्ना उतरां तपासपाक ऍप आयकता. उपकार करून मायक्रोफोनाक परवानगी दियात.</string>
-    <string name="ui_onboarding_offline">इंटरनॅट नासतना आयकूंक, सेटअप जातकच थोडीं मिनटां ऑनलायन रावात. डिव्हायस स्पीच डेटा डावनलोड करूंक विचारीत जाल्यार परवानगी दियात.</string>
     <string name="ui_onboarding_allow">मायक्रोफोनाक परवानगी दियात</string>
     <string name="ui_onboarding_later">आतां नाका</string>
+    <string name="ui_offline_speech_hint">इंटरनॅट नासतना आयकूंक, ऑनलायन आसतना स्पीच डेटा डावनलोड करात.</string>
+    <string name="ui_offline_speech_download">स्पीच डेटा डावनलोड करात</string>
+    <string name="ui_offline_speech_downloading">डावनलोड जाता…</string>
+    <string name="ui_offline_speech_ready">इंटरनॅट नासतना स्पीच चलता.</string>
+    <string name="ui_offline_speech_later">डावनलोड फाटल्यान पुराय जातलें.</string>
+    <string name="ui_offline_speech_unsupported">ह्या डिव्हायसांत ह्या भाशेखातीर ऑफलायन स्पीच ना. इंटरनॅट जाय.</string>
+    <string name="ui_offline_speech_failed">डावनलोड जावंक ना. इंटरनॅट तपासून परत यत्न करात.</string>
 </resources>
