@@ -74,6 +74,10 @@ object WordMatching {
     fun isSameSpoken(heard: String, target: String): Boolean =
         isMatch(heard.replace('ண', 'ன'), target.replace('ண', 'ன'))
 
+    /** A transcript, and the other ways of writing the same sounds (see [isSameSpoken]). */
+    fun spokenForms(heard: String): List<String> =
+        listOf(heard, heard.replace('ண', 'ன'), heard.replace('ன', 'ண')).filter { it.isNotBlank() }.distinct()
+
     /** Identical letters (used while the recognizer may still be in the middle of the word). */
     fun isExact(spoken: String, target: String): Boolean {
         val s = key(spoken)

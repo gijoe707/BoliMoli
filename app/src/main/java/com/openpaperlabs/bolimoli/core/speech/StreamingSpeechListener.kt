@@ -57,6 +57,11 @@ class StreamingSpeechListener(
     private var sessionStartedAt = 0L
     private var restartTask: Runnable? = null
 
+    // A speech model on the phone, if there is one, is used instead of the recognizer. It gives no partial results:
+    // every stretch of speech up to a pause is one transcript.
+    private val model = ModelSpeech.find(context, localeTag).also { if (it != null) ModelSpeech.warmUp(it) }
+    private var recorder: IsolatedSoundRecorder? = null
+
     /**
      * Phrases the recognizer should prefer in the NEXT session (Android 13+). The reading drill sets this to the words
      * still to be read, so that a made-up word such as "டபடப" is not "corrected" into a real one.
@@ -147,6 +152,10 @@ class StreamingSpeechListener(
 
     private fun openSession() {
         if (destroyed || !wanted || paused) return
+        if (model != null) {
+            recordSegment(model, generation)
+            return
+        }
         val rec = recognizer ?: createRecognizer() ?: return
         sessionStartedAt = SystemClock.elapsedRealtime()
         callbacks.onTranscriptStarted()
@@ -156,6 +165,37 @@ class StreamingSpeechListener(
         } catch (e: Exception) {
             Log.w(TAG, "startListening failed", e)
             retryOrGiveUp(context.getString(R.string.ui_mic_unavailable))
+        }
+    }
+
+    /** [session] is the [generation] the recording belongs to: [pause] and [stop] end it. */
+    private fun recordSegment(model: WordTranscriber, session: Int) {
+        val rec = IsolatedSoundRecorder(
+            trailingSilenceMs = silenceMs.coerceAtMost(MODEL_SILENCE_MS).toInt(),
+            maxSpeechMs = MODEL_MAX_SPEECH_MS
+        )
+        recorder = rec
+        rec.start { outcome ->
+            if (session != generation || destroyed || !wanted || paused) return@start
+            when (outcome) {
+                is IsolatedSoundRecorder.Outcome.Captured -> {
+                    failures = 0
+                    // Listen on while the model works, so that what is read meanwhile is not lost
+                    recordSegment(model, session)
+                    val expected = biasingStrings.singleOrNull() ?: "-"
+                    ModelSpeech.transcribe(context, localeTag, model, outcome.samples, expected) { text ->
+                        if (session != generation || destroyed || !wanted || paused) return@transcribe
+                        if (text == null) {
+                            giveUp(context.getString(R.string.ui_speech_unavailable))
+                        } else if (text.isNotBlank()) {
+                            callbacks.onTranscriptStarted()
+                            callbacks.onHeard(WordMatching.spokenForms(text), true)
+                        }
+                    }
+                }
+                IsolatedSoundRecorder.Outcome.NoSpeech -> recordSegment(model, session)
+                is IsolatedSoundRecorder.Outcome.Failed -> retryOrGiveUp(context.getString(R.string.ui_mic_unavailable))
+            }
         }
     }
 
@@ -180,6 +220,8 @@ class StreamingSpeechListener(
 
     private fun releaseRecognizer() {
         generation++
+        recorder?.cancel()
+        recorder = null
         val rec = recognizer ?: return
         recognizer = null
         muteSystemBeeps()
@@ -340,6 +382,10 @@ class StreamingSpeechListener(
 
         /** Pause after the app finished speaking, so the end of its own voice is not picked up. */
         const val RESUME_DELAY_MS = 350L
+
+        /** With a speech model: the pause that ends a stretch of reading, and the longest stretch. */
+        private const val MODEL_SILENCE_MS = 900L
+        private const val MODEL_MAX_SPEECH_MS = 15_000
 
         private const val RETRY_DELAY_MS = 400L
         private const val MAX_FAILURES = 4

@@ -15,6 +15,7 @@ import com.openpaperlabs.bolimoli.core.curriculum.Curriculum
 import com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit
 import com.openpaperlabs.bolimoli.core.curriculum.UnitKind
 import com.openpaperlabs.bolimoli.core.mascot.KiliCoach
+import com.openpaperlabs.bolimoli.core.speech.ModelSpeech
 import com.openpaperlabs.bolimoli.core.speech.SpeechModel
 import com.openpaperlabs.bolimoli.core.speech.OnDeviceSpeech
 import com.openpaperlabs.bolimoli.core.speech.AcousticSoundMatcher
@@ -70,6 +71,7 @@ class LetterDrillController(
     }
 
     private val handler = Handler(Looper.getMainLooper())
+    private val hasModel = ModelSpeech.find(context, localeTag) != null
     private val listener = StreamingSpeechListener(context, this, localeTag).also {
         // One letter is short: judge it after a short silence (a sentence reader waits 2.5 s).
         it.silenceMs = 1200L
@@ -186,7 +188,7 @@ class LetterDrillController(
         val peerRefs = ReferenceSoundBank.available(peers[index]).values.toList()
         micState = MicState.LISTENING
         // Without offline speech there is no recognizer to hand over to: keep to the sound check
-        val noRecognizer = OnDeviceSpeech.model(localeTag) == SpeechModel.Unsupported
+        val noRecognizer = !hasModel && OnDeviceSpeech.model(localeTag) == SpeechModel.Unsupported
         if (targetRef != null && peerRefs.size >= AcousticSoundMatcher.MIN_PEERS &&
             (shortStreak < MAX_SHORT_STREAK || noRecognizer)
         ) {

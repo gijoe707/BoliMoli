@@ -11,6 +11,12 @@ class WordMatchingSpokenTest {
     }
 
     @Test
+    fun transcriptIsOfferedInBothSpellings() {
+        assertTrue("ஆனி" in WordMatching.spokenForms("ஆணி"))
+        assertTrue(WordMatching.spokenForms(" ").isEmpty())
+    }
+
+    @Test
     fun otherWordsDoNot() {
         assertFalse(WordMatching.isSameSpoken("ஆடி", "ஆனி"))
         assertFalse(WordMatching.isSameSpoken("", "ஆனி"))

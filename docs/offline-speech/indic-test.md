@@ -1,7 +1,11 @@
 # IndicConformer in the test build
 
 The test build (`-PspeechTest`, "BoliMoli offline test") checks a word with AI4Bharat IndicConformer when the model
-is on the phone, and with the acoustic comparison when it is not. Word practice only. The normal app is unchanged.
+is on the phone, and with the acoustic comparison when it is not. The normal app gets no model.
+
+Every other screen that listens (lessons, letter review, drill, quiz, talk, stories, songs) uses the model too, through
+`SpeechRecognizerEngine` and `StreamingSpeechListener`. In reading aloud there are no partial results: words are marked
+after each pause. Only word practice has been measured.
 
 ## Build
 Put `sherpa-onnx-2.0.4.aar` (58117176 bytes, sha256 `1a0408dd...05efc`, from the sherpa-onnx v2.0.4 release) in

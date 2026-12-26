@@ -46,8 +46,17 @@ class SpeechRecognizerEngine(
     private var isListening = false
     private var onDevice = false
 
+    // A speech model on the phone, if there is one, is used instead of the recognizer
+    private val model = ModelSpeech.find(context, localeTag)
+    private var recorder: IsolatedSoundRecorder? = null
+
+    /** Goes up with every attempt and stop; a late answer of the model is ignored. */
+    private var attempt = 0
+
     init {
-        if (SpeechRecognizer.isRecognitionAvailable(context)) {
+        if (model != null) {
+            ModelSpeech.warmUp(model)
+        } else if (SpeechRecognizer.isRecognitionAvailable(context)) {
             createRecognizer()
         } else {
             onStateChanged(SpeechState.Error(context.getString(R.string.ui_speech_unavailable)))
@@ -63,6 +72,10 @@ class SpeechRecognizerEngine(
 
     fun startListening() {
         if (isListening) return
+        if (model != null) {
+            listenWithModel(model)
+            return
+        }
         val recognizer = speechRecognizer
         if (recognizer == null) {
             onStateChanged(SpeechState.Error(context.getString(R.string.ui_speech_unavailable)))
@@ -102,8 +115,51 @@ class SpeechRecognizerEngine(
         }
     }
 
+    private fun listenWithModel(model: WordTranscriber) {
+        val mine = ++attempt
+        isListening = true
+        onStateChanged(SpeechState.Listening)
+        // A letter is over quickly; a phrase has pauses in it and takes longer
+        val rec = if (isolatedSound) IsolatedSoundRecorder()
+            else IsolatedSoundRecorder(trailingSilenceMs = 1_200, maxSpeechMs = 10_000)
+        recorder = rec
+        rec.start { outcome ->
+            if (mine != attempt) return@start
+            when (outcome) {
+                is IsolatedSoundRecorder.Outcome.Captured -> {
+                    onStateChanged(SpeechState.Processing)
+                    val expected = biasingStrings.singleOrNull() ?: "-"
+                    ModelSpeech.transcribe(context, localeTag, model, outcome.samples, expected) { text ->
+                        if (mine != attempt) return@transcribe
+                        isListening = false
+                        if (text == null) {
+                            onStateChanged(SpeechState.Error(context.getString(R.string.ui_speech_unavailable)))
+                        } else {
+                            onStateChanged(SpeechState.Recognized(WordMatching.spokenForms(text), text, 1f))
+                        }
+                    }
+                }
+                IsolatedSoundRecorder.Outcome.NoSpeech -> {
+                    isListening = false
+                    onStateChanged(SpeechState.Error(context.getString(R.string.ui_speech_none)))
+                }
+                is IsolatedSoundRecorder.Outcome.Failed -> {
+                    isListening = false
+                    onStateChanged(SpeechState.Error(context.getString(R.string.ui_mic_unavailable)))
+                }
+            }
+        }
+    }
+
+    private fun cancelModel() {
+        attempt++
+        recorder?.cancel()
+        recorder = null
+    }
+
     fun stopListening() {
         if (isListening) {
+            cancelModel()
             try {
                 speechRecognizer?.stopListening()
             } catch (_: Exception) {}
@@ -113,6 +169,7 @@ class SpeechRecognizerEngine(
     }
 
     fun destroy() {
+        cancelModel()
         try {
             speechRecognizer?.destroy()
         } catch (_: Exception) {}

@@ -8,8 +8,6 @@ import android.util.Log
 import com.openpaperlabs.bolimoli.BuildConfig
 import com.openpaperlabs.bolimoli.core.audio.AppAudioEngine
 import java.io.File
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 
@@ -170,23 +168,8 @@ class OfflineWordChecker(
         onState(SpeechState.Error(message))
     }
 
-    /** Test builds only: the recording and its score, to judge the method on real voices. */
-    private fun keep(samples: FloatArray, score: String) {
-        try {
-            val dir = File(context.filesDir, "speech_test/$localeTag").apply { mkdirs() }
-            val name = "${System.currentTimeMillis()}"
-            val data = ByteBuffer.allocate(44 + samples.size * 2).order(ByteOrder.LITTLE_ENDIAN)
-            val rate = SoundFingerprint.SAMPLE_RATE
-            data.put("RIFF".toByteArray()).putInt(36 + samples.size * 2).put("WAVEfmt ".toByteArray())
-            data.putInt(16).putShort(1).putShort(1).putInt(rate).putInt(rate * 2).putShort(2).putShort(16)
-            data.put("data".toByteArray()).putInt(samples.size * 2)
-            samples.forEach { data.putShort((it * 32767f).toInt().coerceIn(-32768, 32767).toShort()) }
-            File(dir, "$name.wav").writeBytes(data.array())
-            File(dir, "scores.tsv").appendText("$name\t$word\t$score\n")
-        } catch (e: Exception) {
-            Log.w(TAG, "could not keep the recording", e)
-        }
-    }
+    private fun keep(samples: FloatArray, score: String) =
+        ModelSpeech.keep(context, localeTag, samples, word, score)
 
     private fun note(line: String) {
         try {

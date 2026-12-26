@@ -101,6 +101,7 @@ import com.openpaperlabs.bolimoli.core.curriculum.LessonExercise
 import com.openpaperlabs.bolimoli.core.curriculum.UnitKind
 import com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit
 import com.openpaperlabs.bolimoli.core.progress.ProgressLogic
+import com.openpaperlabs.bolimoli.core.speech.ModelSpeech
 import com.openpaperlabs.bolimoli.core.speech.SpeechModel
 import com.openpaperlabs.bolimoli.core.speech.OnDeviceSpeech
 import com.openpaperlabs.bolimoli.core.speech.SpeechRecognizerEngine
@@ -970,6 +971,7 @@ fun SayLetterView(
     LaunchedEffect(isPassed) { if (isPassed) kili.cheer(cheer) }
 
     LaunchedEffect(speechLocale) { OnDeviceSpeech.check(context, speechLocale) }
+    val hasModel = remember(speechLocale) { ModelSpeech.find(context, speechLocale) != null }
 
     // Build the TTS reference sounds (this letter first, then its siblings) in the background
     LaunchedEffect(unit.id) {
@@ -1041,7 +1043,7 @@ fun SayLetterView(
 
     fun startWordFallback(reason: String) {
         // Without offline speech the recognizer can only fail: say what was wrong and let the child try again
-        if (OnDeviceSpeech.model(speechLocale) == SpeechModel.Unsupported) {
+        if (OnDeviceSpeech.model(speechLocale) == SpeechModel.Unsupported && !hasModel) {
             speechStatusText = reason
             return
         }

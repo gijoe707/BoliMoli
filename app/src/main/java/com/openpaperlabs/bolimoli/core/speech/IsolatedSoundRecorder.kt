@@ -22,7 +22,15 @@ import kotlin.math.sqrt
  *
  * Callbacks are delivered on the main thread.
  */
-class IsolatedSoundRecorder {
+class IsolatedSoundRecorder(
+    /** Silence that ends the recording. */
+    trailingSilenceMs: Int = 700,
+    /** A single sound never needs more than the default. */
+    maxSpeechMs: Int = 3_000
+) {
+    private val trailingSilence = RATE / 1000 * trailingSilenceMs
+    private val maxSpeech = RATE / 1000 * maxSpeechMs
+    private val maxSamples = NO_SPEECH_TIMEOUT + maxSpeech + RATE
 
     sealed interface Outcome {
         /** 16 kHz mono samples in -1..1, starting ~200 ms before the sound began. */
@@ -80,7 +88,7 @@ class IsolatedSoundRecorder {
             audioRecord.startRecording()
 
             val chunk = ShortArray(CHUNK)
-            val all = FloatArray(MAX_SAMPLES)
+            val all = FloatArray(maxSamples)
             var total = 0
             var noiseSum = 0f
             var noiseChunks = 0
@@ -88,7 +96,7 @@ class IsolatedSoundRecorder {
             var speechStart = -1
             var lastLoud = -1
 
-            while (!cancelled && total + CHUNK <= MAX_SAMPLES) {
+            while (!cancelled && total + CHUNK <= maxSamples) {
                 val read = audioRecord.read(chunk, 0, CHUNK)
                 if (read <= 0) return Outcome.Failed("Microphone stopped unexpectedly.")
 
@@ -119,8 +127,8 @@ class IsolatedSoundRecorder {
                     lastLoud = total
                 }
 
-                if (speechStart >= 0 && total - lastLoud >= TRAILING_SILENCE) break
-                if (speechStart >= 0 && total - speechStart >= MAX_SPEECH) break
+                if (speechStart >= 0 && total - lastLoud >= trailingSilence) break
+                if (speechStart >= 0 && total - speechStart >= maxSpeech) break
                 if (speechStart < 0 && total >= NO_SPEECH_TIMEOUT) break
             }
 
@@ -153,9 +161,6 @@ class IsolatedSoundRecorder {
         const val MIN_THRESHOLD = 0.02f
         const val MAX_THRESHOLD = 0.05f
         const val PRE_ROLL = RATE / 5                 // keep 200 ms before the sound
-        const val TRAILING_SILENCE = RATE * 7 / 10    // stop 0.7 s after the sound ends
-        const val MAX_SPEECH = RATE * 3               // a single sound never needs more than 3 s
         const val NO_SPEECH_TIMEOUT = RATE * 4        // give up after 4 s of nothing
-        const val MAX_SAMPLES = RATE * 8
     }
 }
