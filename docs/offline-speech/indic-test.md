@@ -23,6 +23,11 @@ adb shell rm /data/local/tmp/indic_ta.onnx /data/local/tmp/indic_tokens.txt
 
 Uninstalling the app deletes the model and the saved recordings.
 
+## Checked on the phone (Moto G67 Power 5G, 2026-12-26)
+The 19 saved Tamil recordings, run through `IndicModel` inside the test app: 17 accepted, about 0.2 s each, model load
+1.4 s, peak memory of the test process 521 MB. ன/ண are treated as the same, a rule chosen after seeing these
+recordings, so 17 is not an independent measure. Wrong-word accepts were not measured again with that rule.
+
 ## Before this could ship
 These model files are a third party's re-export of AI4Bharat's gated originals: the licence terms need reading.
 How parents would get 198 MB per language without the INTERNET permission is not decided.
