@@ -59,7 +59,7 @@ object OnDeviceSpeech {
 
     /** A new recognizer for [localeTag], and whether it is the on-device one. */
     fun create(context: Context, localeTag: String): Pair<SpeechRecognizer, Boolean> {
-        val onDevice = localeTag !in refused && SpeechRecognizer.isOnDeviceRecognitionAvailable(context)
+        val onDevice = prefersOffline(localeTag) && SpeechRecognizer.isOnDeviceRecognitionAvailable(context)
         val recognizer = if (onDevice) {
             SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
         } else {
@@ -71,6 +71,9 @@ object OnDeviceSpeech {
     /** True if [error] means the on-device recognizer cannot take the language. */
     fun isLanguageError(error: Int): Boolean =
         error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED || error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE
+
+    /** False when the phone has no offline speech for [localeTag]: the recognizer must then be free to go online. */
+    fun prefersOffline(localeTag: String): Boolean = localeTag !in refused && model(localeTag) != SpeechModel.Unsupported
 
     /** Use the default recognizer for [localeTag] from now on. */
     fun refuse(localeTag: String) {

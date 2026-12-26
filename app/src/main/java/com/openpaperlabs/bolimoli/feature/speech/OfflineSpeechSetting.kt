@@ -27,34 +27,32 @@ import androidx.core.content.ContextCompat
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.speech.OnDeviceSpeech
 import com.openpaperlabs.bolimoli.core.speech.SpeechModel
+import com.openpaperlabs.bolimoli.core.speech.SpeechPacks
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliText
 import com.openpaperlabs.bolimoli.ui.theme.KidsButton
 import com.openpaperlabs.bolimoli.ui.theme.StageLip
 
-/**
- * Shown when a language has just been chosen: offers its download if the model is not on the phone, and stays
- * out of the way if it is there already or cannot be had.
- */
+/** Shown when a language has just been chosen, unless it can be heard offline already. */
 @Composable
 fun OfflineSpeechOffer(localeTag: String, onClose: () -> Unit) {
     val context = LocalContext.current
     val model = OnDeviceSpeech.model(localeTag)
+    val language = localeTag.substringBefore('-')
     var open by remember(localeTag) { mutableStateOf(false) }
     LaunchedEffect(localeTag) { OnDeviceSpeech.check(context, localeTag) }
     LaunchedEffect(localeTag, model) {
         when {
-            model == SpeechModel.Missing || model is SpeechModel.Downloading -> open = true
-            // Nothing to offer
-            !open && (model == SpeechModel.Installed || model == SpeechModel.Unsupported) -> onClose()
+            model == SpeechModel.Installed || SpeechPacks.modelDir(context, language) != null -> if (!open) onClose()
+            model != SpeechModel.Unknown -> open = true
         }
     }
     if (open) {
         AlertDialog(
             onDismissRequest = onClose,
             confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.ui_close)) } },
-            text = { OfflineSpeechSetting(localeTag) }
+            text = { SpeechSetting(localeTag) }
         )
     }
 }

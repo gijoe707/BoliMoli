@@ -74,6 +74,12 @@ val APP_LICENSES: List<LicenseItem> = listOf(
         title = "Baloo Thambi 2",
         subtitle = "Tamil display type · SIL Open Font License",
         rawResId = R.raw.ofl_baloo_thambi_2
+    ),
+    LicenseItem(
+        id = "speech",
+        title = "Offline speech",
+        subtitle = "AI4Bharat IndicConformer · sherpa-onnx · ONNX Runtime",
+        rawResId = R.raw.speech_licenses
     )
 )
 

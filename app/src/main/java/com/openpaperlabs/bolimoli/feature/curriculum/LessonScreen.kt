@@ -101,9 +101,6 @@ import com.openpaperlabs.bolimoli.core.curriculum.LessonExercise
 import com.openpaperlabs.bolimoli.core.curriculum.UnitKind
 import com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit
 import com.openpaperlabs.bolimoli.core.progress.ProgressLogic
-import com.openpaperlabs.bolimoli.core.speech.ModelSpeech
-import com.openpaperlabs.bolimoli.core.speech.SpeechModel
-import com.openpaperlabs.bolimoli.core.speech.OnDeviceSpeech
 import com.openpaperlabs.bolimoli.core.speech.SpeechRecognizerEngine
 import com.openpaperlabs.bolimoli.core.speech.AcousticSoundMatcher
 import com.openpaperlabs.bolimoli.core.speech.IsolatedSoundRecorder
@@ -970,9 +967,6 @@ fun SayLetterView(
     val kiliPlan = remember(unit.id) { KiliCoach.planForLetter(unit.text, unit.keywordTamil) }
     LaunchedEffect(isPassed) { if (isPassed) kili.cheer(cheer) }
 
-    LaunchedEffect(speechLocale) { OnDeviceSpeech.check(context, speechLocale) }
-    val hasModel = remember(speechLocale) { ModelSpeech.find(context, speechLocale) != null }
-
     // Build the TTS reference sounds (this letter first, then its siblings) in the background
     LaunchedEffect(unit.id) {
         ReferenceSoundBank.ensure(context, audioEngine, listOf(unit) + peerUnits) { referenceTick++ }
@@ -1020,7 +1014,8 @@ fun SayLetterView(
                 }
                 is SpeechState.Error -> {
                     isListening = false
-                    speechStatusText = speechState.message
+                    // After a sound that did not match, a recognizer that cannot run (no internet) is not the news
+                    speechStatusText = wordFallbackNote ?: speechState.message
                 }
                 else -> {
                     isListening = false
@@ -1042,11 +1037,6 @@ fun SayLetterView(
     // does not accept the sound, the word recognizer as fallback.
 
     fun startWordFallback(reason: String) {
-        // Without offline speech the recognizer can only fail: say what was wrong and let the child try again
-        if (OnDeviceSpeech.model(speechLocale) == SpeechModel.Unsupported && !hasModel) {
-            speechStatusText = reason
-            return
-        }
         wordFallbackNote = reason
         speechEngine.startListening()
     }

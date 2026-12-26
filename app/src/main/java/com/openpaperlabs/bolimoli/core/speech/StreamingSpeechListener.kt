@@ -260,7 +260,7 @@ class StreamingSpeechListener(
         putExtra(RecognizerIntent.EXTRA_LANGUAGE, localeTag)
         putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, localeTag)
         // Only a hint, for when the default recognizer is in use (see OnDeviceSpeech)
-        putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+        putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, OnDeviceSpeech.prefersOffline(localeTag))
         putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
         putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
         putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)

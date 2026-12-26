@@ -68,13 +68,9 @@ object WordMatching {
     }
 
     /**
-     * [isMatch] for a transcript of one spoken word. ன and ண sound the same in everyday Tamil, so a model that
-     * hears the sound cannot know which letter was meant.
+     * A transcript, and the other ways of writing the same sounds: ன and ண sound alike in everyday Tamil, so a
+     * model that hears the sound cannot know which letter was meant.
      */
-    fun isSameSpoken(heard: String, target: String): Boolean =
-        isMatch(heard.replace('ண', 'ன'), target.replace('ண', 'ன'))
-
-    /** A transcript, and the other ways of writing the same sounds (see [isSameSpoken]). */
     fun spokenForms(heard: String): List<String> =
         listOf(heard, heard.replace('ண', 'ன'), heard.replace('ன', 'ண')).filter { it.isNotBlank() }.distinct()
 

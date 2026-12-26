@@ -15,9 +15,6 @@ import com.openpaperlabs.bolimoli.core.curriculum.Curriculum
 import com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit
 import com.openpaperlabs.bolimoli.core.curriculum.UnitKind
 import com.openpaperlabs.bolimoli.core.mascot.KiliCoach
-import com.openpaperlabs.bolimoli.core.speech.ModelSpeech
-import com.openpaperlabs.bolimoli.core.speech.SpeechModel
-import com.openpaperlabs.bolimoli.core.speech.OnDeviceSpeech
 import com.openpaperlabs.bolimoli.core.speech.AcousticSoundMatcher
 import com.openpaperlabs.bolimoli.core.speech.IsolatedSoundRecorder
 import com.openpaperlabs.bolimoli.core.speech.ReferenceSoundBank
@@ -55,7 +52,7 @@ class LetterDrillController(
     private val audio: AppAudioEngine,
     val letters: List<String>,
     curriculum: Curriculum,
-    private val localeTag: String = "ta-IN"
+    localeTag: String = "ta-IN"
 ) : StreamingSpeechListener.Callbacks {
 
     /** The curriculum unit of every letter. A letter without a lesson, such as a rare joined one, is heard as it stands. */
@@ -71,7 +68,8 @@ class LetterDrillController(
     }
 
     private val handler = Handler(Looper.getMainLooper())
-    private val hasModel = ModelSpeech.find(context, localeTag) != null
+    /** The recognizer could not run (no offline speech and no internet): keep to the sound check. */
+    private var recognizerFailed = false
     private val listener = StreamingSpeechListener(context, this, localeTag).also {
         // One letter is short: judge it after a short silence (a sentence reader waits 2.5 s).
         it.silenceMs = 1200L
@@ -135,7 +133,6 @@ class LetterDrillController(
         // While Kili (or a tapped letter) speaks the microphone is closed; it re-opens by itself afterwards.
         kili.onSpeakingStart = { beginSpeech() }
         kili.onSpeakingEnd = { onSpeechEnded() }
-        OnDeviceSpeech.check(context, localeTag)
         ensureReferences()
     }
 
@@ -187,10 +184,8 @@ class LetterDrillController(
         val targetRef = ReferenceSoundBank.get(unit)
         val peerRefs = ReferenceSoundBank.available(peers[index]).values.toList()
         micState = MicState.LISTENING
-        // Without offline speech there is no recognizer to hand over to: keep to the sound check
-        val noRecognizer = !hasModel && OnDeviceSpeech.model(localeTag) == SpeechModel.Unsupported
         if (targetRef != null && peerRefs.size >= AcousticSoundMatcher.MIN_PEERS &&
-            (shortStreak < MAX_SHORT_STREAK || noRecognizer)
+            (shortStreak < MAX_SHORT_STREAK || recognizerFailed)
         ) {
             pauseRecognizer()
             listenAcoustic(++attempt, index, unit, targetRef, peerRefs)
@@ -297,6 +292,13 @@ class LetterDrillController(
     }
 
     override fun onUnavailable(message: String) {
+        if (!released && recognizerRunning && !recognizerFailed) {
+            recognizerFailed = true
+            recognizerRunning = false
+            shortStreak = 0
+            scheduleListen(0L)
+            return
+        }
         if (released) return
         giveUp(message)
     }

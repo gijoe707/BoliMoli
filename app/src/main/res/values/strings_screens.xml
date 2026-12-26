@@ -69,7 +69,6 @@
     <string name="ui_sound_preparing">Getting the sound check ready (saying a word works too)</string>
     <string name="ui_mic_unavailable">The microphone is not available. Check that no other app is using it.</string>
     <string name="ui_speech_unavailable">Speech recognition is not available on this device. Use the \"I said it!\" button.</string>
-    <string name="ui_getting_ready" translatable="false">Getting ready. Wait before you speak.</string>
     <string name="ui_speech_none">No speech recognized. Please speak clearly or tap \"I said it!\"</string>
     <string name="ui_speech_network">Network issue. Use the \"I said it!\" button.</string>
     <string name="ui_speech_error">Speech recognition stopped (error %1$d). Use the \"I said it!\" button.</string>
@@ -203,4 +202,18 @@
     <string name="ui_book_form">In books: %1$s</string>
     <string name="ui_talk_play">Playing</string>
     <string name="ui_talk_feelings">Feelings</string>
+    <string name="ui_speech_choice" translatable="false">Speaking practice can work online or offline.</string>
+    <string name="ui_pack_online_or_offline" translatable="false">Online now: your child\'s voice is sent to Google to be turned into words. Download this language (about 200 MB, from Google Play) to check it on this phone, without internet.</string>
+    <string name="ui_pack_installed" translatable="false">Offline: speech in this language is checked on this phone. No internet is needed.</string>
+    <string name="ui_pack_cannot_run" translatable="false">This phone cannot run offline speech. It is checked online: your child\'s voice is sent to Google.</string>
+    <string name="ui_pack_unavailable" translatable="false">The offline download is not available here. Speech is checked online: your child\'s voice is sent to Google.</string>
+    <string name="ui_pack_downloading" translatable="false">Downloading %1$d%%. You can carry on.</string>
+    <string name="ui_pack_confirm" translatable="false">Google Play is waiting. Allow the download over mobile data, or connect to Wi-Fi.</string>
+    <string name="ui_pack_failed" translatable="false">The download failed. Try again.</string>
+    <string name="ui_pack_no_space" translatable="false">Not enough space on this phone. Free some space and try again.</string>
+    <string name="ui_pack_download" translatable="false">Download for offline use</string>
+    <string name="ui_pack_allow" translatable="false">Allow download</string>
+    <string name="ui_pack_delete" translatable="false">Delete download</string>
+    <string name="ui_pack_delete_body" translatable="false">Delete this language\'s download? Its speech will then be checked online, until you download it again.</string>
+    <string name="ui_pack_others" translatable="false">Other downloaded languages</string>
 </resources>

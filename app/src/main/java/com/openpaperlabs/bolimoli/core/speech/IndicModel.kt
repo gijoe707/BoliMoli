@@ -4,26 +4,26 @@ import com.k2fsa.sherpa.onnx.OfflineModelConfig
 import com.k2fsa.sherpa.onnx.OfflineNemoEncDecCtcModelConfig
 import com.k2fsa.sherpa.onnx.OfflineRecognizer
 import com.k2fsa.sherpa.onnx.OfflineRecognizerConfig
+import android.content.Context
 import java.io.File
 
 /**
- * AI4Bharat IndicConformer through sherpa-onnx (test build only). The files are copied in by hand:
- * files/indic/tokens.txt and files/indic/<language>/model.int8.onnx. See docs/offline-speech/indic-test.md.
+ * AI4Bharat IndicConformer through sherpa-onnx. The files of a language come with its download ([SpeechPacks]).
  */
 object IndicModel {
     /** One model in memory at a time: each takes about 660 MB while it runs. */
     private var loaded: Pair<String, OfflineRecognizer>? = null
 
-    fun find(filesDir: File, language: String): WordTranscriber? {
-        val model = File(filesDir, "indic/$language/model.int8.onnx")
-        val tokens = File(filesDir, "indic/tokens.txt")
-        if (!model.isFile || !tokens.isFile) return null
+    fun find(context: Context, language: String): WordTranscriber? {
+        val dir = SpeechPacks.modelDir(context, language) ?: return null
+        val model = File(dir, "model.int8.onnx")
+        val tokens = File(dir, "tokens.txt")
         return object : WordTranscriber {
             override fun load() {
                 recognizer(model.path, tokens.path)
             }
 
-            override fun transcribe(samples: FloatArray): String {
+            override fun transcribe(samples: FloatArray): String = synchronized(this@IndicModel) {
                 val recognizer = recognizer(model.path, tokens.path)
                 val stream = recognizer.createStream()
                 try {
@@ -32,11 +32,21 @@ object IndicModel {
                     samples.copyInto(padded, PAD)
                     stream.acceptWaveform(padded, SoundFingerprint.SAMPLE_RATE)
                     recognizer.decode(stream)
-                    return recognizer.getResult(stream).text.trim()
+                    recognizer.getResult(stream).text.trim()
                 } finally {
                     stream.release()
                 }
             }
+        }
+    }
+
+    /** Frees the model of [language] before its files are deleted. */
+    @Synchronized
+    fun unload(language: String) {
+        val current = loaded ?: return
+        if (File(current.first).parentFile?.name == language) {
+            current.second.release()
+            loaded = null
         }
     }
 
@@ -47,6 +57,8 @@ object IndicModel {
             recognizer.release()
             loaded = null
         }
+        // The native library crashes on a missing file, for example one deleted a moment ago
+        check(File(model).isFile && File(tokens).isFile) { "speech model files are missing" }
         val config = OfflineRecognizerConfig(
             modelConfig = OfflineModelConfig(
                 nemo = OfflineNemoEncDecCtcModelConfig(model = model),

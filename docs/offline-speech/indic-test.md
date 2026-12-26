@@ -1,37 +1,51 @@
-# IndicConformer in the test build
+# Offline speech with IndicConformer
 
-The test build (`-PspeechTest`, "BoliMoli offline test") checks a word with AI4Bharat IndicConformer when the model
-is on the phone, and with the acoustic comparison when it is not. The normal app gets no model.
+Speaking practice works in two ways:
 
-Every other screen that listens (lessons, letter review, drill, quiz, talk, stories, songs) uses the model too, through
-`SpeechRecognizerEngine` and `StreamingSpeechListener`. In reading aloud there are no partial results: words are marked
-after each pause. Only word practice has been measured.
+- **Offline:** AI4Bharat IndicConformer, run on the phone with sherpa-onnx, once the language has been downloaded.
+- **Online:** the phone's speech recognizer (usually Google's) until then. A phone that already has its own offline
+  speech for the language (often Hindi) keeps using that.
+
+Parents download and delete languages in the parent dashboard; the learning-language step of onboarding shows the same
+choice. Phones that are not 64-bit, or have under about 3 GB of memory, are offered online only.
+
+Every screen that listens uses the downloaded model, through `SpeechRecognizerEngine` and `StreamingSpeechListener`.
+In reading aloud there are no partial results: words are marked after each pause.
+
+## Delivery
+Each language is a Play on-demand asset pack (`speech_<language>`, about 200 MB), so the app still has no INTERNET
+permission. Play's limits are 1.5 GB per pack and 100 packs
+([Play Console Help](https://support.google.com/googleplay/android-developer/answer/9859372)).
 
 ## Build
-Put `sherpa-onnx-2.0.4.aar` (58117176 bytes, sha256 `1a0408dd...05efc`, from the sherpa-onnx v2.0.4 release) in
-`app/libs`, then `gradlew :app:assembleDebug -PspeechTest`.
-
-## Copy the model to the phone
-From `parismitaglobalsolutions/indicconformer-sherpa-onnx` on Hugging Face, revision `9721eb71`:
-`ta/model.int8.onnx` (198 MB) and `tokens.txt`. After installing the app (Git Bash, `MSYS_NO_PATHCONV=1`):
+The library and the models are not in Git. Fetch them first, naming the languages to pack:
 
 ```sh
-P=com.openpaperlabs.bolimoli.offline
-adb push ta/model.int8.onnx /data/local/tmp/indic_ta.onnx
-adb push tokens.txt /data/local/tmp/indic_tokens.txt
-adb shell run-as $P mkdir -p files/indic/ta
-adb shell run-as $P cp /data/local/tmp/indic_ta.onnx files/indic/ta/model.int8.onnx
-adb shell run-as $P cp /data/local/tmp/indic_tokens.txt files/indic/tokens.txt
-adb shell rm /data/local/tmp/indic_ta.onnx /data/local/tmp/indic_tokens.txt
+sh tools/fetch-speech.sh ta
+./gradlew :app:bundleDebug -PspeechTest
 ```
 
-Uninstalling the app deletes the model and the saved recordings.
+A release bundle holds only the packs that were fetched. Languages without one show as unavailable to download.
 
-## Checked on the phone (Moto G67 Power 5G, 2026-12-26)
+## Install on a phone with the pack
+An APK installed with `adb install` has no packs. Use
+[bundletool](https://developer.android.com/guide/playcore/asset-delivery/test) with local testing:
+
+```sh
+java -jar bundletool.jar build-apks --local-testing --connected-device --bundle=app-debug.aab --output=test.apks
+java -jar bundletool.jar install-apks --apks=test.apks
+```
+
+This cannot test network errors or waiting for Wi-Fi. A real Play download needs an internal testing release.
+
+## Measured on the phone (Moto G67 Power 5G, 2026-12-26)
 The 19 saved Tamil recordings, run through `IndicModel` inside the test app: 17 accepted, about 0.2 s each, model load
 1.4 s, peak memory of the test process 521 MB. ன/ண are treated as the same, a rule chosen after seeing these
-recordings, so 17 is not an independent measure. Wrong-word accepts were not measured again with that rule.
+recordings, so 17 is not an independent measure. Live results are in [real-voice.md](real-voice.md). One adult voice,
+Tamil only.
 
 ## Before this could ship
-These model files are a third party's re-export of AI4Bharat's gated originals: the licence terms need reading.
-How parents would get 198 MB per language without the INTERNET permission is not decided.
+- These model files are a third party's re-export of AI4Bharat's gated originals: the licence terms need reading.
+- No child has tried it, and only Tamil has been tried at all.
+- The online route and a real Play download are not yet verified.
+- The new settings text is in English only.

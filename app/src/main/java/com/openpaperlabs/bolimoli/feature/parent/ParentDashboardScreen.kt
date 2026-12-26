@@ -85,7 +85,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.language.LanguageRegistry
-import com.openpaperlabs.bolimoli.feature.speech.OfflineSpeechSetting
+import com.openpaperlabs.bolimoli.feature.speech.OtherDownloads
+import com.openpaperlabs.bolimoli.feature.speech.SpeechSetting
 import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
 import com.openpaperlabs.bolimoli.ui.nav.learningLine
 import com.openpaperlabs.bolimoli.core.profile.ChildProfile
@@ -297,8 +298,12 @@ fun ParentDashboardScreen(
                             options = remember { learningLanguageOptions() },
                             onSelect = onLearningLanguageChange
                         )
-                        OfflineSpeechSetting(
-                            LanguageRegistry.get(LocalLearningLanguageId.current).speech.sttLocale
+                        val speechLocale = LanguageRegistry.get(LocalLearningLanguageId.current).speech.sttLocale
+                        SpeechSetting(speechLocale)
+                        val languageOptions = remember { learningLanguageOptions() }
+                        OtherDownloads(
+                            currentLocaleTag = speechLocale,
+                            languageName = { code -> languageOptions.firstOrNull { it.tag == code }?.name ?: code }
                         )
                     }
                 }

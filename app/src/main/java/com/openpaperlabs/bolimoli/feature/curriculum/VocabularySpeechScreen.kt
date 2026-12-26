@@ -69,9 +69,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.openpaperlabs.bolimoli.core.audio.AppAudioEngine
-import com.openpaperlabs.bolimoli.core.speech.OfflineWordChecker
-import com.openpaperlabs.bolimoli.core.speech.OnDeviceSpeech
-import com.openpaperlabs.bolimoli.core.speech.SpeechModel
 import com.openpaperlabs.bolimoli.core.speech.SpeechRecognizerEngine
 import com.openpaperlabs.bolimoli.core.speech.SpeechState
 import com.openpaperlabs.bolimoli.core.mascot.KiliCoach
@@ -551,14 +548,6 @@ val VOCABULARY_CATEGORIES = listOf(
     )
 )
 
-/** What the word card needs from whatever listens: a recognizer, or the offline check. */
-private class WordListener(
-    val startListening: () -> Unit,
-    val stopListening: () -> Unit,
-    val destroy: () -> Unit,
-    val warmUp: () -> Unit = {}
-)
-
 @Composable
 fun VocabularySpeechScreen(
     onBack: () -> Unit,
@@ -627,13 +616,9 @@ fun VocabularySpeechScreen(
         if (isPassed) kili.cheer(labels.spoken("praise"))
     }
 
-    // A language without offline speech is checked against the phone voice instead of by a recognizer
-    LaunchedEffect(speechLocale) { OnDeviceSpeech.check(context, speechLocale) }
-    val offlineCheck = OnDeviceSpeech.model(speechLocale) == SpeechModel.Unsupported
-
-    val speechEngine = remember(currentItem, offlineCheck) {
+    val speechEngine = remember(currentItem) {
         if (currentItem == null) null else {
-            val onState: (SpeechState) -> Unit = { speechState ->
+            SpeechRecognizerEngine(context = context, localeTag = speechLocale) { speechState ->
                 when (speechState) {
                     is SpeechState.Listening -> {
                         isListening = true
@@ -655,9 +640,7 @@ fun VocabularySpeechScreen(
                             audioEngine.speakText(labels.spoken("said_right"))
                         } else {
                             score.mistake()
-                            // The offline check hears no words, so it has nothing to quote
-                            speechStatusText = if (offlineCheck) context.getString(R.string.ui_speech_none)
-                                else context.getString(R.string.ui_heard_retry, speechState.topMatch)
+                            speechStatusText = context.getString(R.string.ui_heard_retry, speechState.topMatch)
                         }
                     }
                     is SpeechState.Error -> {
@@ -669,22 +652,8 @@ fun VocabularySpeechScreen(
                     }
                 }
             }
-            if (offlineCheck) {
-                val words = categories.flatMap { category -> category.items.map { it.tamil } }
-                val checker = OfflineWordChecker(
-                    context, audioEngine, speechLocale, currentItem.tamil, words,
-                    onPreparing = { speechStatusText = context.getString(R.string.ui_getting_ready) },
-                    onState = onState
-                )
-                WordListener(checker::startListening, checker::stopListening, checker::destroy, checker::warmUp)
-            } else {
-                val recognizer = SpeechRecognizerEngine(context = context, localeTag = speechLocale, onStateChanged = onState)
-                WordListener(recognizer::startListening, recognizer::stopListening, recognizer::destroy)
-            }
         }
     }
-
-    LaunchedEffect(speechEngine) { speechEngine?.warmUp?.invoke() }
 
     DisposableEffect(speechEngine) {
         onDispose {
@@ -703,6 +672,7 @@ fun VocabularySpeechScreen(
         ActivityResultContracts.RequestPermission()
     ) { isGranted ->
         if (isGranted) {
+            audioEngine.stop()
             speechEngine?.startListening()
         } else {
             speechStatusText = context.getString(R.string.ui_mic_permission)
@@ -947,6 +917,7 @@ fun VocabularySpeechScreen(
                             speechEngine?.stopListening()
                         } else if (hasPermission) {
                             score.start()
+                            audioEngine.stop() // don't record the app's own voice
                             speechEngine?.startListening()
                         } else {
                             permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)

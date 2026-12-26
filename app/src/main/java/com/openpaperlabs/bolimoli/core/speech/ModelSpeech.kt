@@ -22,7 +22,7 @@ object ModelSpeech {
     private val main by lazy { Handler(Looper.getMainLooper()) }
 
     fun find(context: Context, localeTag: String): WordTranscriber? =
-        IndicModel.find(context.filesDir, localeTag.substringBefore('-'))
+        IndicModel.find(context, localeTag.substringBefore('-'))
 
     /** Loads the model ahead of the first word. */
     fun warmUp(model: WordTranscriber) {

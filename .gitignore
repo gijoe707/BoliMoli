@@ -24,6 +24,7 @@ local.properties
 # Output binaries & signing keys
 *.apk
 *.aar
+speech-packs/
 *.onnx
 *.aab
 *.jks

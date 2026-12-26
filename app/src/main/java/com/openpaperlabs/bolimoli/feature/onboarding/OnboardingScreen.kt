@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -41,7 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.language.LanguageRegistry
-import com.openpaperlabs.bolimoli.feature.speech.OfflineSpeechSetting
+import com.openpaperlabs.bolimoli.feature.speech.SpeechSetting
 import com.openpaperlabs.bolimoli.core.profile.ProfileLogic
 import com.openpaperlabs.bolimoli.core.progress.ProgressState
 import com.openpaperlabs.bolimoli.feature.mascot.KiliMascot
@@ -146,9 +147,6 @@ fun OnboardingScreen(
                     Step.MICROPHONE -> ScrollingStep {
                         KiliMascot(mood = KiliMood.IDLE, modifier = Modifier.fillMaxWidth().height(180.dp))
                         StepText(R.string.ui_microphone, R.string.ui_onboarding_microphone)
-                        KidsCard(modifier = Modifier.fillMaxWidth()) {
-                            OfflineSpeechSetting(LanguageRegistry.get(learningLanguage).speech.sttLocale)
-                        }
                     }
                 }
             }
@@ -233,6 +231,21 @@ private fun LearningLanguage(selected: String, onSelect: (String) -> Unit) {
                     selected = language.tag == selected,
                     onClick = { onSelect(language.tag) }
                 )
+            }
+        }
+        // Online or offline is chosen here, with the language; it can be changed later in the parent's settings
+        KidsCard(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier.heightIn(max = 240.dp).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    stringResource(R.string.ui_speech_choice),
+                    style = BoliText.caption,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                SpeechSetting(LanguageRegistry.get(selected).speech.sttLocale)
             }
         }
     }
