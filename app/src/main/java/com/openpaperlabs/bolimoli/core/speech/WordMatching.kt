@@ -67,6 +67,13 @@ object WordMatching {
         return similarity(s, t) >= tolerance
     }
 
+    /**
+     * [isMatch] for a transcript of one spoken word. ன and ண sound the same in everyday Tamil, so a model that
+     * hears the sound cannot know which letter was meant.
+     */
+    fun isSameSpoken(heard: String, target: String): Boolean =
+        isMatch(heard.replace('ண', 'ன'), target.replace('ண', 'ன'))
+
     /** Identical letters (used while the recognizer may still be in the middle of the word). */
     fun isExact(spoken: String, target: String): Boolean {
         val s = key(spoken)

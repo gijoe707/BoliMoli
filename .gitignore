@@ -23,6 +23,8 @@ local.properties
 
 # Output binaries & signing keys
 *.apk
+*.aar
+*.onnx
 *.aab
 *.jks
 *.keystore

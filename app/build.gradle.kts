@@ -3,6 +3,10 @@ plugins {
     alias(libs.plugins.compose.compiler)
 }
 
+// -PspeechTest builds a separate app that keeps the recordings of the offline word check, with their scores, and can
+// run a speech model copied onto the phone (docs/offline-speech/indic-test.md)
+val speechTest = project.hasProperty("speechTest")
+
 android {
     namespace = "com.openpaperlabs.bolimoli"
     compileSdk {
@@ -16,14 +20,16 @@ android {
         versionCode = 2
         versionName = "1.0.1"
 
-        // -PspeechTest builds a separate app that keeps the recordings of the offline word check, with their scores
-        val speechTest = project.hasProperty("speechTest")
         if (speechTest) applicationIdSuffix = ".offline"
+        if (speechTest) ndk.abiFilters += "arm64-v8a"
         manifestPlaceholders["appLabel"] = if (speechTest) "BoliMoli offline test" else "@string/app_name"
         buildConfigField("boolean", "SAVE_SPEECH", speechTest.toString())
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+
+    // The speech runtime and the code that uses it are only in the test build
+    sourceSets.getByName("main").kotlin.directories.add(if (speechTest) "src/indic/java" else "src/noindic/java")
 
     buildFeatures {
         compose = true
@@ -43,6 +49,9 @@ android {
 }
 
 dependencies {
+    // Not in the repository: sherpa-onnx-2.0.4.aar from the sherpa-onnx v2.0.4 release, placed in app/libs
+    if (speechTest) implementation(files("libs/sherpa-onnx-2.0.4.aar"))
+
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)

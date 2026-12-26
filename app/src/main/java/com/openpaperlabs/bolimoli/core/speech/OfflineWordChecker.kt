@@ -3,6 +3,7 @@ package com.openpaperlabs.bolimoli.core.speech
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import com.openpaperlabs.bolimoli.BuildConfig
 import com.openpaperlabs.bolimoli.core.audio.AppAudioEngine
@@ -13,9 +14,12 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 
 /**
- * Checks one spoken word without a recognizer, for languages that have no offline speech: the recording is compared
- * with what the phone's text-to-speech says for the word and for [others] (see [WordAcousticMatcher]). It only says
- * whether the recording is more like this word than like the others.
+ * Checks one spoken word without the phone's recognizer, for languages that have no offline speech.
+ *
+ * If a speech model for the language is on the phone ([IndicModel], test build), the model writes out what it heard
+ * and that is compared with the word. Otherwise the recording is compared with what the phone's text-to-speech says
+ * for the word and for [others] (see [WordAcousticMatcher]), which only says whether it is more like this word than
+ * like the others.
  *
  * Call on the main thread. The RECORD_AUDIO permission must already be granted.
  */
@@ -33,6 +37,8 @@ class OfflineWordChecker(
     private var preparing = false
     private var whenReady: (() -> Unit)? = null
     private val recorder = IsolatedSoundRecorder()
+    private val model = IndicModel.find(context.filesDir, localeTag.substringBefore('-'))
+    private var modelLoaded = false
     private val main = Handler(Looper.getMainLooper())
     private var busy = false
     private var closed = false
@@ -41,20 +47,45 @@ class OfflineWordChecker(
     fun warmUp() {
         if (preparing || closed) return
         preparing = true
-        prepare(listOf(word) + peers, 0) {
+        val done = {
             preparing = false
             whenReady?.also { whenReady = null }?.invoke()
+            Unit
+        }
+        if (model == null) {
+            prepare(listOf(word) + peers, 0, done)
+            return
+        }
+        worker.execute {
+            val ok = try {
+                model.load()
+                true
+            } catch (e: Throwable) {
+                Log.e(TAG, "could not load the speech model", e)
+                false
+            }
+            main.post {
+                modelLoaded = ok
+                done()
+            }
         }
     }
 
     fun startListening() {
         if (busy || closed) return
         busy = true
-        // The references first: once the child is asked to speak, the answer should come quickly
-        if ((listOf(word) + peers).any { reference(it) == null }) onPreparing()
+        // The model or references first: once the child is asked to speak, the answer should come quickly
+        val ready = if (model != null) modelLoaded else (listOf(word) + peers).all { reference(it) != null }
+        if (!ready) onPreparing()
         whenReady = ready@{
             if (closed || !busy) return@ready
-            if (reference(word) == null || peers.count { reference(it) != null } < AcousticSoundMatcher.MIN_PEERS) {
+            if (model != null && !modelLoaded) {
+                fail("The speech model on this phone could not be loaded.")
+                return@ready
+            }
+            if (model == null &&
+                (reference(word) == null || peers.count { reference(it) != null } < AcousticSoundMatcher.MIN_PEERS)
+            ) {
                 fail("The phone voice for this language is not ready. Install it in the text-to-speech settings.")
                 return@ready
             }
@@ -88,6 +119,10 @@ class OfflineWordChecker(
     private fun judge(samples: FloatArray) {
         onState(SpeechState.Processing)
         worker.execute {
+            if (model != null) {
+                transcribe(model, samples)
+                return@execute
+            }
             val recording = WordAcousticMatcher.recordingFeatures(samples, SoundFingerprint.SAMPLE_RATE)
             val target = reference(word)
             var accepted = false
@@ -103,6 +138,24 @@ class OfflineWordChecker(
             }
             main.post { answer(accepted) }
         }
+    }
+
+    /** On the worker thread. */
+    private fun transcribe(model: WordTranscriber, samples: FloatArray) {
+        val heard = try {
+            val start = SystemClock.elapsedRealtime()
+            val text = model.transcribe(samples)
+            val accepted = WordMatching.isSameSpoken(text, word)
+            if (BuildConfig.SAVE_SPEECH) {
+                keep(samples, "accepted=$accepted heard=$text ms=${SystemClock.elapsedRealtime() - start}")
+            }
+            accepted
+        } catch (e: Throwable) {
+            Log.e(TAG, "transcription failed", e)
+            main.post { if (!closed && busy) fail("The speech model could not check the word.") }
+            return
+        }
+        main.post { answer(heard) }
     }
 
     private fun answer(accepted: Boolean) {
