@@ -15,3 +15,14 @@ The speaker is taken to have said the word on screen each time. No child was tes
   and near-misses of one sound were not tested.
 - All four IndicConformer rejections are ஆனி, written as ஆணி three times and ஆ நீ once. ன and ண sound alike in
   everyday Tamil, so the word check should probably treat them as the same.
+
+## IndicConformer live on the phone (2026-12-26)
+Same speaker, Tamil word practice in the test build, 25 words, about 0.17 s a check.
+
+- **Genuine attempts:** 27 of 28 accepted. The one rejection was மாசி written as மசி; the next try passed.
+- **Deliberately wrong words:** 0 of 13 accepted. They included close ones: நாக்கு for நான்கு, கை for தை.
+- One attempt with no speech heard.
+
+The speaker said which rejections were deliberate; accepted attempts are taken to be genuine. கார்த்திக் was accepted
+for கார்த்திகை. `WordMatching` asks for 70 % of the letters, so one wrong letter can pass in a word of four or more.
+Still one adult speaker: no child has been tested.
