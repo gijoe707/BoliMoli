@@ -15,6 +15,8 @@ import com.openpaperlabs.bolimoli.core.curriculum.Curriculum
 import com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit
 import com.openpaperlabs.bolimoli.core.curriculum.UnitKind
 import com.openpaperlabs.bolimoli.core.mascot.KiliCoach
+import com.openpaperlabs.bolimoli.core.speech.SpeechModel
+import com.openpaperlabs.bolimoli.core.speech.OnDeviceSpeech
 import com.openpaperlabs.bolimoli.core.speech.AcousticSoundMatcher
 import com.openpaperlabs.bolimoli.core.speech.IsolatedSoundRecorder
 import com.openpaperlabs.bolimoli.core.speech.ReferenceSoundBank
@@ -52,7 +54,7 @@ class LetterDrillController(
     private val audio: AppAudioEngine,
     val letters: List<String>,
     curriculum: Curriculum,
-    localeTag: String = "ta-IN"
+    private val localeTag: String = "ta-IN"
 ) : StreamingSpeechListener.Callbacks {
 
     /** The curriculum unit of every letter. A letter without a lesson, such as a rare joined one, is heard as it stands. */
@@ -131,6 +133,7 @@ class LetterDrillController(
         // While Kili (or a tapped letter) speaks the microphone is closed; it re-opens by itself afterwards.
         kili.onSpeakingStart = { beginSpeech() }
         kili.onSpeakingEnd = { onSpeechEnded() }
+        OnDeviceSpeech.check(context, localeTag)
         ensureReferences()
     }
 
@@ -182,7 +185,11 @@ class LetterDrillController(
         val targetRef = ReferenceSoundBank.get(unit)
         val peerRefs = ReferenceSoundBank.available(peers[index]).values.toList()
         micState = MicState.LISTENING
-        if (targetRef != null && peerRefs.size >= AcousticSoundMatcher.MIN_PEERS && shortStreak < MAX_SHORT_STREAK) {
+        // Without offline speech there is no recognizer to hand over to: keep to the sound check
+        val noRecognizer = OnDeviceSpeech.model(localeTag) == SpeechModel.Unsupported
+        if (targetRef != null && peerRefs.size >= AcousticSoundMatcher.MIN_PEERS &&
+            (shortStreak < MAX_SHORT_STREAK || noRecognizer)
+        ) {
             pauseRecognizer()
             listenAcoustic(++attempt, index, unit, targetRef, peerRefs)
         } else {
