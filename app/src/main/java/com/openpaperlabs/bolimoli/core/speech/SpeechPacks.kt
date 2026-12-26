@@ -39,9 +39,9 @@ sealed interface PackState {
 object SpeechPacks {
     private const val TAG = "SpeechPacks"
 
-    /** Languages with a usable model. Sindhi, Manipuri and Kashmiri did badly in tests (docs/offline-speech). */
+    /** Every language taught. Sindhi, Manipuri and Kashmiri did badly in tests, and many are unmeasured. */
     val LANGUAGES = listOf(
-        "ta", "hi", "te", "kn", "ml", "bn", "mr", "gu", "pa", "or", "as", "ne", "ur", "sa", "kok", "mai", "sat", "brx", "doi"
+        "ta", "hi", "te", "kn", "ml", "bn", "mr", "gu", "pa", "or", "as", "ne", "ur", "sa", "kok", "mai", "sat", "brx", "doi", "ks", "mni", "sd"
     )
 
     /** The model takes over 500 MB while it runs. */

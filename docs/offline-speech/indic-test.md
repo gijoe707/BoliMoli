@@ -21,7 +21,7 @@ permission. Play's limits are 1.5 GB per pack and 100 packs
 The library and the models are not in Git. Fetch them first, naming the languages to pack:
 
 ```sh
-sh tools/fetch-speech.sh ta
+sh tools/fetch-speech.sh ta    # or "all": the 22 languages need about 20 GB free to fetch and build
 ./gradlew :app:bundleDebug -PspeechTest
 ```
 
@@ -46,6 +46,7 @@ Tamil only.
 
 ## Before this could ship
 - These model files are a third party's re-export of AI4Bharat's gated originals: the licence terms need reading.
-- No child has tried it, and only Tamil has been tried at all.
+- No child has tried it. On a PC with computer-generated speech, Sindhi matched 0 of 30 words, Manipuri 7 and Kashmiri 13.
+- Eleven languages have not been measured at all.
 - The online route and a real Play download are not yet verified.
 - The new settings text is in English only.
