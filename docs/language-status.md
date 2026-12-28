@@ -1,6 +1,6 @@
 # Language status
 
-What each language has, how sure we are of it, and what a reviewer should look at first. Last updated 2026-12-24.
+What each language has, how sure we are of it, and what a reviewer should look at first. Last updated 2026-12-28.
 
 **Everything is an AI draft that no native speaker has approved**, except the Tamil song lyrics, which came from the app's owner. Every `pack.json` says `draft`. Full texts and doubts are in `review/<id>.md`, written for reviewers who do not code.
 
@@ -14,32 +14,32 @@ The six onboarding texts added on 2026-12-24 (`strings_onboarding.xml`) are also
 
 ## Content
 
-Words and stories are per Grade 1/2/3. The minimums are in [language-pack-contract.md](language-pack-contract.md#minimum-content). All 22 packs meet them, with no `shortfalls`.
+Words and stories are per Grade 1/2/3. The minimums are in [language-pack-contract.md](language-pack-contract.md#minimum-content). All 22 packs meet them, except that Konkani, Maithili, Sindhi, Santali, Manipuri, Kashmiri, Bodo and Dogri record `shortfalls` for reading words (where under 700), stories, songs and phrases. Those eight were given no new sentences, because their words and grammar could not be checked.
 
 | Language | Letters | Words | Reading groups | Stories | Songs | Phrases | Notes |
 |---|---|---|---|---|---|---|---|
 | Tamil (ta) | 247 | minimums met | minimums met | minimums met | 13 | 24 | Letters, words and stories are in Kotlin |
-| Hindi (hi) | 331 | 86/98/104 | 8/8/6 | 5/5/5 | 11 | 24 | |
-| Telugu (te) | 403 | 87/97/108 | 8/8/6 | 5/5/5 | 12 | 24 | |
-| Kannada (kn) | 403 | 89/98/105 | 8/8/6 | 5/5/5 | 12 | 24 | |
-| Malayalam (ml) | 430 | 90/102/108 | 8/8/6 | 5/5/5 | 12 | 24 | Chillu letters are special signs |
-| Bengali (bn) | 338 | 88/100/106 | 8/8/6 | 5/5/5 | 10 | 24 | |
-| Marathi (mr) | 370 | 90/103/105 | 8/8/6 | 5/5/5 | 11 | 24 | |
-| Gujarati (gu) | 337 | 87/102/105 | 8/8/6 | 5/5/5 | 9 | 24 | |
-| Punjabi (pa) | 346 | 88/104/107 | 8/8/6 | 5/5/5 | 10 | 24 | |
-| Odia (or) | 358 | 87/99/107 | 8/8/6 | 5/5/5 | 7 | 24 | |
-| Assamese (as) | 349 | 87/101/105 | 8/8/6 | 5/5/5 | 8 | 24 | Own ৰ ৱ; inherent vowel written "o" |
-| Nepali (ne) | 328 | 86/99/108 | 8/8/6 | 5/5/5 | 10 | 24 | Without ड़ ढ़ ऑ; Bikram Sambat months |
-| Urdu (ur) | 493 | 86/103/121 | 8/8/6 | 5/5/5 | 11 | 24 | Right to left; vowels are alif plus marks; ھ aspirates count as letters; وُ وُو یِ یِی left out as unused |
-| Sanskrit (sa) | 359 | 85/98/106 | 8/8/6 | 5/5/5 | 7 | 24 | No schwa deletion; lunar months |
-| Konkani (kok) | 337 | 85/90/102 | 8/8/7 | 5/5/5 | 6 | 23 | Includes ळ |
-| Maithili (mai) | 328 | 85/99/106 | 8/8/6 | 5/5/5 | 8 | 24 | |
-| Sindhi (sd) | 539 | 83/95/110 | 8/8/6 | 5/5/5 | 5 | 23 | Right to left, Perso-Arabic |
-| Santali (sat) | 156 | 82/81/81 | 8/8/6 | 5/5/5 | 4 | 10 | |
-| Manipuri (mni) | 183 | 82/82/81 | 8/8/6 | 5/5/5 | 4 | 18 | Lonsum finals; signs sit on the carrier ꯑ |
-| Kashmiri (ks) | 656 | 83/90/123 | 8/8/6 | 5/5/5 | 3 | 13 | Right to left |
-| Bodo (brx) | 324 | 81/81/84 | 8/8/6 | 5/5/5 | 5 | 16 | |
-| Dogri (doi) | 335 | 86/95/98 | 8/8/6 | 5/5/5 | 8 | 22 | Most words could not be checked against a source |
+| Hindi (hi) | 331 | 86/98/104 | 8/8/13 (820 words) | 6/7/6 | 13 | 24 | |
+| Telugu (te) | 403 | 87/97/108 | 8/8/13 (890 words) | 6/7/6 | 13 | 24 | |
+| Kannada (kn) | 403 | 89/98/105 | 8/8/16 (901 words) | 6/7/6 | 13 | 24 | |
+| Malayalam (ml) | 430 | 90/102/108 | 8/8/17 (939 words) | 6/7/6 | 13 | 24 | Chillu letters are special signs |
+| Bengali (bn) | 338 | 88/100/106 | 8/8/15 (861 words) | 6/7/6 | 13 | 24 | |
+| Marathi (mr) | 370 | 90/103/105 | 8/8/18 (970 words) | 6/7/6 | 13 | 24 | |
+| Gujarati (gu) | 337 | 87/102/105 | 8/8/18 (967 words) | 6/7/6 | 13 | 24 | |
+| Punjabi (pa) | 346 | 88/104/107 | 8/8/14 (819 words) | 6/7/6 | 13 | 24 | |
+| Odia (or) | 358 | 87/99/107 | 8/8/16 (868 words) | 6/7/6 | 13 | 24 | |
+| Assamese (as) | 349 | 87/101/105 | 8/8/17 (914 words) | 6/7/6 | 13 | 24 | Own ৰ ৱ; inherent vowel written "o" |
+| Nepali (ne) | 328 | 86/99/108 | 8/8/18 (950 words) | 6/7/6 | 13 | 24 | Without ड़ ढ़ ऑ; Bikram Sambat months |
+| Urdu (ur) | 493 | 86/103/121 | 8/8/9 (817 words) | 6/7/6 | 13 | 24 | Right to left; vowels are alif plus marks; ھ aspirates count as letters; وُ وُو یِ یِی left out as unused |
+| Sanskrit (sa) | 359 | 85/98/106 | 8/8/18 (999 words) | 6/7/6 | 13 | 24 | No schwa deletion; lunar months |
+| Konkani (kok) | 337 | 85/90/102 | 8/8/14 (840 words) | 5/5/5 | 6 | 23 | Includes ळ |
+| Maithili (mai) | 328 | 85/99/106 | 8/8/12 (759 words) | 5/5/5 | 8 | 24 | |
+| Sindhi (sd) | 539 | 83/95/110 | 8/8/10 (696 words) | 5/5/5 | 5 | 23 | Right to left, Perso-Arabic |
+| Santali (sat) | 156 | 82/81/81 | 8/8/7 (387 words) | 5/5/5 | 4 | 10 | |
+| Manipuri (mni) | 183 | 82/82/81 | 8/8/7 (468 words) | 5/5/5 | 4 | 18 | Lonsum finals; signs sit on the carrier ꯑ |
+| Kashmiri (ks) | 656 | 83/90/123 | 8/8/7 (533 words) | 5/5/5 | 3 | 13 | Right to left |
+| Bodo (brx) | 324 | 81/81/84 | 8/8/7 (456 words) | 5/5/5 | 5 | 16 | |
+| Dogri (doi) | 335 | 86/95/98 | 8/8/9 (578 words) | 5/5/5 | 8 | 22 | Most words could not be checked against a source |
 
 ## Known gaps
 

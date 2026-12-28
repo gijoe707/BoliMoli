@@ -27,7 +27,7 @@ Enforced by `PackMinimums` when `complete` is true.
 | Words | 80 | 80 | 80 |
 | Stories | 5 of 4 to 6 sentences, 3 to 5 words each | 5 of 6 to 10 sentences, 5 to 8 words each | 5 of 10 to 15 sentences, 7 to 12 words each |
 
-Also at least 10 words for each quiz level 1 to 7, and a transliteration for every letter. Songs and phrases have no minimum: aim for one song per vowel, 4 to 8 lines each, and the same phrase concepts as Tamil.
+Also at least 10 words for each quiz level 1 to 7, a transliteration for every letter, and, to match Tamil: 700 reading-practice words, 19 stories in all, 13 songs and 24 phrases. Songs have 4 to 8 lines, every letter should be in one, and phrases use the same concepts as Tamil.
 
 ## `index.json` (in `curriculum/`)
 
@@ -52,7 +52,7 @@ The order is the order in the language picker. A language appears in the app onl
 | `complete` | *Optional*, default `false`. `true` when the pack claims the full Grade 3 content. The minimum counts are enforced only then |
 | `shortfalls` | *Optional.* Minimums honestly not reached, with the real count, for example `{"vocabulary.3": 62}` |
 
-Keys for `shortfalls`: `reading.1` to `reading.3` (groups), `vocabulary.1` to `vocabulary.3` (words), `stories.1` to `stories.3` (stories of the right length), and `difficulty.1` to `difficulty.7` (words per quiz level). The number must be the real count. An entry for a minimum that is reached is an error. The minimums are under "Minimum content" below.
+Keys for `shortfalls`: `reading.1` to `reading.3` (groups), `vocabulary.1` to `vocabulary.3` (words), `stories.1` to `stories.3` (stories of the right length), `difficulty.1` to `difficulty.7` (words per quiz level), and the totals `reading.words`, `stories`, `songs` and `phrases`. The number must be the real count. An entry for a minimum that is reached is an error. The minimums are under "Minimum content" below.
 
 In a story, a sentence ends at `. ! ? … । ॥ ۔ ؟ ᱾ ᱿ ꯫`, and words are counted between spaces.
 

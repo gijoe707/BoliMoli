@@ -14,5 +14,11 @@
     "shortLongTwins": []
   },
   "unitCount": 324,
-  "complete": true
+  "complete": true,
+  "shortfalls": {
+    "stories": 15,
+    "reading.words": 456,
+    "songs": 5,
+    "phrases": 16
+  }
 }

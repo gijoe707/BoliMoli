@@ -8,6 +8,10 @@ import com.openpaperlabs.bolimoli.feature.readaloud.ReadAloudStory
 object PackMinimums {
     private const val WORDS_PER_GRADE = 80
     private const val WORDS_PER_LEVEL = 10
+    private const val READING_WORDS = 700
+    private const val SONGS = 13
+    private const val PHRASES = 24
+    private const val STORIES = 19
     private const val STORIES_PER_GRADE = 5
     private val readingGroups = mapOf(1 to 8, 2 to 8, 3 to 6)
     private val sentences = mapOf(1 to 4..6, 2 to 6..10, 3 to 10..15)
@@ -27,6 +31,11 @@ object PackMinimums {
                 put("stories.$grade", content.stories.count { it.gradeLevel == "Grade $grade" && rightLength(it, grade) } to STORIES_PER_GRADE)
             }
             for (level in 1..7) put("difficulty.$level", levels.count { it == level } to WORDS_PER_LEVEL)
+            val readingWords = content.reading.sections.flatMap { it.groups }.sumOf { it.words.size }
+            put("reading.words", readingWords to READING_WORDS)
+            put("stories", content.stories.size to STORIES)
+            put("songs", content.loaded.songs?.songs.orEmpty().size to SONGS)
+            put("phrases", content.loaded.talk?.groups.orEmpty().sumOf { it.phrases.size } to PHRASES)
         }
         val shortfalls = content.pack.shortfalls
         counts.forEach { (key, count) ->
