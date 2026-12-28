@@ -1,10 +1,16 @@
+import com.github.triplet.gradle.androidpublisher.ReleaseStatus
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
+    id("com.github.triplet.play") version "4.1.2"
 }
 
 // -PspeechTest builds a separate app that keeps what the offline speech model hears, to judge it on real voices
 val speechTest = project.hasProperty("speechTest")
+
+// The upload key's passwords and the Play key file are set in ~/.gradle/gradle.properties, never in the repository
+val storePass = providers.gradleProperty("BOLIMOLI_STORE_PASSWORD").orNull?.takeIf { it.isNotBlank() }
 
 android {
     namespace = "com.openpaperlabs.bolimoli"
@@ -42,9 +48,19 @@ android {
         buildConfig = true
     }
 
+    // Without the passwords a release is signed with the debug key, which Play rejects
+    signingConfigs {
+        if (storePass != null) create("upload") {
+            storeFile = file("C:/Users/Reuben/AndroidStudioProjects/KeyStore/jks")
+            storePassword = storePass
+            keyAlias = "key0"
+            keyPassword = providers.gradleProperty("BOLIMOLI_KEY_PASSWORD").orNull
+        }
+    }
+
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (storePass != null) "upload" else "debug")
             // Standard release configuration
         }
     }
@@ -52,6 +68,13 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+}
+
+// ./gradlew publishReleaseBundle leaves a draft on internal testing; releasing it is done in Play Console
+play {
+    providers.gradleProperty("PLAY_KEY_FILE").orNull?.let { serviceAccountCredentials.set(file(it)) }
+    track.set("internal")
+    releaseStatus.set(ReleaseStatus.DRAFT)
 }
 
 dependencies {
