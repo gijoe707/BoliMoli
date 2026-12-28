@@ -16,7 +16,7 @@ android {
         applicationId = "com.openpaperlabs.bolimoli"
         minSdk = 33
         targetSdk = 37
-        versionCode = 3
+        versionCode = 4
         versionName = "1.0.1"
 
         if (speechTest) applicationIdSuffix = ".offline"
@@ -69,3 +69,18 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 }
+
+// A release without every speech pack would leave languages with nothing to download
+val speechLanguages = "ta hi te kn ml bn mr gu pa or as ne ur sa kok mai sat brx doi ks mni sd".split(" ")
+val checkSpeechPacks by tasks.registering {
+    val folder = rootDir.resolve("speech-packs")
+    val languages = speechLanguages
+    doLast {
+        val missing = languages.filterNot {
+            folder.resolve("speech_$it/src/main/assets/indic/$it/model.int8.onnx").isFile &&
+                folder.resolve("speech_$it/src/main/assets/indic/$it/tokens.txt").isFile
+        }
+        check(missing.isEmpty()) { "Speech packs missing: $missing. Run: sh tools/fetch-speech.sh all" }
+    }
+}
+tasks.matching { it.name == "bundleRelease" || it.name == "assembleRelease" }.configureEach { dependsOn(checkSpeechPacks) }

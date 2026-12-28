@@ -7,6 +7,7 @@ import android.util.Log
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
 import androidx.compose.runtime.mutableStateMapOf
+import com.google.android.play.core.assetpacks.AssetPackException
 import com.google.android.play.core.assetpacks.AssetPackManager
 import com.google.android.play.core.assetpacks.AssetPackManagerFactory
 import com.google.android.play.core.assetpacks.AssetPackState
@@ -14,23 +15,6 @@ import com.google.android.play.core.assetpacks.AssetPackStateUpdateListener
 import com.google.android.play.core.assetpacks.model.AssetPackErrorCode
 import com.google.android.play.core.assetpacks.model.AssetPackStatus
 import java.io.File
-
-/** The offline speech download of one language. */
-sealed interface PackState {
-    data object Checking : PackState
-
-    /** Play cannot deliver it: the app was not installed from Play, or this build has no such pack. */
-    data object Unavailable : PackState
-
-    /** [bytes] is null when Play has not said how large it is. */
-    data class NotDownloaded(val bytes: Long?) : PackState
-    data class Downloading(val percent: Int) : PackState
-
-    /** Play wants a yes before it downloads over mobile data. */
-    data object NeedsConfirmation : PackState
-    data object Installed : PackState
-    data class Failed(val noSpace: Boolean) : PackState
-}
 
 /**
  * The offline speech of each language: an on-demand asset pack that Google Play downloads, so the app needs no
@@ -49,6 +33,9 @@ object SpeechPacks {
 
     private val states = mutableStateMapOf<String, PackState>()
     private var manager: AssetPackManager? = null
+
+    /** Languages Play has been asked about. It throttles an app that asks often, so each is asked once. */
+    private val asked = mutableSetOf<String>()
 
     private fun name(language: String) = "speech_$language"
 
@@ -81,26 +68,48 @@ object SpeechPacks {
         }
     }
 
+    /**
+     * Finds out about the download of [language]. Play is asked only the first time, and only for the language on
+     * screen: never loop over [LANGUAGES] with this.
+     */
     fun refresh(context: Context, language: String) {
         if (modelDir(context, language) != null) {
             states[language] = PackState.Installed
             return
         }
+        if (!asked.add(language)) return
         val pack = name(language)
         manager(context).getPackStates(listOf(pack))
-            .addOnSuccessListener { result -> result.packStates()[pack]?.let(::update) }
-            .addOnFailureListener { e ->
-                Log.w(TAG, "no pack state for $language", e)
-                states[language] = PackState.Unavailable
+            .addOnSuccessListener { result ->
+                val answer = result.packStates()[pack]
+                if (answer != null) update(answer) else states[language] = afterNoAnswer(states[language])
             }
+            .addOnFailureListener { e ->
+                Log.w(TAG, "no pack state for $language, error ${(e as? AssetPackException)?.errorCode}", e)
+                states[language] = afterNoAnswer(states[language])
+            }
+    }
+
+    /** The languages whose download is on the phone. Asks only the phone, not Play. */
+    fun installed(context: Context): List<String> = LANGUAGES.filter { language ->
+        // Reading the state makes the screen redraw after a download or a delete
+        states[language]
+        modelDir(context, language) != null
     }
 
     fun download(context: Context, language: String) {
         states[language] = PackState.Downloading(0)
         manager(context).fetch(listOf(name(language))).addOnFailureListener { e ->
-            Log.w(TAG, "download of $language failed", e)
-            states[language] = PackState.Failed(noSpace = false)
+            val code = (e as? AssetPackException)?.errorCode
+            Log.w(TAG, "download of $language failed, error $code", e)
+            states[language] = failure(code)
         }
+    }
+
+    private fun failure(code: Int?): PackState = when (code) {
+        AssetPackErrorCode.PACK_UNAVAILABLE, AssetPackErrorCode.APP_UNAVAILABLE -> PackState.Unavailable
+        // Everything else, a throttled or offline phone included, can pass: the parent can press again
+        else -> PackState.Failed(noSpace = code == AssetPackErrorCode.INSUFFICIENT_STORAGE)
     }
 
     /** Asks the parent to agree to the download Play is holding back. */
@@ -111,10 +120,7 @@ object SpeechPacks {
     fun delete(context: Context, language: String) {
         IndicModel.unload(language)
         manager(context).removePack(name(language))
-            .addOnSuccessListener {
-                states[language] = PackState.NotDownloaded(null)
-                refresh(context, language)
-            }
+            .addOnSuccessListener { states[language] = PackState.NotDownloaded(null) }
             .addOnFailureListener { e -> Log.w(TAG, "could not delete $language", e) }
     }
 
@@ -129,12 +135,10 @@ object SpeechPacks {
                 PackState.Downloading(if (total > 0) (pack.bytesDownloaded() * 100 / total).toInt() else 0)
             AssetPackStatus.WAITING_FOR_WIFI,
             AssetPackStatus.REQUIRES_USER_CONFIRMATION -> PackState.NeedsConfirmation
-            AssetPackStatus.FAILED ->
-                if (pack.errorCode() == AssetPackErrorCode.PACK_UNAVAILABLE) PackState.Unavailable
-                else PackState.Failed(noSpace = pack.errorCode() == AssetPackErrorCode.INSUFFICIENT_STORAGE)
+            AssetPackStatus.FAILED -> failure(pack.errorCode())
             AssetPackStatus.NOT_INSTALLED,
             AssetPackStatus.CANCELED -> PackState.NotDownloaded(total.takeIf { it > 0 })
-            else -> PackState.Unavailable
+            else -> afterNoAnswer(states[language])
         }
     }
 }

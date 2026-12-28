@@ -24,9 +24,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.speech.OnDeviceSpeech
+import com.openpaperlabs.bolimoli.core.speech.PackButton
 import com.openpaperlabs.bolimoli.core.speech.PackState
 import com.openpaperlabs.bolimoli.core.speech.SpeechModel
 import com.openpaperlabs.bolimoli.core.speech.SpeechPacks
+import com.openpaperlabs.bolimoli.core.speech.packButton
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
 import com.openpaperlabs.bolimoli.ui.theme.BoliText
@@ -49,12 +51,13 @@ private fun usesPhoneSpeech(localeTag: String): Boolean {
 @Composable
 fun SpeechSetting(localeTag: String, modifier: Modifier = Modifier) {
     if (usesPhoneSpeech(localeTag)) OfflineSpeechSetting(localeTag, modifier)
-    else PackSetting(localeTag.substringBefore('-'), modifier)
+    else PackSetting(localeTag, modifier)
 }
 
 @Composable
-private fun PackSetting(language: String, modifier: Modifier = Modifier) {
+private fun PackSetting(localeTag: String, modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val language = localeTag.substringBefore('-')
     val state = SpeechPacks.state(language)
     val confirm = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {}
     var askDelete by remember(language) { mutableStateOf(false) }
@@ -80,13 +83,11 @@ private fun PackSetting(language: String, modifier: Modifier = Modifier) {
         if (state is PackState.Downloading) {
             LinearProgressIndicator({ state.percent / 100f }, Modifier.fillMaxWidth(), color = BoliPurple)
         }
-        val button: Pair<Int, () -> Unit>? = when {
-            state == PackState.Installed -> R.string.ui_pack_delete to { askDelete = true }
-            !canRun -> null
-            state is PackState.NotDownloaded || state is PackState.Failed ->
-                R.string.ui_pack_download to { SpeechPacks.download(context, language) }
-            state == PackState.NeedsConfirmation -> R.string.ui_pack_allow to { SpeechPacks.confirm(context, confirm) }
-            else -> null
+        val button: Pair<Int, () -> Unit>? = when (packButton(state, canRun)) {
+            PackButton.Delete -> R.string.ui_pack_delete to { askDelete = true }
+            PackButton.Download -> R.string.ui_pack_download to { SpeechPacks.download(context, language) }
+            PackButton.Allow -> R.string.ui_pack_allow to { SpeechPacks.confirm(context, confirm) }
+            null -> null
         }
         button?.let { (label, onClick) ->
             KidsButton(
@@ -97,6 +98,11 @@ private fun PackSetting(language: String, modifier: Modifier = Modifier) {
                 contentColor = BoliPurple,
                 fillWidth = true
             )
+        }
+        // Where the download cannot be had, the phone may still offer its own offline speech
+        if (state != PackState.Installed && (!canRun || state == PackState.Unavailable || state is PackState.Failed)) {
+            val phone = OnDeviceSpeech.model(localeTag)
+            if (phone != SpeechModel.Unsupported && phone != SpeechModel.Unknown) OfflineSpeechSetting(localeTag)
         }
     }
     if (askDelete) {
@@ -123,8 +129,7 @@ fun OtherDownloads(currentLocaleTag: String, languageName: (String) -> String, m
     val context = LocalContext.current
     val current = currentLocaleTag.substringBefore('-')
     var askDelete by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(current) { SpeechPacks.LANGUAGES.forEach { SpeechPacks.refresh(context, it) } }
-    val others = SpeechPacks.LANGUAGES.filter { it != current && SpeechPacks.state(it) == PackState.Installed }
+    val others = SpeechPacks.installed(context).filter { it != current }
     if (others.isEmpty()) return
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(stringResource(R.string.ui_pack_others), style = BoliText.caption)

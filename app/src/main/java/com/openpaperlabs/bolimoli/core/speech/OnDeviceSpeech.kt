@@ -91,7 +91,8 @@ object OnDeviceSpeech {
         }
         ask(context, probe, localeTag) { support ->
             when {
-                support == null -> models[localeTag] = SpeechModel.Missing
+                // No answer says nothing: keep what is known
+                support == null -> if (model(localeTag) == SpeechModel.Unknown) models[localeTag] = SpeechModel.Missing
                 support.installedOnDeviceLanguages.has(localeTag) -> installed(localeTag)
                 !support.offers(localeTag) -> models[localeTag] = SpeechModel.Unsupported
                 else -> models[localeTag] = SpeechModel.Missing

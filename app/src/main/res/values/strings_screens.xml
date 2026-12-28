@@ -206,7 +206,7 @@
     <string name="ui_pack_online_or_offline" translatable="false">Online now: your child\'s voice is sent to Google to be turned into words. Download this language (about 200 MB, from Google Play) to check it on this phone, without internet.</string>
     <string name="ui_pack_installed" translatable="false">Offline: speech in this language is checked on this phone. No internet is needed.</string>
     <string name="ui_pack_cannot_run" translatable="false">This phone cannot run offline speech. It is checked online: your child\'s voice is sent to Google.</string>
-    <string name="ui_pack_unavailable" translatable="false">The offline download is not available here. Speech is checked online: your child\'s voice is sent to Google.</string>
+    <string name="ui_pack_unavailable" translatable="false">Google Play could not offer the download just now. Speech is checked online: your child\'s voice is sent to Google. Tap the button to try again.</string>
     <string name="ui_pack_downloading" translatable="false">Downloading %1$d%%. You can carry on.</string>
     <string name="ui_pack_confirm" translatable="false">Google Play is waiting. Allow the download over mobile data, or connect to Wi-Fi.</string>
     <string name="ui_pack_failed" translatable="false">The download failed. Try again.</string>
