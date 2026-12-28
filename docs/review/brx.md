@@ -430,3 +430,7 @@ Written by an AI. Variety: Bodo of Assam in Devanagari. LOW CONFIDENCE: the writ
 | गोसोनि बाथ्रा | सादों |  | It hurts |
 | गोसोनि बाथ्रा | गिदों | आं गिदों | I'm scared |
 | गोसोनि बाथ्रा | जोबोद मोजां मोनो | आं जोबोद मोजां मोनो | I like it a lot |
+
+## Added 2026-12-28 (draft, not reviewed)
+
+Reading practice now also uses words from this pack's word list, stories, phrases and songs, in more groups. Check that each word is spelt right, suits a child and sits well in its group (`reading-practice.json`).
