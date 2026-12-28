@@ -90,6 +90,10 @@ Rules for this work:
 - [~] When Kili is not helping to read what is on the screen (praise, encouragement, greetings, instructions), she speaks the interface language, and her speech bubbles are in the interface language.
 - [x] When she helps with reading (the letter, word or sentence to be read), she speaks the learning language. *Praise now uses the interface voice and text. Not yet heard on a phone; a phone without a voice for the interface language shows the bubble and stays silent.*
 
+### D. Interface language stays English on a Play install
+
+- [~] A Play bundle installed only the phone's own languages, so picking another interface language changed nothing. Language splitting is turned off in `app/build.gradle.kts`. *Fixed in code; to check on the test copy, then upload version code 4 for the Play app.*
+
 ## 1. Before the Play Store upload
 
 ### Build and signing

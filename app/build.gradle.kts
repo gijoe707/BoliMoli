@@ -29,6 +29,14 @@ android {
     // One on-demand pack per language in speech-packs/ (filled by tools/fetch-speech.sh, not in the repository)
     assetPacks += rootDir.resolve("speech-packs").listFiles().orEmpty().filter { it.isDirectory }.map { ":${it.name}" }
 
+    // The parent picks the interface language inside the app, so every phone needs all of them. By default Play
+    // installs only the phone's own languages, and the app cannot fetch the rest (no INTERNET permission).
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
