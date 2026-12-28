@@ -508,3 +508,7 @@ Written by an AI. Variety: Maithili of the Darbhanga and Madhubani area, polite 
 | मोनक गप | दुखाइत अछि |  | It hurts |
 | मोनक गप | डर लगैत अछि | हमरा डर लगैत अछि | I'm scared |
 | मोनक गप | बड्ड नीक लागल | हमरा बड्ड नीक लागल | I like it a lot |
+
+## Added 2026-12-28 (draft, not reviewed)
+
+Reading practice now also uses words from this pack's word list, stories, phrases and songs, in more groups. Check that each word is spelt right, suits a child and sits well in its group (`reading-practice.json`).
