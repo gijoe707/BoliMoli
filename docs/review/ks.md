@@ -460,3 +460,7 @@ Written by an AI. Variety: Kashmiri of the Srinagar area in the Perso-Arabic scr
 | سَلام | وارے چھُکھا؟ |  | How are you? |
 | سَلام | بہٕ چھُس ٹھیٖک |  | I'm fine |
 | دِلٕچ کَتھ | مےٚ آو سؠٹھاہ پَسَنٛد |  | I like it a lot |
+
+## Added 2026-12-28 (draft, not reviewed)
+
+Reading practice now also uses words from this pack's word list, stories, phrases and songs, in more groups. Check that each word is spelt right, suits a child and sits well in its group (`reading-practice.json`).
