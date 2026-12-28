@@ -80,6 +80,12 @@ val APP_LICENSES: List<LicenseItem> = listOf(
         title = "Offline speech",
         subtitle = "AI4Bharat IndicConformer · sherpa-onnx · ONNX Runtime",
         rawResId = R.raw.speech_licenses
+    ),
+    LicenseItem(
+        id = "word-lists",
+        title = "Word lists",
+        subtitle = "Wikipedia contributors · CC BY-SA 4.0",
+        rawResId = R.raw.wordlist_license
     )
 )
 

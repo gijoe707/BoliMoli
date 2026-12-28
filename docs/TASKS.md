@@ -72,7 +72,7 @@ Phrases below 24: kok, sd 23; doi 22; mni 18; brx 16; ks 13; sat 10.
 
 Order: te, hi, kn, ml, then bn, mr, gu, pa, or, as, ne, ur, sa, kok, mai, then sd, sat, mni, ks, brx, doi.
 
-- [~] **Reading practice** (the biggest gap): match Tamil's structure and size. Use sections like Tamil's (joined or conjunct groups, vowel-sign groups, short words, longer words), adapted to each script, with about 700 words. Only real words, using only the letters and signs that group teaches or earlier ones. *13 larger languages have 817 to 999 words. Sindhi 696, Dogri 578, Kashmiri 533, Manipuri 468, Bodo 456, Santali 387. Built from words already in each pack; sections are by grade, then longer words.*
+- [~] **Reading practice** (the biggest gap): match Tamil's structure and size. Use sections like Tamil's (joined or conjunct groups, vowel-sign groups, short words, longer words), adapted to each script, with about 700 words. Only real words, using only the letters and signs that group teaches or earlier ones. *13 larger languages have 817 to 999 words; Sindhi, Kashmiri, Manipuri and Santali have 720, the new ones from Wikipedia (CC BY-SA, unchecked). Dogri 578 and Bodo 456 have no Wikipedia. Built from words already in each pack; sections are by grade, then longer words.*
 - [~] **Stories:** 4 more per language, to reach 19, with the same split by grade as Tamil. *13 languages have 19. The other 8 stay at 15.*
 - [~] **Songs:** up to 13 per language. New lyrics are original; do not copy existing songs. Every letter should be in a song (gaps are listed in `docs/language-status.md`). *13 languages have 13. The other 8 are unchanged.*
 - [~] **Phrases:** up to 24, in the same 5 groups. *13 languages have 24. The other 8 are unchanged.*

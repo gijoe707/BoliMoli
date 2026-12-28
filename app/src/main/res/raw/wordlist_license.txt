@@ -1,0 +1,11 @@
+Some reading-practice words in Sindhi, Kashmiri, Manipuri and Santali are frequently used words taken from Wikipedia in those languages, downloaded in December 2026:
+
+https://sd.wikipedia.org
+https://ks.wikipedia.org
+https://mni.wikipedia.org
+https://sat.wikipedia.org
+
+Text by Wikipedia contributors, licensed under the Creative Commons Attribution-ShareAlike 4.0 licence:
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes made: single words were picked by how often they appear and grouped for reading practice. These word groups are offered under the same licence.

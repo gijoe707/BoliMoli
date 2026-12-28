@@ -34,10 +34,10 @@ Words and stories are per Grade 1/2/3. The minimums are in [language-pack-contra
 | Sanskrit (sa) | 359 | 85/98/106 | 8/8/18 (999 words) | 6/7/6 | 13 | 24 | No schwa deletion; lunar months |
 | Konkani (kok) | 337 | 85/90/102 | 8/8/14 (840 words) | 5/5/5 | 6 | 23 | Includes ळ |
 | Maithili (mai) | 328 | 85/99/106 | 8/8/12 (759 words) | 5/5/5 | 8 | 24 | |
-| Sindhi (sd) | 539 | 83/95/110 | 8/8/10 (696 words) | 5/5/5 | 5 | 23 | Right to left, Perso-Arabic |
-| Santali (sat) | 156 | 82/81/81 | 8/8/7 (387 words) | 5/5/5 | 4 | 10 | |
-| Manipuri (mni) | 183 | 82/82/81 | 8/8/7 (468 words) | 5/5/5 | 4 | 18 | Lonsum finals; signs sit on the carrier ꯑ |
-| Kashmiri (ks) | 656 | 83/90/123 | 8/8/7 (533 words) | 5/5/5 | 3 | 13 | Right to left |
+| Sindhi (sd) | 539 | 83/95/110 | 8/8/10 (720 words) | 5/5/5 | 5 | 23 | Right to left, Perso-Arabic |
+| Santali (sat) | 156 | 82/81/81 | 8/8/7 (720 words) | 5/5/5 | 4 | 10 | |
+| Manipuri (mni) | 183 | 82/82/81 | 8/8/7 (720 words) | 5/5/5 | 4 | 18 | Lonsum finals; signs sit on the carrier ꯑ |
+| Kashmiri (ks) | 656 | 83/90/123 | 8/8/7 (720 words) | 5/5/5 | 3 | 13 | Right to left |
 | Bodo (brx) | 324 | 81/81/84 | 8/8/7 (456 words) | 5/5/5 | 5 | 16 | |
 | Dogri (doi) | 335 | 86/95/98 | 8/8/9 (578 words) | 5/5/5 | 8 | 22 | Most words could not be checked against a source |
 

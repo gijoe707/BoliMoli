@@ -426,3 +426,5 @@ Written by an AI. Variety: Manipuri (Meiteilon) of the Imphal valley in Meetei M
 ## Added 2026-12-28 (draft, not reviewed)
 
 Reading practice now also uses words from this pack's word list, stories, phrases and songs, in more groups. Check that each word is spelt right, suits a child and sits well in its group (`reading-practice.json`).
+
+The newest "longer words" groups are frequent words from Wikipedia in this language (CC BY-SA 4.0), picked by count only and read by nobody. Look for misspellings, names, abbreviations and words that do not suit a child.
