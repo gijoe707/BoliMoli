@@ -7,7 +7,7 @@ The only task list. Statuses were checked against the code on 2026-12-24 (136 un
 
 **First:** the [next update](#next-update): the offline speech download button disappearing, and bringing the other 21 languages up to Tamil's depth.
 
-1. **Play Store:** published. Still to do: upload version code 4 and check offline speech from that install.
+1. **Play Store:** published. Still to do: release version code 4 (uploaded 2026-12-29 as a draft on internal testing) and check offline speech from that install.
 2. **Native-speaker review** of the content added on 2026-12-28.
 3. **Features still to build:** settings, word meanings in stories, spaced repetition, tablet layouts, voice games.
 
@@ -49,7 +49,7 @@ The merged release manifest and the bundles are fine.
 - [x] Put the state-to-button choice in a plain function with unit tests: every state has an expected button, and switching languages back and forth does not change it.
 - [ ] **Test without a full release:** build the bundle, then `bundletool build-apks --local-testing` and `bundletool install-apks`. Confirm the real behaviour on the Play internal testing track. *Not run.*
 - [x] Make a release build fail if any of the 22 packs is missing from `speech-packs/` (they are not in Git; `sh tools/fetch-speech.sh all` fetches them).
-- [~] Raise `versionCode` for the next upload. Keep all 22 packs on-demand, and report the compressed total. Do not add the INTERNET permission. *Raised to 4. The new bundle is not built or uploaded.*
+- [~] Raise `versionCode` for the next upload. Keep all 22 packs on-demand, and report the compressed total. Do not add the INTERNET permission. *Raised to 4. Uploaded 2026-12-29 as a draft on internal testing with `./gradlew publishReleaseBundle`; not yet released.*
 
 **Done when:** From a Play install, every one of the 22 languages shows a download button until it is downloaded, the button survives any order of language switching and a failed request, and Telugu works in airplane mode after its download.
 
@@ -92,16 +92,16 @@ Rules for this work:
 
 ### D. Interface language stays English on a Play install
 
-- [~] A Play bundle installed only the phone's own languages, so picking another interface language changed nothing. Language splitting is turned off in `app/build.gradle.kts`. *Fixed in code; to check on the test copy, then upload version code 4 for the Play app.*
+- [~] A Play bundle installed only the phone's own languages, so picking another interface language changed nothing. Language splitting is turned off in `app/build.gradle.kts`. *Fixed in code; to check on the test copy, version code 4 is a draft on internal testing, not yet released.*
 
 ## 1. Before the Play Store upload
 
 ### Build and signing
 - [x] Application id and package are `com.openpaperlabs.bolimoli`
 - [x] APK, AAB and keystore files are git-ignored
-- [x] Release signing with an upload key (the bundle is signed in Android Studio; `build.gradle.kts` still names the debug key). *Done, as reported by the owner on 2026-12-28.*
+- [x] Release signing with an upload key (`build.gradle.kts` uses the upload key when its passwords are in `~/.gradle/gradle.properties`). *Done, as reported by the owner on 2026-12-28.*
 - [ ] Decide on code shrinking (R8). It is not turned on in `app/build.gradle.kts`, although `keepRules/rules.keep` exists and an earlier release test was recorded as "R8 on"
-- [ ] Build a new signed AAB and test it on a phone. `app/release/app-release.aab` is from 2026-12-21, before the 22 languages, songs and phrases
+- [~] Build a new signed AAB and test it on a phone. *Built and uploaded 2026-12-29 (version code 4, 4.09 GB); not yet tested from Play.*
 - [ ] Raise `versionCode` for each upload (now 4, version 1.0.1) and write down the rule
 - [x] `minSdk` stays 33 (Android 13). *Owner's decision, 2026-12-29.*
 - [ ] Review `allowBackup="true"` for children's profile data
