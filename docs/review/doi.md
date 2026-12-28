@@ -497,3 +497,7 @@ Written by an AI. Variety: Dogri of the Jammu area in Devanagari. LOW CONFIDENCE
 | मनै दी गल्ल | पीड़ होंदी ऐ |  | It hurts |
 | मनै दी गल्ल | डर लगदा ऐ | मिगी डर लगदा ऐ | I'm scared |
 | मनै दी गल्ल | बड़ा शैल लग्गा | मिगी बड़ा शैल लग्गा | I like it a lot |
+
+## Added 2026-12-28 (draft, not reviewed)
+
+Reading practice now also uses words from this pack's word list, stories, phrases and songs, in more groups. Check that each word is spelt right, suits a child and sits well in its group (`reading-practice.json`).
