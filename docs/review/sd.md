@@ -480,3 +480,7 @@ Written by an AI. Variety: Sindhi in the Perso-Arabic script, forms common to Si
 | دل جي ڳالهه | سور پيو ٿئي | مون کي سور پيو ٿئي | It hurts |
 | دل جي ڳالهه | ڊپ پيو لڳي | مون کي ڊپ پيو لڳي | I'm scared |
 | دل جي ڳالهه | ڏاڍو سٺو لڳو | مون کي ڏاڍو سٺو لڳو | I like it a lot |
+
+## Added 2026-12-28 (draft, not reviewed)
+
+Reading practice now also uses words from this pack's word list, stories, phrases and songs, in more groups. Check that each word is spelt right, suits a child and sits well in its group (`reading-practice.json`).
