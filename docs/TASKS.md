@@ -103,7 +103,7 @@ Rules for this work:
 - [ ] Decide on code shrinking (R8). It is not turned on in `app/build.gradle.kts`, although `keepRules/rules.keep` exists and an earlier release test was recorded as "R8 on"
 - [ ] Build a new signed AAB and test it on a phone. `app/release/app-release.aab` is from 2026-12-21, before the 22 languages, songs and phrases
 - [ ] Raise `versionCode` for each upload (now 4, version 1.0.1) and write down the rule
-- [~] `minSdk` lowered from 33 to 29 (Android 10). Lint, unit tests and build pass; not yet run on an Android 10, 11 or 12 device or emulator. On those, the phone's own offline speech is not used (it needs Android 13): offline speech comes from the language packs, and a phone that cannot run them checks speech online
+- [ ] Review `minSdk` 33, which leaves out phones on Android 10 to 12
 - [ ] Review `allowBackup="true"` for children's profile data
 
 ### Store page

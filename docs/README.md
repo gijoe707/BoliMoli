@@ -35,7 +35,7 @@ An Android app that teaches children to read and speak the 22 scheduled language
 ## Build and run
 
 1. Clone `https://github.com/gijoe707/BoliMoli.git` and open it in a recent Android Studio.
-2. Run the app on a device or emulator with Android 10 (API 29) or later.
+2. Run the app on a device or emulator with Android 13 (API 33) or later.
 3. Allow the microphone. For offline use, install the phone's voice and speech data for the language.
 
 Run the tests with `./gradlew :app:testDebugUnitTest --rerun`. Without `--rerun`, Gradle can reuse old results after a change to the language files only.
