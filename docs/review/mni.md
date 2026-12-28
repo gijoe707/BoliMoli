@@ -422,3 +422,7 @@ Written by an AI. Variety: Manipuri (Meiteilon) of the Imphal valley in Meetei M
 | ꯋꯥꯈꯜ | ꯅꯥꯏ |  | It hurts |
 | ꯋꯥꯈꯜ | ꯑꯩ ꯀꯤꯏ |  | I'm scared |
 | ꯋꯥꯈꯜ | ꯌꯥꯝꯅ ꯄꯥꯝꯃꯤ |  | I like it a lot |
+
+## Added 2026-12-28 (draft, not reviewed)
+
+Reading practice now also uses words from this pack's word list, stories, phrases and songs, in more groups. Check that each word is spelt right, suits a child and sits well in its group (`reading-practice.json`).
