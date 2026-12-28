@@ -96,7 +96,7 @@ class SpeechRecognizerEngine(
                 putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1200L)
                 putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 1000L)
                 if (biasingStrings.isNotEmpty()) {
-                    // API 33+ (minSdk is 33)
+                    // Read from API 33; older phones ignore it
                     putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, ArrayList(biasingStrings))
                 }
             } else {

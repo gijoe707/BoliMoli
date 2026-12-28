@@ -14,7 +14,7 @@ android {
 
     defaultConfig {
         applicationId = "com.openpaperlabs.bolimoli"
-        minSdk = 33
+        minSdk = 29
         targetSdk = 37
         versionCode = 4
         versionName = "1.0.1"

@@ -11,6 +11,7 @@ import android.speech.RecognitionSupportCallback
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.util.Log
+import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.mutableStateMapOf
 
@@ -38,6 +39,9 @@ sealed interface SpeechModel {
  * The on-device recognizer is used whenever the phone has one. If it cannot take a language (none offered, or the
  * model is not downloaded yet) the phone's default recognizer is used for that language instead, which may need
  * a network. Everything here must be called on the main thread, like [SpeechRecognizer] itself.
+ *
+ * Android 13 is the first that can say which models it has and download them. Older phones always use the default
+ * recognizer, and their offline speech comes from the app's own packs ([SpeechPacks]).
  */
 object OnDeviceSpeech {
     private const val TAG = "OnDeviceSpeech"
@@ -54,18 +58,19 @@ object OnDeviceSpeech {
     private val downloads = mutableMapOf<String, Download>()
     private val main = Handler(Looper.getMainLooper())
 
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.TIRAMISU)
+    private fun hasOnDevice(context: Context) =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && SpeechRecognizer.isOnDeviceRecognitionAvailable(context)
+
     /** Compose state: a screen that reads it is redrawn when it changes. */
     fun model(localeTag: String): SpeechModel = models[localeTag] ?: SpeechModel.Unknown
 
     /** A new recognizer for [localeTag], and whether it is the on-device one. */
     fun create(context: Context, localeTag: String): Pair<SpeechRecognizer, Boolean> {
-        val onDevice = prefersOffline(localeTag) && SpeechRecognizer.isOnDeviceRecognitionAvailable(context)
-        val recognizer = if (onDevice) {
-            SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
-        } else {
-            SpeechRecognizer.createSpeechRecognizer(context)
+        if (prefersOffline(localeTag) && hasOnDevice(context)) {
+            return SpeechRecognizer.createOnDeviceSpeechRecognizer(context) to true
         }
-        return recognizer to onDevice
+        return SpeechRecognizer.createSpeechRecognizer(context) to false
     }
 
     /** True if [error] means the on-device recognizer cannot take the language. */
@@ -82,6 +87,10 @@ object OnDeviceSpeech {
 
     /** Find out whether the model of [localeTag] is on the phone. Downloads nothing. */
     fun check(context: Context, localeTag: String) {
+        if (!hasOnDevice(context)) {
+            models[localeTag] = SpeechModel.Unsupported
+            return
+        }
         if (model(localeTag) is SpeechModel.Downloading) return
         val probe = open(context, localeTag) ?: return
         val close = Runnable {
@@ -106,6 +115,10 @@ object OnDeviceSpeech {
      * before: its answer can be wrong, and a download can stall. A download under way is started over.
      */
     fun download(context: Context, localeTag: String) {
+        if (!hasOnDevice(context)) {
+            models[localeTag] = SpeechModel.Unsupported
+            return
+        }
         downloads.remove(localeTag)?.stop()
         val recognizer = open(context, localeTag) ?: return
         models[localeTag] = SpeechModel.Downloading(null)
@@ -113,6 +126,7 @@ object OnDeviceSpeech {
     }
 
     /** One download. It keeps its recognizer until the model is there, it fails, or it takes too long. */
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     private class Download(val context: Context, val recognizer: SpeechRecognizer, val localeTag: String) {
         private var over = false
         private val timeout = Runnable { finish(SpeechModel.Scheduled) }
@@ -186,14 +200,10 @@ object OnDeviceSpeech {
         models[localeTag] = SpeechModel.Installed
     }
 
-    /** An on-device recognizer to ask about the model, or null (the language is then marked unsupported). */
+    /** An on-device recognizer to ask about the model, or null (the language is then marked failed). */
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     private fun open(context: Context, localeTag: String): SpeechRecognizer? = try {
-        if (SpeechRecognizer.isOnDeviceRecognitionAvailable(context)) {
-            SpeechRecognizer.createOnDeviceSpeechRecognizer(context.applicationContext)
-        } else {
-            models[localeTag] = SpeechModel.Unsupported
-            null
-        }
+        SpeechRecognizer.createOnDeviceSpeechRecognizer(context.applicationContext)
     } catch (e: Exception) {
         Log.w(TAG, "no on-device recognizer for $localeTag", e)
         models[localeTag] = SpeechModel.Failed
@@ -201,6 +211,7 @@ object OnDeviceSpeech {
     }
 
     /** [answer] gets null when the phone cannot say. */
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     private fun ask(context: Context, recognizer: SpeechRecognizer, localeTag: String, answer: (RecognitionSupport?) -> Unit) {
         try {
             recognizer.checkRecognitionSupport(intentFor(localeTag), context.mainExecutor, object : RecognitionSupportCallback {
@@ -224,6 +235,7 @@ object OnDeviceSpeech {
 
     private fun List<String>.has(localeTag: String) = any { it.equals(localeTag, ignoreCase = true) }
 
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     private fun RecognitionSupport.offers(localeTag: String) =
         supportedOnDeviceLanguages.has(localeTag) || pendingOnDeviceLanguages.has(localeTag)
 
