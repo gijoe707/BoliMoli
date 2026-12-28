@@ -1,7 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.core.audio.rememberGuideVoice
 import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
-import com.openpaperlabs.bolimoli.ui.nav.LocalPackLabels
 import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
@@ -116,8 +116,8 @@ fun LetterSoundReviewDialog(
 
     val context = LocalContext.current
     val audioEngine = remember(speechLocale) { AppAudioEngine(context, speechLocale) }
+    val guide = rememberGuideVoice(audioEngine)
     val curriculum = LocalCurriculum.current
-    val saidRight = LocalPackLabels.current.spoken("said_right")
 
     var reviewMode by remember { mutableStateOf(ReviewMode.SPEECH_TEST_1BY1) }
     var currentIndex by remember { mutableIntStateOf(0) }
@@ -159,7 +159,7 @@ fun LetterSoundReviewDialog(
                             passedLetters.add(currentLetter)
                         }
                         speechStatusText = context.getString(R.string.ui_recognized, currentLetter)
-                        audioEngine.speakText(saidRight)
+                        guide.say(R.string.ui_guide_said_right)
                     } else {
                         speechStatusText = context.getString(R.string.ui_heard_retry, speechState.topMatch)
                     }

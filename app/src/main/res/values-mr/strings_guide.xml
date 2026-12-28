@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_guide_praise">खूप छान!</string>
+    <string name="ui_guide_said_right">खूप छान!</string>
+    <string name="ui_guide_correct">बरोबर!</string>
+    <string name="ui_guide_accepted">उच्चार बरोबर आहे!</string>
+    <string name="ui_guide_try_again">पुन्हा प्रयत्न कर</string>
+    <string name="ui_guide_test_done">चाचणी पूर्ण झाली!</string>
+</resources>

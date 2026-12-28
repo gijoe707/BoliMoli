@@ -86,6 +86,11 @@ Rules for this work:
 - No invented recordings or stroke orders. Tracing guides for other scripts are out of scope until a native reviewer can check stroke order.
 - One commit per language. Unit tests pass after each. Update the counts in `docs/language-status.md`.
 
+### C. Kili speaks the interface language
+
+- [~] When Kili is not helping to read what is on the screen (praise, encouragement, greetings, instructions), she speaks the interface language, and her speech bubbles are in the interface language.
+- [x] When she helps with reading (the letter, word or sentence to be read), she speaks the learning language. *Praise now uses the interface voice and text. Not yet heard on a phone; a phone without a voice for the interface language shows the bubble and stays silent.*
+
 ## 1. Before the Play Store upload
 
 ### Build and signing

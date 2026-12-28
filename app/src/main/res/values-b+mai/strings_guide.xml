@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_guide_praise">बड्ड नीक!</string>
+    <string name="ui_guide_said_right">बड्ड नीक!</string>
+    <string name="ui_guide_correct">ठीक!</string>
+    <string name="ui_guide_accepted">उच्चारण ठीक भेल!</string>
+    <string name="ui_guide_try_again">फेर कोशिश करू</string>
+    <string name="ui_guide_test_done">परीक्षा खतम भेल!</string>
+</resources>

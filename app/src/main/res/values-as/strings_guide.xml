@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_guide_praise">বৰ ভাল!</string>
+    <string name="ui_guide_said_right">বৰ ভাল!</string>
+    <string name="ui_guide_correct">শুদ্ধ!</string>
+    <string name="ui_guide_accepted">উচ্চাৰণ শুদ্ধ হ’ল!</string>
+    <string name="ui_guide_try_again">আকৌ চেষ্টা কৰা</string>
+    <string name="ui_guide_test_done">পৰীক্ষা শেষ হ’ল!</string>
+</resources>

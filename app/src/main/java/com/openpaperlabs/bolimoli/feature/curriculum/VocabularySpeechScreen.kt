@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.core.audio.rememberGuideVoice
 import com.openpaperlabs.bolimoli.core.curriculum.conceptKey
 import com.openpaperlabs.bolimoli.core.language.VocabularyCategoryIds
 import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
@@ -561,6 +562,8 @@ fun VocabularySpeechScreen(
 ) {
     val context = LocalContext.current
     val audioEngine = remember(speechLocale) { AppAudioEngine(context, speechLocale) }
+    val guide = rememberGuideVoice(audioEngine)
+    val praise = stringResource(R.string.ui_guide_praise)
     val categories = content.categories
     val labels = content.labels
     val meanings = LocalMeanings.current
@@ -613,7 +616,7 @@ fun VocabularySpeechScreen(
     // Kili the parrot: touch her for help with the word (spell it, then in parts, then whole); she cheers on a pass
     val kili = remember { KiliHelperState(audioEngine) }
     LaunchedEffect(isPassed) {
-        if (isPassed) kili.cheer(labels.spoken("praise"))
+        if (isPassed) kili.cheer(praise)
     }
 
     val speechEngine = remember(currentItem) {
@@ -637,7 +640,7 @@ fun VocabularySpeechScreen(
                             isPassed = true
                             wordSpoken(currentCategory, currentItem, heardByMicrophone = true)
                             speechStatusText = context.getString(R.string.ui_recognized, currentItem.tamil)
-                            audioEngine.speakText(labels.spoken("said_right"))
+                            guide.say(R.string.ui_guide_said_right)
                         } else {
                             score.mistake()
                             speechStatusText = context.getString(R.string.ui_heard_retry, speechState.topMatch)

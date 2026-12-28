@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_guide_praise">ڏاڍو سٺو!</string>
+    <string name="ui_guide_said_right">ڏاڍو سٺو!</string>
+    <string name="ui_guide_correct">صحيح!</string>
+    <string name="ui_guide_accepted">اچار ٺيڪ هو!</string>
+    <string name="ui_guide_try_again">ٻيهر ڪوشش ڪريو</string>
+    <string name="ui_guide_test_done">امتحان ختم ٿيو!</string>
+</resources>

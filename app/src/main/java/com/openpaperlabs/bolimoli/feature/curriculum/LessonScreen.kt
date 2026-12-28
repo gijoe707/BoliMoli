@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.core.audio.rememberGuideVoice
 import com.openpaperlabs.bolimoli.core.curriculum.MeaningLookup
 import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
 import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
@@ -703,8 +704,8 @@ fun VocabularyWordSpeechView(
     onSpeechPass: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
-    val cheer = LocalPackLabels.current.spoken("praise")
-    val saidRight = LocalPackLabels.current.spoken("said_right")
+    val cheer = stringResource(R.string.ui_guide_praise)
+    val guide = rememberGuideVoice(audioEngine)
     val word = exercise.targetWord ?: exercise.targetUnit.startingWords.firstOrNull()
     val targetWordText = word?.wordTamil ?: exercise.targetUnit.keywordTamil
 
@@ -736,7 +737,7 @@ fun VocabularyWordSpeechView(
                     if (isAccurate) {
                         isPassed = true
                         speechStatusText = context.getString(R.string.ui_recognized, targetWordText)
-                        audioEngine.speakText(saidRight)
+                        guide.say(R.string.ui_guide_said_right)
                         onSpeechPass(false)
                     } else {
                         speechStatusText = context.getString(R.string.ui_heard_retry, speechState.topMatch)
@@ -940,8 +941,8 @@ fun SayLetterView(
     onSpeechPass: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
-    val cheer = LocalPackLabels.current.spoken("praise")
-    val saidRight = LocalPackLabels.current.spoken("said_right")
+    val cheer = stringResource(R.string.ui_guide_praise)
+    val guide = rememberGuideVoice(audioEngine)
     val curriculum = LocalCurriculum.current
     val hasVoice = LocalHasVoice.current
     var isListening by remember { mutableStateOf(false) }
@@ -1004,7 +1005,7 @@ fun SayLetterView(
                         } else {
                             context.getString(R.string.ui_good_heard, heard, exercise.targetUnit.soundLabel)
                         }
-                        audioEngine.speakText(saidRight)
+                        guide.say(R.string.ui_guide_said_right)
                         onSpeechPass(false)
                     } else {
                         // Show top 3 candidates so we can diagnose what ASR returned
@@ -1046,7 +1047,7 @@ fun SayLetterView(
             AcousticSoundMatcher.Verdict.MATCH -> {
                 isPassed = true
                 speechStatusText = context.getString(R.string.ui_sound_matches, unit.soundLabel)
-                audioEngine.speakText(saidRight)
+                guide.say(R.string.ui_guide_said_right)
                 onSpeechPass(false)
             }
             AcousticSoundMatcher.Verdict.NO_MATCH ->

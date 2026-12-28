@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.core.audio.rememberGuideVoice
 import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
 import com.openpaperlabs.bolimoli.ui.nav.LocalMeanings
 import android.Manifest
@@ -103,6 +104,8 @@ fun TestYourKnowledgeScreen(
 
     // Audio Engine
     val audioEngine = remember(speechLocale) { AppAudioEngine(context, speechLocale) }
+    val guide = rememberGuideVoice(audioEngine)
+    val praise = stringResource(R.string.ui_guide_praise)
     DisposableEffect(Unit) {
         onDispose { audioEngine.release() }
     }
@@ -165,7 +168,7 @@ fun TestYourKnowledgeScreen(
     var speechPassed by remember(currentWord) { mutableStateOf(false) }
     val kiliPlan = remember(currentWord) { KiliCoach.planForWord(currentWord.wordTamil) }
     LaunchedEffect(speechPassed) {
-        if (speechPassed) kili.cheer(labels.spoken("praise"))
+        if (speechPassed) kili.cheer(praise)
     }
 
     // Score & Progress State
@@ -196,7 +199,7 @@ fun TestYourKnowledgeScreen(
                                 speechPassed = true
                                 totalStars += 1
                             }
-                            audioEngine.speakText(labels.spoken("praise"))
+                            guide.say(R.string.ui_guide_praise)
                         }
                     }
                 }
@@ -238,7 +241,7 @@ fun TestYourKnowledgeScreen(
         } else {
             onActivityCompleted(finishStars, true)
             isTestComplete = true
-            audioEngine.speakText(labels.spoken("test_done"))
+            guide.say(R.string.ui_guide_test_done)
         }
     }
 
@@ -528,7 +531,7 @@ fun TestYourKnowledgeScreen(
                                         speechPassed = true
                                         usedSelfCheck = true
                                         totalStars += 1
-                                        audioEngine.speakText(labels.spoken("accepted"))
+                                        guide.say(R.string.ui_guide_accepted)
                                     },
                                     container = Color.White,
                                     lip = StageLip,
@@ -603,9 +606,9 @@ fun TestYourKnowledgeScreen(
                                                 meaningPassed = true
                                                 totalStars += 1
                                             }
-                                            audioEngine.speakText(labels.spoken("correct"))
+                                            guide.say(R.string.ui_guide_correct)
                                         } else {
-                                            audioEngine.speakText(labels.spoken("try_again"))
+                                            guide.say(R.string.ui_guide_try_again)
                                         }
                                     }
                                 }

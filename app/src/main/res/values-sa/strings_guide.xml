@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_guide_praise">अतिशोभनम्!</string>
+    <string name="ui_guide_said_right">अतिशोभनम्!</string>
+    <string name="ui_guide_correct">सम्यक्!</string>
+    <string name="ui_guide_accepted">उच्चारणं सम्यक्!</string>
+    <string name="ui_guide_try_again">पुनः प्रयत्नं कुरु</string>
+    <string name="ui_guide_test_done">परीक्षा समाप्ता!</string>
+</resources>

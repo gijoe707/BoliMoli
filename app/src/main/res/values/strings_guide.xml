@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What Kili says aloud outside reading help, in the interface language -->
+    <string name="ui_guide_praise">Very good!</string>
+    <string name="ui_guide_said_right">You said it right!</string>
+    <string name="ui_guide_correct">Correct!</string>
+    <string name="ui_guide_accepted">You said it well!</string>
+    <string name="ui_guide_try_again">Try again</string>
+    <string name="ui_guide_test_done">Test finished!</string>
+</resources>

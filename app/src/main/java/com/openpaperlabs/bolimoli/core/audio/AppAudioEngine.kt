@@ -54,7 +54,11 @@ class AppAudioEngine(
         }
     }
 
+    /** Run when this engine is about to speak, so that another voice can fall silent. */
+    var onSpeak: (() -> Unit)? = null
+
     fun speakText(text: String) {
+        onSpeak?.invoke()
         val job = {
             if (!isReleased && isTtsReady) {
                 tts?.speak(SpeechTextRules.forSpeech(text, loneConsonantCarrier, virama), TextToSpeech.QUEUE_FLUSH, null, "phonics_tts")
@@ -108,6 +112,7 @@ class AppAudioEngine(
      * caller waiting for it can never be stuck.
      */
     fun speakSequenceThen(parts: List<String>, pauseMs: Long, onFinished: (Boolean) -> Unit) {
+        onSpeak?.invoke()
         val engine = tts
         val clean = parts.filter { it.isNotBlank() }
         if (isReleased || !isTtsReady || engine == null || clean.isEmpty()) {

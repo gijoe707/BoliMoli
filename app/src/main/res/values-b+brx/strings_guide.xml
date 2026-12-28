@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_guide_praise">जोबोद मोजां!</string>
+    <string name="ui_guide_said_right">जोबोद मोजां!</string>
+    <string name="ui_guide_correct">थार!</string>
+    <string name="ui_guide_accepted">रिंसारथिया थार!</string>
+    <string name="ui_guide_try_again">फिन नाजा</string>
+    <string name="ui_guide_test_done">आनजादा जोबबाय!</string>
+</resources>

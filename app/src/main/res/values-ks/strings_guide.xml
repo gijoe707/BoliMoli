@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_guide_praise">واریاہ جان!</string>
+    <string name="ui_guide_said_right">واریاہ جان!</string>
+    <string name="ui_guide_correct">صحیح!</string>
+    <string name="ui_guide_accepted">تَلَفُظ ٹھیک اوس!</string>
+    <string name="ui_guide_try_again">بیٚیہِ کوٗشش کَر</string>
+    <string name="ui_guide_test_done">اِمتِحان مۆکلیو!</string>
+</resources>

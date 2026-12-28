@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_guide_praise">بہت خوب!</string>
+    <string name="ui_guide_said_right">بہت خوب!</string>
+    <string name="ui_guide_correct">درست!</string>
+    <string name="ui_guide_accepted">تلفظ ٹھیک تھا!</string>
+    <string name="ui_guide_try_again">پھر کوشش کرو</string>
+    <string name="ui_guide_test_done">امتحان ختم ہوا!</string>
+</resources>

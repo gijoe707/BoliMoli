@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_guide_praise">ꯌꯥꯝꯅ ꯐꯔꯦ!</string>
+    <string name="ui_guide_said_right">ꯌꯥꯝꯅ ꯐꯔꯦ!</string>
+    <string name="ui_guide_correct">ꯆꯨꯝꯃꯦ!</string>
+    <string name="ui_guide_accepted">ꯈꯣꯟꯊꯣꯛ ꯆꯨꯝꯃꯦ!</string>
+    <string name="ui_guide_try_again">ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯣꯠꯅꯧ</string>
+    <string name="ui_guide_test_done">ꯆꯥꯡꯌꯦꯡ ꯂꯣꯏꯔꯦ!</string>
+</resources>

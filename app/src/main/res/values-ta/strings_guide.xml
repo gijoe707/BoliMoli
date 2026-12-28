@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_guide_praise">மிகச் சிறப்பு!</string>
+    <string name="ui_guide_said_right">சரியாக சொன்னாய்!</string>
+    <string name="ui_guide_correct">சரி!</string>
+    <string name="ui_guide_accepted">உச்சரிப்பு ஏற்கப்பட்டது!</string>
+    <string name="ui_guide_try_again">மீண்டும் முயலுங்கள்</string>
+    <string name="ui_guide_test_done">வாழ்த்துகள்! தொடர் சோதனையை வெற்றிகரமாக நிறைவு செய்தீர்கள்!</string>
+</resources>
