@@ -476,8 +476,9 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     androidx.compose.ui.res.stringResource(it)
                 },
                 onBackClick = if (showBack) leaveScreen else null,
-                showMute = (currentScreen == AppScreen.LEARNING_PATH || currentScreen == AppScreen.PROFILE_SELECT) &&
-                    musicEnabled,
+                // Wherever the background music plays
+                showMute = (currentScreen == AppScreen.LEARNING_PATH || currentScreen == AppScreen.PROFILE_SELECT ||
+                    currentScreen == AppScreen.ONBOARDING) && musicEnabled,
                 isMuted = sessionMuted,
                 onToggleMute = { sessionMuted = !sessionMuted },
                 stars = if (currentScreen == AppScreen.LEARNING_PATH) totalStars else null,
