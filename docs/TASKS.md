@@ -103,7 +103,7 @@ Rules for this work:
 - [ ] Decide on code shrinking (R8). It is not turned on in `app/build.gradle.kts`, although `keepRules/rules.keep` exists and an earlier release test was recorded as "R8 on"
 - [ ] Build a new signed AAB and test it on a phone. `app/release/app-release.aab` is from 2026-12-21, before the 22 languages, songs and phrases
 - [ ] Raise `versionCode` for each upload (now 4, version 1.0.1) and write down the rule
-- [ ] Review `minSdk` 33, which leaves out phones on Android 10 to 12
+- [x] `minSdk` stays 33 (Android 13). *Owner's decision, 2026-12-29.*
 - [ ] Review `allowBackup="true"` for children's profile data
 
 ### Store page
