@@ -109,7 +109,7 @@ Rules for this work:
 - [x] Store listing in [store/listing.md](store/listing.md) and contact email, published on Google Play. *Done, as reported by the owner on 2026-12-28.*
 
 ### Policy
-- [~] Privacy policy published at <https://gijoe707.github.io/Privacy-Policies/bolimoli/index.html>. An update dated 28 December 2026 is prepared in the Privacy-Policies repository and not yet pushed
+- [x] Privacy policy published at <https://gijoe707.github.io/Privacy-Policies/bolimoli/index.html> (updated 28 December 2026)
 - [x] Data safety form, and target audience and Families declarations. *Done, as reported by the owner on 2026-12-28.*
 - [x] Publishing without a parental gate. *Done, as reported by the owner on 2026-12-28.*
 - [x] Music licence: the background track is under the open CC BY-SA 3.0 licence and is credited on the Licences screen. *Done, as reported by the owner on 2026-12-28.*
