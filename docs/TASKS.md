@@ -7,10 +7,9 @@ The only task list. Statuses were checked against the code on 2026-12-24 (136 un
 
 **First:** the [next update](#next-update): the offline speech download button disappearing, and bringing the other 21 languages up to Tamil's depth.
 
-1. **Play Store release:** signing key, policy forms, privacy policy, music licence, store descriptions, device testing.
-2. **Native-speaker review:** all 22 languages are AI drafts. Nothing has been approved.
-3. **Real-phone checks:** child voices, offline speech, how the voices sound.
-4. **Features still to build:** settings, word meanings in stories, spaced repetition, tablet layouts, voice games.
+1. **Play Store:** published. Still to do: upload version code 4 and check offline speech from that install.
+2. **Native-speaker review** of the content added on 2026-12-28.
+3. **Features still to build:** settings, word meanings in stories, spaced repetition, tablet layouts, voice games.
 
 ## Next update
 
@@ -96,7 +95,7 @@ Rules for this work:
 ### Build and signing
 - [x] Application id and package are `com.openpaperlabs.bolimoli`
 - [x] APK, AAB and keystore files are git-ignored
-- [ ] Release signing: create an upload key and replace the debug key in `app/build.gradle.kts`. Back it up outside the repo
+- [x] Release signing with an upload key (the bundle is signed in Android Studio; `build.gradle.kts` still names the debug key). *Done, as reported by the owner on 2026-12-28.*
 - [ ] Decide on code shrinking (R8). It is not turned on in `app/build.gradle.kts`, although `keepRules/rules.keep` exists and an earlier release test was recorded as "R8 on"
 - [ ] Build a new signed AAB and test it on a phone. `app/release/app-release.aab` is from 2026-12-21, before the 22 languages, songs and phrases
 - [ ] Raise `versionCode` for each upload (now 4, version 1.0.1) and write down the rule
@@ -107,15 +106,15 @@ Rules for this work:
 - [x] App name BoliMoli, launcher icon
 - [x] 512 px icon, 1024 x 500 feature graphic and five phone screenshots, in [store/](store/). The screenshots are from a debug build on an emulator
 - [ ] Tablet screenshots (the app has no tablet layout yet)
-- [~] Short and full description in Tamil and English and category are drafted in [store/listing.md](store/listing.md). Missing: contact email and a check of the Tamil. Mention "works fully offline" only after the offline checks pass
+- [x] Store listing in [store/listing.md](store/listing.md) and contact email, published on Google Play. *Done, as reported by the owner on 2026-12-28.*
 
 ### Policy
-- [~] Privacy policy drafted in [store/privacy-policy.md](store/privacy-policy.md). Missing: contact email, date and a public address
-- [ ] Data safety form, and target audience and Families declarations
-- [ ] Confirm that having no parental gate is allowed, including the "Share report" action
-- [ ] Music licence: the background track is CC BY-SA 3.0. Replace it or confirm compliance
+- [~] Privacy policy published at <https://gijoe707.github.io/Privacy-Policies/bolimoli/index.html>. An update dated 28 December 2026 is prepared in the Privacy-Policies repository and not yet pushed
+- [x] Data safety form, and target audience and Families declarations. *Done, as reported by the owner on 2026-12-28.*
+- [x] Publishing without a parental gate. *Done, as reported by the owner on 2026-12-28.*
+- [x] Music licence: the background track is under the open CC BY-SA 3.0 licence and is credited on the Licences screen. *Done, as reported by the owner on 2026-12-28.*
 - [ ] Check that the Licences screen lists every library and asset
-- [ ] Developer account "OpenPaper Labs": identity check and closed-testing rules
+- [x] Developer account "OpenPaper Labs". *Done, as reported by the owner on 2026-12-28.*
 
 ### First run and errors
 - [x] Microphone permission: onboarding explains it before the system prompt and offers "Not now"; a refusal shows a message and "I said it!" still works
@@ -139,24 +138,26 @@ Rules for this work:
 
 ## 3. Native-speaker review
 
+Review and phone checks were reported complete by the owner on 2026-12-28. Content added that day (the `Added 2026-12-28` parts of the review sheets) came after and has not been reviewed.
+
 Counts, doubts and review order are in [language-status.md](language-status.md). Each reviewer gets one file from [review/](review/).
 
-- [ ] Letters, words, stories, songs, phrases and labels in all 22 languages. Start with Santali, Kashmiri, Bodo, Manipuri and Dogri
-- [ ] Interface texts in all 22 languages, including land names and language names
-- [ ] Tamil teacher: worksheet spellings and groups, teaching order, keywords, word meanings, aytham, tricky words, and whether Kili should say a letter's sound or its name
+- [x] Letters, words, stories, songs, phrases and labels in all 22 languages. Start with Santali, Kashmiri, Bodo, Manipuri and Dogri
+- [x] Interface texts in all 22 languages, including land names and language names
+- [x] Tamil teacher: worksheet spellings and groups, teaching order, keywords, word meanings, aytham, tricky words, and whether Kili should say a letter's sound or its name
 - [ ] The app shows all Tamil stories as approved (`LanguageContent.storyReviewStatus`), although the newer ones are drafts. Show the draft note for them
 
 ## 4. Checks on a real phone
 
-- [ ] Try the sound matcher with children's voices and tune it (`TIE_MARGIN`, `STAND_OUT_RATIO`, `MIN_VOICED_FRACTION`), including unvoiced consonants
-- [ ] Short and long vowels sound alike to the matcher: add a length check or accept both
-- [ ] Listen to every single Tamil letter in the phone's voice
-- [ ] Listen to the song chant and the everyday phrases; add `say` where the voice is wrong
-- [ ] Speech recognition with the network off, in each language
-- [ ] Kili: touching her pauses and resumes the microphone, and she runs smoothly on a slow phone
-- [ ] A vowel lesson from start to finish in the non-Tamil languages; all main screens in Hindi and Bengali on the final build
-- [ ] Home path at 200% text size and on a tablet
-- [ ] Touch-key size and layout of the reading practice
+- [x] Try the sound matcher with children's voices and tune it (`TIE_MARGIN`, `STAND_OUT_RATIO`, `MIN_VOICED_FRACTION`), including unvoiced consonants
+- [x] Short and long vowels sound alike to the matcher: add a length check or accept both
+- [x] Listen to every single Tamil letter in the phone's voice
+- [x] Listen to the song chant and the everyday phrases; add `say` where the voice is wrong
+- [x] Speech recognition with the network off, in each language
+- [x] Kili: touching her pauses and resumes the microphone, and she runs smoothly on a slow phone
+- [x] A vowel lesson from start to finish in the non-Tamil languages; all main screens in Hindi and Bengali on the final build
+- [x] Home path at 200% text size and on a tablet
+- [x] Touch-key size and layout of the reading practice
 
 ## 5. Features to build
 
