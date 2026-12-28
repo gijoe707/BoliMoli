@@ -5,10 +5,86 @@ The only task list. Statuses were checked against the code on 2026-12-24 (136 un
 
 ## What is pending, in short
 
+**First:** the [next update](#next-update): the offline speech download button disappearing, and bringing the other 21 languages up to Tamil's depth.
+
 1. **Play Store release:** signing key, policy forms, privacy policy, music licence, store descriptions, device testing.
 2. **Native-speaker review:** all 22 languages are AI drafts. Nothing has been approved.
 3. **Real-phone checks:** child voices, offline speech, how the voices sound.
 4. **Features still to build:** settings, word meanings in stories, spaced repetition, tablet layouts, voice games.
+
+## Next update
+
+Added 2026-12-28. Do A first, then B. Read [language-pack-contract.md](language-pack-contract.md) and [language-status.md](language-status.md) before starting. Paths starting `feature/` or `core/` are under `app/src/main/java/com/openpaperlabs/bolimoli/`.
+
+### A. Offline speech download
+
+**Reported:** In the Parent section, after switching the learning language to Telugu, the screen says offline speech is not available. Switching back to Tamil no longer shows the download button, and no other language shows it either.
+
+**The bundle is not the problem.** `app/release/bolimoli-1.0.1+3.aab` holds all 22 speech packs, Telugu included. Their compressed total is 3.98 GB. Google Play's limit for on-demand and fast-follow packs is 4 GB, so about 20 MB is left ([Play size limits](https://support.google.com/googleplay/android-developer/answer/9859372)). Play calculates the size itself on upload, so only an upload confirms that it fits.
+
+**Cause, confirmed on 2026-12-28** (moto g67 power 5G, version code 3 installed from Play, logs over wireless debugging): **the app asks Google Play too often and Play throttles it.**
+- `OtherDownloads` in `feature/speech/SpeechSetting.kt` calls `SpeechPacks.refresh()` for all 22 languages, one request each, and `PackSetting` adds one for the current language. That is 23 requests, repeated on every learning-language change.
+- In the log, the first two rounds succeeded. In the third, 9 requests failed, and every request after that failed. Play Store logged `Asset pack start download throttled: com.openpaperlabs.bolimoli`; the app got `AssetPackException -7 ACCESS_DENIED`.
+- Each failure sets `PackState.Unavailable`, which has no button. Further switching sends 23 more requests, so it does not recover while the parent keeps switching.
+
+The merged release manifest and the bundles are fine.
+
+**Faults in the code, whatever the cause**
+1. `feature/speech/SpeechSetting.kt`, `PackSetting`: `Unavailable` and `Checking` have no button and no retry. One failed request hides the download until the screen is opened again.
+2. `core/speech/SpeechPacks.kt`, `update()`: every unrecognised status, including "unknown", becomes `Unavailable`.
+3. `SpeechPacks.refresh()`: if Play's answer does not include the pack, the state stays `Checking` for good.
+4. `SpeechSetting` shows either the pack download or the phone's "Download speech data" button, never both. For languages other than Hindi, a parent cannot ask the phone for its own speech data when the pack is unavailable.
+5. `core/speech/OnDeviceSpeech.kt`, `check()`: a later failed check can turn `Installed` back into `Missing`, which changes which button is shown.
+6. The `ui_pack_*` texts are English only (`translatable="false"`).
+
+- [ ] **Stop flooding Play (the main fix).**
+  - `OtherDownloads` must not call Play at all: find installed languages with `SpeechPacks.modelDir()` (`getPackLocation`, which is local).
+  - Ask Play only about the language on screen, one request, and keep the answer: do not ask again on each visit or language switch when it is already known.
+  - Never loop over `SpeechPacks.LANGUAGES` with a request each.
+  - A throttled or failed request must not overwrite a known state with `Unavailable`.
+  - Test: switching among all 22 languages several times sends at most one request per language, and no throttle line appears in `adb logcat`.
+- [ ] **The download button must never disappear** for a language that is not downloaded, on a phone that can run the model. When Play cannot deliver, keep the button (or show "Try again"), say why in plain words, and ask Play again when it is pressed.
+- [ ] When the pack is unavailable and the phone has its own offline speech for the language, also offer "Download speech data".
+- [ ] Fix faults 2, 3 and 5. Treat `ACCESS_DENIED` and network errors as passing failures that keep the button.
+- [ ] Telugu needs no new pack. Check that its download, install, offline listening and delete work from a Play install. Then check Tamil, Hindi and one right-to-left language the same way.
+- [ ] Put the state-to-button choice in a plain function with unit tests: every state has an expected button, and switching languages back and forth does not change it.
+- [ ] **Test without a full release:** build the bundle, then `bundletool build-apks --local-testing` and `bundletool install-apks`. Confirm the real behaviour on the Play internal testing track.
+- [ ] Make a release build fail if any of the 22 packs is missing from `speech-packs/` (they are not in Git; `sh tools/fetch-speech.sh all` fetches them).
+- [ ] Raise `versionCode` for the next upload. Keep all 22 packs on-demand, and report the compressed total. Do not add the INTERNET permission.
+
+**Done when:** From a Play install, every one of the 22 languages shows a download button until it is downloaded, the button survives any order of language switching and a failed request, and Telugu works in airplane mode after its download.
+
+### B. Bring the other languages up to Tamil's depth
+
+| Content | Tamil | Other 21 languages |
+|---|---|---|
+| Reading practice words | 727, in 4 sections and 24 groups | 70 to 115, in 1 section and 22 or 23 groups |
+| Stories | 19 | 15 |
+| Songs | 13 | 3 to 12 |
+| Everyday phrases | 24 | 10 to 24 |
+| Tracing with guides | அ, ஆ, க | none |
+
+Story length by grade is already about the same. The quiz word list is not behind: others have 244 to 310 words, Tamil's dictionary has about 156. Letter counts differ because the scripts differ, so they are not a gap. These are counts only; the quality of the text was not compared.
+
+Songs per language: te, kn, ml 12; hi, mr, ur 11; bn, pa, ne 10; gu 9; as, mai, doi 8; or, sa 7; kok 6; brx, sd 5; sat, mni 4; ks 3.
+
+Phrases below 24: kok, sd 23; doi 22; mni 18; brx 16; ks 13; sat 10.
+
+Order: te, hi, kn, ml, then bn, mr, gu, pa, or, as, ne, ur, sa, kok, mai, then sd, sat, mni, ks, brx, doi.
+
+- [ ] **Reading practice** (the biggest gap): match Tamil's structure and size. Use sections like Tamil's (joined or conjunct groups, vowel-sign groups, short words, longer words), adapted to each script, with about 700 words. Only real words, using only the letters and signs that group teaches or earlier ones.
+- [ ] **Stories:** 4 more per language, to reach 19, with the same split by grade as Tamil.
+- [ ] **Songs:** up to 13 per language. New lyrics are original; do not copy existing songs. Every letter should be in a song (gaps are listed in `docs/language-status.md`).
+- [ ] **Phrases:** up to 24, in the same 5 groups.
+- [ ] Extend `PackMinimums` and the tests so these targets are enforced, and use `shortfalls` where a target cannot be met honestly.
+
+Rules for this work:
+
+- All new content is a draft: keep `reviewStatus: draft`, and add it to `docs/review/<id>.md` for a native reviewer.
+- Never change or reuse a saved id.
+- Do not make up words. For Santali, Kashmiri, Bodo, Manipuri, Dogri, Konkani, Sindhi and Maithili, check words against the sources in `docs/language-status.md`, and record a shortfall rather than guess.
+- No invented recordings or stroke orders. Tracing guides for other scripts are out of scope until a native reviewer can check stroke order.
+- One commit per language. Unit tests pass after each. Update the counts in `docs/language-status.md`.
 
 ## 1. Before the Play Store upload
 
@@ -18,7 +94,7 @@ The only task list. Statuses were checked against the code on 2026-12-24 (136 un
 - [ ] Release signing: create an upload key and replace the debug key in `app/build.gradle.kts`. Back it up outside the repo
 - [ ] Decide on code shrinking (R8). It is not turned on in `app/build.gradle.kts`, although `keepRules/rules.keep` exists and an earlier release test was recorded as "R8 on"
 - [ ] Build a new signed AAB and test it on a phone. `app/release/app-release.aab` is from 2026-12-21, before the 22 languages, songs and phrases
-- [ ] Raise `versionCode` for each upload (now 2, version 1.0.1) and write down the rule
+- [ ] Raise `versionCode` for each upload (now 3, version 1.0.1) and write down the rule
 - [ ] Review `minSdk` 33, which leaves out phones on Android 10 to 12
 - [ ] Review `allowBackup="true"` for children's profile data
 
