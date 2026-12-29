@@ -22,8 +22,8 @@ android {
         applicationId = "com.openpaperlabs.bolimoli"
         minSdk = 33
         targetSdk = 37
-        versionCode = 4
-        versionName = "1.0.1"
+        versionCode = 5
+        versionName = "1.0.2"
 
         if (speechTest) applicationIdSuffix = ".offline"
         manifestPlaceholders["appLabel"] = if (speechTest) "BoliMoli offline test" else "@string/app_name"
