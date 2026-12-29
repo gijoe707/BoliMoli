@@ -7,7 +7,7 @@ The only task list. Statuses were checked against the code on 2026-12-24 (136 un
 
 **First:** the [next update](#next-update): the offline speech download button disappearing, and bringing the other 21 languages up to Tamil's depth.
 
-1. **Play Store:** published. Still to do: release version code 4 (uploaded 2026-12-29 as a draft on internal testing) and check offline speech from that install.
+1. **Play Store:** published. Version code 5 (1.0.2) released to internal testing on 2026-12-29. Still to do: check it and offline speech from that install, then promote to production.
 2. **Native-speaker review** of the content added on 2026-12-28.
 3. **Features still to build:** settings, word meanings in stories, spaced repetition, tablet layouts, voice games.
 
@@ -102,7 +102,7 @@ Rules for this work:
 - [x] Release signing with an upload key (`build.gradle.kts` uses the upload key when its passwords are in `~/.gradle/gradle.properties`). *Done, as reported by the owner on 2026-12-28.*
 - [ ] Decide on code shrinking (R8). It is not turned on in `app/build.gradle.kts`, although `keepRules/rules.keep` exists and an earlier release test was recorded as "R8 on"
 - [~] Build a new signed AAB and test it on a phone. *Built and uploaded 2026-12-29 (version code 4, 4.09 GB); not yet tested from Play.*
-- [ ] Raise `versionCode` for each upload (now 4, version 1.0.1) and write down the rule
+- [ ] Raise `versionCode` for each upload (now 5, version 1.0.2) and write down the rule
 - [x] `minSdk` stays 33 (Android 13). *Owner's decision, 2026-12-29.*
 - [ ] Review `allowBackup="true"` for children's profile data
 
