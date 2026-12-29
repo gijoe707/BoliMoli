@@ -399,11 +399,14 @@ class ReadAlongController(
         speakWithMicClosed(listOf(spoken), 0L, listenMessage)
     }
 
-    /** The speaker button: read a whole sentence to the child, word by word, highlighting each word. */
-    fun readSentenceAloud(sentence: Int) {
-        if (released || sentence !in sentences.indices) return
-        val first = starts[sentence]
-        val last = first + sentences[sentence].words.size - 1
+    /**
+     * The speaker button: read sentences [from]..[to] to the child, word by word, highlighting each word. One chain
+     * for the whole range: every new utterance cuts off the one being spoken.
+     */
+    fun readSentencesAloud(from: Int, to: Int) {
+        if (released || from !in sentences.indices || to !in from..sentences.lastIndex) return
+        val first = starts[from]
+        val last = starts[to] + sentences[to].words.size - 1
         if (micWanted) {
             handler.removeCallbacks(settleTask)
             listener.pause()

@@ -273,9 +273,7 @@ fun ReadAlongPlayer(
                             contentDescription = stringResource(R.string.ui_tap_to_hear),
                             onClick = {
                                 controller.noteHelp()
-                                for (sIdx in startSentenceIndex..endSentenceIndex) {
-                                    controller.readSentenceAloud(sIdx)
-                                }
+                                controller.readSentencesAloud(startSentenceIndex, endSentenceIndex)
                             }
                         )
                     }
