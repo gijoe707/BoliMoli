@@ -52,6 +52,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Surface
@@ -120,6 +122,8 @@ private const val BURST_PARTICLES = 14
  * they are read; a word said wrongly turns yellow while the helper says it, and the microphone comes back by itself.
  * Nothing is announced aloud when a word is right or wrong.
  */
+private const val SENTENCES_PER_PAGE = 3
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ReadAlongPlayer(
@@ -180,6 +184,7 @@ fun ReadAlongPlayer(
     DisposableEffect(lifecycleOwner, controller) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP) {
+                controller.pauseReading()
                 controller.stopMic()
                 controller.pauseClock()
             }
@@ -210,6 +215,9 @@ fun ReadAlongPlayer(
         }
     }
 
+    // A reading belongs to the sentences on screen.
+    LaunchedEffect(controller, shownSentence / SENTENCES_PER_PAGE) { controller.stopReading() }
+
     val scored = onStarsEarned != null
     val latestOnStarsEarned by rememberUpdatedState(onStarsEarned)
     var showCompletion by remember(controller) { mutableStateOf(false) }
@@ -237,7 +245,7 @@ fun ReadAlongPlayer(
         return
     }
 
-    val groupSize = 3
+    val groupSize = SENTENCES_PER_PAGE
     val currentBlock = shownSentence / groupSize
     val startSentenceIndex = currentBlock * groupSize
     val endSentenceIndex = minOf(startSentenceIndex + groupSize - 1, sentences.lastIndex)
@@ -269,11 +277,23 @@ fun ReadAlongPlayer(
                             fontWeight = FontWeight.Bold
                         )
                         KidsIconButton(
-                            icon = Icons.AutoMirrored.Filled.VolumeUp,
-                            contentDescription = stringResource(R.string.ui_tap_to_hear),
+                            icon = when (controller.readingState) {
+                                ReadingState.IDLE -> Icons.AutoMirrored.Filled.VolumeUp
+                                ReadingState.READING -> Icons.Default.Pause
+                                ReadingState.PAUSED -> Icons.Default.PlayArrow
+                            },
+                            contentDescription = stringResource(
+                                if (controller.readingState == ReadingState.READING) R.string.ui_stop else R.string.ui_tap_to_hear
+                            ),
                             onClick = {
-                                controller.noteHelp()
-                                controller.readSentencesAloud(startSentenceIndex, endSentenceIndex)
+                                when (controller.readingState) {
+                                    ReadingState.READING -> controller.pauseReading()
+                                    ReadingState.PAUSED -> controller.resumeReading()
+                                    ReadingState.IDLE -> {
+                                        controller.noteHelp()
+                                        controller.readSentencesAloud(startSentenceIndex, endSentenceIndex)
+                                    }
+                                }
                             }
                         )
                     }

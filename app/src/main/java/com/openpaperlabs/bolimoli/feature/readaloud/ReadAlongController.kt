@@ -16,6 +16,9 @@ import com.openpaperlabs.bolimoli.core.speech.WordMatching
 import com.openpaperlabs.bolimoli.core.speech.speechLog
 import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperState
 
+/** What the speaker button is doing. */
+enum class ReadingState { IDLE, READING, PAUSED }
+
 enum class MicState {
     /** Not listening. */
     OFF,
@@ -140,6 +143,15 @@ class ReadAlongController(
     var demoWord: Int by mutableIntStateOf(-1)
         private set
 
+    var readingState: ReadingState by mutableStateOf(ReadingState.IDLE)
+        private set
+
+    /** Last word of the range being read by the speaker button. */
+    private var readingLast = -1
+
+    /** Counts the readings, so that a callback from a paused or stopped one is ignored. */
+    private var readingRun = 0
+
     val sentenceCount: Int get() = sentences.size
 
     /** Kili the parrot: quiet until she is touched (see [onKiliTapped]); the screen shows her. */
@@ -186,6 +198,7 @@ class ReadAlongController(
 
     fun startMic() {
         if (released || finished) return
+        pauseReading() // the microphone would hear the reading
         startClock()
         micWanted = true
         micState = MicState.LISTENING
@@ -298,8 +311,8 @@ class ReadAlongController(
         selfChecks = 0
         activeMillis = 0L
         clockStartedAt = null
+        stopReading()
         kili.reset()
-        demoWord = -1
         activeBreakdownWord = null
         micState = MicState.OFF
         message = idleMessage
@@ -311,6 +324,7 @@ class ReadAlongController(
     /** The child tapped a word: open breakdown dialog based on attempt count (letters -> syllables -> full word). */
     fun onWordTapped(index: Int) {
         if (released || index !in words.indices) return
+        pauseReading()
         noteHelp()
         val word = words[index]
         val misses = missCounts[index] ?: 0
@@ -335,6 +349,7 @@ class ReadAlongController(
     /** Speak a letter sound, syllable sound, or full word sound when tapped by the user. */
     fun playSoundPart(text: String) {
         if (released || text.isBlank()) return
+        pauseReading()
         val spoken = WordMatching.key(text).ifEmpty { text }
         if (micWanted) {
             handler.removeCallbacks(settleTask)
@@ -349,6 +364,7 @@ class ReadAlongController(
     /** Speak syllables sequence when requested by user tap. */
     fun playSyllablesSequence(syllables: List<String>) {
         if (released || syllables.isEmpty()) return
+        pauseReading()
         val parts = syllables.map { WordMatching.key(it).ifEmpty { it } }
         if (micWanted) {
             handler.removeCallbacks(settleTask)
@@ -377,6 +393,7 @@ class ReadAlongController(
      */
     fun onKiliTapped() {
         if (released) return
+        pauseReading()
         val wrong = statuses.indexOfFirst { it == WordStatus.WRONG }
         val target = when {
             wrong >= 0 -> wrong
@@ -395,6 +412,7 @@ class ReadAlongController(
     /** The child tapped a word: say it. */
     fun speakWord(index: Int) {
         if (released || index !in words.indices) return
+        pauseReading()
         val spoken = WordMatching.key(words[index]).ifEmpty { words[index] }
         speakWithMicClosed(listOf(spoken), 0L, listenMessage)
     }
@@ -405,8 +423,33 @@ class ReadAlongController(
      */
     fun readSentencesAloud(from: Int, to: Int) {
         if (released || from !in sentences.indices || to !in from..sentences.lastIndex) return
-        val first = starts[from]
-        val last = starts[to] + sentences[to].words.size - 1
+        stopReading()
+        readWords(starts[from], starts[to] + sentences[to].words.size - 1)
+    }
+
+    /** Stop the reading and remember the word it was on. */
+    fun pauseReading() {
+        if (readingState != ReadingState.READING) return
+        readingRun++
+        readingState = ReadingState.PAUSED
+        audio.stop()
+        onSpeechEnded()
+    }
+
+    /** Carry on from the word that was being read when it was paused. */
+    fun resumeReading() {
+        if (released || readingState != ReadingState.PAUSED) return
+        readWords(demoWord, readingLast)
+    }
+
+    /** Stop the reading and forget where it was. */
+    fun stopReading() {
+        pauseReading()
+        readingState = ReadingState.IDLE
+        demoWord = -1
+    }
+
+    private fun readWords(first: Int, last: Int) {
         if (micWanted) {
             handler.removeCallbacks(settleTask)
             listener.pause()
@@ -414,12 +457,20 @@ class ReadAlongController(
             message = listenMessage
         }
         pendingSpeech++
+        readingState = ReadingState.READING
+        readingLast = last
+        val run = ++readingRun
+
+        fun end() {
+            readingState = ReadingState.IDLE
+            demoWord = -1
+            onSpeechEnded()
+        }
 
         fun next(i: Int) {
-            if (released) return
+            if (released || run != readingRun) return
             if (i > last) {
-                demoWord = -1
-                onSpeechEnded()
+                end()
                 return
             }
             val spoken = WordMatching.key(words[i])
@@ -429,11 +480,8 @@ class ReadAlongController(
             }
             demoWord = i
             audio.speakSequenceThen(listOf(spoken), 0L) { completed ->
-                if (completed) {
-                    next(i + 1)
-                } else {
-                    demoWord = -1
-                    onSpeechEnded()
+                if (run == readingRun) {
+                    if (completed) next(i + 1) else end()
                 }
             }
         }

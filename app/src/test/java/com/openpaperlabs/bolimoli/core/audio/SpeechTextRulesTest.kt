@@ -25,6 +25,13 @@ class SpeechTextRulesTest {
     }
 
     @Test
+    fun anOpeningDoubledConsonantIsSaidWithoutItsDottedFirstLetter() {
+        assertEquals("ட", SpeechTextRules.forSpeech("ட்ட", "இ", "\u0BCD"))
+        assertEquals("ப", SpeechTextRules.forSpeech("ப்ப", "இ", "\u0BCD"))
+        assertEquals("பட்டம்", SpeechTextRules.forSpeech("பட்டம்", "இ", "\u0BCD"))
+    }
+
+    @Test
     fun normalTamilTextIsUnchanged() {
         assertEquals("அம்மா", SpeechTextRules.forSpeech("அம்மா", "இ", "\u0BCD"))
     }
