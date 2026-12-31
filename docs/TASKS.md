@@ -419,3 +419,66 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
 - [ ] **Check `LearningPathScreen` coordinate alignment across aspect ratios** (`feature/curriculum/LearningPathScreen.kt`)
   - *Issue:* `onGloballyPositioned` + `positionInRoot()` inside animated/scrollable containers can momentarily misalign the winding road path relative to stops during entrance animations, split-screen, or rotation.
   - *Fix:* Compute road anchor positions using `localPositionOf` relative to the map container `LayoutCoordinates`, and verify with screenshot tests on compact (360×640), tall (412×915), and tablet aspect ratios.
+
+## 10. Data-Driven Architecture & Contributor Pack Library Audit
+
+Added 2026-12-31 to align the existing codebase with [language-pack-contract.md](language-pack-contract.md) and the all-22-language architecture in [PREMIUM_FEATURES.md](PREMIUM_FEATURES.md). Goal: **lessons, exercises, stories, words, tracing guides, and speech rules live purely in JSON language pack libraries** so contributors can expand any language—or add a 23rd—without touching Kotlin code.
+
+### A. Gaps & Hardcoded Coupling Found in the Existing Codebase
+
+- [ ] **Migrate Tamil completely off Kotlin into `assets/curriculum/ta/*.json`** (`feature/curriculum/LanguageContent.kt`, `core/curriculum/CurriculumRepository.kt`, `core/curriculum/TamilDictionaryRepository.kt`, `VOCABULARY_CATEGORIES`, `STORIES_LIBRARY`)
+  - *Issue:* Tamil is the **only** language still backed by hardcoded Kotlin repositories (421 lines in `CurriculumRepository.kt` alone, plus Kotlin vocab, quiz dictionary, and stories). `LanguageContent.kt` branches on `if (isTamil)` in 5 places (`curriculum`, `categories`, `stories`, `quizWords`, `quizChoices`, `loadMeanings`) and even hardcodes `storyReviewStatus = "approved"` for Tamil even though newer Tamil stories are drafts!
+  - *Fix:* Export Tamil's letters, words (with `concept` + `illustration` keys), single-letter meanings, stories (with real per-story `reviewStatus`), and stroke guides into `assets/curriculum/ta/*.json` preserving **every existing saved `unitId` and story ID**. Delete the Kotlin data duplicates once parity unit tests confirm identical IDs, counts, and lessons for Tamil.
+  - *Verify:* Remove `if (isTamil)` branches from `LanguageContent.kt`; all 22 languages load through `PackCurriculum` and `PackExerciseContent`, and existing saved Tamil progress still maps 1:1.
+
+- [ ] **Turn `exercises.json` from dead metadata into real data-driven lesson & exercise templates** (`core/language/LanguagePack.kt`, `core/curriculum/LessonBuilder.kt`, `app/src/main/assets/curriculum/*/exercises.json`)
+  - *Issue:* `exercises.json` is parsed into `LoadedPack.activities` by `LanguageRegistry.loadPack()`, **but `.activities` is never read anywhere in the app**. Right now it only lists 5 top-level screen IDs, while actual lesson steps, sequence, choice counts, and prompts are hardcoded in `LessonBuilder.kt`. Contributors **cannot** define new lesson steps, reorder exercises, disable a step, or author custom exercises per language via JSON.
+  - *Fix:* Evolve `exercises.json` (bumping to `schemaVersion: 2` or adding optional `lessonFlow` + `customExercises[]` fields while remaining backward-compatible with `v1`) so packs declare:
+    - Ordered lesson step templates (`precursor`, `listening`, `reading`, `writing_guided`, `writing_freehand`, `speech`, `single_letter_meaning`, plus future `blend`, `missing_letter`, `build_word`, `match_picture`)
+    - Optional per-unit or per-kind overrides (e.g., skip `single_letter_meaning` when none exists; add a `containsOnly` variant)
+    - Contributor-authored custom exercises (`id`, `unitId`, `type`, `promptKey`, `options[]`, `correctIndex`, `reviewStatus`) rendered generically by `LessonScreen`.
+    Wire `LoadedPack.activities` / `lessonFlow` into `AppMenu`, `LearningPathScreen`, and `LessonBuilder`.
+  - *Verify:* Reordering a step or adding a custom exercise in a sample test pack JSON changes the generated lesson with zero Kotlin edits.
+
+- [ ] **Remove hardcoded English & Tamil prompt strings from `LessonBuilder.kt`** (`core/curriculum/LessonBuilder.kt`)
+  - *Issue:* Lines 54–96 hardcode English instructional prompts (`"Precursor Sound: ..."`, `"Skill 1 (Listening): ..."`, etc.) and literally embed Tamil `"Single-Letter Word Meaning (ஓரெழுத்து ஒருமொழி)"` directly in shared Kotlin logic used by all 22 languages! `PackCurriculum.kt` also omits `strokes` when calling `LessonBuilder.build(...)`.
+  - *Fix:* Replace hardcoded prompt strings with typed prompt keys (`PromptKey`) resolved from localized `strings.xml` / `labels.json` in the interface & learning language (matching the rule that Kili instructs in the interface language and models words in the learning language). Wire optional `stroke-guides.json` into `PackCurriculum.exercisesFor(...)` so any language can ship guided tracing once native-reviewed.
+  - *Verify:* Open a Hindi, Bengali, and Urdu lesson—zero English debug prefixes or Tamil words appear in prompts.
+
+- [ ] **Stop Tamil-only text & speech helpers from running on all 22 languages** (`feature/readaloud/LetterSoundReviewDialog.kt`, `feature/readaloud/LyricGrading.kt`, `feature/readaloud/ReadAlongUi.kt`, `core/mascot/KiliCoach.kt`, `feature/readaloud/LetterDrillController.kt`, `feature/curriculum/LetterGridScreens.kt`, `core/audio/AppAudioEngine.kt`)
+  - *Issue:* Shared code invokes `TamilTextSegmenter`, `TamilSyllableSegmenter`, `TamilTransliteration`, `TamilSpeechText.carrierSyllableFor()`, and `CurriculumRepository.UNIT_AYTHAM.id` regardless of learning language. `AppAudioEngine` defaults to `localeTag = "ta-IN"`, `loneConsonantCarrier = "இ"`, `virama = "\u0BCD"`—so any caller omitting pack parameters silently applies Tamil speech rules to other languages! `LetterGridScreens.kt` checks `TamilTextSegmenter.PULLI` instead of `pack.speechRules.virama`.
+  - *Fix:* Introduce a single `ScriptAdapter` built from `LanguagePack` (`script`, `direction`, `speechRules`, `units`), delegating grapheme splitting to `LetterSplitter`, transliteration to `unit.transliteration` (no Tamil table fallback on non-Tamil text!), carrier syllable to `pack.speechRules.loneConsonantCarrier`, and virama check to `pack.speechRules.virama`. Make `AppAudioEngine` constructor parameters **required** (no Tamil defaults).
+  - *Verify:* Add unit tests verifying Hindi/Urdu/Bengali/Santali words go through `LetterDrillController`, `LyricGrading`, and `LetterSoundReviewDialog` with zero calls into Tamil-specific objects.
+
+- [ ] **Generalize `*Tamil` field names, `UnitKind`, and legacy `ExerciseType` values** (`core/curriculum/CurriculumModels.kt`, `core/curriculum/TamilReadingPracticeRepository.kt`, `feature/curriculum/PackExerciseContent.kt`)
+  - *Issue:* Shared models used by all 22 languages carry Tamil-only names: `UnitKind.UYIR / MEI / UYIRMEI / AYTHAM`, `wordTamil`, `keywordTamil`, `meaningTamil`, `titleTamil` (even `reading-practice.json` requires the JSON key `"titleTamil"` in every language!). `ExerciseType` carries 5 unused legacy entries (`HEAR_AND_SEE`, `LISTEN_AND_TAP_LETTER`, `LISTEN_AND_TAP_PICTURE`, `TRACE_LETTER`, `SAY_LETTER`). `PackExerciseContent.kt` hardcodes `CATEGORY_EMOJI` and `"Grade ${story.grade}"` English strings.
+  - *Fix:* Rename domain types cleanly (`VOWEL / CONSONANT / SYLLABLE / SPECIAL`, `text`, `keyword`, `meaning`, `title`), accept `"title"` (with backward-compatible fallback to `"titleTamil"`) in `ReadingPracticeRepository`, move category icons into pack/theme icon keys, replace `"Grade ${story.grade}"` with `R.string.ui_grade`, and delete unused `ExerciseType` entries once verified unreferenced.
+  - *Verify:* All 22 pack tests and UI compilation pass with zero `*Tamil` fields in language-agnostic contracts.
+
+- [ ] **Remove or consolidate dead `groups.json` & `prompts.json` files in `ta`, `hi`, `kn`, `ml`, `te`** (`app/src/main/assets/curriculum/{ta,hi,kn,ml,te}/{groups,prompts}.json`, `docs/language-pack-contract.md`)
+  - *Issue:* These 10 leftover files from the first 5 languages are **never read by the app**. `ta/prompts.json` is `{}` and `ta/groups.json` / `hi/groups.json` are `[]`; `kn/ml/te` `prompts.json` hold English placeholders (`"Listen"`, `"Choose the letter"`); only `hi/prompts.json` contains translated Hindi draft prompts (`precursor`, `listening`, `reading`, `speech`, `fallback`). Keeping them confuses contributors.
+  - *Fix:* Salvage any useful phrasing from `hi/prompts.json` into `values-hi/strings.xml` (or `labels.json`), **delete** the unused `groups.json` and `prompts.json` files from all 5 packs (keeping prompt localization in one source of truth: `strings.xml` for interface language + `labels.json` for learning language), and update `docs/language-pack-contract.md` accordingly.
+  - *Verify:* `./gradlew :app:testDebugUnitTest` passes across all 22 packs with zero unused legacy stub files remaining.
+
+- [ ] **Eliminate duplicate language lists (`index.json` vs. `SpeechPacks.LANGUAGES` vs. `build.gradle.kts`)** (`core/speech/SpeechPacks.kt`, `app/build.gradle.kts`)
+  - *Issue:* The list of 22 languages is duplicated in 3 separate places: `assets/curriculum/index.json`, `SpeechPacks.LANGUAGES`, and `speechLanguages` in `app/build.gradle.kts`. Adding a 23rd language requires manual Kotlin & Gradle edits in addition to adding its pack.
+  - *Fix:* Make `assets/curriculum/index.json` the **single source of truth**: `SpeechPacks` reads `LanguageRegistry.installed.keys` (or parses `index.json`), and `app/build.gradle.kts` reads `index.json` dynamically inside `checkSpeechPacks`.
+  - *Verify:* Adding a dummy entry in a test `index.json` updates `LanguageRegistry`, `SpeechPacks`, and the Gradle check automatically.
+
+- [ ] **Move `PackValidator` off production runtime path & add in-memory caching for `LanguageRegistry`** (`core/language/LanguageRegistry.kt`)
+  - *Issue:* `LanguageRegistry.loadPack()` runs full `PackValidator.validate(loaded)` on **every user's phone** whenever a language loads, and `loadMeanings()` re-parses `words.json` / `phrases.json` from disk on every interface-language change with no cache. Also `reading-practice.json` is parsed separately in `LanguageContent.load()` instead of being part of `LoadedPack`.
+  - *Fix:* Run `PackValidator` strictly in unit tests / CI / `BuildConfig.DEBUG` (throwing fast in dev, avoiding cold-start CPU cost in release); unify `reading-practice.json` into `LoadedPack`; cache parsed word/meaning maps (small LRU of 2–3 languages).
+  - *Verify:* Confirm release startup time improves and switching interface languages twice parses `words.json` only once.
+
+### B. Contributor-Ready Language Pack Library Structure
+
+- [ ] **Extract packs into a standalone library / module (optional future repo split)**
+  - *Idea:* Once Tamil moves to JSON, every language folder `curriculum/<id>/` is pure data with zero Android/Kotlin dependencies. Package `curriculum/` + `PackValidator` CLI as a reusable library module (`:language-packs` or separate data repo with a GitHub Action validator), enabling community/native-speaker PRs that auto-validate schema, ID immutability, grapheme rules, and `shortfalls` without needing Android Studio!
+  - *Sub-tasks:*
+    - [ ] Add `docs/CONTRIBUTING_LANGUAGE_PACKS.md` with step-by-step PR guide, JSON examples, and native-review checklist.
+    - [ ] Support optional contributor-expandable files defined in [PREMIUM_FEATURES.md](PREMIUM_FEATURES.md) Section 4.1 (`stroke-guides.json`, `sound-pairs.json`, `story-templates.json`, `game-decks.json`, `tongue-twisters.json`, `riddles.json`, `bundles.json`, `voices.json`) with honest capability gating when absent.
+    - [ ] Extend unit tests in `app/src/test/.../content/` with `PremiumPackValidator` checking all 22 folders uniformly (including RTL checks, unique IDs, valid `concept` refs, and `shortfalls`).
+
+- [ ] **Reconcile Section 7 ("Settled Decisions") with [PREMIUM_FEATURES.md](PREMIUM_FEATURES.md)**
+  - *Issue:* Section 7 still says *"No PIN and no parental gate. No ads, purchases, analytics, trackers or crash reporting"*, *"No INTERNET permission"*, and *"Confirm the app stays free"*.
+  - *Fix:* Update Section 7 once the subscription model is finalized: keep **free forever core**, **zero ads**, **zero third-party trackers**, and **on-device speech**—while documenting the scoped exception for Google Play Billing (behind a parental gate) and optional opt-in cloud/CDN packs.
