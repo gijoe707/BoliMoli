@@ -251,3 +251,171 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 - [x] Visual design: contrast, fewer colours, icons, bundled Tamil and Latin fonts, one back button, overlap fix on the home path
 - [x] Project, package and app renamed to BoliMoli
 - [x] "Create profile" crash fixed
+
+## 9. Code Audit, Stability & "Posh / Expensive" Polish
+
+Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implemented features. Each task names the concrete issue, exact fix, and verification step. Items are ordered roughly by user impact and risk.
+
+### A. Critical Stability, Correctness & Bug Fixes (Existing Features)
+
+- [ ] **CRITICAL — Stop muting `STREAM_ALARM` & force-unmuting user volume** (`core/speech/StreamingSpeechListener.kt`)
+  - *Issue:* `muteSystemBeeps()` calls `adjustStreamVolume(AudioManager.STREAM_ALARM, ADJUST_MUTE, 0)` along with `STREAM_NOTIFICATION` and `STREAM_SYSTEM`. If the app crashes, is swiped away, or sits paused while reading, the parent's **wake-up alarm and notifications stay muted**. Worse, `restoreSystemBeeps()` calls `ADJUST_UNMUTE` unconditionally—overriding a phone the parent intentionally silenced. `pause()` also never restores volume.
+  - *Fix:* **Never touch `STREAM_ALARM` or `STREAM_NOTIFICATION`.** Remove `adjustStreamVolume` mutation on alarms completely; use `AudioFocusRequest` (ducking/transient exclusive) while listening, and if a specific beep suppression is truly needed on an OEM device, only suppress `STREAM_SYSTEM` after recording its prior mute state (restoring on `pause()`, `stop()`, `onStop()`, and process recovery).
+  - *Verify:* Mute phone notifications manually, start and pause/kill Read Aloud mid-session, set an alarm—alarm & user mute settings are never altered.
+
+- [ ] **Fix `ProgressStore` delimiter corruption, 22-file main-thread cold load, zombie XMLs & backward-clock streak bug** (`core/progress/ProgressStore.kt`)
+  - *Issue:* (1) `encodeStars()`/`decodeStars()` split on raw `,` and `:` with no escaping—any ID or `ownTextKey` containing `,` or `:` silently drops/corrupts progress. (2) On a fresh profile (before `KEY_GOAL` is saved), `load()` synchronously opens all **22** per-language `SharedPreferences` files on the main thread during Compose composition. (3) `delete()` calls `.clear().apply()` instead of `deleteSharedPreferences()`, leaving 23 zombie empty XML files per deleted child. (4) `touchActive()` checks `today - lastActiveEpochDay <= 1` without checking `>= 0`—if the device clock moves backward by 1 day, the streak artificially increments! (5) `save()` writes two separate prefs files non-atomically.
+  - *Fix:* Serialize maps as JSON (`JSONObject`, or URL-encoded fields like `ProfileLogic`); guard migration with a one-time flag and run off the main thread (or skip scanning when no legacy file exists); call `context.deleteSharedPreferences(name)` in `delete()`; fix streak check to `val delta = today - state.lastActiveEpochDay` and only increment when `delta == 1L` (never when `delta < 0L`); add backup-fallback decoding against corrupted prefs.
+  - *Verify:* Unit-test IDs with `:` and `,`, negative day deltas (`delta = -1`), and fresh-profile creation with StrictMode disk-read detection.
+
+- [ ] **Fix `TamilTextSegmenter` misclassifying Grantha `க்ஷ` & deprecated `Locale` constructor** (`core/text/TamilTextSegmenter.kt`)
+  - *Issue:* `GRANTHA_CONSONANT_STEMS` includes `"க்ஷ"` (4 UTF-16 code units), but `classifyGrapheme()` only checks `cluster.firstOrNull()?.toString()` (1 char = `"க"`). So `க்ஷ`, `க்ஷா`, `க்ஷி`, etc. are always misclassified as native `UYIRMEI` with base `க்` and vowel `"அ"`. Also uses deprecated `Locale("ta", "IN")`.
+  - *Fix:* Match multi-char stems (`ALL_CONSONANT_STEMS.filter { cluster.startsWith(it) }.maxByOrNull { it.length }`) before slicing `signPart`; switch to `Locale.forLanguageTag("ta-IN")`; add unit tests for `க்ஷ`, `க்ஷா`, `க்ஷி`, `க்ஷ்`.
+  - *Verify:* Unit tests pass for all Grantha ligatures and vowel signs; mixed Tamil+English phrases remain classified cleanly.
+
+- [ ] **Fix `SpeechRecognizerEngine` running Tamil-specific matching on all 22 languages + constructor side effects** (`core/speech/SpeechRecognizerEngine.kt`)
+  - *Issue:* `isLenientSoundMatch()`, `isUnitMatch()`, `acceptedTamilForms()`, and `isSingleSoundToken()` call `TamilTextSegmenter` / `TamilTransliteration` / `UnitKind.UYIR` / `"அ"` rules for **all 22 languages** (e.g., Devanagari, Bengali, Arabic-script Urdu/Kashmiri/Sindhi). `isPhoneticApprox()` accepts real English words (`"am"`, `"and"`, `"car"`) as valid bare letter sounds. `init` invokes `onStateChanged(SpeechState.Error(...))` during construction. `onResults()` fabricates a fake `0.8f` confidence when `CONFIDENCE_SCORES` is absent. `onError()` fallback to default recognizer does not catch `createSpeechRecognizer` exceptions.
+  - *Fix:* Pass `languageId` (or a `LetterMatcher` strategy from the `LanguagePack`) so Tamil-specific rules run only for `"ta"` and generic Unicode/pack-based matching runs for other scripts; remove `"am"`/`"and"`/`"car"` from isolated-sound approximations; defer initial availability error out of `init` (or expose `isAvailable`); model missing confidence as `Float? = null`; wrap fallback `createRecognizer()` in `try/catch`.
+  - *Verify:* Unit-test isolated letter matching on Hindi, Urdu, and Tamil, ensuring `"am"`/`"car"` fail strict sound checks and no crash occurs when no default recognizer exists.
+
+- [ ] **Fix `OnDeviceSpeech` leaking binder connections, overwriting `Installed`, & hanging downloads** (`core/speech/OnDeviceSpeech.kt`)
+  - *Issue:* *(Re-opens Section A fault 5!)* In `check()`, line 99 still overwrites `models[localeTag] = SpeechModel.Missing` when `support != null && offers(localeTag)` is true, even if the state was already `SpeechModel.Installed`. `check()` never destroys `probe` when `ask()` responds early—it holds the binder open for 10 seconds every time. In `Download.start()`, if `ask()` never invokes its callback, `request()` never runs until the 10-minute timeout!
+  - *Fix:* In `check()`, never downgrade `SpeechModel.Installed` (or `Downloading`) to `Missing` on a transient check; cancel `close` and call `destroy(probe)` immediately inside `ask()`'s callback; trigger `request()` with a short connection timeout fallback (e.g., 5 s) in `Download.start()`.
+  - *Verify:* Unit-test state transitions (`Installed` stays `Installed` on transient false); verify `probe` is destroyed immediately in logcat.
+
+- [ ] **Fix `IsolatedSoundRecorder` generation race & blocking cancel** (`core/speech/IsolatedSoundRecorder.kt`)
+  - *Issue:* `cancel()` sets `cancelled = true` without interrupting `audioRecord.read()` or incrementing a generation ID. Calling `cancel()` followed immediately by `start()` silently drops the new recording (because `thread?.isAlive` is still true), or if `cancelled` is flipped back to `false`, a stale `onSpeechStarted`/`onOutcome` from the cancelled thread fires for the new attempt!
+  - *Fix:* Add an `@Volatile private var generation = 0` captured per recording thread and checked before every callback; keep a `@Volatile private var activeRecord: AudioRecord?` so `cancel()` immediately calls `stop()` to unblock `read()`; queue or allow clean restart once the prior thread releases the mic.
+  - *Verify:* Rapidly tap cancel/restart 10 times during listening—zero dropped starts and zero stale callbacks.
+
+- [ ] **Fix `StreamingSpeechListener` zero-delay `NoSpeech` spin loop & unguarded async ordering** (`core/speech/StreamingSpeechListener.kt`)
+  - *Issue:* In `recordSegment()`, `Outcome.NoSpeech` immediately calls `recordSegment(model, session)` again with **zero delay**—a faulty or busy mic spins creating `AudioRecord` instances continuously. Also, `ModelSpeech.transcribe()` failing on one segment calls `giveUp()` even while the next recording segment is already active.
+  - *Fix:* Add a short backoff delay (e.g., 250 ms, escalating on consecutive instant `NoSpeech` results with a cap before fallback) and cancel the active segment cleanly on `giveUp()`; track a `segmentId` to discard stale out-of-order transcriptions.
+  - *Verify:* Test with a muted/mocked mic returning immediate `NoSpeech`; CPU stays idle and listener backs off gracefully.
+
+- [ ] **Fix `IndicModel` 660 MB resident memory, hardcoded thread count & `warmUp`/`delete` race** (`core/speech/IndicModel.kt`, `core/speech/ModelSpeech.kt`)
+  - *Issue:* Once loaded, `IndicModel.loaded` holds a ~660 MB native ONNX recognizer in RAM **forever** (even when leaving reading screens or entering background)—risking LMK kills on 3–4 GB phones. `numThreads = 4` is hardcoded even on efficiency-core/low-end chips. Calling `SpeechPacks.delete()` while `ModelSpeech.warmUp()` is queued can attempt to load deleted model files. `ModelSpeech.worker` has an unbounded queue of `FloatArray` PCM buffers, and `keep()` writes unbounded WAVs in test builds.
+  - *Fix:* Unload `IndicModel` on `ComponentCallbacks2.onTrimMemory(TRIM_MEMORY_UI_HIDDEN / RUNNING_LOW)` and after leaving reading screens for an idle period; size `numThreads = Runtime.getRuntime().availableProcessors().coerceIn(2, 4)`; serialize `delete()`/`unload()` cleanly with `ModelSpeech`'s worker (and catch missing-file `IllegalStateException` gracefully); bound `ModelSpeech`'s executor queue (drop oldest / latest-wins generation ID) and cap `keep()` at e.g. 100 WAVs.
+  - *Verify:* Open reading with an offline pack, switch to Home/background, confirm memory drops via Android Studio Profiler. Spam-tap speak 15 times—flat memory.
+
+- [ ] **Fix `ReadAlongTracker.markCurrentRead()` leaving tracker stuck blocked** (`feature/readaloud/ReadAlongTracker.kt`)
+  - *Issue:* When a child misses a word (`isBlocked = true`) and taps "I said it!", `markCurrentRead()` advances `position` and `consumed`, but **never resets `isBlocked = false`**. In segmented/continuous mode without a brand-new transcript event, subsequent spoken words stay ignored. Also `scoreWord()` re-folds `keys` and `writtenForms` repeatedly on every partial transcript.
+  - *Fix:* Reset `isBlocked = false` inside `markCurrentRead()` (add a unit test for miss → `markCurrentRead()` → next word spoken in same transcript); pre-fold `keys` and `writtenForms` once in `init`.
+  - *Verify:* Unit test passes in `ReadAlongTrackerTest`.
+
+- [ ] **Fix `CustomTextReaderScreen` uncapped paste, double letter extraction & keystroke jank** (`feature/readaloud/CustomTextReaderScreen.kt`)
+  - *Issue:* `clipboardText()` pastes arbitrarily huge text with zero length cap (straight into `rememberSaveable` → `TransactionTooLargeException` + UI freeze). `ReadAlongText.toSentences(draftText)` runs synchronously on every character typed. `extractDistinctLetters(draftText)` runs twice synchronously on the UI thread (once on button click, again inside `if (showReviewDialog)`).
+  - *Fix:* Enforce a generous, clear cap (e.g., 10,000–20,000 chars) with a gentle message when truncated; compute `draftSentences` in `LaunchedEffect` / `remember` (debounced if > 2,000 chars); compute `distinctLetters` once when opening the dialog and store it in state.
+  - *Verify:* Paste a 200k-char document—clean truncation notice, smooth scrolling, zero crash on rotate.
+
+- [ ] **Fix `rememberSaveable` bundle risk & stale `progressStore` closure in `MainActivity`** (`MainActivity.kt`)
+  - *Issue:* Storing `customDraftText` and `customReadingText` in `rememberSaveable` risks `TransactionTooLargeException` on rotation/backgrounding. `commit(updated)` closes over `progressStore`, so if the user switches profile/language while a delayed callback is in flight, it can write progress to the wrong child/language.
+  - *Fix:* Persist custom reader text to a small app-private file (keeping only a flag/revision in `rememberSaveable`); pass explicit `(profileId, languageId)` into `commit()` (or extract state into a `ViewModel` + repository).
+  - *Verify:* Rapidly switch profiles right as an activity completes; progress stays strictly isolated.
+
+- [ ] **Guard empty `words` edge case in `ReadAlongController`** (`feature/readaloud/ReadAlongController.kt`)
+  - *Issue:* `currentSentence` initializes with `sentenceOf(minOf(tracker.position, words.lastIndex))`—if `words` is empty (punctuation/whitespace-only input), `words.lastIndex` is `-1`.
+  - *Fix:* Return `0` safely in `sentenceOf()` when `words.isEmpty()` and disable "Start Reading" whenever tokenized word count is `0`.
+  - *Verify:* Paste `"..."` or spaces—button stays disabled and controller never crashes.
+
+- [ ] **Fix `TracingCanvas` wrong typeface, raw-pixel thresholds & per-check allocations** (`feature/tracing/TracingCanvas.kt`)
+  - *Issue:* `evaluateTracing()` uses `Typeface.DEFAULT_BOLD` instead of the rendered Noto Sans Tamil typeface (`KidsTamil`), so the invisible tolerance corridor mismatches the visible glyph on OEM phones. Thresholds (`strokeWidth = 65f`, `totalLen < 180f`) are raw pixels—making grading ~2× stricter on 3.5x–4x DPI phones than on 2x phones. Allocates `Paint`/`Path`/`Region` on the UI thread per evaluation.
+  - *Fix:* Resolve the actual displayed `Typeface` via `ResourcesCompat.getFont(...)`; convert corridor & min stroke length to `dp.toPx()` (e.g., `24.dp` corridor, `64.dp` min length); cache the `Region` inside `remember(letterText, width, height, typeface)`.
+  - *Verify:* Test identical strokes on 2x and 3.5x emulator densities; verify corridor matches glyph shape.
+
+- [ ] **Fix `AppAudioEngine` leaked timeout runnables & unsynchronized TTS queue** (`core/audio/AppAudioEngine.kt`)
+  - *Issue:* `speakSequenceThen()` posts timeout runnables that are never cancelled when speech ends early or on `release()`. `release()` never calls `mainHandler.removeCallbacksAndMessages(null)`. `pendingSynthesis` is an unsynchronized `ArrayList`. `chantThen()` mutates global pitch/rate around `speakSequenceThen()` without checking `isReleased` or serializing concurrent calls.
+  - *Fix:* Store timeout `Runnable`s in a `ConcurrentHashMap<String, Runnable>` and remove them inside `finishSpeech()`; call `mainHandler.removeCallbacksAndMessages(null)` in `release()`; marshal `onInit`/`pendingSynthesis` strictly onto `mainHandler`; guard `chantThen()` with `isReleased`.
+  - *Verify:* Run a 20-line story read-along + rapid exit; zero leaked callbacks or `ConcurrentModificationException`.
+
+- [ ] **Fix `PhoneVoice.ask()` missing timeout & `onInit` race** (`core/audio/PhoneVoice.kt`)
+  - *Issue:* `PhoneVoice.ask()` creates a `TextToSpeech` instance with no timeout—if an OEM TTS service never responds, the connection leaks forever. `engine = TextToSpeech(...) { ... }` relies on `Handler.post` for constructor ordering, and `select()` returns `true` blindly whenever `engine.voice` is `null`.
+  - *Fix:* Add a 5-second timeout calling `close()` and `onAnswer(false)` if init hangs; verify `LANG_AVAILABLE` / `getVoices()` reliably when `engine.voice == null`; refresh voice availability cleanly on `Lifecycle.Event.ON_RESUME` after a parent installs a voice in Settings.
+  - *Verify:* Simulate unresponsive TTS init; closes cleanly after timeout.
+
+- [ ] **Add Audio Focus, error recovery & fade-out to `BackgroundMusicPlayer`** (`core/audio/BackgroundMusicPlayer.kt`)
+  - *Issue:* No `AudioFocusRequest` (music plays over phone calls/other apps), no `setOnErrorListener` (one HAL error permanently kills music for the session), and exiting Home hard-cuts audio.
+  - *Fix:* Request `AUDIOFOCUS_GAIN` via `AudioFocusRequest.Builder`; attach `setOnErrorListener` to release/recreate safely; guard `start()`/`pause()` against `IllegalStateException`; add a smooth 350–500 ms fade-out.
+  - *Verify:* Trigger call/media interruption and navigate away from Home—clean pause, resume, and fade.
+
+- [ ] **Fix `SongSinger` blocking main-thread `prepare()` & silent voice failure** (`feature/songs/SongSinger.kt`)
+  - *Issue:* `playRecording()` calls synchronous `created.prepare()` on the main thread with no `setOnErrorListener`. Missing voice causes singing to silently stop with no hint.
+  - *Fix:* Switch to `prepareAsync()` with `setOnPreparedListener` + `setOnErrorListener` (falling back to chanting on error); expose a `playbackNotice` state when no voice is available.
+  - *Verify:* Test with a bad `audioAssetKey` and with TTS disabled—smooth fallback and helpful notice.
+
+- [ ] **Harden `SpeechPacks` retry, threading, `confirm()` & composable IPC** (`core/speech/SpeechPacks.kt`, `feature/speech/SpeechSetting.kt`)
+  - *Issue:* `asked` blocks `refresh()` permanently after transient offline/throttled failure. `states` (`SnapshotStateMap`) is mutated directly inside Play callbacks. `confirm()` lacks `try/catch` for `IllegalStateException`/`SendIntentException`, and `SpeechSetting`'s `confirm` launcher discards the result. `usesPhoneSpeech()` calls `SpeechPacks.modelDir()` (Play IPC) on **every recomposition** inside a composable body!
+  - *Fix:* Add a retry cooldown for transient `Failed` states; post all `states[language]` writes to `Handler(Looper.getMainLooper())`; wrap `showConfirmationDialog()` in `try/catch` transitioning to `PackState.Failed(false)`; handle the confirmation launcher result (update state on cancel vs accept); memoize `SpeechPacks.modelDir()` inside `remember(context, language, state)`.
+  - *Verify:* Simulate failed download → reconnect → retry; verify no IPC during scroll/recomposition.
+
+- [ ] **Stop swallowing silent exceptions in speech/audio** (`core/speech/IsolatedSoundRecorder.kt`, `OnDeviceSpeech.kt`, `SpeechRecognizerEngine.kt`, `StreamingSpeechListener.kt`)
+  - *Issue:* Empty `catch (_: Exception) {}` blocks hide real OEM mic/recognizer failures.
+  - *Fix:* Route caught exceptions through `SpeechLog` (zero PII/audio in release) and surface user-friendly recovery hints ("Try again" or "I said it!").
+
+- [ ] **Fix `ParentDashboardScreen` share edge cases & missing language name** (`feature/parent/ParentDashboardScreen.kt`)
+  - *Issue:* `reportText` omits the learning language name. `context.startActivity(Intent.createChooser(...))` lacks `try/catch (ActivityNotFoundException)`. `ParentLanguageChoice` uses `options.first()` without empty-list safety.
+  - *Fix:* Include the learning language name in `reportText`; wrap `startActivity` in `runCatching` with a fallback snackbar/toast; guard `val selected = options.firstOrNull { ... } ?: options.firstOrNull() ?: return`.
+
+- [ ] **Enable R8 shrinking *and* fix blanket wildcard keep rule + hardcoded keystore** (`app/build.gradle.kts`, `app/src/main/keepRules/rules.keep`)
+  - *Issue:* Release builds omit `isMinifyEnabled = true` and `isShrinkResources = true`. **Even if enabled**, `app/src/main/keepRules/rules.keep` contains `-keep class com.openpaperlabs.bolimoli.** { *; }`, which completely defeats shrinking & optimization! The upload keystore path is hardcoded to `C:/Users/Reuben/AndroidStudioProjects/KeyStore/jks`.
+  - *Fix:* Replace the wildcard rule with targeted keeps only for `com.k2fsa.sherpa.onnx.**`, `org.json.**`, and Play Asset Delivery JNI/reflection entry points; enable `isMinifyEnabled = true` + `isShrinkResources = true`; read keystore path from `providers.gradleProperty("BOLIMOLI_STORE_FILE")`. Test the full minified release bundle on a real phone.
+
+- [ ] **Replace hardcoded mastery accuracy & attempts** (`feature/parent/ParentAnalyticsModels.kt`)
+  - *Issue:* `buildMasteryGrid()` returns fixed `95% / 40% / 0%` accuracy and `3 / 2 / 0` attempts.
+  - *Fix:* Persist real `attemptsByUnit` and `correctByUnit` in `ProgressState`/`ProgressStore`; display "Mastered" without fake percentages for legacy saves that predate counter tracking.
+
+- [ ] **Cache & observe reduced-motion across `KidsEnter` AND `KiliMascot`** (`ui/theme/KidsUi.kt`, `feature/mascot/KiliMascot.kt`)
+  - *Issue:* `boliMotionEnabled()` calls `Settings.Global.getFloat(...)` on every recomposition with no `remember`/`ContentObserver`. `KidsEnter` and `KiliMascot` (`phase` + `eyeOpen` infinite loops) ignore reduced-motion entirely!
+  - *Fix:* Provide a `LocalMotionEnabled` CompositionLocal backed by a `ContentObserver` on `ANIMATOR_DURATION_SCALE`; gate `KidsEnter`, `kidsBob`, confetti, and `KiliMascot` loops (showing crisp static poses when disabled). Also pause `KiliMascot` loops when app is not `STARTED`.
+
+- [ ] **Cache merged cloud `Path` objects & tokenize inline colors in `SkyScene` and `KiliMascot`** (`ui/theme/SkyScene.kt`, `feature/mascot/KiliMascot.kt`)
+  - *Issue:* `SkyScene.cloud()` executes `PathOperation.Union` twice per cloud inside `onDrawBehind` on every redraw. Both `SkyScene` and `KiliMascot` keep inline hex color literals outside `Color.kt`.
+  - *Fix:* Precompute merged cloud `Path`s once inside `drawWithCache` and move all sky/sun/sparkle colors into named `Color.kt` tokens.
+
+- [ ] **Complete `LicensesScreen` open-source notices & fix hardcoded English subtitles** (`feature/licenses/LicensesScreen.kt`)
+  - *Issue:* `APP_LICENSES` omits AndroidX / Jetpack Compose / Material / Kotlin / `org.json` / Play Asset Delivery licenses, uses hardcoded English subtitles, and renders stock M3 `CardDefaults`.
+  - *Fix:* Add a full OSS notices asset (e.g., via Gradle license plugin like `aboutlibraries` or curated Apache 2.0/MIT text file) and style cards with the unified BoliMoli surface system.
+
+- [ ] **Review `allowBackup="true"` & split oversized files** (`app/src/main/AndroidManifest.xml`)
+  - *Issue:* `allowBackup="true"` has no explicit `dataExtractionRules`/`fullBackupContent`. Largest files are hard to review/maintain: `LessonScreen.kt` (**1,314 lines**), `ParentDashboardScreen.kt` (923 lines), `KidsUi.kt` (922 lines), `MainActivity.kt` (868 lines). `LearningPathScreen.kt` carries `@Suppress("UNUSED_PARAMETER")` dead callbacks.
+  - *Fix:* Add backup rules excluding `speech_test/` and temp caches; remove unused Home callbacks; split `LessonScreen.kt` by step type (Intro, Trace, Speak, Quiz, Finish), `KidsUi.kt` into `BoliButtons`/`BoliCards`/`BoliMotion`/`BoliBadges`, `ParentDashboardScreen.kt` into focused card composables, and `MainActivity.kt` state into an `AppStateHolder`/`ViewModel`.
+
+### B. "Posh & Expensive" Visual Craft & Design Elevation
+
+- [ ] **CRITICAL VISUAL — Fix `KidsTamil` font hijacking English/Latin & other scripts (losing Nunito!)** (`ui/theme/Type.kt`, `feature/parent/ParentCopy.kt`, `feature/parent/ParentDashboardScreen.kt`, `ui/nav/LanguagePicker.kt`, `feature/readaloud/CustomTextReaderScreen.kt`)
+  - *Issue:* `noto_sans_tamil` contains **Tamil glyphs only**. Because `Type.kt` sets `bodyLarge` and `bodyMedium` to `fontFamily = KidsTamil`—and `ParentLines`, `ParentDashboardScreen`, `LanguagePickerDialog`, and `CustomTextReaderScreen` also hardcode `fontFamily = KidsTamil` on English/Hindi/Urdu/etc. strings—**bundled Nunito (`KidsLatin`) is skipped and Compose falls back to raw OS Roboto/OEM font** across most of the app! `bodySmall` also inherits `Typography().bodySmall` (system Roboto).
+  - *Fix:* Keep `bodyLarge`/`bodyMedium`/`bodySmall` on `KidsLatin` (Nunito) for UI text; introduce a `fontForLanguage(languageId)` helper returning `KidsTamil` for `"ta"`, bundled OFL fonts for major scripts (Devanagari, Bengali, Telugu, Kannada, Malayalam), and `FontFamily.Default` otherwise. Reserve `KidsTamil` **strictly** for Tamil text. Also audit the staggered variable-font `wght` workaround (`600/602/604/702/704`) across Android 13–16 and Compose BOM upgrades.
+  - *Verify:* Inspect English, Tamil, Hindi, and Urdu screenshots side by side—English visibly renders rounded Nunito everywhere, Tamil renders Noto Sans Tamil / Baloo Thambi 2, and non-Tamil scripts render cleanly.
+
+- [ ] **Expand Material 3 color hierarchy & retire stock Material hexes** (`ui/theme/Theme.kt`, `ui/theme/Color.kt`)
+  - *Fix:* Assign distinct brand roles (`primary` = deep iris-violet `BoliPurple`, `secondary` = warm lagoon teal for calm progress/info, `tertiary` = sunlit marigold/saffron for stars/highlights). Replace generic Material hexes (`#C8E6C9`, `#FFCDD2`, `#F0F0F0`, `#E0E0E0`, `#BDBDBD`, `#90CAF9`, `#F5F5F5`, `#616161`) with warm, paper-tinted pastels and ink tones matching the storybook palette. Verify WCAG AA contrast (≥ 4.5:1 body, ≥ 3:1 large text/icons).
+
+- [ ] **Create one signature tactile elevation & surface system** (`ui/theme/KidsUi.kt`)
+  - *Fix:* Define reusable surface tokens (`Canvas / Card / Raised / Sheet`) with consistent 20–24 dp corners, subtle 1 dp hairline tinted borders, warm soft-tinted shadows (not harsh grey/black drop shadows), and spring press-down (`scale 0.97f` + lip compression + subtle `TextHandleMove` haptic). Replace stock `Card`, `AlertDialog`, `OutlinedButton`, and flat `Surface` defaults across `ParentDashboardScreen`, `LicensesScreen`, `CustomTextReaderScreen`, and dialogs.
+
+- [ ] **Dual aesthetic polish: "Playful Storybook" for kids, "Calm Editorial" for parents**
+  - *Fix:* Keep child screens bright, illustrated, and generous. Refine `ParentDashboardScreen` into a serene, magazine-grade dashboard: crisp 8 dp spacing grid, `fontFeatureSettings = "tnum"` tabular numerals for streaks/minutes/percentages, quiet eyebrow section headers, airy white-on-lavender cards, sleek progress rings instead of thick stock `LinearProgressIndicator`, and clean visual separation between quick stats, reports, and settings.
+
+- [ ] **Replace system emoji avatars with bespoke illustrated animal badges** (`core/profile/ChildProfile.kt`, `feature/profile/ProfileScreens.kt`, `feature/parent/ProfilesCard.kt`)
+  - *Issue:* `ProfileLogic.AVATARS` uses raw Unicode emojis (`🦁 🐯 🐼 🦊 🐰 🐘 🦜 🐬`), which render inconsistently across Samsung/Google/Xiaomi/Moto and look generic compared to flagship kids apps.
+  - *Fix:* Draw/bundle 8 cohesive pastel-framed vector mascot portraits (keeping the same string IDs in storage via a mapping so existing saved profiles never break). Also pass `learningLanguageId` into `ProfileLogic.newProfile()` and validate decoded IDs against installed packs.
+
+- [ ] **Elevate `LanguagePickerDialog` into a flagship multi-script sheet** (`ui/nav/LanguagePicker.kt`)
+  - *Issue:* Currently a stock `AlertDialog` with plain `RadioButton`s and Tamil font forced on all 22 languages.
+  - *Fix:* Redesign as a rounded modal bottom sheet with instant search/filter across native & English names, small "Offline ready" badge pills for installed speech packs, script-appropriate fonts, RTL alignment for Urdu/Kashmiri/Sindhi, and crisp selected check cards.
+
+- [ ] **Upgrade `SkyScene` depth & subtle ambient life** (`ui/theme/SkyScene.kt`)
+  - *Fix:* Add 3-plane atmospheric hill perspective fading toward horizon haze, warm radial sun halo, gently drifting clouds (gated by `LocalMotionEnabled.current`), and delicate land-themed foreground foliage/lanterns.
+
+- [ ] **Cohesive bespoke illustrations & icon set**
+  - *Fix:* Replace remaining emojis and mismatched Material icons with a single-style rounded duotone vector family (consistent 2 dp stroke caps and palette). Design warm illustrated empty states (no practice yet, no stories finished, offline download waiting) and custom land emblem badges on `LearningPathScreen`.
+
+- [ ] **Purposeful micro-interactions & tactile audio signature**
+  - *Fix:* Add crisp spring-animated transitions between lesson steps, soft tile pop-in on letter grids, animated star fill with gentle sparkle, and optional soft marimba/kalimba SFX (soft tap, warm rising chime on success, gentle woodblock on retry, joyful chord on lesson finish)—routed through one `BoliSoundFx` helper respecting the mute setting.
+
+- [ ] **Graceful loading & download progress polish** (`feature/curriculum/LanguageLoading.kt`, `feature/speech/SpeechSetting.kt`)
+  - *Fix:* Replace plain sky/spinner waits and abrupt `LinearProgressIndicator` updates with soft pulsing skeleton cards, animated progress ring/bar (`animateFloatAsState`), MB downloaded/remaining readout, and clear Cancel/Retry pills.
+
+- [ ] **Check `LearningPathScreen` coordinate alignment across aspect ratios** (`feature/curriculum/LearningPathScreen.kt`)
+  - *Issue:* `onGloballyPositioned` + `positionInRoot()` inside animated/scrollable containers can momentarily misalign the winding road path relative to stops during entrance animations, split-screen, or rotation.
+  - *Fix:* Compute road anchor positions using `localPositionOf` relative to the map container `LayoutCoordinates`, and verify with screenshot tests on compact (360×640), tall (412×915), and tablet aspect ratios.
