@@ -178,7 +178,8 @@ fun ParentDashboardScreen(
 
                 SummaryCards(totalMastered, totalUnits, weakSounds.size)
 
-                WeeklyPracticeCard(minutesLearnedToday, dailyGoalMinutes, completionPercent, weeklyMinutes)
+                val goalPercent = (minutesLearnedToday * 100 / dailyGoalMinutes.coerceAtLeast(1)).coerceAtMost(100)
+                WeeklyPracticeCard(minutesLearnedToday, dailyGoalMinutes, goalPercent, weeklyMinutes)
 
                 WeakSoundsCard(weakSounds, onOpenLesson)
 
