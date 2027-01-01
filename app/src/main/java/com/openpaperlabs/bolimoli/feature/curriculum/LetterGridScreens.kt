@@ -68,10 +68,10 @@ fun VowelsScreen(
     modifier: Modifier = Modifier
 ) {
     val page = LocalCurriculum.current.vowelsPage
-    val (special, vowels) = page.partition { it.kind == UnitKind.AYTHAM }
+    val (special, vowels) = page.partition { it.kind == UnitKind.SPECIAL }
     val nextUp = nextUnitId(progress, page)
     // Tamil's one special letter has a name of its own; in a pack they are signs such as the anusvara
-    val isAytham = special.singleOrNull()?.kind == UnitKind.AYTHAM
+    val isAytham = special.singleOrNull()?.kind == UnitKind.SPECIAL
     val specialTitle = LocalPackLabels.current.section("special")
     GridPage(
         modifier = modifier
@@ -86,7 +86,7 @@ fun VowelsScreen(
         }
         if (isAytham) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                SectionLabel(titleTamil = specialTitle, subtitle = stringResource(R.string.ui_aytham))
+                SectionLabel(title = specialTitle, subtitle = stringResource(R.string.ui_aytham))
             }
         }
         items(special, key = { it.id }) { unit ->
@@ -166,7 +166,7 @@ fun ConsonantFamilyScreen(
         modifier = modifier
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
-            SectionLabel(titleTamil = "${family.mei.text}  ·  ${labels.section("consonant")}", subtitle = stringResource(consonantNote))
+            SectionLabel(title = "${family.mei.text}  ·  ${labels.section("consonant")}", subtitle = stringResource(consonantNote))
         }
         item(key = family.mei.id) {
             UnitTile(
@@ -178,7 +178,7 @@ fun ConsonantFamilyScreen(
         }
         if (family.uyirmei.isNotEmpty()) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                SectionLabel(titleTamil = labels.section("syllables"), subtitle = stringResource(R.string.ui_consonant_vowels, family.uyirmei.size))
+                SectionLabel(title = labels.section("syllables"), subtitle = stringResource(R.string.ui_consonant_vowels, family.uyirmei.size))
             }
         }
         items(family.uyirmei, key = { it.id }) { unit ->
@@ -227,10 +227,10 @@ private fun GridPage(
 }
 
 @Composable
-private fun SectionLabel(titleTamil: String, subtitle: String) {
+private fun SectionLabel(title: String, subtitle: String) {
     Column(modifier = Modifier.padding(top = 6.dp)) {
         Text(
-            text = titleTamil,
+            text = title,
             style = BoliText.tamilTitle
         )
         InterfaceDirection {
@@ -251,10 +251,10 @@ private fun UnitTile(
     modifier: Modifier = Modifier
 ) {
     val (background, letterColor, lip) = when (unit.kind) {
-        UnitKind.UYIR -> Triple(BoliVowelContainer, BoliVowelText, BoliVowelLip)
-        UnitKind.MEI -> Triple(BoliConsonantContainer, BoliConsonantText, BoliConsonantLip)
-        UnitKind.UYIRMEI -> Triple(BoliUyirmeiContainer, BoliUyirmeiText, BoliUyirmeiLip)
-        UnitKind.AYTHAM -> Triple(BoliAythamContainer, BoliAythamText, BoliAythamLip)
+        UnitKind.VOWEL -> Triple(BoliVowelContainer, BoliVowelText, BoliVowelLip)
+        UnitKind.CONSONANT -> Triple(BoliConsonantContainer, BoliConsonantText, BoliConsonantLip)
+        UnitKind.SYLLABLE -> Triple(BoliUyirmeiContainer, BoliUyirmeiText, BoliUyirmeiLip)
+        UnitKind.SPECIAL -> Triple(BoliAythamContainer, BoliAythamText, BoliAythamLip)
     }
     KidsLetterTile(
         letter = unit.text,

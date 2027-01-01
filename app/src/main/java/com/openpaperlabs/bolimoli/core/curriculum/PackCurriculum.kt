@@ -21,14 +21,14 @@ class PackCurriculum(private val pack: LoadedPack) : Curriculum {
     override val units: List<PhonicsUnit> = PackCurriculumSource.toPhonicsUnits(pack).mapIndexed { index, unit ->
         val source = pack.units[index]
         val examples = source.words?.map(lessonWords::getValue) ?: if (source.containsOnly) {
-            words.filter { matcher.contains(it.wordTamil, unit) }.take(EXAMPLE_WORDS)
+            words.filter { matcher.contains(it.text, unit) }.take(EXAMPLE_WORDS)
         } else {
-            words.filter { matcher.startsWith(it.wordTamil, unit) }.take(EXAMPLE_WORDS)
+            words.filter { matcher.startsWith(it.text, unit) }.take(EXAMPLE_WORDS)
         }
         unit.copy(
             id = source.savedId ?: source.id,
             startingWords = examples,
-            keywordTamil = examples.firstOrNull()?.wordTamil.orEmpty(),
+            keyword = examples.firstOrNull()?.text.orEmpty(),
             keywordEnglish = examples.firstOrNull()?.wordEnglish.orEmpty(),
             singleLetterWord = source.meaning?.let {
                 SingleLetterWord(source.text, it.text, it.english, it.transliteration, it.concept)
@@ -46,7 +46,7 @@ class PackCurriculum(private val pack: LoadedPack) : Curriculum {
         byPackId.getValue(id).id to guide.map { stroke -> stroke.map { (x, y) -> NormalizedPoint(x, y) } }
     }
 
-    override val vowelsPage = units.filter { it.kind == UnitKind.UYIR || it.kind == UnitKind.AYTHAM }
+    override val vowelsPage = units.filter { it.kind == UnitKind.VOWEL || it.kind == UnitKind.SPECIAL }
 
     override val families: List<ConsonantFamily> = run {
         val forms = pack.units.filter { it.base != null }.groupBy({ it.base }, { byPackId.getValue(it.id) })
@@ -63,9 +63,9 @@ class PackCurriculum(private val pack: LoadedPack) : Curriculum {
 
     override fun poolFor(unit: PhonicsUnit): List<PhonicsUnit> {
         val near = when (unit.kind) {
-            UnitKind.UYIR, UnitKind.AYTHAM -> vowelsPage.filterNot { it.id in apart }
-            UnitKind.MEI -> families.map { it.mei }
-            UnitKind.UYIRMEI -> familyOf[unit.id]?.uyirmei.orEmpty()
+            UnitKind.VOWEL, UnitKind.SPECIAL -> vowelsPage.filterNot { it.id in apart }
+            UnitKind.CONSONANT -> families.map { it.mei }
+            UnitKind.SYLLABLE -> familyOf[unit.id]?.uyirmei.orEmpty()
         }
         // A family with only one or two forms borrows from the others
         return if (near.size > 2) near else near + units.filter { it.kind == unit.kind && it !in near }
@@ -113,7 +113,7 @@ class PackCurriculum(private val pack: LoadedPack) : Curriculum {
     }
 
     private fun toWord(word: PackLessonWord) = StartingSoundWord(
-        wordTamil = word.text,
+        text = word.text,
         wordEnglish = word.englishMeaning,
         startingLetter = letterStarting(word.text),
         transliteration = word.transliteration,
@@ -126,7 +126,7 @@ class PackCurriculum(private val pack: LoadedPack) : Curriculum {
         letters.letterAt(Normalizer.normalize(word, Normalizer.Form.NFC), 0).orEmpty()
 
     private fun toWord(word: PackWord) = StartingSoundWord(
-        wordTamil = word.text,
+        text = word.text,
         wordEnglish = word.englishMeaning,
         startingLetter = letterStarting(word.text),
         transliteration = word.transliteration,
@@ -181,7 +181,7 @@ class PackLetterMatcher(letters: List<String>) : LetterMatcher {
         val letter = key(unit.text)
         if (!text.startsWith(letter, index)) return false
         val next = text.getOrNull(index + letter.length)
-        return if (unit.kind == UnitKind.UYIRMEI) {
+        return if (unit.kind == UnitKind.SYLLABLE) {
             // A consonant with its vowel: another vowel sign or a virama would make it another syllable
             next == null || !isVowelSign(next)
         } else {

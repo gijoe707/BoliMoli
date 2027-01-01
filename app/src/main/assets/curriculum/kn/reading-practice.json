@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "kn:reading",
-      "titleTamil": "ಓದುವ ಅಭ್ಯಾಸ ೧",
+      "title": "ಓದುವ ಅಭ್ಯಾಸ ೧",
       "titleEnglish": "Letters and short words",
       "groups": [
         {
           "id": "kn:letters",
-          "titleTamil": "ಗುಂಪು ೧",
+          "title": "ಗುಂಪು ೧",
           "titleEnglish": "Group 1",
           "grade": 1,
           "letters": "ಅ ರ ಸ ನ",
@@ -17,7 +17,7 @@
         },
         {
           "id": "kn:group_2",
-          "titleTamil": "ಗುಂಪು ೨",
+          "title": "ಗುಂಪು ೨",
           "titleEnglish": "Group 2",
           "grade": 1,
           "letters": "ಮ ಲ ಕ ವ",
@@ -25,7 +25,7 @@
         },
         {
           "id": "kn:group_3",
-          "titleTamil": "ಗುಂಪು ೩",
+          "title": "ಗುಂಪು ೩",
           "titleEnglish": "Group 3",
           "grade": 1,
           "letters": "ಗ ದ ಪ ಟ",
@@ -33,7 +33,7 @@
         },
         {
           "id": "kn:group_4",
-          "titleTamil": "ಗುಂಪು ೪",
+          "title": "ಗುಂಪು ೪",
           "titleEnglish": "Group 4",
           "grade": 1,
           "letters": "ಬ ತ ಜ ಹ",
@@ -41,7 +41,7 @@
         },
         {
           "id": "kn:group_5",
-          "titleTamil": "ಗುಂಪು ೫",
+          "title": "ಗುಂಪು ೫",
           "titleEnglish": "Group 5",
           "grade": 1,
           "letters": "ಚ ಯ ಶ ಳ",
@@ -49,7 +49,7 @@
         },
         {
           "id": "kn:group_6",
-          "titleTamil": "ಗುಂಪು ೬",
+          "title": "ಗುಂಪು ೬",
           "titleEnglish": "Group 6",
           "grade": 1,
           "letters": "ಇ ಉ ಎ ಒ",
@@ -57,7 +57,7 @@
         },
         {
           "id": "kn:group_7",
-          "titleTamil": "ಗುಂಪು ೭",
+          "title": "ಗುಂಪು ೭",
           "titleEnglish": "Group 7",
           "grade": 1,
           "letters": "ಆ ಈ ಊ ಏ",
@@ -65,7 +65,7 @@
         },
         {
           "id": "kn:group_8",
-          "titleTamil": "ಮೂರು ಅಕ್ಷರ",
+          "title": "ಮೂರು ಅಕ್ಷರ",
           "titleEnglish": "Group 8",
           "grade": 1,
           "letters": "ಕ ಪ ನ ರ",
@@ -75,12 +75,12 @@
     },
     {
       "id": "kn:reading_2",
-      "titleTamil": "ಓದುವ ಅಭ್ಯಾಸ ೨",
+      "title": "ಓದುವ ಅಭ್ಯಾಸ ೨",
       "titleEnglish": "Vowel signs",
       "groups": [
         {
           "id": "kn:group_9",
-          "titleTamil": "ಆ ಕಾಗುಣಿತ",
+          "title": "ಆ ಕಾಗುಣಿತ",
           "titleEnglish": "Group 9",
           "grade": 2,
           "letters": "ಾ ಕ ತ ಮ",
@@ -88,7 +88,7 @@
         },
         {
           "id": "kn:group_10",
-          "titleTamil": "ಇ ಈ ಕಾಗುಣಿತ",
+          "title": "ಇ ಈ ಕಾಗುಣಿತ",
           "titleEnglish": "Group 10",
           "grade": 2,
           "letters": "ಿ ೀ ನ ಗ",
@@ -96,7 +96,7 @@
         },
         {
           "id": "kn:group_11",
-          "titleTamil": "ಉ ಊ ಕಾಗುಣಿತ",
+          "title": "ಉ ಊ ಕಾಗುಣಿತ",
           "titleEnglish": "Group 11",
           "grade": 2,
           "letters": "ು ೂ ಹ ಮ",
@@ -104,7 +104,7 @@
         },
         {
           "id": "kn:group_12",
-          "titleTamil": "ಎ ಏ ಕಾಗುಣಿತ",
+          "title": "ಎ ಏ ಕಾಗುಣಿತ",
           "titleEnglish": "Group 12",
           "grade": 2,
           "letters": "ೆ ೇ ಮ ಬ",
@@ -112,7 +112,7 @@
         },
         {
           "id": "kn:group_13",
-          "titleTamil": "ಒ ಓ ಕಾಗುಣಿತ",
+          "title": "ಒ ಓ ಕಾಗುಣಿತ",
           "titleEnglish": "Group 13",
           "grade": 2,
           "letters": "ೊ ೋ ಕ ಟ",
@@ -120,7 +120,7 @@
         },
         {
           "id": "kn:group_14",
-          "titleTamil": "ಐ ಔ ಕಾಗುಣಿತ",
+          "title": "ಐ ಔ ಕಾಗುಣಿತ",
           "titleEnglish": "Group 14",
           "grade": 2,
           "letters": "ೈ ೌ ಪ ಮ",
@@ -128,7 +128,7 @@
         },
         {
           "id": "kn:group_15",
-          "titleTamil": "ಸೊನ್ನೆ",
+          "title": "ಸೊನ್ನೆ",
           "titleEnglish": "Group 15",
           "grade": 2,
           "letters": "ಂ ಅ ರ",
@@ -136,7 +136,7 @@
         },
         {
           "id": "kn:group_16",
-          "titleTamil": "ಎರಡು ಕಾಗುಣಿತ",
+          "title": "ಎರಡು ಕಾಗುಣಿತ",
           "titleEnglish": "Group 16",
           "grade": 2,
           "letters": "ಾ ಿ ು ೆ",
@@ -146,12 +146,12 @@
     },
     {
       "id": "kn:reading_3",
-      "titleTamil": "ಓದುವ ಅಭ್ಯಾಸ ೩",
+      "title": "ಓದುವ ಅಭ್ಯಾಸ ೩",
       "titleEnglish": "Joined letters",
       "groups": [
         {
           "id": "kn:group_17",
-          "titleTamil": "ಒಂದೇ ಒತ್ತಕ್ಷರ",
+          "title": "ಒಂದೇ ಒತ್ತಕ್ಷರ",
           "titleEnglish": "Group 17",
           "grade": 3,
           "letters": "ಕ್ಕ ಪ್ಪ ಟ್ಟ ನ್ನ",
@@ -159,7 +159,7 @@
         },
         {
           "id": "kn:group_18",
-          "titleTamil": "ಬೇರೆ ಒತ್ತಕ್ಷರ",
+          "title": "ಬೇರೆ ಒತ್ತಕ್ಷರ",
           "titleEnglish": "Group 18",
           "grade": 3,
           "letters": "ಸ್ತ ಕ್ತ ರ್ಯ ಕ್ಷ",
@@ -167,7 +167,7 @@
         },
         {
           "id": "kn:group_19",
-          "titleTamil": "ರ ಒತ್ತು",
+          "title": "ರ ಒತ್ತು",
           "titleEnglish": "Group 19",
           "grade": 3,
           "letters": "್ರ ರ್",
@@ -175,7 +175,7 @@
         },
         {
           "id": "kn:group_20",
-          "titleTamil": "ಉದ್ದ ಪದಗಳು",
+          "title": "ಉದ್ದ ಪದಗಳು",
           "titleEnglish": "Group 20",
           "grade": 3,
           "letters": "ಕ ಮ ನ ಬ",
@@ -183,7 +183,7 @@
         },
         {
           "id": "kn:group_21",
-          "titleTamil": "ಮಹಾಪ್ರಾಣ",
+          "title": "ಮಹಾಪ್ರಾಣ",
           "titleEnglish": "Group 21",
           "grade": 3,
           "letters": "ಖ ಘ ಧ ಭ",
@@ -191,7 +191,7 @@
         },
         {
           "id": "kn:group_22",
-          "titleTamil": "ಹೋಲುವ ಧ್ವನಿಗಳು",
+          "title": "ಹೋಲುವ ಧ್ವನಿಗಳು",
           "titleEnglish": "Group 22",
           "grade": 3,
           "letters": "ಲ ಳ ನ ಣ",
@@ -201,12 +201,12 @@
     },
     {
       "id": "kn:reading_4",
-      "titleTamil": "ಓದುವ ಅಭ್ಯಾಸ ೪",
+      "title": "ಓದುವ ಅಭ್ಯಾಸ ೪",
       "titleEnglish": "Longer words",
       "groups": [
         {
           "id": "kn:long_1",
-          "titleTamil": "ಗುಂಪು ೨೩",
+          "title": "ಗುಂಪು ೨೩",
           "titleEnglish": "Group 23",
           "grade": 3,
           "letters": "ದ ಬ ಲ ರ",
@@ -214,7 +214,7 @@
         },
         {
           "id": "kn:long_2",
-          "titleTamil": "ಗುಂಪು ೨೪",
+          "title": "ಗುಂಪು ೨೪",
           "titleEnglish": "Group 24",
           "grade": 3,
           "letters": "ನ ತ ಹ ಲ",
@@ -222,7 +222,7 @@
         },
         {
           "id": "kn:long_3",
-          "titleTamil": "ಗುಂಪು ೨೫",
+          "title": "ಗುಂಪು ೨೫",
           "titleEnglish": "Group 25",
           "grade": 3,
           "letters": "ದ ನ ಬ ತ",
@@ -230,7 +230,7 @@
         },
         {
           "id": "kn:long_4",
-          "titleTamil": "ಗುಂಪು ೨೬",
+          "title": "ಗುಂಪು ೨೬",
           "titleEnglish": "Group 26",
           "grade": 3,
           "letters": "ರ ತ ನ ಹ",
@@ -238,7 +238,7 @@
         },
         {
           "id": "kn:long_5",
-          "titleTamil": "ಗುಂಪು ೨೭",
+          "title": "ಗುಂಪು ೨೭",
           "titleEnglish": "Group 27",
           "grade": 3,
           "letters": "ಲ ನ ಕ ಗ",
@@ -246,7 +246,7 @@
         },
         {
           "id": "kn:long_6",
-          "titleTamil": "ಗುಂಪು ೨೮",
+          "title": "ಗುಂಪು ೨೮",
           "titleEnglish": "Group 28",
           "grade": 3,
           "letters": "ದ ನ ರ ವ",
@@ -254,7 +254,7 @@
         },
         {
           "id": "kn:long_7",
-          "titleTamil": "ಗುಂಪು ೨೯",
+          "title": "ಗುಂಪು ೨೯",
           "titleEnglish": "Group 29",
           "grade": 3,
           "letters": "ನ ಗ ಲ ದ",
@@ -262,7 +262,7 @@
         },
         {
           "id": "kn:long_8",
-          "titleTamil": "ಗುಂಪು ೩೦",
+          "title": "ಗುಂಪು ೩೦",
           "titleEnglish": "Group 30",
           "grade": 3,
           "letters": "ಲ ತ ನ ಕ",
@@ -270,7 +270,7 @@
         },
         {
           "id": "kn:long_9",
-          "titleTamil": "ಗುಂಪು ೩೧",
+          "title": "ಗುಂಪು ೩೧",
           "titleEnglish": "Group 31",
           "grade": 3,
           "letters": "ಲ ತ ದ ನ",
@@ -278,7 +278,7 @@
         },
         {
           "id": "kn:long_10",
-          "titleTamil": "ಗುಂಪು ೩೨",
+          "title": "ಗುಂಪು ೩೨",
           "titleEnglish": "Group 32",
           "grade": 3,
           "letters": "ದ ತ ನ ರ",

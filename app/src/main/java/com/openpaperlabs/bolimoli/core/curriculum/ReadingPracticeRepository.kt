@@ -4,21 +4,21 @@ import java.text.Normalizer
 import org.json.JSONArray
 import org.json.JSONObject
 
-data class TamilReadingPracticePack(
+data class ReadingPracticePack(
     val reviewStatus: String,
-    val sections: List<TamilReadingPracticeSection>
+    val sections: List<ReadingPracticeSection>
 )
 
-data class TamilReadingPracticeSection(
+data class ReadingPracticeSection(
     val id: String,
-    val titleTamil: String,
+    val title: String,
     val titleEnglish: String,
-    val groups: List<TamilReadingPracticeGroup>
+    val groups: List<ReadingPracticeGroup>
 )
 
-data class TamilReadingPracticeGroup(
+data class ReadingPracticeGroup(
     val id: String,
-    val titleTamil: String,
+    val title: String,
     val titleEnglish: String,
     val letters: List<String>,
     val words: List<String>,
@@ -26,7 +26,7 @@ data class TamilReadingPracticeGroup(
     val grade: Int = 1
 )
 
-object TamilReadingPracticeRepository {
+object ReadingPracticeRepository {
     private const val SUPPORTED_SCHEMA_VERSION = 1
 
     /**
@@ -39,7 +39,7 @@ object TamilReadingPracticeRepository {
         sectionTitle: String,
         availableUnits: List<String> = emptyList(),
         availableWords: List<String> = emptyList()
-    ): TamilReadingPracticePack {
+    ): ReadingPracticePack {
         val root = JSONObject(source)
         val schemaVersion = root.getInt("schemaVersion")
         require(schemaVersion == SUPPORTED_SCHEMA_VERSION) {
@@ -60,9 +60,9 @@ object TamilReadingPracticeRepository {
                 if (letters.isEmpty() || words.isEmpty()) {
                     null
                 } else {
-                    TamilReadingPracticeGroup(
+                    ReadingPracticeGroup(
                         id = id,
-                        titleTamil = title,
+                        title = title,
                         titleEnglish = title,
                         letters = letters,
                         words = words,
@@ -70,12 +70,12 @@ object TamilReadingPracticeRepository {
                     )
                 }
             }
-            return TamilReadingPracticePack(
+            return ReadingPracticePack(
                 reviewStatus,
                 listOf(
-                    TamilReadingPracticeSection(
+                    ReadingPracticeSection(
                         id = languageId,
-                        titleTamil = sectionTitle,
+                        title = sectionTitle,
                         titleEnglish = "Reading practice",
                         groups = groups
                     )
@@ -84,9 +84,9 @@ object TamilReadingPracticeRepository {
         }
 
         val sections = root.getJSONArray("sections").toObjects().map { section ->
-            TamilReadingPracticeSection(
+            ReadingPracticeSection(
                 id = section.requiredText("id"),
-                titleTamil = section.requiredText("titleTamil"),
+                title = section.requiredText("title"),
                 titleEnglish = section.requiredText("titleEnglish"),
                 groups = section.getJSONArray("groups").toObjects().map { group ->
                     val letters = group.requiredTokens("letters")
@@ -94,9 +94,9 @@ object TamilReadingPracticeRepository {
                     require(letters.isNotEmpty() && words.isNotEmpty()) {
                         "Reading practice group '${group.optString("id")}' needs letters and words"
                     }
-                    TamilReadingPracticeGroup(
+                    ReadingPracticeGroup(
                         id = group.requiredText("id"),
-                        titleTamil = group.requiredText("titleTamil"),
+                        title = group.requiredText("title"),
                         titleEnglish = group.requiredText("titleEnglish"),
                         letters = letters,
                         words = words,
@@ -109,7 +109,7 @@ object TamilReadingPracticeRepository {
         require(sections.isNotEmpty()) { "$languageId reading practice pack has no sections" }
         val groupIds = sections.flatMap { it.groups }.map { it.id }
         require(groupIds.size == groupIds.distinct().size) { "$languageId reading practice group IDs must be unique" }
-        return TamilReadingPracticePack(reviewStatus, sections)
+        return ReadingPracticePack(reviewStatus, sections)
     }
 
     private fun JSONObject.requiredText(key: String): String =
@@ -133,7 +133,7 @@ object TamilReadingPracticeRepository {
     private val WHITESPACE = Regex("\\s+")
 }
 
-object TamilReadingPracticeLogic {
+object ReadingPracticeLogic {
     fun isTargetComplete(target: String, enteredGraphemes: List<String>): Boolean =
         Normalizer.normalize(enteredGraphemes.joinToString(""), Normalizer.Form.NFC) ==
             Normalizer.normalize(target, Normalizer.Form.NFC)

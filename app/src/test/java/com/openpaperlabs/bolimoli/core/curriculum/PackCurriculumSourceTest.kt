@@ -25,7 +25,7 @@ class PackCurriculumSourceTest {
             )
         )
         val units = PackCurriculumSource.toPhonicsUnits(loaded)
-        assertEquals(listOf(UnitKind.UYIR, UnitKind.MEI, UnitKind.UYIRMEI), units.map { it.kind })
+        assertEquals(listOf(UnitKind.VOWEL, UnitKind.CONSONANT, UnitKind.SYLLABLE), units.map { it.kind })
         assertTrue(units.all { it.id.startsWith("hi:") })
     }
 }

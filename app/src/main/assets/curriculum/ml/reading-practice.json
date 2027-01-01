@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "ml:reading",
-      "titleTamil": "വായനാ പരിശീലനം ൧",
+      "title": "വായനാ പരിശീലനം ൧",
       "titleEnglish": "Letters and short words",
       "groups": [
         {
           "id": "ml:letters",
-          "titleTamil": "കൂട്ടം ൧",
+          "title": "കൂട്ടം ൧",
           "titleEnglish": "Group 1",
           "grade": 1,
           "letters": "അ റ ത പ",
@@ -17,7 +17,7 @@
         },
         {
           "id": "ml:group_2",
-          "titleTamil": "കൂട്ടം ൨",
+          "title": "കൂട്ടം ൨",
           "titleEnglish": "Group 2",
           "grade": 1,
           "letters": "മ ര ന വ",
@@ -25,7 +25,7 @@
         },
         {
           "id": "ml:group_3",
-          "titleTamil": "കൂട്ടം ൩",
+          "title": "കൂട്ടം ൩",
           "titleEnglish": "Group 3",
           "grade": 1,
           "letters": "ക ട ല സ",
@@ -33,7 +33,7 @@
         },
         {
           "id": "ml:group_4",
-          "titleTamil": "കൂട്ടം ൪",
+          "title": "കൂട്ടം ൪",
           "titleEnglish": "Group 4",
           "grade": 1,
           "letters": "ച ദ ഗ ഹ",
@@ -41,7 +41,7 @@
         },
         {
           "id": "ml:group_5",
-          "titleTamil": "കൂട്ടം ൫",
+          "title": "കൂട്ടം ൫",
           "titleEnglish": "Group 5",
           "grade": 1,
           "letters": "ജ യ ശ ള",
@@ -49,7 +49,7 @@
         },
         {
           "id": "ml:group_6",
-          "titleTamil": "കൂട്ടം ൬",
+          "title": "കൂട്ടം ൬",
           "titleEnglish": "Group 6",
           "grade": 1,
           "letters": "ഇ ഉ എ ഒ",
@@ -57,7 +57,7 @@
         },
         {
           "id": "ml:group_7",
-          "titleTamil": "കൂട്ടം ൭",
+          "title": "കൂട്ടം ൭",
           "titleEnglish": "Group 7",
           "grade": 1,
           "letters": "ൽ ർ ൻ ൾ",
@@ -65,7 +65,7 @@
         },
         {
           "id": "ml:group_8",
-          "titleTamil": "മൂന്ന് അക്ഷരം",
+          "title": "മൂന്ന് അക്ഷരം",
           "titleEnglish": "Group 8",
           "grade": 1,
           "letters": "ക പ ന റ",
@@ -75,12 +75,12 @@
     },
     {
       "id": "ml:reading_2",
-      "titleTamil": "വായനാ പരിശീലനം ൨",
+      "title": "വായനാ പരിശീലനം ൨",
       "titleEnglish": "Vowel signs",
       "groups": [
         {
           "id": "ml:group_9",
-          "titleTamil": "ആ ചിഹ്നം",
+          "title": "ആ ചിഹ്നം",
           "titleEnglish": "Group 9",
           "grade": 2,
           "letters": "ാ ക ത മ",
@@ -88,7 +88,7 @@
         },
         {
           "id": "ml:group_10",
-          "titleTamil": "ഇ ഈ ചിഹ്നം",
+          "title": "ഇ ഈ ചിഹ്നം",
           "titleEnglish": "Group 10",
           "grade": 2,
           "letters": "ി ീ ന ച",
@@ -96,7 +96,7 @@
         },
         {
           "id": "ml:group_11",
-          "titleTamil": "ഉ ഊ ചിഹ്നം",
+          "title": "ഉ ഊ ചിഹ്നം",
           "titleEnglish": "Group 11",
           "grade": 2,
           "letters": "ു ൂ പ ല",
@@ -104,7 +104,7 @@
         },
         {
           "id": "ml:group_12",
-          "titleTamil": "എ ഏ ചിഹ്നം",
+          "title": "എ ഏ ചിഹ്നം",
           "titleEnglish": "Group 12",
           "grade": 2,
           "letters": "െ േ ച ത",
@@ -112,7 +112,7 @@
         },
         {
           "id": "ml:group_13",
-          "titleTamil": "ഒ ഓ ചിഹ്നം",
+          "title": "ഒ ഓ ചിഹ്നം",
           "titleEnglish": "Group 13",
           "grade": 2,
           "letters": "ൊ ോ ക ട",
@@ -120,7 +120,7 @@
         },
         {
           "id": "ml:group_14",
-          "titleTamil": "ഐ ഔ ചിഹ്നം",
+          "title": "ഐ ഔ ചിഹ്നം",
           "titleEnglish": "Group 14",
           "grade": 2,
           "letters": "ൈ ൗ ത പ",
@@ -128,7 +128,7 @@
         },
         {
           "id": "ml:group_15",
-          "titleTamil": "അനുസ്വാരം",
+          "title": "അനുസ്വാരം",
           "titleEnglish": "Group 15",
           "grade": 2,
           "letters": "ം മ ര",
@@ -136,7 +136,7 @@
         },
         {
           "id": "ml:group_16",
-          "titleTamil": "രണ്ട് ചിഹ്നം",
+          "title": "രണ്ട് ചിഹ്നം",
           "titleEnglish": "Group 16",
           "grade": 2,
           "letters": "ാ ി ു െ",
@@ -146,12 +146,12 @@
     },
     {
       "id": "ml:reading_3",
-      "titleTamil": "വായനാ പരിശീലനം ൩",
+      "title": "വായനാ പരിശീലനം ൩",
       "titleEnglish": "Joined letters",
       "groups": [
         {
           "id": "ml:group_17",
-          "titleTamil": "ഇരട്ടിപ്പ്",
+          "title": "ഇരട്ടിപ്പ്",
           "titleEnglish": "Group 17",
           "grade": 3,
           "letters": "ക്ക പ്പ ട്ട ത്ത",
@@ -159,7 +159,7 @@
         },
         {
           "id": "ml:group_18",
-          "titleTamil": "കൂട്ടക്ഷരം",
+          "title": "കൂട്ടക്ഷരം",
           "titleEnglish": "Group 18",
           "grade": 3,
           "letters": "ങ്ങ ഞ്ഞ ണ്ട മ്പ",
@@ -167,7 +167,7 @@
         },
         {
           "id": "ml:group_19",
-          "titleTamil": "ര ല ചേർന്നവ",
+          "title": "ര ല ചേർന്നവ",
           "titleEnglish": "Group 19",
           "grade": 3,
           "letters": "്ര ്ല ്യ",
@@ -175,7 +175,7 @@
         },
         {
           "id": "ml:group_20",
-          "titleTamil": "നീണ്ട വാക്കുകൾ",
+          "title": "നീണ്ട വാക്കുകൾ",
           "titleEnglish": "Group 20",
           "grade": 3,
           "letters": "ക ഗ്ര മ ഴ",
@@ -183,7 +183,7 @@
         },
         {
           "id": "ml:group_21",
-          "titleTamil": "അതിഖര മൃദുക്കൾ",
+          "title": "അതിഖര മൃദുക്കൾ",
           "titleEnglish": "Group 21",
           "grade": 3,
           "letters": "ഖ ഘ ധ ഭ",
@@ -191,7 +191,7 @@
         },
         {
           "id": "ml:group_22",
-          "titleTamil": "സമാന ശബ്ദങ്ങൾ",
+          "title": "സമാന ശബ്ദങ്ങൾ",
           "titleEnglish": "Group 22",
           "grade": 3,
           "letters": "ല ള ഴ ര റ",
@@ -201,12 +201,12 @@
     },
     {
       "id": "ml:reading_4",
-      "titleTamil": "വായനാ പരിശീലനം ൪",
+      "title": "വായനാ പരിശീലനം ൪",
       "titleEnglish": "Longer words",
       "groups": [
         {
           "id": "ml:long_1",
-          "titleTamil": "കൂട്ടം ൨൩",
+          "title": "കൂട്ടം ൨൩",
           "titleEnglish": "Group 23",
           "grade": 3,
           "letters": "ത ആ ഏ ട",
@@ -214,7 +214,7 @@
         },
         {
           "id": "ml:long_2",
-          "titleTamil": "കൂട്ടം ൨൪",
+          "title": "കൂട്ടം ൨൪",
           "titleEnglish": "Group 24",
           "grade": 3,
           "letters": "ന ര പ ത",
@@ -222,7 +222,7 @@
         },
         {
           "id": "ml:long_3",
-          "titleTamil": "കൂട്ടം ൨൫",
+          "title": "കൂട്ടം ൨൫",
           "titleEnglish": "Group 25",
           "grade": 3,
           "letters": "ന ട ച വ",
@@ -230,7 +230,7 @@
         },
         {
           "id": "ml:long_4",
-          "titleTamil": "കൂട്ടം ൨൬",
+          "title": "കൂട്ടം ൨൬",
           "titleEnglish": "Group 26",
           "grade": 3,
           "letters": "ക യ ത വ",
@@ -238,7 +238,7 @@
         },
         {
           "id": "ml:long_5",
-          "titleTamil": "കൂട്ടം ൨൭",
+          "title": "കൂട്ടം ൨൭",
           "titleEnglish": "Group 27",
           "grade": 3,
           "letters": "ന ച ക ത",
@@ -246,7 +246,7 @@
         },
         {
           "id": "ml:long_6",
-          "titleTamil": "കൂട്ടം ൨൮",
+          "title": "കൂട്ടം ൨൮",
           "titleEnglish": "Group 28",
           "grade": 3,
           "letters": "ക ന ച ട",
@@ -254,7 +254,7 @@
         },
         {
           "id": "ml:long_7",
-          "titleTamil": "കൂട്ടം ൨൯",
+          "title": "കൂട്ടം ൨൯",
           "titleEnglish": "Group 29",
           "grade": 3,
           "letters": "ന ക ട ച",
@@ -262,7 +262,7 @@
         },
         {
           "id": "ml:long_8",
-          "titleTamil": "കൂട്ടം ൩൦",
+          "title": "കൂട്ടം ൩൦",
           "titleEnglish": "Group 30",
           "grade": 3,
           "letters": "മ ക ട ത",
@@ -270,7 +270,7 @@
         },
         {
           "id": "ml:long_9",
-          "titleTamil": "കൂട്ടം ൩൧",
+          "title": "കൂട്ടം ൩൧",
           "titleEnglish": "Group 31",
           "grade": 3,
           "letters": "ക ട പ ത",
@@ -278,7 +278,7 @@
         },
         {
           "id": "ml:long_10",
-          "titleTamil": "കൂട്ടം ൩൨",
+          "title": "കൂട്ടം ൩൨",
           "titleEnglish": "Group 32",
           "grade": 3,
           "letters": "ന ക ത ച",
@@ -286,7 +286,7 @@
         },
         {
           "id": "ml:long_11",
-          "titleTamil": "കൂട്ടം ൩൩",
+          "title": "കൂട്ടം ൩൩",
           "titleEnglish": "Group 33",
           "grade": 3,
           "letters": "ക ന ത ട",

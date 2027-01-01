@@ -4,8 +4,8 @@ import com.openpaperlabs.bolimoli.core.curriculum.Curriculum
 import com.openpaperlabs.bolimoli.core.curriculum.DictionaryWord
 import com.openpaperlabs.bolimoli.core.curriculum.MeaningLookup
 import com.openpaperlabs.bolimoli.core.curriculum.PackCurriculum
-import com.openpaperlabs.bolimoli.core.curriculum.TamilReadingPracticePack
-import com.openpaperlabs.bolimoli.core.curriculum.TamilReadingPracticeRepository
+import com.openpaperlabs.bolimoli.core.curriculum.ReadingPracticePack
+import com.openpaperlabs.bolimoli.core.curriculum.ReadingPracticeRepository
 import com.openpaperlabs.bolimoli.core.language.LanguageIds
 import com.openpaperlabs.bolimoli.core.language.LanguageRegistry
 import com.openpaperlabs.bolimoli.core.language.LoadedPack
@@ -15,7 +15,7 @@ import com.openpaperlabs.bolimoli.feature.readaloud.ReadAloudStory
 class LanguageContent(
     val loaded: LoadedPack,
     val curriculum: Curriculum,
-    val reading: TamilReadingPracticePack,
+    val reading: ReadingPracticePack,
     val categories: List<VocabularyCategory>,
     val stories: List<ReadAloudStory>
 ) {
@@ -35,7 +35,7 @@ class LanguageContent(
 
     /** The categories each word is in, for moving old progress. */
     fun categoriesByWord(): Map<String, List<String>> =
-        categories.flatMap { category -> category.items.map { it.tamil to category.id } }
+        categories.flatMap { category -> category.items.map { it.text to category.id } }
             .groupBy({ it.first }, { it.second })
 
     companion object {
@@ -56,7 +56,7 @@ class LanguageContent(
         fun of(loaded: LoadedPack, readingPracticeJson: String): LanguageContent = LanguageContent(
             loaded = loaded,
             curriculum = PackCurriculum(loaded),
-            reading = TamilReadingPracticeRepository.parse(
+            reading = ReadingPracticeRepository.parse(
                 source = readingPracticeJson,
                 languageId = loaded.pack.id,
                 sectionTitle = loaded.labels.menu("grouped_reading"),
@@ -88,7 +88,7 @@ class LanguageContent(
             others: List<DictionaryWord>,
             meaning: (DictionaryWord) -> String
         ): List<DictionaryWord> =
-            (listOf(target) + others.filter { it.wordTamil != target.wordTamil })
+            (listOf(target) + others.filter { it.text != target.text })
                 .distinctBy { meaning(it).trim().lowercase() }
                 .take(QUIZ_CHOICES)
     }

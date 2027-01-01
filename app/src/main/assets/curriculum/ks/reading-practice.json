@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "ks:reading",
-      "titleTamil": "رَلِتھ پَرُن ۱",
+      "title": "رَلِتھ پَرُن ۱",
       "titleEnglish": "Letters and short words",
       "groups": [
         {
           "id": "ks:group_1",
-          "titleTamil": "ٹولی ۱",
+          "title": "ٹولی ۱",
           "titleEnglish": "Group 1",
           "grade": 1,
           "letters": "ا ب ک ر",
@@ -17,7 +17,7 @@
         },
         {
           "id": "ks:group_2",
-          "titleTamil": "ٹولی ۲",
+          "title": "ٹولی ۲",
           "titleEnglish": "Group 2",
           "grade": 1,
           "letters": "ن س د و",
@@ -25,7 +25,7 @@
         },
         {
           "id": "ks:group_3",
-          "titleTamil": "ٹولی ۳",
+          "title": "ٹولی ۳",
           "titleEnglish": "Group 3",
           "grade": 1,
           "letters": "گ ر ل م",
@@ -33,7 +33,7 @@
         },
         {
           "id": "ks:group_4",
-          "titleTamil": "ٹولی ۴",
+          "title": "ٹولی ۴",
           "titleEnglish": "Group 4",
           "grade": 1,
           "letters": "پ ش ت ی",
@@ -41,7 +41,7 @@
         },
         {
           "id": "ks:group_5",
-          "titleTamil": "ٹولی ۵",
+          "title": "ٹولی ۵",
           "titleEnglish": "Group 5",
           "grade": 1,
           "letters": "ژ ہ ز ق",
@@ -49,7 +49,7 @@
         },
         {
           "id": "ks:group_6",
-          "titleTamil": "ٹولی ۶",
+          "title": "ٹولی ۶",
           "titleEnglish": "Group 6",
           "grade": 1,
           "letters": "ج چ خ ع",
@@ -57,7 +57,7 @@
         },
         {
           "id": "ks:group_7",
-          "titleTamil": "ٹولی ۷",
+          "title": "ٹولی ۷",
           "titleEnglish": "Group 7",
           "grade": 1,
           "letters": "ٹ ڈ ط ف",
@@ -65,7 +65,7 @@
         },
         {
           "id": "ks:group_8",
-          "titleTamil": "ترٛےٚ حرف",
+          "title": "ترٛےٚ حرف",
           "titleEnglish": "Group 8",
           "grade": 1,
           "letters": "ک ل م ن",
@@ -75,12 +75,12 @@
     },
     {
       "id": "ks:reading_2",
-      "titleTamil": "رَلِتھ پَرُن ۲",
+      "title": "رَلِتھ پَرُن ۲",
       "titleEnglish": "Vowel signs",
       "groups": [
         {
           "id": "ks:group_9",
-          "titleTamil": "زَبَر",
+          "title": "زَبَر",
           "titleEnglish": "Group 9",
           "grade": 2,
           "letters": "َ ک ن د",
@@ -88,7 +88,7 @@
         },
         {
           "id": "ks:group_10",
-          "titleTamil": "زیر",
+          "title": "زیر",
           "titleEnglish": "Group 10",
           "grade": 2,
           "letters": "ِ ک ن ت",
@@ -96,7 +96,7 @@
         },
         {
           "id": "ks:group_11",
-          "titleTamil": "پیش",
+          "title": "پیش",
           "titleEnglish": "Group 11",
           "grade": 2,
           "letters": "ُ ک ل ت",
@@ -104,7 +104,7 @@
         },
         {
           "id": "ks:group_12",
-          "titleTamil": "واو",
+          "title": "واو",
           "titleEnglish": "Group 12",
           "grade": 2,
           "letters": "و ر ز ن",
@@ -112,7 +112,7 @@
         },
         {
           "id": "ks:group_13",
-          "titleTamil": "اَلِف",
+          "title": "اَلِف",
           "titleEnglish": "Group 13",
           "grade": 2,
           "letters": "ا ک م س",
@@ -120,7 +120,7 @@
         },
         {
           "id": "ks:group_14",
-          "titleTamil": "ۄ تہٕ ۆ",
+          "title": "ۄ تہٕ ۆ",
           "titleEnglish": "Group 14",
           "grade": 2,
           "letters": "ۄ ۆ ک ٹ",
@@ -128,7 +128,7 @@
         },
         {
           "id": "ks:group_15",
-          "titleTamil": "ی",
+          "title": "ی",
           "titleEnglish": "Group 15",
           "grade": 2,
           "letters": "ی ش ت",
@@ -136,7 +136,7 @@
         },
         {
           "id": "ks:group_16",
-          "titleTamil": "ٔ تہٕ ٲ",
+          "title": "ٔ تہٕ ٲ",
           "titleEnglish": "Group 16",
           "grade": 2,
           "letters": "ٔ ٲ",
@@ -146,12 +146,12 @@
     },
     {
       "id": "ks:reading_3",
-      "titleTamil": "رَلِتھ پَرُن ۳",
+      "title": "رَلِتھ پَرُن ۳",
       "titleEnglish": "Joined letters",
       "groups": [
         {
           "id": "ks:group_17",
-          "titleTamil": "دو چشمی ھ",
+          "title": "دو چشمی ھ",
           "titleEnglish": "Group 17",
           "grade": 3,
           "letters": "پھ تھ کھ",
@@ -159,7 +159,7 @@
         },
         {
           "id": "ks:group_18",
-          "titleTamil": "ژ تہٕ ژھ",
+          "title": "ژ تہٕ ژھ",
           "titleEnglish": "Group 18",
           "grade": 3,
           "letters": "ژ ژھ",
@@ -167,7 +167,7 @@
         },
         {
           "id": "ks:group_19",
-          "titleTamil": "ؠ",
+          "title": "ؠ",
           "titleEnglish": "Group 19",
           "grade": 3,
           "letters": "ؠ ر",
@@ -175,7 +175,7 @@
         },
         {
           "id": "ks:group_20",
-          "titleTamil": "ٕ",
+          "title": "ٕ",
           "titleEnglish": "Group 20",
           "grade": 3,
           "letters": "ٕ ز ت",
@@ -183,7 +183,7 @@
         },
         {
           "id": "ks:group_21",
-          "titleTamil": "ڊگٕر لَفظ",
+          "title": "ڊگٕر لَفظ",
           "titleEnglish": "Group 21",
           "grade": 3,
           "letters": "ک ت ن",
@@ -191,7 +191,7 @@
         },
         {
           "id": "ks:group_22",
-          "titleTamil": "ہِوی آواز",
+          "title": "ہِوی آواز",
           "titleEnglish": "Group 22",
           "grade": 3,
           "letters": "س ص ز ذ",
@@ -201,12 +201,12 @@
     },
     {
       "id": "ks:reading_4",
-      "titleTamil": "رَلِتھ پَرُن ۴",
+      "title": "رَلِتھ پَرُن ۴",
       "titleEnglish": "Longer words",
       "groups": [
         {
           "id": "ks:long_1",
-          "titleTamil": "ٹولی ۲۳",
+          "title": "ٹولی ۲۳",
           "titleEnglish": "Group 23",
           "grade": 3,
           "letters": "ا ر ی ن",
@@ -214,7 +214,7 @@
         },
         {
           "id": "ks:long_2",
-          "titleTamil": "ٹولی ۲۴",
+          "title": "ٹولی ۲۴",
           "titleEnglish": "Group 24",
           "grade": 3,
           "letters": "چ ھ ک س ی ا ر ہ ت آ ف م ے ٹ پ د ڈ ب",
@@ -222,7 +222,7 @@
         },
         {
           "id": "ks:long_3",
-          "titleTamil": "ٹولی ۲۵",
+          "title": "ٹولی ۲۵",
           "titleEnglish": "Group 25",
           "grade": 3,
           "letters": "ت ہ ز ن س ر ب و ی ک ے ا ھ پ ج ۆ م د ؠ ط ٲ ض ل",
@@ -230,7 +230,7 @@
         },
         {
           "id": "ks:long_4",
-          "titleTamil": "ٹولی ۲۶",
+          "title": "ٹولی ۲۶",
           "titleEnglish": "Group 26",
           "grade": 3,
           "letters": "ہ ن ز ع ا م چ ھ ے ی ۄ س د آ ت و ر أ ؠ ٲ ل گ ک ض",
@@ -238,7 +238,7 @@
         },
         {
           "id": "ks:long_5",
-          "titleTamil": "ٹولی ۲۷",
+          "title": "ٹولی ۲۷",
           "titleEnglish": "Group 27",
           "grade": 3,
           "letters": "م ر د س ن ع ل ی ح ص ہ ا گ ز ف و خ ج غ ٲ ب آ ک ت",
@@ -246,7 +246,7 @@
         },
         {
           "id": "ks:long_6",
-          "titleTamil": "ٹولی ۲۸",
+          "title": "ٹولی ۲۸",
           "titleEnglish": "Group 28",
           "grade": 3,
           "letters": "ا ب ن أ ک س آ م ژ ش ہ ت ی ۆ ر د ز ص پ و ط ٲ ل ھ",
@@ -254,7 +254,7 @@
         },
         {
           "id": "ks:long_7",
-          "titleTamil": "ٹولی ۲۹",
+          "title": "ٹولی ۲۹",
           "titleEnglish": "Group 29",
           "grade": 3,
           "letters": "پ ؠ ٹ ھ ز ٲ ت ی م ح د ف ل ص ن گ ا چ ط ر ہ و ق ع ک ژ ذ ب س ش",
@@ -262,7 +262,7 @@
         },
         {
           "id": "ks:long_8",
-          "titleTamil": "ٹولی ۳۰",
+          "title": "ٹولی ۳۰",
           "titleEnglish": "Group 30",
           "grade": 3,
           "letters": "ز ب ا ن پ ہ ت ی ر ک م ل و د آ ج ٲ ؠ ح ٹ ھ گ س ے ش ژ ۆ ع ق",
@@ -270,7 +270,7 @@
         },
         {
           "id": "ks:long_9",
-          "titleTamil": "ٹولی ۳۱",
+          "title": "ٹولی ۳۱",
           "titleEnglish": "Group 31",
           "grade": 3,
           "letters": "ز ن د گ ی پ ٹ ھ ہ س ا ر و ے م ک ق ع ب ت غ ش ل ۄ خ ف ح ص ڈ",

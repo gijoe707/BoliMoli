@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "ur:reading",
-      "titleTamil": "پڑھنے کی مشق",
+      "title": "پڑھنے کی مشق",
       "titleEnglish": "Reading practice",
       "groups": [
         {
           "id": "ur:group_1",
-          "titleTamil": "پہلے حروف",
+          "title": "پہلے حروف",
           "titleEnglish": "First letters",
           "grade": 1,
           "letters": "ا ب با بی ک کا",

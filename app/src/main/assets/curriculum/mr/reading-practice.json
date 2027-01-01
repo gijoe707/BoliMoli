@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "mr:reading",
-      "titleTamil": "गटांनुसार वाचन १",
+      "title": "गटांनुसार वाचन १",
       "titleEnglish": "Letters and short words",
       "groups": [
         {
           "id": "mr:group_1",
-          "titleTamil": "गट १",
+          "title": "गट १",
           "titleEnglish": "Group 1",
           "grade": 1,
           "letters": "अ ब क म",
@@ -17,7 +17,7 @@
         },
         {
           "id": "mr:group_2",
-          "titleTamil": "गट २",
+          "title": "गट २",
           "titleEnglish": "Group 2",
           "grade": 1,
           "letters": "घ र ज ल",
@@ -25,7 +25,7 @@
         },
         {
           "id": "mr:group_3",
-          "titleTamil": "गट ३",
+          "title": "गट ३",
           "titleEnglish": "Group 3",
           "grade": 1,
           "letters": "न च प त",
@@ -33,7 +33,7 @@
         },
         {
           "id": "mr:group_4",
-          "titleTamil": "गट ४",
+          "title": "गट ४",
           "titleEnglish": "Group 4",
           "grade": 1,
           "letters": "स ट व ड",
@@ -41,7 +41,7 @@
         },
         {
           "id": "mr:group_5",
-          "titleTamil": "गट ५",
+          "title": "गट ५",
           "titleEnglish": "Group 5",
           "grade": 1,
           "letters": "फ ग द ख",
@@ -49,7 +49,7 @@
         },
         {
           "id": "mr:group_6",
-          "titleTamil": "गट ६",
+          "title": "गट ६",
           "titleEnglish": "Group 6",
           "grade": 1,
           "letters": "ह थ ध श",
@@ -57,7 +57,7 @@
         },
         {
           "id": "mr:group_7",
-          "titleTamil": "गट ७",
+          "title": "गट ७",
           "titleEnglish": "Group 7",
           "grade": 1,
           "letters": "य भ छ ण",
@@ -65,7 +65,7 @@
         },
         {
           "id": "mr:group_8",
-          "titleTamil": "तीन अक्षरे",
+          "title": "तीन अक्षरे",
           "titleEnglish": "Group 8",
           "grade": 1,
           "letters": "क म ळ न",
@@ -75,12 +75,12 @@
     },
     {
       "id": "mr:reading_2",
-      "titleTamil": "गटांनुसार वाचन २",
+      "title": "गटांनुसार वाचन २",
       "titleEnglish": "Vowel signs",
       "groups": [
         {
           "id": "mr:group_9",
-          "titleTamil": "आकार",
+          "title": "आकार",
           "titleEnglish": "Group 9",
           "grade": 2,
           "letters": "ा क न म",
@@ -88,7 +88,7 @@
         },
         {
           "id": "mr:group_10",
-          "titleTamil": "इकार",
+          "title": "इकार",
           "titleEnglish": "Group 10",
           "grade": 2,
           "letters": "ि द न त",
@@ -96,7 +96,7 @@
         },
         {
           "id": "mr:group_11",
-          "titleTamil": "ईकार",
+          "title": "ईकार",
           "titleEnglish": "Group 11",
           "grade": 2,
           "letters": "ी प न ख",
@@ -104,7 +104,7 @@
         },
         {
           "id": "mr:group_12",
-          "titleTamil": "उकार आणि ऊकार",
+          "title": "उकार आणि ऊकार",
           "titleEnglish": "Group 12",
           "grade": 2,
           "letters": "ु ू ग फ",
@@ -112,7 +112,7 @@
         },
         {
           "id": "mr:group_13",
-          "titleTamil": "एकार आणि ऐकार",
+          "title": "एकार आणि ऐकार",
           "titleEnglish": "Group 13",
           "grade": 2,
           "letters": "े ै श प",
@@ -120,7 +120,7 @@
         },
         {
           "id": "mr:group_14",
-          "titleTamil": "ओकार आणि औकार",
+          "title": "ओकार आणि औकार",
           "titleEnglish": "Group 14",
           "grade": 2,
           "letters": "ो ौ म र",
@@ -128,7 +128,7 @@
         },
         {
           "id": "mr:group_15",
-          "titleTamil": "अनुस्वार",
+          "title": "अनुस्वार",
           "titleEnglish": "Group 15",
           "grade": 2,
           "letters": "ं अ च",
@@ -136,7 +136,7 @@
         },
         {
           "id": "mr:group_16",
-          "titleTamil": "दोन चिन्हे",
+          "title": "दोन चिन्हे",
           "titleEnglish": "Group 16",
           "grade": 2,
           "letters": "ा ी ो ू",
@@ -146,12 +146,12 @@
     },
     {
       "id": "mr:reading_3",
-      "titleTamil": "गटांनुसार वाचन ३",
+      "title": "गटांनुसार वाचन ३",
       "titleEnglish": "Joined letters",
       "groups": [
         {
           "id": "mr:group_17",
-          "titleTamil": "जोडाक्षरे १",
+          "title": "जोडाक्षरे १",
           "titleEnglish": "Group 17",
           "grade": 3,
           "letters": "क्क च्च त्त ल्ल",
@@ -159,7 +159,7 @@
         },
         {
           "id": "mr:group_18",
-          "titleTamil": "जोडाक्षरे २",
+          "title": "जोडाक्षरे २",
           "titleEnglish": "Group 18",
           "grade": 3,
           "letters": "स्त न्म प्य श्व",
@@ -167,7 +167,7 @@
         },
         {
           "id": "mr:group_19",
-          "titleTamil": "रफार आणि रकार",
+          "title": "रफार आणि रकार",
           "titleEnglish": "Group 19",
           "grade": 3,
           "letters": "्र र्",
@@ -175,7 +175,7 @@
         },
         {
           "id": "mr:group_20",
-          "titleTamil": "विशेष जोडाक्षरे",
+          "title": "विशेष जोडाक्षरे",
           "titleEnglish": "Group 20",
           "grade": 3,
           "letters": "क्ष ज्ञ त्र श्र",
@@ -183,7 +183,7 @@
         },
         {
           "id": "mr:group_21",
-          "titleTamil": "मोठे शब्द",
+          "title": "मोठे शब्द",
           "titleEnglish": "Group 21",
           "grade": 3,
           "letters": "म ध प क",
@@ -191,7 +191,7 @@
         },
         {
           "id": "mr:group_22",
-          "titleTamil": "सारखे ध्वनी",
+          "title": "सारखे ध्वनी",
           "titleEnglish": "Group 22",
           "grade": 3,
           "letters": "ळ ल ण न श ष",
@@ -201,12 +201,12 @@
     },
     {
       "id": "mr:reading_4",
-      "titleTamil": "गटांनुसार वाचन ४",
+      "title": "गटांनुसार वाचन ४",
       "titleEnglish": "Longer words",
       "groups": [
         {
           "id": "mr:long_1",
-          "titleTamil": "गट २३",
+          "title": "गट २३",
           "titleEnglish": "Group 23",
           "grade": 3,
           "letters": "क ठ ऊ ए",
@@ -214,7 +214,7 @@
         },
         {
           "id": "mr:long_2",
-          "titleTamil": "गट २४",
+          "title": "गट २४",
           "titleEnglish": "Group 24",
           "grade": 3,
           "letters": "क व ठ ल",
@@ -222,7 +222,7 @@
         },
         {
           "id": "mr:long_3",
-          "titleTamil": "गट २५",
+          "title": "गट २५",
           "titleEnglish": "Group 25",
           "grade": 3,
           "letters": "म त ग द",
@@ -230,7 +230,7 @@
         },
         {
           "id": "mr:long_4",
-          "titleTamil": "गट २६",
+          "title": "गट २६",
           "titleEnglish": "Group 26",
           "grade": 3,
           "letters": "य त च प",
@@ -238,7 +238,7 @@
         },
         {
           "id": "mr:long_5",
-          "titleTamil": "गट २७",
+          "title": "गट २७",
           "titleEnglish": "Group 27",
           "grade": 3,
           "letters": "न च त ल",
@@ -246,7 +246,7 @@
         },
         {
           "id": "mr:long_6",
-          "titleTamil": "गट २८",
+          "title": "गट २८",
           "titleEnglish": "Group 28",
           "grade": 3,
           "letters": "त ल र व",
@@ -254,7 +254,7 @@
         },
         {
           "id": "mr:long_7",
-          "titleTamil": "गट २९",
+          "title": "गट २९",
           "titleEnglish": "Group 29",
           "grade": 3,
           "letters": "ल त व ट",
@@ -262,7 +262,7 @@
         },
         {
           "id": "mr:long_8",
-          "titleTamil": "गट ३०",
+          "title": "गट ३०",
           "titleEnglish": "Group 30",
           "grade": 3,
           "letters": "र ह म न",
@@ -270,7 +270,7 @@
         },
         {
           "id": "mr:long_9",
-          "titleTamil": "गट ३१",
+          "title": "गट ३१",
           "titleEnglish": "Group 31",
           "grade": 3,
           "letters": "य ल च र",
@@ -278,7 +278,7 @@
         },
         {
           "id": "mr:long_10",
-          "titleTamil": "गट ३२",
+          "title": "गट ३२",
           "titleEnglish": "Group 32",
           "grade": 3,
           "letters": "ल व र त",
@@ -286,7 +286,7 @@
         },
         {
           "id": "mr:long_11",
-          "titleTamil": "गट ३३",
+          "title": "गट ३३",
           "titleEnglish": "Group 33",
           "grade": 3,
           "letters": "ल त व य",
@@ -294,7 +294,7 @@
         },
         {
           "id": "mr:long_12",
-          "titleTamil": "गट ३४",
+          "title": "गट ३४",
           "titleEnglish": "Group 34",
           "grade": 3,
           "letters": "य र त व",

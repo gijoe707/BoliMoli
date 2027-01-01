@@ -22,13 +22,13 @@ object PackExerciseContent {
                 val common = id == VocabularyCategoryIds.COMMON
                 VocabularyCategory(
                     id = id,
-                    titleTamil = labels?.let { if (common) it.menu("vocabulary") else it.category(id) }.orEmpty(),
+                    title = labels?.let { if (common) it.menu("vocabulary") else it.category(id) }.orEmpty(),
                     titleEnglish = "",
                     iconEmoji = CATEGORY_EMOJI[id] ?: "📚",
                     description = "",
                     items = found.sortedBy { it.grade }.map { word ->
                         VocabularyItem(
-                            tamil = word.text,
+                            text = word.text,
                             english = word.englishMeaning,
                             transliteration = word.transliteration,
                             emoji = word.icon ?: CATEGORY_EMOJI[id] ?: "🔤",
@@ -51,8 +51,8 @@ object PackExerciseContent {
     fun dictionaryWords(words: List<PackWord>): List<DictionaryWord> =
         words.map { word ->
             DictionaryWord(
-                wordTamil = word.text,
-                meaningTamil = "",
+                text = word.text,
+                meaning = "",
                 meaningEnglish = word.englishMeaning,
                 transliteration = word.transliteration,
                 illustration = word.imageKey,
@@ -68,8 +68,8 @@ object PackExerciseContent {
         else loaded.quizWords.map { word ->
             // How hard it is goes by its length
             DictionaryWord(
-                wordTamil = word.text,
-                meaningTamil = word.meaning,
+                text = word.text,
+                meaning = word.meaning,
                 meaningEnglish = word.englishMeaning,
                 transliteration = word.transliteration,
                 illustration = word.imageKey,
@@ -103,7 +103,7 @@ object PackExerciseContent {
             }
             ReadAloudStory(
                 id = id,
-                titleTamil = story.title,
+                title = story.title,
                 titleEnglish = story.englishTitle.ifBlank { "Grade ${story.grade}" },
                 gradeLevel = "Grade ${story.grade}",
                 iconEmoji = story.icon ?: "📖",

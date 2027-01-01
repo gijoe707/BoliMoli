@@ -113,7 +113,7 @@ fun SayLetterView(
 
     // Kili: touch her for help with this letter (its sound, then an example word); she cheers when the sound is accepted
     val kili = remember { KiliHelperState(audioEngine) }
-    val kiliPlan = remember(unit.id) { KiliCoach.planForLetter(unit.text, unit.keywordTamil) }
+    val kiliPlan = remember(unit.id) { KiliCoach.planForLetter(unit.text, unit.keyword) }
     LaunchedEffect(isPassed) { if (isPassed) kili.cheer(cheer) }
 
     // Build the TTS reference sounds (this letter first, then its siblings) in the background
@@ -132,7 +132,7 @@ fun SayLetterView(
             when (speechState) {
                 is SpeechState.Listening -> {
                     isListening = true
-                    val keywordHint = exercise.targetUnit.keywordTamil
+                    val keywordHint = exercise.targetUnit.keyword
                     speechStatusText = wordFallbackNote?.let { note ->
                         if (keywordHint.isNotBlank()) note + "\n" + context.getString(R.string.ui_say_word_eg, keywordHint)
                         else note + "\n" + context.getString(R.string.ui_say_word)
@@ -238,7 +238,7 @@ fun SayLetterView(
                             recording = samples,
                             target = targetRef,
                             peers = peerRefs,
-                            requireVoicing = unit.kind == UnitKind.UYIR // vowels are always voiced; consonants may not be
+                            requireVoicing = unit.kind == UnitKind.VOWEL // vowels are always voiced; consonants may not be
                         )
                         speechLog("SoundMatch") { "'${unit.text}' -> ${result.verdict}: ${result.detail}" }
                         mainHandler.post { onAcousticResult(result) }
@@ -435,7 +435,7 @@ fun SayLetterView(
                 exercise.targetUnit.startingWords.forEach { word ->
                     WordPracticeCard(
                         word = word,
-                        onClick = { audioEngine.speakText(word.wordTamil) }
+                        onClick = { audioEngine.speakText(word.text) }
                     )
                 }
             }

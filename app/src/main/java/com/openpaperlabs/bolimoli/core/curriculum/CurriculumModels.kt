@@ -2,7 +2,8 @@ package com.openpaperlabs.bolimoli.core.curriculum
 
 import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
 
-enum class UnitKind { UYIR, MEI, UYIRMEI, AYTHAM }
+/** A vowel, a consonant, a consonant with its vowel, or a letter such as ஃ or अं that is none of them. */
+enum class UnitKind { VOWEL, CONSONANT, SYLLABLE, SPECIAL }
 
 /**
  * Single-letter word with explicit traditional Tamil meaning (ஓரெழுத்து ஒருமொழி)
@@ -10,7 +11,7 @@ enum class UnitKind { UYIR, MEI, UYIRMEI, AYTHAM }
  */
 data class SingleLetterWord(
     val letter: String,
-    val meaningTamil: String,
+    val meaning: String,
     val meaningEnglish: String,
     val transliteration: String,
     val concept: String? = conceptKey(meaningEnglish)
@@ -21,7 +22,7 @@ data class SingleLetterWord(
  * e.g. அ -> அம்மா (Mother), ஆ -> ஆடு (Goat), க -> கப்பல் (Ship)
  */
 data class StartingSoundWord(
-    val wordTamil: String,
+    val text: String,
     val wordEnglish: String,
     val startingLetter: String,
     val transliteration: String,
@@ -38,7 +39,7 @@ data class PhonicsUnit(
     val kind: UnitKind,
     val transliteration: String,
     val phonicsSound: String, // e.g. "/a/" or "/aa/" or "/ka/"
-    val keywordTamil: String,
+    val keyword: String,
     val keywordEnglish: String,
     val audioKey: String,
     val singleLetterWord: SingleLetterWord? = null,
@@ -57,12 +58,7 @@ enum class ExerciseType {
     FREEHAND_WRITING_TEST,      // Skill 4: Freehand Writing (write without template)
     SPEECH_PRECURSOR_TEST,      // Skill 5: Speech test (isolated letter sound)
     SINGLE_LETTER_MEANING_TEST, // Single-letter word meaning (ஓரெழுத்து ஒருமொழி e.g. கை=Hand, ஆ=Cow)
-    WORD_VOCABULARY_SPEECH_TEST, // Vocabulary word speech test (e.g. அம்மா, ஆடு, கப்பல்)
-    HEAR_AND_SEE,
-    LISTEN_AND_TAP_LETTER,
-    LISTEN_AND_TAP_PICTURE,
-    TRACE_LETTER,
-    SAY_LETTER
+    WORD_VOCABULARY_SPEECH_TEST  // Vocabulary word speech test (e.g. அம்மா, ஆடு, கப்பல்)
 }
 
 data class ExerciseOption(
@@ -96,7 +92,7 @@ data class LessonExercise(
 data class LetterGroup(
     val id: String,
     val groupNumber: Int,
-    val titleTamil: String,
+    val title: String,
     val titleEnglish: String,
     val units: List<PhonicsUnit>,
     val isUnlocked: Boolean = true
@@ -119,11 +115,11 @@ data class ConsonantFamily(
 }
 
 /**
- * A word of "test your knowledge". [wordTamil] and [meaningTamil] are in the learning language.
+ * A word of "test your knowledge". [text] and [meaning] are in the learning language.
  */
 data class DictionaryWord(
-    val wordTamil: String,
-    val meaningTamil: String,
+    val text: String,
+    val meaning: String,
     val meaningEnglish: String,
     val transliteration: String,
     val illustration: String = "",
@@ -136,7 +132,7 @@ data class DictionaryWord(
      * Number of visible letters (e.g., "அம்மா" -> [அ, ம், மா] -> 3 graphemes)
      */
     val graphemeCount: Int
-        get() = TamilTextSegmenter.segmentGraphemes(wordTamil).size
+        get() = TamilTextSegmenter.segmentGraphemes(text).size
 
     /**
      * Maps grapheme count directly to difficulty level (1, 2, 3, 4, 5, 6, 7+)

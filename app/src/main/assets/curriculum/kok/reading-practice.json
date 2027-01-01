@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "kok:reading",
-      "titleTamil": "पंगड वाचप १",
+      "title": "पंगड वाचप १",
       "titleEnglish": "Letters and short words",
       "groups": [
         {
           "id": "kok:group_1",
-          "titleTamil": "पंगड १",
+          "title": "पंगड १",
           "titleEnglish": "Group 1",
           "grade": 1,
           "letters": "अ क म र",
@@ -17,7 +17,7 @@
         },
         {
           "id": "kok:group_2",
-          "titleTamil": "पंगड २",
+          "title": "पंगड २",
           "titleEnglish": "Group 2",
           "grade": 1,
           "letters": "घ ज ल ब",
@@ -25,7 +25,7 @@
         },
         {
           "id": "kok:group_3",
-          "titleTamil": "पंगड ३",
+          "title": "पंगड ३",
           "titleEnglish": "Group 3",
           "grade": 1,
           "letters": "न च प त",
@@ -33,7 +33,7 @@
         },
         {
           "id": "kok:group_4",
-          "titleTamil": "पंगड ४",
+          "title": "पंगड ४",
           "titleEnglish": "Group 4",
           "grade": 1,
           "letters": "स ट ड व",
@@ -41,7 +41,7 @@
         },
         {
           "id": "kok:group_5",
-          "titleTamil": "पंगड ५",
+          "title": "पंगड ५",
           "titleEnglish": "Group 5",
           "grade": 1,
           "letters": "ख ग द फ",
@@ -49,7 +49,7 @@
         },
         {
           "id": "kok:group_6",
-          "titleTamil": "पंगड ६",
+          "title": "पंगड ६",
           "titleEnglish": "Group 6",
           "grade": 1,
           "letters": "ह थ ध श",
@@ -57,7 +57,7 @@
         },
         {
           "id": "kok:group_7",
-          "titleTamil": "पंगड ७",
+          "title": "पंगड ७",
           "titleEnglish": "Group 7",
           "grade": 1,
           "letters": "ळ ण भ य",
@@ -65,7 +65,7 @@
         },
         {
           "id": "kok:group_8",
-          "titleTamil": "तीन अक्षरां",
+          "title": "तीन अक्षरां",
           "titleEnglish": "Group 8",
           "grade": 1,
           "letters": "क म न र",
@@ -75,12 +75,12 @@
     },
     {
       "id": "kok:reading_2",
-      "titleTamil": "पंगड वाचप २",
+      "title": "पंगड वाचप २",
       "titleEnglish": "Vowel signs",
       "groups": [
         {
           "id": "kok:group_9",
-          "titleTamil": "आकार",
+          "title": "आकार",
           "titleEnglish": "Group 9",
           "grade": 2,
           "letters": "ा क म र",
@@ -88,7 +88,7 @@
         },
         {
           "id": "kok:group_10",
-          "titleTamil": "इकार ईकार",
+          "title": "इकार ईकार",
           "titleEnglish": "Group 10",
           "grade": 2,
           "letters": "ि ी द न",
@@ -96,7 +96,7 @@
         },
         {
           "id": "kok:group_11",
-          "titleTamil": "उकार ऊकार",
+          "title": "उकार ऊकार",
           "titleEnglish": "Group 11",
           "grade": 2,
           "letters": "ु ू प ल",
@@ -104,7 +104,7 @@
         },
         {
           "id": "kok:group_12",
-          "titleTamil": "एकार ऐकार",
+          "title": "एकार ऐकार",
           "titleEnglish": "Group 12",
           "grade": 2,
           "letters": "े ै श व",
@@ -112,7 +112,7 @@
         },
         {
           "id": "kok:group_13",
-          "titleTamil": "ओकार औकार",
+          "title": "ओकार औकार",
           "titleEnglish": "Group 13",
           "grade": 2,
           "letters": "ो ौ म र",
@@ -120,7 +120,7 @@
         },
         {
           "id": "kok:group_14",
-          "titleTamil": "अनुस्वार",
+          "title": "अनुस्वार",
           "titleEnglish": "Group 14",
           "grade": 2,
           "letters": "ं आ ब च",
@@ -128,7 +128,7 @@
         },
         {
           "id": "kok:group_15",
-          "titleTamil": "दोन मात्रा",
+          "title": "दोन मात्रा",
           "titleEnglish": "Group 15",
           "grade": 2,
           "letters": "ा ी ो ू",
@@ -136,7 +136,7 @@
         },
         {
           "id": "kok:group_16",
-          "titleTamil": "तीन अक्षरां",
+          "title": "तीन अक्षरां",
           "titleEnglish": "Group 16",
           "grade": 2,
           "letters": "ा ि ु ो",
@@ -146,12 +146,12 @@
     },
     {
       "id": "kok:reading_3",
-      "titleTamil": "पंगड वाचप ३",
+      "title": "पंगड वाचप ३",
       "titleEnglish": "Joined letters",
       "groups": [
         {
           "id": "kok:group_17",
-          "titleTamil": "दुपेट अक्षरां",
+          "title": "दुपेट अक्षरां",
           "titleEnglish": "Group 17",
           "grade": 3,
           "letters": "त्त च्च ल्ल क्क",
@@ -159,7 +159,7 @@
         },
         {
           "id": "kok:group_18",
-          "titleTamil": "अर्दीं अक्षरां",
+          "title": "अर्दीं अक्षरां",
           "titleEnglish": "Group 18",
           "grade": 3,
           "letters": "स्त न्म प्य श्व",
@@ -167,7 +167,7 @@
         },
         {
           "id": "kok:group_19",
-          "titleTamil": "रकाराचे रूप",
+          "title": "रकाराचे रूप",
           "titleEnglish": "Group 19",
           "grade": 3,
           "letters": "्र र्",
@@ -175,7 +175,7 @@
         },
         {
           "id": "kok:group_20",
-          "titleTamil": "जोडाक्षरां",
+          "title": "जोडाक्षरां",
           "titleEnglish": "Group 20",
           "grade": 3,
           "letters": "क्ष ज्ञ त्र श्र",
@@ -183,7 +183,7 @@
         },
         {
           "id": "kok:group_21",
-          "titleTamil": "लांब उतरां",
+          "title": "लांब उतरां",
           "titleEnglish": "Group 21",
           "grade": 3,
           "letters": "म ल य ह",
@@ -191,7 +191,7 @@
         },
         {
           "id": "kok:group_22",
-          "titleTamil": "सारके उच्चार",
+          "title": "सारके उच्चार",
           "titleEnglish": "Group 22",
           "grade": 3,
           "letters": "न ण ल ळ स श",
@@ -199,7 +199,7 @@
         },
         {
           "id": "kok:group_23",
-          "titleTamil": "च आनी ज",
+          "title": "च आनी ज",
           "titleEnglish": "Group 23",
           "grade": 3,
           "letters": "च ज झ",
@@ -209,12 +209,12 @@
     },
     {
       "id": "kok:reading_4",
-      "titleTamil": "पंगड वाचप ४",
+      "title": "पंगड वाचप ४",
       "titleEnglish": "Longer words",
       "groups": [
         {
           "id": "kok:long_1",
-          "titleTamil": "पंगड २४",
+          "title": "पंगड २४",
           "titleEnglish": "Group 24",
           "grade": 3,
           "letters": "उ ठ य त",
@@ -222,7 +222,7 @@
         },
         {
           "id": "kok:long_2",
-          "titleTamil": "पंगड २५",
+          "title": "पंगड २५",
           "titleEnglish": "Group 25",
           "grade": 3,
           "letters": "क त ज ल",
@@ -230,7 +230,7 @@
         },
         {
           "id": "kok:long_3",
-          "titleTamil": "पंगड २६",
+          "title": "पंगड २६",
           "titleEnglish": "Group 26",
           "grade": 3,
           "letters": "न र प व",
@@ -238,7 +238,7 @@
         },
         {
           "id": "kok:long_4",
-          "titleTamil": "पंगड २७",
+          "title": "पंगड २७",
           "titleEnglish": "Group 27",
           "grade": 3,
           "letters": "क त न र",
@@ -246,7 +246,7 @@
         },
         {
           "id": "kok:long_5",
-          "titleTamil": "पंगड २८",
+          "title": "पंगड २८",
           "titleEnglish": "Group 28",
           "grade": 3,
           "letters": "ल य च क",
@@ -254,7 +254,7 @@
         },
         {
           "id": "kok:long_6",
-          "titleTamil": "पंगड २९",
+          "title": "पंगड २९",
           "titleEnglish": "Group 29",
           "grade": 3,
           "letters": "र क न य",
@@ -262,7 +262,7 @@
         },
         {
           "id": "kok:long_7",
-          "titleTamil": "पंगड ३०",
+          "title": "पंगड ३०",
           "titleEnglish": "Group 30",
           "grade": 3,
           "letters": "य र न ल",

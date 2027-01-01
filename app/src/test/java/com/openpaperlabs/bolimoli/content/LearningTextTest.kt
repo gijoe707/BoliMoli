@@ -43,7 +43,7 @@ class LearningTextTest {
     @Test
     fun theLettersPutTogetherAreTheWord() {
         val texts = (TestPacks.contents(TestPacks.appFolder) + TestPacks.contents(TestPacks.sampleFolder))
-            .flatMap { c -> c.categories.flatMap { it.items }.map { it.tamil } }
+            .flatMap { c -> c.categories.flatMap { it.items }.map { it.text } }
         texts.forEach { word ->
             val whole = java.text.Normalizer.normalize(word, java.text.Normalizer.Form.NFC).filterNot { it.isWhitespace() }
             assertEquals(whole, letters(word).joinToString("").filterNot { it.isWhitespace() })

@@ -5,12 +5,12 @@
   "sections": [
     {
       "id": "consonant-groups",
-      "titleTamil": "மெய்யெழுத்துக் குழுக்கள்",
+      "title": "மெய்யெழுத்துக் குழுக்கள்",
       "titleEnglish": "Consonant groups",
       "groups": [
         {
           "id": "consonant-group-1",
-          "titleTamil": "மெய்யெழுத்துக் குழு 1",
+          "title": "மெய்யெழுத்துக் குழு 1",
           "titleEnglish": "Consonant group 1",
           "showHandwrittenReference": false,
           "letters": "ட் ப் ம்",
@@ -18,7 +18,7 @@
         },
         {
           "id": "consonant-group-2",
-          "titleTamil": "மெய்யெழுத்துக் குழு 2",
+          "title": "மெய்யெழுத்துக் குழு 2",
           "titleEnglish": "Consonant group 2",
           "showHandwrittenReference": false,
           "letters": "ச் க் த்",
@@ -26,7 +26,7 @@
         },
         {
           "id": "consonant-group-3",
-          "titleTamil": "மெய்யெழுத்துக் குழு 3",
+          "title": "மெய்யெழுத்துக் குழு 3",
           "titleEnglish": "Consonant group 3",
           "showHandwrittenReference": false,
           "letters": "ந் வ்",
@@ -34,7 +34,7 @@
         },
         {
           "id": "consonant-group-4",
-          "titleTamil": "மெய்யெழுத்துக் குழு 4",
+          "title": "மெய்யெழுத்துக் குழு 4",
           "titleEnglish": "Consonant group 4",
           "showHandwrittenReference": false,
           "letters": "ய் ர் ல்",
@@ -42,7 +42,7 @@
         },
         {
           "id": "consonant-group-5",
-          "titleTamil": "மெய்யெழுத்துக் குழு 5",
+          "title": "மெய்யெழுத்துக் குழு 5",
           "titleEnglish": "Consonant group 5",
           "showHandwrittenReference": false,
           "letters": "ன் ண் ள்",
@@ -50,7 +50,7 @@
         },
         {
           "id": "consonant-group-6",
-          "titleTamil": "மெய்யெழுத்துக் குழு 6",
+          "title": "மெய்யெழுத்துக் குழு 6",
           "titleEnglish": "Consonant group 6",
           "showHandwrittenReference": false,
           "letters": "ழ் ங் ஞ் ற்",
@@ -60,12 +60,12 @@
     },
     {
       "id": "vowel-groups",
-      "titleTamil": "உயிரெழுத்து மற்றும் உயிர்மெய் வரிசைகள்",
+      "title": "உயிரெழுத்து மற்றும் உயிர்மெய் வரிசைகள்",
       "titleEnglish": "Vowels and vowel-sign series",
       "groups": [
         {
           "id": "independent-vowels",
-          "titleTamil": "உயிரெழுத்துகள்",
+          "title": "உயிரெழுத்துகள்",
           "titleEnglish": "Independent vowels",
           "showHandwrittenReference": false,
           "letters": "அ ஆ இ ஈ உ ஊ எ ஏ ஐ ஒ ஓ ஔ",
@@ -73,7 +73,7 @@
         },
         {
           "id": "vowel-series-aa",
-          "titleTamil": "ஆ வரிசை",
+          "title": "ஆ வரிசை",
           "titleEnglish": "Aa vowel-sign series",
           "showHandwrittenReference": true,
           "letters": "கா சா டா தா பா றா யா ரா லா வா ழா ளா ஙா ஞா ணா நா மா னா",
@@ -82,7 +82,7 @@
         },
         {
           "id": "vowel-series-i",
-          "titleTamil": "இ வரிசை",
+          "title": "இ வரிசை",
           "titleEnglish": "I vowel-sign series",
           "showHandwrittenReference": true,
           "letters": "கி சி டி தி பி றி யி ரி லி வி ழி ளி ஙி ஞி ணி நி மி னி",
@@ -91,7 +91,7 @@
         },
         {
           "id": "vowel-series-ii",
-          "titleTamil": "ஈ வரிசை",
+          "title": "ஈ வரிசை",
           "titleEnglish": "Ii vowel-sign series",
           "showHandwrittenReference": true,
           "letters": "கீ சீ டீ தீ பீ றீ யீ ரீ லீ வீ ழீ ளீ ஙீ ஞீ ணீ நீ மீ னீ",
@@ -100,7 +100,7 @@
         },
         {
           "id": "vowel-series-e",
-          "titleTamil": "எ வரிசை",
+          "title": "எ வரிசை",
           "titleEnglish": "E vowel-sign series",
           "showHandwrittenReference": true,
           "letters": "கெ செ டெ தெ பெ றெ யெ ரெ லெ வெ ழெ ளெ ஙெ ஞெ ணெ நெ மெ னெ",
@@ -109,7 +109,7 @@
         },
         {
           "id": "vowel-series-ee",
-          "titleTamil": "ஏ வரிசை",
+          "title": "ஏ வரிசை",
           "titleEnglish": "Ee vowel-sign series",
           "showHandwrittenReference": true,
           "letters": "கே சே டே தே பே றே யே ரே லே வே ழே ளே ஙே ஞே ணே நே மே னே",
@@ -118,7 +118,7 @@
         },
         {
           "id": "vowel-series-ai",
-          "titleTamil": "ஐ வரிசை",
+          "title": "ஐ வரிசை",
           "titleEnglish": "Ai vowel-sign series",
           "showHandwrittenReference": true,
           "letters": "கை சை டை தை பை றை யை ரை லை வை ழை ளை ஙை ஞை ணை நை மை னை",
@@ -127,7 +127,7 @@
         },
         {
           "id": "vowel-series-o",
-          "titleTamil": "ஒ வரிசை",
+          "title": "ஒ வரிசை",
           "titleEnglish": "O vowel-sign series",
           "showHandwrittenReference": true,
           "letters": "கொ சொ டொ தொ பொ றொ யொ ரொ லொ வொ ழொ ளொ ஙொ ஞொ ணொ நொ மொ னொ",
@@ -136,7 +136,7 @@
         },
         {
           "id": "vowel-series-oo",
-          "titleTamil": "ஓ வரிசை",
+          "title": "ஓ வரிசை",
           "titleEnglish": "Oo vowel-sign series",
           "showHandwrittenReference": true,
           "letters": "கோ சோ டோ தோ போ றோ யோ ரோ லோ வோ ழோ ளோ ஙோ ஞோ ணோ நோ மோ னோ",
@@ -145,7 +145,7 @@
         },
         {
           "id": "vowel-series-u",
-          "titleTamil": "உ வரிசை",
+          "title": "உ வரிசை",
           "titleEnglish": "U vowel-sign series",
           "showHandwrittenReference": true,
           "letters": "கு சு டு து பு று யு ரு லு வு ழு ளு ஙு ஞு ணு நு மு னு",
@@ -154,7 +154,7 @@
         },
         {
           "id": "vowel-series-uu",
-          "titleTamil": "ஊ வரிசை",
+          "title": "ஊ வரிசை",
           "titleEnglish": "Uu vowel-sign series",
           "showHandwrittenReference": true,
           "letters": "கூ சூ டூ தூ பூ றூ யூ ரூ லூ வூ ழூ ளூ ஙூ ஞூ ணூ நூ மூ னூ",
@@ -165,12 +165,12 @@
     },
     {
       "id": "simple-words",
-      "titleTamil": "எளிய சொற்கள்",
+      "title": "எளிய சொற்கள்",
       "titleEnglish": "Simple words",
       "groups": [
         {
           "id": "simple-words-1",
-          "titleTamil": "எளிய சொற்கள்",
+          "title": "எளிய சொற்கள்",
           "titleEnglish": "Simple words",
           "grade": 1,
           "showHandwrittenReference": false,
@@ -181,12 +181,12 @@
     },
     {
       "id": "longer-words",
-      "titleTamil": "கூட்டெழுத்தும் நீண்ட சொற்களும்",
+      "title": "கூட்டெழுத்தும் நீண்ட சொற்களும்",
       "titleEnglish": "Doubled letters and longer words",
       "groups": [
         {
           "id": "doubled-1",
-          "titleTamil": "இரட்டித்த எழுத்துகள்",
+          "title": "இரட்டித்த எழுத்துகள்",
           "titleEnglish": "Doubled letters",
           "grade": 3,
           "showHandwrittenReference": false,
@@ -195,7 +195,7 @@
         },
         {
           "id": "doubled-2",
-          "titleTamil": "இரட்டித்த எழுத்துகள் 2",
+          "title": "இரட்டித்த எழுத்துகள் 2",
           "titleEnglish": "Doubled letters 2",
           "grade": 3,
           "showHandwrittenReference": false,
@@ -204,7 +204,7 @@
         },
         {
           "id": "partner-sounds",
-          "titleTamil": "இன எழுத்துகள்",
+          "title": "இன எழுத்துகள்",
           "titleEnglish": "Partner sounds",
           "grade": 3,
           "showHandwrittenReference": false,
@@ -213,7 +213,7 @@
         },
         {
           "id": "long-words-1",
-          "titleTamil": "நீண்ட சொற்கள்",
+          "title": "நீண்ட சொற்கள்",
           "titleEnglish": "Long words",
           "grade": 3,
           "showHandwrittenReference": false,
@@ -222,7 +222,7 @@
         },
         {
           "id": "alike-l",
-          "titleTamil": "ல ள ழ",
+          "title": "ல ள ழ",
           "titleEnglish": "Sounds that look alike: l",
           "grade": 3,
           "showHandwrittenReference": false,
@@ -231,7 +231,7 @@
         },
         {
           "id": "alike-n-r",
-          "titleTamil": "ர ற, ந ன ண",
+          "title": "ர ற, ந ன ண",
           "titleEnglish": "Sounds that look alike: r and n",
           "grade": 3,
           "showHandwrittenReference": false,

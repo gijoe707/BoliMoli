@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "mni:reading",
-      "titleTamil": "ꯄꯥꯕꯒꯤ ꯊꯧꯔꯥꯡ",
+      "title": "ꯄꯥꯕꯒꯤ ꯊꯧꯔꯥꯡ",
       "titleEnglish": "Reading practice",
       "groups": [
         {
           "id": "mni:group_1",
-          "titleTamil": "ꯑꯍꯥꯟꯕ ꯃꯌꯦꯛ",
+          "title": "ꯑꯍꯥꯟꯕ ꯃꯌꯦꯛ",
           "titleEnglish": "First letters",
           "grade": 1,
           "letters": "ꯑ ꯀ ꯀꯥ ꯃ ꯃꯥ ꯛ",

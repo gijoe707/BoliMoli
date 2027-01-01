@@ -59,7 +59,7 @@ class LetterDrillController(
     private val units: List<PhonicsUnit> = letters.map { letter ->
         val wanted = Normalizer.normalize(letter, Normalizer.Form.NFC)
         curriculum.units.firstOrNull { Normalizer.normalize(it.text, Normalizer.Form.NFC) == wanted }
-            ?: PhonicsUnit("letter:$wanted", wanted, UnitKind.UYIRMEI, "", "", "", "", "")
+            ?: PhonicsUnit("letter:$wanted", wanted, UnitKind.SYLLABLE, "", "", "", "", "")
     }
 
     /** The letters each letter's sound is compared with (its siblings, without its short/long twin). */
@@ -218,7 +218,7 @@ class LetterDrillController(
                             recording = samples,
                             target = targetRef,
                             peers = peerRefs,
-                            requireVoicing = unit.kind == UnitKind.UYIR // as in the lessons
+                            requireVoicing = unit.kind == UnitKind.VOWEL // as in the lessons
                         )
                         speechLog(TAG) { "'${unit.text}' -> ${result.verdict}: ${result.detail}" }
                         handler.post {
@@ -446,7 +446,7 @@ class LetterDrillController(
             return
         }
         if (!finished) score.help()
-        kili.help("letter:${unit.id}", KiliCoach.planForLetter(unit.text, unit.keywordTamil))
+        kili.help("letter:${unit.id}", KiliCoach.planForLetter(unit.text, unit.keyword))
     }
 
     // ---- references ---------------------------------------------------------------------------

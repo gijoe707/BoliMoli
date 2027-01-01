@@ -360,10 +360,10 @@ class SpeechRecognizerEngine(
             val targetText = Normalizer.normalize(unit.text.trim(), Normalizer.Form.NFC)
             val targetTranslit = unit.transliteration.trim().lowercase()
             val phonicsSound = unit.phonicsSound.replace("/", "").trim().lowercase()
-            val keywordTamil = Normalizer.normalize(unit.keywordTamil.trim(), Normalizer.Form.NFC)
+            val keyword = Normalizer.normalize(unit.keyword.trim(), Normalizer.Form.NFC)
             val keywordEnglish = unit.keywordEnglish.trim().lowercase()
-            val startingWordsTamil: Set<String> = unit.startingWords.map {
-                Normalizer.normalize(it.wordTamil, Normalizer.Form.NFC)
+            val startingWords: Set<String> = unit.startingWords.map {
+                Normalizer.normalize(it.text, Normalizer.Form.NFC)
             }.toSet()
             val startingWordsEnglish = unit.startingWords.map { it.wordEnglish.lowercase() }.toSet()
 
@@ -375,8 +375,8 @@ class SpeechRecognizerEngine(
                 val candLower = candStr.lowercase()
 
                 if (candStr == targetText || candLower == targetTranslit || candLower == phonicsSound) return true
-                if (candStr == keywordTamil || candLower == keywordEnglish
-                    || candStr in startingWordsTamil || candLower in startingWordsEnglish) return true
+                if (candStr == keyword || candLower == keywordEnglish
+                    || candStr in startingWords || candLower in startingWordsEnglish) return true
 
                 val words = candStr.split(" ").map { it.trim() }.filter { it.isNotEmpty() }
                 for (word in words) {
@@ -384,8 +384,8 @@ class SpeechRecognizerEngine(
                     val wordLower = wordNfc.lowercase()
 
                     if (wordNfc == targetText) return true
-                    if (wordNfc == keywordTamil || wordLower == keywordEnglish
-                        || wordNfc in startingWordsTamil || wordLower in startingWordsEnglish) return true
+                    if (wordNfc == keyword || wordLower == keywordEnglish
+                        || wordNfc in startingWords || wordLower in startingWordsEnglish) return true
 
                     if (letters(wordNfc).firstOrNull() == targetText) return true
 
@@ -396,7 +396,7 @@ class SpeechRecognizerEngine(
                     val wordTranslit = TamilTransliteration.transliterateWord(wordGraphemes).lowercase()
                     if (isStrictTransliterationMatch(wordTranslit, targetTranslit)) return true
 
-                    if (unit.kind == com.openpaperlabs.bolimoli.core.curriculum.UnitKind.UYIR && targetText != "அ") {
+                    if (unit.kind == com.openpaperlabs.bolimoli.core.curriculum.UnitKind.VOWEL && targetText != "அ") {
                         if (wordGraphemes.any { g -> g.vowelSign == targetText && g.text.length > 1 }) return true
                     }
                 }
@@ -481,7 +481,7 @@ class SpeechRecognizerEngine(
             if (sound.isNotEmpty()) forms += sound
             LATIN_SOUND_SPELLINGS[translit]?.let { forms += it }
             LATIN_SOUND_SPELLINGS[sound]?.let { forms += it }
-            if (unit.kind == com.openpaperlabs.bolimoli.core.curriculum.UnitKind.MEI && translit.isNotEmpty()) {
+            if (unit.kind == com.openpaperlabs.bolimoli.core.curriculum.UnitKind.CONSONANT && translit.isNotEmpty()) {
                 // The carrier syllable a mei is said with (see TamilSpeechText): "l" -> "il", "ill"; "n" -> "in"
                 forms += "i$translit"
                 forms += "i$translit$translit"

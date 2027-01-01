@@ -76,7 +76,7 @@ fun VocabularyWordSpeechView(
     val cheer = stringResource(R.string.ui_guide_praise)
     val guide = rememberGuideVoice(audioEngine)
     val word = exercise.targetWord ?: exercise.targetUnit.startingWords.firstOrNull()
-    val targetWordText = word?.wordTamil ?: exercise.targetUnit.keywordTamil
+    val targetWordText = word?.text ?: exercise.targetUnit.keyword
 
     var isListening by remember(exercise.id, targetWordText) { mutableStateOf(false) }
     var speechStatusText by remember(exercise.id, targetWordText) {

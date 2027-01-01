@@ -176,7 +176,7 @@ fun SingleLetterMeaningView(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = stringResource(R.string.ui_meaning, singleWord?.meaningTamil.orEmpty()),
+                    text = stringResource(R.string.ui_meaning, singleWord?.meaning.orEmpty()),
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     color = BoliTextPrimaryLight

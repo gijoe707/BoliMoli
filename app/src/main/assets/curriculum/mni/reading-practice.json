@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "mni:reading",
-      "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯄꯥꯕ ꯱",
+      "title": "ꯀꯥꯡꯂꯨꯞ ꯄꯥꯕ ꯱",
       "titleEnglish": "Letters and short words",
       "groups": [
         {
           "id": "mni:group_1",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯱",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯱",
           "titleEnglish": "Group 1",
           "grade": 1,
           "letters": "ꯀ ꯃ ꯅ ꯉ",
@@ -17,7 +17,7 @@
         },
         {
           "id": "mni:group_2",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯲",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯲",
           "titleEnglish": "Group 2",
           "grade": 1,
           "letters": "ꯄ ꯂ ꯁ ꯇ",
@@ -25,7 +25,7 @@
         },
         {
           "id": "mni:group_3",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯳",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯳",
           "titleEnglish": "Group 3",
           "grade": 1,
           "letters": "ꯌ ꯍ ꯈ ꯊ",
@@ -33,7 +33,7 @@
         },
         {
           "id": "mni:group_4",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯴",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯴",
           "titleEnglish": "Group 4",
           "grade": 1,
           "letters": "ꯆ ꯋ ꯔ ꯕ",
@@ -41,7 +41,7 @@
         },
         {
           "id": "mni:group_5",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯵",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯵",
           "titleEnglish": "Group 5",
           "grade": 1,
           "letters": "ꯑ ꯏ ꯎ",
@@ -49,7 +49,7 @@
         },
         {
           "id": "mni:group_6",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯶",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯶",
           "titleEnglish": "Group 6",
           "grade": 1,
           "letters": "ꯒ ꯖ ꯗ",
@@ -57,7 +57,7 @@
         },
         {
           "id": "mni:group_7",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯷",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯷",
           "titleEnglish": "Group 7",
           "grade": 1,
           "letters": "ꯛ ꯜ ꯝ",
@@ -65,7 +65,7 @@
         },
         {
           "id": "mni:group_8",
-          "titleTamil": "ꯃꯌꯦꯛ ꯑꯍꯨꯝ",
+          "title": "ꯃꯌꯦꯛ ꯑꯍꯨꯝ",
           "titleEnglish": "Group 8",
           "grade": 1,
           "letters": "ꯃ ꯅ ꯂ",
@@ -75,12 +75,12 @@
     },
     {
       "id": "mni:reading_2",
-      "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯄꯥꯕ ꯲",
+      "title": "ꯀꯥꯡꯂꯨꯞ ꯄꯥꯕ ꯲",
       "titleEnglish": "Vowel signs",
       "groups": [
         {
           "id": "mni:group_9",
-          "titleTamil": "ꯥ",
+          "title": "ꯥ",
           "titleEnglish": "Group 9",
           "grade": 2,
           "letters": "ꯥ ꯀ ꯃ ꯁ",
@@ -88,7 +88,7 @@
         },
         {
           "id": "mni:group_10",
-          "titleTamil": "ꯤ",
+          "title": "ꯤ",
           "titleEnglish": "Group 10",
           "grade": 2,
           "letters": "ꯤ ꯃ ꯆ ꯍ",
@@ -96,7 +96,7 @@
         },
         {
           "id": "mni:group_11",
-          "titleTamil": "ꯨ",
+          "title": "ꯨ",
           "titleEnglish": "Group 11",
           "grade": 2,
           "letters": "ꯨ ꯌ ꯄ ꯅ",
@@ -104,7 +104,7 @@
         },
         {
           "id": "mni:group_12",
-          "titleTamil": "ꯦ",
+          "title": "ꯦ",
           "titleEnglish": "Group 12",
           "grade": 2,
           "letters": "ꯦ ꯂ ꯌ ꯆ",
@@ -112,7 +112,7 @@
         },
         {
           "id": "mni:group_13",
-          "titleTamil": "ꯣ",
+          "title": "ꯣ",
           "titleEnglish": "Group 13",
           "grade": 2,
           "letters": "ꯣ ꯀ ꯌ ꯈ",
@@ -120,7 +120,7 @@
         },
         {
           "id": "mni:group_14",
-          "titleTamil": "ꯩ",
+          "title": "ꯩ",
           "titleEnglish": "Group 14",
           "grade": 2,
           "letters": "ꯩ ꯀ ꯂ ꯃ",
@@ -128,7 +128,7 @@
         },
         {
           "id": "mni:group_15",
-          "titleTamil": "ꯪ",
+          "title": "ꯪ",
           "titleEnglish": "Group 15",
           "grade": 2,
           "letters": "ꯪ ꯂ ꯌ",
@@ -136,7 +136,7 @@
         },
         {
           "id": "mni:group_16",
-          "titleTamil": "ꯃꯇꯦꯛ ꯑꯅꯤ",
+          "title": "ꯃꯇꯦꯛ ꯑꯅꯤ",
           "titleEnglish": "Group 16",
           "grade": 2,
           "letters": "ꯥ ꯤ ꯨ",
@@ -146,12 +146,12 @@
     },
     {
       "id": "mni:reading_3",
-      "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯄꯥꯕ ꯳",
+      "title": "ꯀꯥꯡꯂꯨꯞ ꯄꯥꯕ ꯳",
       "titleEnglish": "Joined letters",
       "groups": [
         {
           "id": "mni:group_17",
-          "titleTamil": "ꯛ ꯟ ꯠ",
+          "title": "ꯛ ꯟ ꯠ",
           "titleEnglish": "Group 17",
           "grade": 3,
           "letters": "ꯛ ꯟ ꯠ",
@@ -159,7 +159,7 @@
         },
         {
           "id": "mni:group_18",
-          "titleTamil": "ꯞ ꯝ",
+          "title": "ꯞ ꯝ",
           "titleEnglish": "Group 18",
           "grade": 3,
           "letters": "ꯞ ꯝ ꯔ",
@@ -167,7 +167,7 @@
         },
         {
           "id": "mni:group_19",
-          "titleTamil": "꯭",
+          "title": "꯭",
           "titleEnglish": "Group 19",
           "grade": 3,
           "letters": "꯭ ꯀ ꯁ",
@@ -175,7 +175,7 @@
         },
         {
           "id": "mni:group_20",
-          "titleTamil": "ꯁꯥꯡꯕ ꯋꯥꯍꯩ",
+          "title": "ꯁꯥꯡꯕ ꯋꯥꯍꯩ",
           "titleEnglish": "Group 20",
           "grade": 3,
           "letters": "ꯊ ꯃ ꯆ",
@@ -183,7 +183,7 @@
         },
         {
           "id": "mni:group_21",
-          "titleTamil": "ꯃꯥꯟꯅꯕ ꯈꯣꯟꯊꯣꯛ",
+          "title": "ꯃꯥꯟꯅꯕ ꯈꯣꯟꯊꯣꯛ",
           "titleEnglish": "Group 21",
           "grade": 3,
           "letters": "ꯇ ꯊ ꯗ",
@@ -191,7 +191,7 @@
         },
         {
           "id": "mni:group_22",
-          "titleTamil": "ꯀ ꯈ ꯒ",
+          "title": "ꯀ ꯈ ꯒ",
           "titleEnglish": "Group 22",
           "grade": 3,
           "letters": "ꯀ ꯈ ꯒ",
@@ -201,12 +201,12 @@
     },
     {
       "id": "mni:reading_4",
-      "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯄꯥꯕ ꯴",
+      "title": "ꯀꯥꯡꯂꯨꯞ ꯄꯥꯕ ꯴",
       "titleEnglish": "Longer words",
       "groups": [
         {
           "id": "mni:long_1",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯲꯳",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯲꯳",
           "titleEnglish": "Group 23",
           "grade": 3,
           "letters": "ꯕ ꯂ ꯑ ꯊ",
@@ -214,7 +214,7 @@
         },
         {
           "id": "mni:long_2",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯲꯴",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯲꯴",
           "titleEnglish": "Group 24",
           "grade": 3,
           "letters": "ꯑ ꯃ ꯂ ꯕ ꯗ ꯒ ꯀ ꯌ ꯏ ꯇ ꯅ ꯝ ꯊ ꯐ ꯟ ꯄ ꯈ ꯛ",
@@ -222,7 +222,7 @@
         },
         {
           "id": "mni:long_3",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯲꯵",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯲꯵",
           "titleEnglish": "Group 25",
           "grade": 3,
           "letters": "ꯇ ꯕ ꯑ ꯁ ꯂ ꯈ ꯒ ꯎ ꯃ ꯍ ꯅ ꯀ ꯝ ꯋ ꯐ ꯏ ꯄ ꯔ ꯆ ꯡ ꯟ",
@@ -230,7 +230,7 @@
         },
         {
           "id": "mni:long_4",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯲꯶",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯲꯶",
           "titleEnglish": "Group 26",
           "grade": 3,
           "letters": "ꯑ ꯃ ꯒ ꯐ ꯝ ꯏ ꯅ ꯗ ꯡ ꯌ ꯕ ꯍ ꯁ ꯆ ꯜ ꯂ ꯀ ꯈ ꯟ ꯄ ꯛ ꯠ ꯊ",
@@ -238,7 +238,7 @@
         },
         {
           "id": "mni:long_5",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯲꯷",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯲꯷",
           "titleEnglish": "Group 27",
           "grade": 3,
           "letters": "ꯎ ꯠ ꯂ ꯃ ꯗ ꯁ ꯅ ꯑ ꯏ ꯕ ꯔ ꯝ ꯆ ꯄ ꯊ ꯀ ꯇ ꯒ ꯡ ꯟ ꯛ ꯋ ꯍ ꯈ",
@@ -246,7 +246,7 @@
         },
         {
           "id": "mni:long_6",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯲꯸",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯲꯸",
           "titleEnglish": "Group 28",
           "grade": 3,
           "letters": "ꯑ ꯃ ꯗ ꯄ ꯟ ꯕ ꯁ ꯛ ꯇ ꯅ ꯂ ꯐ ꯝ ꯔ ꯀ ꯍ ꯆ ꯌ ꯖ ꯏ ꯠ ꯡ ꯉ ꯒ ꯊ",
@@ -254,7 +254,7 @@
         },
         {
           "id": "mni:long_7",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯲꯹",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯲꯹",
           "titleEnglish": "Group 29",
           "grade": 3,
           "letters": "ꯐ ꯔ ꯞ ꯏ ꯂ ꯁ ꯑ ꯕ ꯇ ꯠ ꯗ ꯀ ꯌ ꯃ ꯡ ꯉ ꯟ ꯅ ꯆ ꯍ ꯒ ꯈ ꯝ ꯜ ꯎ ꯛ ꯋ ꯊ ꯖ",
@@ -262,7 +262,7 @@
         },
         {
           "id": "mni:long_8",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯳꯰",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯳꯰",
           "titleEnglish": "Group 30",
           "grade": 3,
           "letters": "ꯃ ꯌ ꯝ ꯏ ꯟ ꯅ ꯊ ꯒ ꯆ ꯍ ꯗ ꯈ ꯄ ꯞ ꯇ ꯕ ꯠ ꯑ ꯋ ꯔ ꯡ ꯛ ꯀ ꯁ ꯂ",
@@ -270,7 +270,7 @@
         },
         {
           "id": "mni:long_9",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯳꯱",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯳꯱",
           "titleEnglish": "Group 31",
           "grade": 3,
           "letters": "ꯃ ꯌ ꯝ ꯅ ꯇ ꯗ ꯑ ꯀ ꯞ ꯄ ꯔ ꯁ ꯛ ꯍ ꯏ ꯡ ꯂ ꯈ ꯒ ꯠ ꯟ",
@@ -278,7 +278,7 @@
         },
         {
           "id": "mni:long_10",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯳꯲",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯳꯲",
           "titleEnglish": "Group 32",
           "grade": 3,
           "letters": "ꯂ ꯄ ꯛ ꯀ ꯑ ꯇ ꯞ ꯃ ꯔ ꯗ ꯍ ꯟ ꯕ ꯅ ꯡ ꯁ ꯝ ꯒ ꯠ ꯖ ꯏ ꯈ ꯋ",
@@ -286,7 +286,7 @@
         },
         {
           "id": "mni:long_11",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯳꯳",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯳꯳",
           "titleEnglish": "Group 33",
           "grade": 3,
           "letters": "ꯑ ꯆ ꯝ ꯕ ꯀ ꯔ ꯅ ꯃ ꯈ ꯏ ꯟ ꯗ ꯌ ꯄ ꯍ ꯁ ꯒ ꯉ ꯜ ꯡ ꯇ ꯖ ꯛ ꯐ ꯠ ꯂ",
@@ -294,7 +294,7 @@
         },
         {
           "id": "mni:long_12",
-          "titleTamil": "ꯀꯥꯡꯂꯨꯞ ꯳꯴",
+          "title": "ꯀꯥꯡꯂꯨꯞ ꯳꯴",
           "titleEnglish": "Group 34",
           "grade": 3,
           "letters": "ꯃ ꯂ ꯑ ꯏ ꯄ ꯔ ꯕ ꯀ ꯒ ꯝ ꯈ ꯋ ꯗ ꯅ ꯠ ꯌ ꯟ ꯖ ꯞ ꯇ ꯆ ꯎ ꯛ ꯜ ꯡ ꯉ",

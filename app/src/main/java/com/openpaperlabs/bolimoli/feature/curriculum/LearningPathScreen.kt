@@ -100,7 +100,7 @@ fun LearningPathScreen(
     onStartCustomReader: () -> Unit,
     onStartVocabularySpeech: () -> Unit,
     onStartTestKnowledge: () -> Unit,
-    onStartTamilReadingPractice: () -> Unit,
+    onStartReadingPractice: () -> Unit,
     /** Null when the language has no songs or phrases: the stop is left out. */
     onOpenSongs: (() -> Unit)? = null,
     onOpenTalk: (() -> Unit)? = null,
@@ -137,7 +137,7 @@ fun LearningPathScreen(
         MapLand(
             title = stringResource(R.string.land_blending_name),
             stops = listOf(
-                PathStop(StopIcon.Reading, marks.readingTitle, stringResource(R.string.ui_stop_reading), stopProgress[2], onStartTamilReadingPractice, scriptFont),
+                PathStop(StopIcon.Reading, marks.readingTitle, stringResource(R.string.ui_stop_reading), stopProgress[2], onStartReadingPractice, scriptFont),
                 PathStop(StopIcon.Vocabulary, marks.wordTitle, stringResource(R.string.ui_stop_vocabulary), stopProgress[3], onStartVocabularySpeech, scriptFont)
             )
         ),

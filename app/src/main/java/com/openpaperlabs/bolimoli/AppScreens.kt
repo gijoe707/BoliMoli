@@ -19,7 +19,7 @@ import com.openpaperlabs.bolimoli.feature.curriculum.ConsonantsScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.LanguageContent
 import com.openpaperlabs.bolimoli.feature.curriculum.LearningPathScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.LessonScreen
-import com.openpaperlabs.bolimoli.feature.curriculum.TamilReadingPracticeScreen
+import com.openpaperlabs.bolimoli.feature.curriculum.ReadingPracticeScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.TestYourKnowledgeScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.VocabularySpeechScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.VowelsScreen
@@ -136,7 +136,7 @@ fun AppScreenContent(
                 onStartTestKnowledge = {
                     currentScreen = AppScreen.TEST_KNOWLEDGE
                 },
-                onStartTamilReadingPractice = {
+                onStartReadingPractice = {
                     currentScreen = AppScreen.TAMIL_READING_PRACTICE
                 },
                 onOpenSongs = if (AppScreen.SONGS in hiddenScreens) null else {
@@ -375,7 +375,7 @@ fun AppScreenContent(
 
         AppScreen.TAMIL_READING_PRACTICE -> {
             key(activeLearningLanguageId) {
-                TamilReadingPracticeScreen(
+                ReadingPracticeScreen(
                     pack = content.reading,
                     usesTamilFont = content.isTamil,
                     speechLocale = content.pack.speech.sttLocale,

@@ -83,7 +83,7 @@ fun HearAndSeeView(
         Spacer(modifier = Modifier.height(24.dp))
 
         Text(
-            text = stringResource(R.string.ui_keyword, exercise.targetUnit.keywordTamil, exercise.targetUnit.startingWords.firstOrNull()?.let { LocalMeanings.current.of(it.concept, it.wordEnglish) } ?: exercise.targetUnit.keywordEnglish),
+            text = stringResource(R.string.ui_keyword, exercise.targetUnit.keyword, exercise.targetUnit.startingWords.firstOrNull()?.let { LocalMeanings.current.of(it.concept, it.wordEnglish) } ?: exercise.targetUnit.keywordEnglish),
             fontSize = 20.sp,
             fontWeight = FontWeight.Medium,
             color = BoliTextSecondaryLight

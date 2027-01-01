@@ -41,10 +41,10 @@ class MeaningsTest {
         TestPacks.contents(TestPacks.appFolder).forEach { content ->
             repeat(20) {
                 content.quizWords().forEach { word ->
-                    val choices = content.quizChoices(word) { it.meaningTamil.ifBlank { it.meaningEnglish } }
-                    assertEquals(1, choices.count { it.wordTamil == word.wordTamil })
+                    val choices = content.quizChoices(word) { it.meaning.ifBlank { it.meaningEnglish } }
+                    assertEquals(1, choices.count { it.text == word.text })
                     assertTrue(choices.size in 2..4)
-                    assertEquals(choices.size, choices.map { it.meaningTamil.ifBlank { it.meaningEnglish } }.toSet().size)
+                    assertEquals(choices.size, choices.map { it.meaning.ifBlank { it.meaningEnglish } }.toSet().size)
                 }
             }
         }

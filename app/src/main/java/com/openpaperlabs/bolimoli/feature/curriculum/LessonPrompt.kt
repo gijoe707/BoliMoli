@@ -19,7 +19,7 @@ internal fun lessonPrompt(context: android.content.Context, exercise: LessonExer
         ExerciseType.FREEHAND_WRITING_TEST -> context.getString(R.string.ui_prompt_write, unit.text)
         ExerciseType.SPEECH_PRECURSOR_TEST -> context.getString(R.string.ui_prompt_say, unit.soundLabel)
         ExerciseType.SINGLE_LETTER_MEANING_TEST -> exercise.singleLetterWord?.let {
-            context.getString(R.string.ui_prompt_meaning, it.letter, meanings.of(it.concept, it.meaningEnglish), it.meaningTamil)
+            context.getString(R.string.ui_prompt_meaning, it.letter, meanings.of(it.concept, it.meaningEnglish), it.meaning)
         }.orEmpty()
         else -> exercise.promptText
     }

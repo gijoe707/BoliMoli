@@ -9,7 +9,7 @@ data class ReadAloudSentence(
 
 data class ReadAloudStory(
     val id: String,
-    val titleTamil: String,
+    val title: String,
     val titleEnglish: String,
     val gradeLevel: String,
     val iconEmoji: String,

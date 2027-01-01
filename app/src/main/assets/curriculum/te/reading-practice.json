@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "te:reading",
-      "titleTamil": "చదువు అభ్యాసం 1",
+      "title": "చదువు అభ్యాసం 1",
       "titleEnglish": "Letters and short words",
       "groups": [
         {
           "id": "te:letters",
-          "titleTamil": "గుంపు 1",
+          "title": "గుంపు 1",
           "titleEnglish": "Group 1",
           "grade": 1,
           "letters": "అ ల క ప",
@@ -17,7 +17,7 @@
         },
         {
           "id": "te:group_2",
-          "titleTamil": "గుంపు 2",
+          "title": "గుంపు 2",
           "titleEnglish": "Group 2",
           "grade": 1,
           "letters": "వ డ న గ",
@@ -25,7 +25,7 @@
         },
         {
           "id": "te:group_3",
-          "titleTamil": "గుంపు 3",
+          "title": "గుంపు 3",
           "titleEnglish": "Group 3",
           "grade": 1,
           "letters": "మ ర త ట",
@@ -33,7 +33,7 @@
         },
         {
           "id": "te:group_4",
-          "titleTamil": "గుంపు 4",
+          "title": "గుంపు 4",
           "titleEnglish": "Group 4",
           "grade": 1,
           "letters": "ద స జ బ",
@@ -41,7 +41,7 @@
         },
         {
           "id": "te:group_5",
-          "titleTamil": "గుంపు 5",
+          "title": "గుంపు 5",
           "titleEnglish": "Group 5",
           "grade": 1,
           "letters": "చ హ ళ శ",
@@ -49,7 +49,7 @@
         },
         {
           "id": "te:group_6",
-          "titleTamil": "గుంపు 6",
+          "title": "గుంపు 6",
           "titleEnglish": "Group 6",
           "grade": 1,
           "letters": "ఇ ఉ ఎ ఒ",
@@ -57,7 +57,7 @@
         },
         {
           "id": "te:group_7",
-          "titleTamil": "గుంపు 7",
+          "title": "గుంపు 7",
           "titleEnglish": "Group 7",
           "grade": 1,
           "letters": "ఆ ఈ ఊ ఏ",
@@ -65,7 +65,7 @@
         },
         {
           "id": "te:group_8",
-          "titleTamil": "మూడు అక్షరాలు",
+          "title": "మూడు అక్షరాలు",
           "titleEnglish": "Group 8",
           "grade": 1,
           "letters": "క మ ల న",
@@ -75,12 +75,12 @@
     },
     {
       "id": "te:reading_2",
-      "titleTamil": "చదువు అభ్యాసం 2",
+      "title": "చదువు అభ్యాసం 2",
       "titleEnglish": "Vowel signs",
       "groups": [
         {
           "id": "te:group_9",
-          "titleTamil": "ఆ గుణింతం",
+          "title": "ఆ గుణింతం",
           "titleEnglish": "Group 9",
           "grade": 2,
           "letters": "ా క ట త",
@@ -88,7 +88,7 @@
         },
         {
           "id": "te:group_10",
-          "titleTamil": "ఇ ఈ గుణింతాలు",
+          "title": "ఇ ఈ గుణింతాలు",
           "titleEnglish": "Group 10",
           "grade": 2,
           "letters": "ి ీ ప ల",
@@ -96,7 +96,7 @@
         },
         {
           "id": "te:group_11",
-          "titleTamil": "ఉ ఊ గుణింతాలు",
+          "title": "ఉ ఊ గుణింతాలు",
           "titleEnglish": "Group 11",
           "grade": 2,
           "letters": "ు ూ ప ల",
@@ -104,7 +104,7 @@
         },
         {
           "id": "te:group_12",
-          "titleTamil": "ఎ ఏ గుణింతాలు",
+          "title": "ఎ ఏ గుణింతాలు",
           "titleEnglish": "Group 12",
           "grade": 2,
           "letters": "ె ే చ మ",
@@ -112,7 +112,7 @@
         },
         {
           "id": "te:group_13",
-          "titleTamil": "ఒ ఓ గుణింతాలు",
+          "title": "ఒ ఓ గుణింతాలు",
           "titleEnglish": "Group 13",
           "grade": 2,
           "letters": "ొ ో క ట",
@@ -120,7 +120,7 @@
         },
         {
           "id": "te:group_14",
-          "titleTamil": "ఐ ఔ గుణింతాలు",
+          "title": "ఐ ఔ గుణింతాలు",
           "titleEnglish": "Group 14",
           "grade": 2,
           "letters": "ై ౌ ప గ",
@@ -128,7 +128,7 @@
         },
         {
           "id": "te:group_15",
-          "titleTamil": "సున్న",
+          "title": "సున్న",
           "titleEnglish": "Group 15",
           "grade": 2,
           "letters": "ం అ బ",
@@ -136,7 +136,7 @@
         },
         {
           "id": "te:group_16",
-          "titleTamil": "రెండు గుణింతాలు",
+          "title": "రెండు గుణింతాలు",
           "titleEnglish": "Group 16",
           "grade": 2,
           "letters": "ా ి ు ె",
@@ -146,12 +146,12 @@
     },
     {
       "id": "te:reading_3",
-      "titleTamil": "చదువు అభ్యాసం 3",
+      "title": "చదువు అభ్యాసం 3",
       "titleEnglish": "Joined letters",
       "groups": [
         {
           "id": "te:group_17",
-          "titleTamil": "ద్విత్వాక్షరాలు",
+          "title": "ద్విత్వాక్షరాలు",
           "titleEnglish": "Group 17",
           "grade": 3,
           "letters": "క్క ప్ప ట్ట న్న",
@@ -159,7 +159,7 @@
         },
         {
           "id": "te:group_18",
-          "titleTamil": "సంయుక్తాక్షరాలు",
+          "title": "సంయుక్తాక్షరాలు",
           "titleEnglish": "Group 18",
           "grade": 3,
           "letters": "స్త ప్ర ర్య క్ష",
@@ -167,7 +167,7 @@
         },
         {
           "id": "te:group_19",
-          "titleTamil": "ఒత్తులు",
+          "title": "ఒత్తులు",
           "titleEnglish": "Group 19",
           "grade": 3,
           "letters": "్ క ర మ",
@@ -175,7 +175,7 @@
         },
         {
           "id": "te:group_20",
-          "titleTamil": "పెద్ద పదాలు",
+          "title": "పెద్ద పదాలు",
           "titleEnglish": "Group 20",
           "grade": 3,
           "letters": "స త ర ల",
@@ -183,7 +183,7 @@
         },
         {
           "id": "te:group_21",
-          "titleTamil": "మహాప్రాణాలు",
+          "title": "మహాప్రాణాలు",
           "titleEnglish": "Group 21",
           "grade": 3,
           "letters": "ఖ ఘ ధ భ",
@@ -191,7 +191,7 @@
         },
         {
           "id": "te:group_22",
-          "titleTamil": "పోలిన ధ్వనులు",
+          "title": "పోలిన ధ్వనులు",
           "titleEnglish": "Group 22",
           "grade": 3,
           "letters": "ల ళ స శ",
@@ -201,12 +201,12 @@
     },
     {
       "id": "te:reading_4",
-      "titleTamil": "చదువు అభ్యాసం 4",
+      "title": "చదువు అభ్యాసం 4",
       "titleEnglish": "Longer words",
       "groups": [
         {
           "id": "te:long_1",
-          "titleTamil": "గుంపు 23",
+          "title": "గుంపు 23",
           "titleEnglish": "Group 23",
           "grade": 3,
           "letters": "న గ ప క",
@@ -214,7 +214,7 @@
         },
         {
           "id": "te:long_2",
-          "titleTamil": "గుంపు 24",
+          "title": "గుంపు 24",
           "titleEnglish": "Group 24",
           "grade": 3,
           "letters": "వ త ళ ద",
@@ -222,7 +222,7 @@
         },
         {
           "id": "te:long_3",
-          "titleTamil": "గుంపు 25",
+          "title": "గుంపు 25",
           "titleEnglish": "Group 25",
           "grade": 3,
           "letters": "ల న క త",
@@ -230,7 +230,7 @@
         },
         {
           "id": "te:long_4",
-          "titleTamil": "గుంపు 26",
+          "title": "గుంపు 26",
           "titleEnglish": "Group 26",
           "grade": 3,
           "letters": "న ద గ వ",
@@ -238,7 +238,7 @@
         },
         {
           "id": "te:long_5",
-          "titleTamil": "గుంపు 27",
+          "title": "గుంపు 27",
           "titleEnglish": "Group 27",
           "grade": 3,
           "letters": "ప న ద త",
@@ -246,7 +246,7 @@
         },
         {
           "id": "te:long_6",
-          "titleTamil": "గుంపు 28",
+          "title": "గుంపు 28",
           "titleEnglish": "Group 28",
           "grade": 3,
           "letters": "క న ర డ",
@@ -254,7 +254,7 @@
         },
         {
           "id": "te:long_7",
-          "titleTamil": "గుంపు 29",
+          "title": "గుంపు 29",
           "titleEnglish": "Group 29",
           "grade": 3,
           "letters": "న క డ ప",

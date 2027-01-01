@@ -36,9 +36,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openpaperlabs.bolimoli.R
-import com.openpaperlabs.bolimoli.core.curriculum.TamilReadingPracticeGroup
-import com.openpaperlabs.bolimoli.core.curriculum.TamilReadingPracticePack
-import com.openpaperlabs.bolimoli.core.curriculum.TamilReadingPracticeRepository
+import com.openpaperlabs.bolimoli.core.curriculum.ReadingPracticeGroup
+import com.openpaperlabs.bolimoli.core.curriculum.ReadingPracticePack
+import com.openpaperlabs.bolimoli.core.curriculum.ReadingPracticeRepository
 import com.openpaperlabs.bolimoli.core.language.LoadedPack
 import com.openpaperlabs.bolimoli.feature.readaloud.LetterDrillPlayer
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadAloudSentence
@@ -74,8 +74,8 @@ private const val WORDS_PER_ROW = 6
  *  2. the made-up words built from them ([ReadAlongPlayer] in drill mode).
  */
 @Composable
-fun TamilReadingPracticeScreen(
-    pack: TamilReadingPracticePack,
+fun ReadingPracticeScreen(
+    pack: ReadingPracticePack,
     usesTamilFont: Boolean = true,
     speechLocale: String,
     modifier: Modifier = Modifier,
@@ -132,7 +132,7 @@ fun TamilReadingPracticeScreen(
                             modifier = Modifier.padding(top = 8.dp, bottom = 2.dp)
                         ) {
                             Text(
-                                text = bothTitles(section.titleTamil, section.titleEnglish),
+                                text = bothTitles(section.title, section.titleEnglish),
                                 fontFamily = KidsTamil,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 20.sp,
@@ -161,7 +161,7 @@ fun TamilReadingPracticeScreen(
             Column {
                 LearningDirection {
                     Text(
-                        text = selectedGroup.titleTamil,
+                        text = selectedGroup.title,
                         fontFamily = KidsTamil,
                         fontWeight = FontWeight.Bold,
                         fontSize = 20.sp,
@@ -248,7 +248,7 @@ private fun StarsLine(label: String, stars: Int) {
 }
 
 /** The group's words as rows of [WORDS_PER_ROW] for the read-along reader. */
-private fun wordRows(group: TamilReadingPracticeGroup): List<ReadAloudSentence> =
+private fun wordRows(group: ReadingPracticeGroup): List<ReadAloudSentence> =
     group.words.chunked(WORDS_PER_ROW).mapIndexed { index, row ->
         ReadAloudSentence(
             id = "${group.id}-row-$index",
@@ -260,7 +260,7 @@ private fun wordRows(group: TamilReadingPracticeGroup): List<ReadAloudSentence> 
 
 @Composable
 private fun GroupCard(
-    group: TamilReadingPracticeGroup,
+    group: ReadingPracticeGroup,
     interfaceTitle: String,
     done: Boolean,
     letterStars: Int,
@@ -277,7 +277,7 @@ private fun GroupCard(
                 Box(Modifier.weight(1f)) {
                     LearningDirection {
                         Text(
-                            group.titleTamil,
+                            group.title,
                             fontFamily = KidsTamil,
                             fontWeight = FontWeight.Bold,
                             fontSize = 18.sp,
@@ -333,9 +333,9 @@ private fun knownTitle(english: String): String? = when {
 
 /** A group whose name has no translation is called by its grade and its place in that grade. */
 @Composable
-private fun groupTitle(pack: TamilReadingPracticePack, group: TamilReadingPracticeGroup): String {
+private fun groupTitle(pack: ReadingPracticePack, group: ReadingPracticeGroup): String {
     // The first format has one title only, in the learning language
-    if (group.titleEnglish == group.titleTamil) return group.titleTamil
+    if (group.titleEnglish == group.title) return group.title
     val sameGrade = pack.sections.flatMap { it.groups }.filter { it.grade == group.grade }
     return knownTitle(group.titleEnglish)
         ?: "${stringResource(R.string.ui_grade, "${group.grade}")} - ${sameGrade.indexOf(group) + 1}"

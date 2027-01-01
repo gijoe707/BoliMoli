@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "or:reading",
-      "titleTamil": "ଦଳଗତ ପଠନ ୧",
+      "title": "ଦଳଗତ ପଠନ ୧",
       "titleEnglish": "Letters and short words",
       "groups": [
         {
           "id": "or:group_1",
-          "titleTamil": "ଦଳ ୧",
+          "title": "ଦଳ ୧",
           "titleEnglish": "Group 1",
           "grade": 1,
           "letters": "ଅ ବ କ ମ",
@@ -17,7 +17,7 @@
         },
         {
           "id": "or:group_2",
-          "titleTamil": "ଦଳ ୨",
+          "title": "ଦଳ ୨",
           "titleEnglish": "Group 2",
           "grade": 1,
           "letters": "ଘ ର ଜ ଲ",
@@ -25,7 +25,7 @@
         },
         {
           "id": "or:group_3",
-          "titleTamil": "ଦଳ ୩",
+          "title": "ଦଳ ୩",
           "titleEnglish": "Group 3",
           "grade": 1,
           "letters": "ନ ଚ ପ ତ",
@@ -33,7 +33,7 @@
         },
         {
           "id": "or:group_4",
-          "titleTamil": "ଦଳ ୪",
+          "title": "ଦଳ ୪",
           "titleEnglish": "Group 4",
           "grade": 1,
           "letters": "ସ ଟ ଡ ୱ",
@@ -41,7 +41,7 @@
         },
         {
           "id": "or:group_5",
-          "titleTamil": "ଦଳ ୫",
+          "title": "ଦଳ ୫",
           "titleEnglish": "Group 5",
           "grade": 1,
           "letters": "ଫ ଗ ଦ ଖ",
@@ -49,7 +49,7 @@
         },
         {
           "id": "or:group_6",
-          "titleTamil": "ଦଳ ୬",
+          "title": "ଦଳ ୬",
           "titleEnglish": "Group 6",
           "grade": 1,
           "letters": "ହ ଥ ଧ ଶ",
@@ -57,7 +57,7 @@
         },
         {
           "id": "or:group_7",
-          "titleTamil": "ଦଳ ୭",
+          "title": "ଦଳ ୭",
           "titleEnglish": "Group 7",
           "grade": 1,
           "letters": "ଯ ଭ ଛ ଣ",
@@ -65,7 +65,7 @@
         },
         {
           "id": "or:group_8",
-          "titleTamil": "ତିନି ଅକ୍ଷର",
+          "title": "ତିନି ଅକ୍ଷର",
           "titleEnglish": "Group 8",
           "grade": 1,
           "letters": "କ ମ ଳ ନ",
@@ -75,12 +75,12 @@
     },
     {
       "id": "or:reading_2",
-      "titleTamil": "ଦଳଗତ ପଠନ ୨",
+      "title": "ଦଳଗତ ପଠନ ୨",
       "titleEnglish": "Vowel signs",
       "groups": [
         {
           "id": "or:group_9",
-          "titleTamil": "ଆ ମାତ୍ରା",
+          "title": "ଆ ମାତ୍ରା",
           "titleEnglish": "Group 9",
           "grade": 2,
           "letters": "ା କ ନ ମ",
@@ -88,7 +88,7 @@
         },
         {
           "id": "or:group_10",
-          "titleTamil": "ଇ ଓ ଈ ମାତ୍ରା",
+          "title": "ଇ ଓ ଈ ମାତ୍ରା",
           "titleEnglish": "Group 10",
           "grade": 2,
           "letters": "ି ୀ ନ ଦ",
@@ -96,7 +96,7 @@
         },
         {
           "id": "or:group_11",
-          "titleTamil": "ଉ ଓ ଊ ମାତ୍ରା",
+          "title": "ଉ ଓ ଊ ମାତ୍ରା",
           "titleEnglish": "Group 11",
           "grade": 2,
           "letters": "ୁ ୂ ଗ ଫ",
@@ -104,7 +104,7 @@
         },
         {
           "id": "or:group_12",
-          "titleTamil": "ଏ ଓ ଐ ମାତ୍ରା",
+          "title": "ଏ ଓ ଐ ମାତ୍ରା",
           "titleEnglish": "Group 12",
           "grade": 2,
           "letters": "େ ୈ ଶ ପ",
@@ -112,7 +112,7 @@
         },
         {
           "id": "or:group_13",
-          "titleTamil": "ଓ ଓ ଔ ମାତ୍ରା",
+          "title": "ଓ ଓ ଔ ମାତ୍ରା",
           "titleEnglish": "Group 13",
           "grade": 2,
           "letters": "ୋ ୌ ମ ର",
@@ -120,7 +120,7 @@
         },
         {
           "id": "or:group_14",
-          "titleTamil": "ଅନୁସ୍ୱାର ଓ ଚନ୍ଦ୍ରବିନ୍ଦୁ",
+          "title": "ଅନୁସ୍ୱାର ଓ ଚନ୍ଦ୍ରବିନ୍ଦୁ",
           "titleEnglish": "Group 14",
           "grade": 2,
           "letters": "ଂ ଁ ଅ",
@@ -128,7 +128,7 @@
         },
         {
           "id": "or:group_15",
-          "titleTamil": "ଦୁଇ ମାତ୍ରା",
+          "title": "ଦୁଇ ମାତ୍ରା",
           "titleEnglish": "Group 15",
           "grade": 2,
           "letters": "ା ୀ ୋ ୁ",
@@ -136,7 +136,7 @@
         },
         {
           "id": "or:group_16",
-          "titleTamil": "ତିନି ଅକ୍ଷର ଶବ୍ଦ",
+          "title": "ତିନି ଅକ୍ଷର ଶବ୍ଦ",
           "titleEnglish": "Group 16",
           "grade": 2,
           "letters": "ା ି ୁ ୋ",
@@ -146,12 +146,12 @@
     },
     {
       "id": "or:reading_3",
-      "titleTamil": "ଦଳଗତ ପଠନ ୩",
+      "title": "ଦଳଗତ ପଠନ ୩",
       "titleEnglish": "Joined letters",
       "groups": [
         {
           "id": "or:group_17",
-          "titleTamil": "ଦ୍ୱିତ୍ୱ ଅକ୍ଷର",
+          "title": "ଦ୍ୱିତ୍ୱ ଅକ୍ଷର",
           "titleEnglish": "Group 17",
           "grade": 3,
           "letters": "କ୍କ ଚ୍ଚ ତ୍ତ ଲ୍ଲ",
@@ -159,7 +159,7 @@
         },
         {
           "id": "or:group_18",
-          "titleTamil": "ଯୁକ୍ତ ଅକ୍ଷର ୧",
+          "title": "ଯୁକ୍ତ ଅକ୍ଷର ୧",
           "titleEnglish": "Group 18",
           "grade": 3,
           "letters": "ସ୍ତ ନ୍ତ ଣ୍ଡ ଙ୍ଗ",
@@ -167,7 +167,7 @@
         },
         {
           "id": "or:group_19",
-          "titleTamil": "ରେଫ ଓ ରଫଳା",
+          "title": "ରେଫ ଓ ରଫଳା",
           "titleEnglish": "Group 19",
           "grade": 3,
           "letters": "୍ର ର୍",
@@ -175,7 +175,7 @@
         },
         {
           "id": "or:group_20",
-          "titleTamil": "ବିଶେଷ ଯୁକ୍ତ",
+          "title": "ବିଶେଷ ଯୁକ୍ତ",
           "titleEnglish": "Group 20",
           "grade": 3,
           "letters": "କ୍ଷ ଜ୍ଞ ସ୍ୱ ଶ୍ନ",
@@ -183,7 +183,7 @@
         },
         {
           "id": "or:group_21",
-          "titleTamil": "ଲମ୍ବା ଶବ୍ଦ",
+          "title": "ଲମ୍ବା ଶବ୍ଦ",
           "titleEnglish": "Group 21",
           "grade": 3,
           "letters": "ମ ପ ଜ ଇ",
@@ -191,7 +191,7 @@
         },
         {
           "id": "or:group_22",
-          "titleTamil": "ପାଖାପାଖି ଧ୍ୱନି",
+          "title": "ପାଖାପାଖି ଧ୍ୱନି",
           "titleEnglish": "Group 22",
           "grade": 3,
           "letters": "ନ ଣ ଲ ଳ ଶ ସ",
@@ -201,12 +201,12 @@
     },
     {
       "id": "or:reading_4",
-      "titleTamil": "ଦଳଗତ ପଠନ ୪",
+      "title": "ଦଳଗତ ପଠନ ୪",
       "titleEnglish": "Longer words",
       "groups": [
         {
           "id": "or:long_1",
-          "titleTamil": "ଦଳ ୨୩",
+          "title": "ଦଳ ୨୩",
           "titleEnglish": "Group 23",
           "grade": 3,
           "letters": "ଏ କ ସ ଓ",
@@ -214,7 +214,7 @@
         },
         {
           "id": "or:long_2",
-          "titleTamil": "ଦଳ ୨୪",
+          "title": "ଦଳ ୨୪",
           "titleEnglish": "Group 24",
           "grade": 3,
           "letters": "ର ଏ ନ କ",
@@ -222,7 +222,7 @@
         },
         {
           "id": "or:long_3",
-          "titleTamil": "ଦଳ ୨୫",
+          "title": "ଦଳ ୨୫",
           "titleEnglish": "Group 25",
           "grade": 3,
           "letters": "ବ ମ ଗ ଢ",
@@ -230,7 +230,7 @@
         },
         {
           "id": "or:long_4",
-          "titleTamil": "ଦଳ ୨୬",
+          "title": "ଦଳ ୨୬",
           "titleEnglish": "Group 26",
           "grade": 3,
           "letters": "ର କ ବ ଟ",
@@ -238,7 +238,7 @@
         },
         {
           "id": "or:long_5",
-          "titleTamil": "ଦଳ ୨୭",
+          "title": "ଦଳ ୨୭",
           "titleEnglish": "Group 27",
           "grade": 3,
           "letters": "ର କ ଳ ଗ",
@@ -246,7 +246,7 @@
         },
         {
           "id": "or:long_6",
-          "titleTamil": "ଦଳ ୨୮",
+          "title": "ଦଳ ୨୮",
           "titleEnglish": "Group 28",
           "grade": 3,
           "letters": "ର ବ କ ସ",
@@ -254,7 +254,7 @@
         },
         {
           "id": "or:long_7",
-          "titleTamil": "ଦଳ ୨୯",
+          "title": "ଦଳ ୨୯",
           "titleEnglish": "Group 29",
           "grade": 3,
           "letters": "ର ଲ କ ପ",
@@ -262,7 +262,7 @@
         },
         {
           "id": "or:long_8",
-          "titleTamil": "ଦଳ ୩୦",
+          "title": "ଦଳ ୩୦",
           "titleEnglish": "Group 30",
           "grade": 3,
           "letters": "ର କ ଲ ନ",
@@ -270,7 +270,7 @@
         },
         {
           "id": "or:long_9",
-          "titleTamil": "ଦଳ ୩୧",
+          "title": "ଦଳ ୩୧",
           "titleEnglish": "Group 31",
           "grade": 3,
           "letters": "ଲ ବ କ ର",
@@ -278,7 +278,7 @@
         },
         {
           "id": "or:long_10",
-          "titleTamil": "ଦଳ ୩୨",
+          "title": "ଦଳ ୩୨",
           "titleEnglish": "Group 32",
           "grade": 3,
           "letters": "ର କ ନ ଦ",

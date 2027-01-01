@@ -168,7 +168,7 @@ fun TestYourKnowledgeScreen(
     // Test status states for current word
     var speechState by remember(currentWord) { mutableStateOf<SpeechState>(SpeechState.Idle) }
     var speechPassed by remember(currentWord) { mutableStateOf(false) }
-    val kiliPlan = remember(currentWord) { KiliCoach.planForWord(currentWord.wordTamil) }
+    val kiliPlan = remember(currentWord) { KiliCoach.planForWord(currentWord.text) }
     LaunchedEffect(speechPassed) {
         if (speechPassed) kili.cheer(praise)
     }
@@ -188,13 +188,13 @@ fun TestYourKnowledgeScreen(
                 context = context,
                 isolatedSound = false,
                 localeTag = speechLocale,
-                biasingStrings = listOf(currentWord.wordTamil),
+                biasingStrings = listOf(currentWord.text),
                 onStateChanged = { newState ->
                     speechState = newState
                     if (newState is SpeechState.Recognized) {
                         val matchesTarget = newState.candidates.any { candidate ->
-                            SpeechRecognizerEngine.isMatch(candidate, currentWord.wordTamil) ||
-                                    candidate.contains(currentWord.wordTamil)
+                            SpeechRecognizerEngine.isMatch(candidate, currentWord.text) ||
+                                    candidate.contains(currentWord.text)
                         }
                         if (matchesTarget) {
                             if (!speechPassed) {
@@ -218,13 +218,13 @@ fun TestYourKnowledgeScreen(
         // Kili talks, so the microphone must not be listening at the same time
         speechEngine?.stopListening()
         speechState = SpeechState.Idle
-        kili.help("word:${currentWord.wordTamil}", kiliPlan)
+        kili.help("word:${currentWord.text}", kiliPlan)
     }
 
     // Meaning Test Choices (1 correct + 3 distractors)
     val meaningChoices = remember(currentWord, meanings) {
         // Tamil shows its own explanation of the word, with the meaning under it
-        content.quizChoices(currentWord) { it.meaningTamil.ifBlank { meaningOf(it) } }
+        content.quizChoices(currentWord) { it.meaning.ifBlank { meaningOf(it) } }
     }
     var selectedMeaningChoice by remember { mutableStateOf<DictionaryWord?>(null) }
     var meaningPassed by remember { mutableStateOf(false) }
@@ -402,7 +402,7 @@ fun TestYourKnowledgeScreen(
                             ) {
                                 LearningDirection {
                                     Text(
-                                        text = currentWord.wordTamil,
+                                        text = currentWord.text,
                                         fontFamily = KidsTamil,
                                         fontSize = 32.sp,
                                         fontWeight = FontWeight.Bold,
@@ -414,7 +414,7 @@ fun TestYourKnowledgeScreen(
                                     icon = Icons.AutoMirrored.Filled.VolumeUp,
                                     contentDescription = stringResource(R.string.ui_tap_to_hear),
                                     onClick = {
-                                        audioEngine.speakText(currentWord.wordTamil)
+                                        audioEngine.speakText(currentWord.text)
                                     }
                                 )
                             }
@@ -458,7 +458,7 @@ fun TestYourKnowledgeScreen(
                             Spacer(modifier = Modifier.height(10.dp))
 
                             Text(
-                                text = stringResource(R.string.ui_tap_mic_say, currentWord.wordTamil),
+                                text = stringResource(R.string.ui_tap_mic_say, currentWord.text),
                                 fontFamily = if (usesTamilContent) KidsTamil else KidsLatin,
                                 fontSize = 14.sp,
                                 color = BoliTextSecondaryLight
@@ -571,7 +571,7 @@ fun TestYourKnowledgeScreen(
                             Spacer(modifier = Modifier.height(10.dp))
 
                             Text(
-                                text = stringResource(R.string.ui_choose_meaning, currentWord.wordTamil),
+                                text = stringResource(R.string.ui_choose_meaning, currentWord.text),
                                 fontFamily = if (usesTamilContent) KidsTamil else KidsLatin,
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
@@ -583,14 +583,14 @@ fun TestYourKnowledgeScreen(
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         meaningChoices.forEach { option ->
                             val isSelected = (selectedMeaningChoice == option)
-                            val isCorrect = (option.wordTamil == currentWord.wordTamil)
+                            val isCorrect = (option.text == currentWord.text)
                             val state = when {
                                 meaningPassed && isCorrect -> KidsAnswer.Correct
                                 isSelected && !isCorrect -> KidsAnswer.Wrong
                                 else -> KidsAnswer.Idle
                             }
-                            val label = option.meaningTamil.ifBlank { meaningOf(option) }
-                            val subtext = if (option.meaningTamil.isNotBlank()) {
+                            val label = option.meaning.ifBlank { meaningOf(option) }
+                            val subtext = if (option.meaning.isNotBlank()) {
                                 meaningOf(option).takeIf { it.isNotBlank() }
                             } else {
                                 null

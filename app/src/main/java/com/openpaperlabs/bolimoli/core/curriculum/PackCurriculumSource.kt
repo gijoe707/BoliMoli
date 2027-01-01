@@ -7,11 +7,11 @@ object PackCurriculumSource {
     fun toPhonicsUnits(pack: LoadedPack): List<PhonicsUnit> =
         pack.units.map { unit ->
             val kind = when (unit.kind.uppercase()) {
-                "VOWEL" -> UnitKind.UYIR
-                "CONSONANT" -> UnitKind.MEI
-                "SYLLABLE" -> UnitKind.UYIRMEI
-                "SPECIAL" -> UnitKind.AYTHAM
-                else -> UnitKind.UYIR
+                "VOWEL" -> UnitKind.VOWEL
+                "CONSONANT" -> UnitKind.CONSONANT
+                "SYLLABLE" -> UnitKind.SYLLABLE
+                "SPECIAL" -> UnitKind.SPECIAL
+                else -> UnitKind.VOWEL
             }
             val localId = unit.id.substringAfter(':', unit.id)
             PhonicsUnit(
@@ -20,7 +20,7 @@ object PackCurriculumSource {
                 kind = kind,
                 transliteration = unit.transliteration,
                 phonicsSound = if (unit.transliteration.isBlank()) "" else "/${unit.transliteration}/",
-                keywordTamil = "",
+                keyword = "",
                 keywordEnglish = "",
                 audioKey = "pack_${pack.pack.id}_$localId",
                 description = "${pack.pack.englishName} ${unit.kind.lowercase()} unit"

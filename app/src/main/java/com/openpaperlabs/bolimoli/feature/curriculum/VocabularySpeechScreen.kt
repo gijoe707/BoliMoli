@@ -87,7 +87,7 @@ import com.openpaperlabs.bolimoli.ui.theme.SuccessInkLip
 
 data class VocabularyCategory(
     val id: String,
-    val titleTamil: String,
+    val title: String,
     val titleEnglish: String,
     val iconEmoji: String,
     val description: String,
@@ -95,7 +95,7 @@ data class VocabularyCategory(
 )
 
 data class VocabularyItem(
-    val tamil: String,
+    val text: String,
     val english: String,
     val transliteration: String,
     val emoji: String,
@@ -145,11 +145,11 @@ fun VocabularySpeechScreen(
     val currentItem = currentCategory?.items?.getOrNull(activeItemIndex)
 
     fun wordsLeft(category: VocabularyCategory): Int =
-        category.items.count { ActivityKeys.wordSaid(category.id, it.tamil) !in spokenKeys }
+        category.items.count { ActivityKeys.wordSaid(category.id, it.text) !in spokenKeys }
 
     /** Three stars need every word to have been accepted by the microphone at some time. */
     fun categoryStars(category: VocabularyCategory): Int {
-        val allHeard = category.items.all { ActivityKeys.wordHeard(category.id, it.tamil) in spokenKeys }
+        val allHeard = category.items.all { ActivityKeys.wordHeard(category.id, it.text) in spokenKeys }
         val stars = StoryStars.starsFor(category.items.size, score.stats().copy(selfChecks = 0))
         return if (allHeard) stars else minOf(stars, 2)
     }
@@ -158,15 +158,15 @@ fun VocabularySpeechScreen(
     fun wordSpoken(category: VocabularyCategory, item: VocabularyItem, heardByMicrophone: Boolean) {
         val leftBefore = wordsLeft(category)
         saidThisRun += activeItemIndex
-        spokenKeys += ActivityKeys.wordSaid(category.id, item.tamil)
-        if (heardByMicrophone) spokenKeys += ActivityKeys.wordHeard(category.id, item.tamil)
-        onWordSpoken(category.id, item.tamil, heardByMicrophone)
+        spokenKeys += ActivityKeys.wordSaid(category.id, item.text)
+        if (heardByMicrophone) spokenKeys += ActivityKeys.wordHeard(category.id, item.text)
+        onWordSpoken(category.id, item.text, heardByMicrophone)
         if (leftBefore > 0 && wordsLeft(category) == 0) onActivityCompleted(category.id, categoryStars(category))
     }
 
     var isListening by remember(currentItem) { mutableStateOf(false) }
     var speechStatusText by remember(currentItem) {
-        mutableStateOf(currentItem?.let { context.getString(R.string.ui_tap_mic_say, it.tamil) } ?: "")
+        mutableStateOf(currentItem?.let { context.getString(R.string.ui_tap_mic_say, it.text) } ?: "")
     }
     var isPassed by remember(currentItem) { mutableStateOf(false) }
 
@@ -182,7 +182,7 @@ fun VocabularySpeechScreen(
                 when (speechState) {
                     is SpeechState.Listening -> {
                         isListening = true
-                        speechStatusText = context.getString(R.string.ui_listening_say, currentItem.tamil)
+                        speechStatusText = context.getString(R.string.ui_listening_say, currentItem.text)
                     }
                     is SpeechState.Processing -> {
                         isListening = false
@@ -191,12 +191,12 @@ fun VocabularySpeechScreen(
                     is SpeechState.Recognized -> {
                         isListening = false
                         val matched = speechState.candidates.any {
-                            SpeechRecognizerEngine.isMatch(it, currentItem.tamil) || it.contains(currentItem.tamil)
+                            SpeechRecognizerEngine.isMatch(it, currentItem.text) || it.contains(currentItem.text)
                         }
                         if (matched) {
                             isPassed = true
                             wordSpoken(currentCategory, currentItem, heardByMicrophone = true)
-                            speechStatusText = context.getString(R.string.ui_recognized, currentItem.tamil)
+                            speechStatusText = context.getString(R.string.ui_recognized, currentItem.text)
                             guide.say(R.string.ui_guide_said_right)
                         } else {
                             score.mistake()
@@ -258,7 +258,7 @@ fun VocabularySpeechScreen(
             Column(modifier = Modifier.weight(1f)) {
                 LearningDirection {
                     Text(
-                        text = currentCategory.titleTamil,
+                        text = currentCategory.title,
                         style = BoliText.tamilTitle
                     )
                 }
@@ -291,7 +291,7 @@ fun VocabularySpeechScreen(
                                 selectedCategory = cat
                                 activeItemIndex = 0
                                 isPassed = false
-                                speechStatusText = context.getString(R.string.ui_tap_mic_say, cat.items.first().tamil)
+                                speechStatusText = context.getString(R.string.ui_tap_mic_say, cat.items.first().text)
                             }
                         )
                     }
@@ -340,7 +340,7 @@ fun VocabularySpeechScreen(
                     .weight(1f)
                     .clickable {
                         score.help()
-                        audioEngine.speakText(currentItem.tamil)
+                        audioEngine.speakText(currentItem.text)
                     },
                 expand = true
             ) {
@@ -357,7 +357,7 @@ fun VocabularySpeechScreen(
                             fontWeight = FontWeight.Bold,
                             color = BoliPurple
                         )
-                        val wordKey = ActivityKeys.wordSaid(currentCategory.id, currentItem.tamil)
+                        val wordKey = ActivityKeys.wordSaid(currentCategory.id, currentItem.text)
                         if (isPassed || wordKey in progress.completedActivityKeys) {
                             Spacer(modifier = Modifier.width(8.dp))
                             KidsDoneTick()
@@ -366,10 +366,10 @@ fun VocabularySpeechScreen(
 
                     Spacer(modifier = Modifier.height(24.dp))
 
-                    val tamilFontSize = if (currentCategory.id == "phrases" || currentItem.tamil.length > 12) 24.sp else 48.sp
+                    val tamilFontSize = if (currentCategory.id == "phrases" || currentItem.text.length > 12) 24.sp else 48.sp
                     LearningDirection {
                         Text(
-                            text = currentItem.tamil,
+                            text = currentItem.text,
                             fontSize = tamilFontSize,
                             fontWeight = FontWeight.Bold,
                             fontFamily = KidsTamil,
@@ -424,14 +424,14 @@ fun VocabularySpeechScreen(
                     speechEngine?.stopListening()
                     isListening = false
                     speechStatusText = context.getString(R.string.ui_kili_helping)
-                    kili.help("vocab:${currentItem.tamil}", KiliCoach.planForWord(currentItem.tamil))
+                    kili.help("vocab:${currentItem.text}", KiliCoach.planForWord(currentItem.text))
                 }
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = speechStatusText.ifBlank { context.getString(R.string.ui_tap_mic_say, currentItem.tamil) },
+                text = speechStatusText.ifBlank { context.getString(R.string.ui_tap_mic_say, currentItem.text) },
                 fontFamily = KidsLatin,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Medium,
@@ -453,7 +453,7 @@ fun VocabularySpeechScreen(
                             speechEngine?.stopListening()
                             activeItemIndex--
                             isPassed = false
-                            speechStatusText = context.getString(R.string.ui_tap_mic_say, currentCategory.items[activeItemIndex].tamil)
+                            speechStatusText = context.getString(R.string.ui_tap_mic_say, currentCategory.items[activeItemIndex].text)
                         }
                     },
                     enabled = activeItemIndex > 0,
@@ -503,7 +503,7 @@ fun VocabularySpeechScreen(
                             speechEngine?.stopListening()
                             activeItemIndex++
                             isPassed = false
-                            speechStatusText = context.getString(R.string.ui_tap_mic_say, currentCategory.items[activeItemIndex].tamil)
+                            speechStatusText = context.getString(R.string.ui_tap_mic_say, currentCategory.items[activeItemIndex].text)
                         } else {
                             val stats = score.stats()
                             missedWords = wordsLeft(currentCategory)
@@ -529,7 +529,7 @@ fun VocabularySpeechScreen(
                     score.help()
                     wordSpoken(currentCategory, currentItem, heardByMicrophone = false)
                     speechStatusText = context.getString(R.string.ui_marked_correct)
-                    audioEngine.speakText(currentItem.tamil)
+                    audioEngine.speakText(currentItem.text)
                 },
                 container = Color.White,
                 lip = StageLip,
@@ -561,7 +561,7 @@ private fun CategoryCard(
             Spacer(modifier = Modifier.height(12.dp))
             LearningDirection {
                 Text(
-                    text = category.titleTamil,
+                    text = category.title,
                     fontFamily = KidsTamil,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,

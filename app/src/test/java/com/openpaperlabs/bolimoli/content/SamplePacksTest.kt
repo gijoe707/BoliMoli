@@ -166,8 +166,8 @@ class SamplePacksTest {
     fun vocabularyIsByCategoryAndGrade() {
         val hindi = pack("hi").categories
         assertEquals(listOf("family", "animals", "flowers", "greetings", "food", "fruits_vegetables", "school", "describing"), hindi.map { it.id })
-        assertEquals(listOf("आम", "अनार", "इमली"), hindi.single { it.id == "fruits_vegetables" }.items.map { it.tamil })
-        hindi.forEach { assertEquals(pack("hi").labels.category(it.id), it.titleTamil) }
+        assertEquals(listOf("आम", "अनार", "इमली"), hindi.single { it.id == "fruits_vegetables" }.items.map { it.text })
+        hindi.forEach { assertEquals(pack("hi").labels.category(it.id), it.title) }
     }
 
     @Test

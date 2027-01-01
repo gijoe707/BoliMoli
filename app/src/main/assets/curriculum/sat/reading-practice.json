@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "sat:reading",
-      "titleTamil": "ᱜᱟᱫᱮᱞ ᱯᱟᱲᱦᱟᱣ ᱑",
+      "title": "ᱜᱟᱫᱮᱞ ᱯᱟᱲᱦᱟᱣ ᱑",
       "titleEnglish": "Letters and short words",
       "groups": [
         {
           "id": "sat:group_1",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱑",
+          "title": "ᱜᱟᱫᱮᱞ ᱑",
           "titleEnglish": "Group 1",
           "grade": 1,
           "letters": "ᱚ ᱛ ᱞ ᱫ",
@@ -17,7 +17,7 @@
         },
         {
           "id": "sat:group_2",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱒",
+          "title": "ᱜᱟᱫᱮᱞ ᱒",
           "titleEnglish": "Group 2",
           "grade": 1,
           "letters": "ᱟ ᱡ ᱢ ᱠ",
@@ -25,7 +25,7 @@
         },
         {
           "id": "sat:group_3",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱓",
+          "title": "ᱜᱟᱫᱮᱞ ᱓",
           "titleEnglish": "Group 3",
           "grade": 1,
           "letters": "ᱤ ᱫ ᱢ ᱵ",
@@ -33,7 +33,7 @@
         },
         {
           "id": "sat:group_4",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱔",
+          "title": "ᱜᱟᱫᱮᱞ ᱔",
           "titleEnglish": "Group 4",
           "grade": 1,
           "letters": "ᱩ ᱠ ᱞ ᱨ",
@@ -41,7 +41,7 @@
         },
         {
           "id": "sat:group_5",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱕",
+          "title": "ᱜᱟᱫᱮᱞ ᱕",
           "titleEnglish": "Group 5",
           "grade": 1,
           "letters": "ᱮ ᱥ ᱱ ᱯ",
@@ -49,7 +49,7 @@
         },
         {
           "id": "sat:group_6",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱖",
+          "title": "ᱜᱟᱫᱮᱞ ᱖",
           "titleEnglish": "Group 6",
           "grade": 1,
           "letters": "ᱳ ᱵ ᱫ ᱜ",
@@ -57,7 +57,7 @@
         },
         {
           "id": "sat:group_7",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱗",
+          "title": "ᱜᱟᱫᱮᱞ ᱗",
           "titleEnglish": "Group 7",
           "grade": 1,
           "letters": "ᱦ ᱧ ᱨ ᱰ",
@@ -65,7 +65,7 @@
         },
         {
           "id": "sat:group_8",
-          "titleTamil": "ᱯᱮ ᱪᱤᱠᱤ",
+          "title": "ᱯᱮ ᱪᱤᱠᱤ",
           "titleEnglish": "Group 8",
           "grade": 1,
           "letters": "ᱜ ᱫ ᱨ ᱵ",
@@ -75,12 +75,12 @@
     },
     {
       "id": "sat:reading_2",
-      "titleTamil": "ᱜᱟᱫᱮᱞ ᱯᱟᱲᱦᱟᱣ ᱒",
+      "title": "ᱜᱟᱫᱮᱞ ᱯᱟᱲᱦᱟᱣ ᱒",
       "titleEnglish": "Vowel signs",
       "groups": [
         {
           "id": "sat:group_9",
-          "titleTamil": "ᱚ",
+          "title": "ᱚ",
           "titleEnglish": "Group 9",
           "grade": 2,
           "letters": "ᱚ ᱡ ᱞ ᱜ",
@@ -88,7 +88,7 @@
         },
         {
           "id": "sat:group_10",
-          "titleTamil": "ᱟ",
+          "title": "ᱟ",
           "titleEnglish": "Group 10",
           "grade": 2,
           "letters": "ᱟ ᱵ ᱠ ᱢ",
@@ -96,7 +96,7 @@
         },
         {
           "id": "sat:group_11",
-          "titleTamil": "ᱤ",
+          "title": "ᱤ",
           "titleEnglish": "Group 11",
           "grade": 2,
           "letters": "ᱤ ᱛ ᱥ ᱫ",
@@ -104,7 +104,7 @@
         },
         {
           "id": "sat:group_12",
-          "titleTamil": "ᱩ",
+          "title": "ᱩ",
           "titleEnglish": "Group 12",
           "grade": 2,
           "letters": "ᱩ ᱯ ᱰ ᱜ",
@@ -112,7 +112,7 @@
         },
         {
           "id": "sat:group_13",
-          "titleTamil": "ᱮ",
+          "title": "ᱮ",
           "titleEnglish": "Group 13",
           "grade": 2,
           "letters": "ᱮ ᱥ ᱨ ᱫ",
@@ -120,7 +120,7 @@
         },
         {
           "id": "sat:group_14",
-          "titleTamil": "ᱸ",
+          "title": "ᱸ",
           "titleEnglish": "Group 14",
           "grade": 2,
           "letters": "ᱸ ᱩ ᱟ ᱚ",
@@ -128,7 +128,7 @@
         },
         {
           "id": "sat:group_15",
-          "titleTamil": "ᱹ",
+          "title": "ᱹ",
           "titleEnglish": "Group 15",
           "grade": 2,
           "letters": "ᱹ ᱟ ᱜ ᱛ",
@@ -136,7 +136,7 @@
         },
         {
           "id": "sat:group_16",
-          "titleTamil": "ᱵᱟᱨ ᱨᱟᱦᱟ",
+          "title": "ᱵᱟᱨ ᱨᱟᱦᱟ",
           "titleEnglish": "Group 16",
           "grade": 2,
           "letters": "ᱟ ᱤ ᱩ ᱮ",
@@ -146,12 +146,12 @@
     },
     {
       "id": "sat:reading_3",
-      "titleTamil": "ᱜᱟᱫᱮᱞ ᱯᱟᱲᱦᱟᱣ ᱓",
+      "title": "ᱜᱟᱫᱮᱞ ᱯᱟᱲᱦᱟᱣ ᱓",
       "titleEnglish": "Joined letters",
       "groups": [
         {
           "id": "sat:group_17",
-          "titleTamil": "ᱽ",
+          "title": "ᱽ",
           "titleEnglish": "Group 17",
           "grade": 3,
           "letters": "ᱽ ᱜ ᱡ ᱫ",
@@ -159,7 +159,7 @@
         },
         {
           "id": "sat:group_18",
-          "titleTamil": "ᱥᱮᱨᱢᱟ",
+          "title": "ᱥᱮᱨᱢᱟ",
           "titleEnglish": "Group 18",
           "grade": 3,
           "letters": "ᱥ ᱨ ᱢ",
@@ -167,7 +167,7 @@
         },
         {
           "id": "sat:group_19",
-          "titleTamil": "ᱵᱷ ᱟᱨ ᱫᱷ",
+          "title": "ᱵᱷ ᱟᱨ ᱫᱷ",
           "titleEnglish": "Group 19",
           "grade": 3,
           "letters": "ᱵ ᱫ ᱷ",
@@ -175,7 +175,7 @@
         },
         {
           "id": "sat:group_20",
-          "titleTamil": "ᱡᱮᱞᱮᱧ ᱟᱹᱲᱟᱹ",
+          "title": "ᱡᱮᱞᱮᱧ ᱟᱹᱲᱟᱹ",
           "titleEnglish": "Group 20",
           "grade": 3,
           "letters": "ᱯ ᱫ ᱢ",
@@ -183,7 +183,7 @@
         },
         {
           "id": "sat:group_21",
-          "titleTamil": "ᱢᱤᱫ ᱞᱮᱠᱟ ᱥᱟᱰᱮ",
+          "title": "ᱢᱤᱫ ᱞᱮᱠᱟ ᱥᱟᱰᱮ",
           "titleEnglish": "Group 21",
           "grade": 3,
           "letters": "ᱛ ᱴ ᱫ ᱰ",
@@ -191,7 +191,7 @@
         },
         {
           "id": "sat:group_22",
-          "titleTamil": "ᱱ ᱬ ᱧ",
+          "title": "ᱱ ᱬ ᱧ",
           "titleEnglish": "Group 22",
           "grade": 3,
           "letters": "ᱱ ᱬ ᱧ",
@@ -201,12 +201,12 @@
     },
     {
       "id": "sat:reading_4",
-      "titleTamil": "ᱜᱟᱫᱮᱞ ᱯᱟᱲᱦᱟᱣ ᱔",
+      "title": "ᱜᱟᱫᱮᱞ ᱯᱟᱲᱦᱟᱣ ᱔",
       "titleEnglish": "Longer words",
       "groups": [
         {
           "id": "sat:long_1",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱒᱓",
+          "title": "ᱜᱟᱫᱮᱞ ᱒᱓",
           "titleEnglish": "Group 23",
           "grade": 3,
           "letters": "ᱟ ᱣ ᱮ ᱩ",
@@ -214,7 +214,7 @@
         },
         {
           "id": "sat:long_2",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱒᱔",
+          "title": "ᱜᱟᱫᱮᱞ ᱒᱔",
           "titleEnglish": "Group 24",
           "grade": 3,
           "letters": "ᱟ ᱜ ᱮ ᱞ ᱥ ᱠ ᱤ ᱰ ᱱ ᱵ ᱢ ᱫ ᱯ ᱭ ᱩ ᱴ ᱡ ᱳ ᱚ",
@@ -222,7 +222,7 @@
         },
         {
           "id": "sat:long_3",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱒᱕",
+          "title": "ᱜᱟᱫᱮᱞ ᱒᱕",
           "titleEnglish": "Group 25",
           "grade": 3,
           "letters": "ᱨ ᱮ ᱱ ᱥ ᱟ ᱞ ᱦ ᱩ ᱭ ᱠ ᱧ ᱢ ᱤ ᱵ ᱝ ᱜ ᱫ ᱚ ᱡ ᱴ ᱯ ᱷ ᱬ ᱳ",
@@ -230,7 +230,7 @@
         },
         {
           "id": "sat:long_4",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱒᱖",
+          "title": "ᱜᱟᱫᱮᱞ ᱒᱖",
           "titleEnglish": "Group 26",
           "grade": 3,
           "letters": "ᱠ ᱮ ᱫ ᱵ ᱟ ᱭ ᱚ ᱨ ᱳ ᱞ ᱩ ᱯ ᱛ ᱜ ᱢ ᱤ ᱥ ᱪ ᱱ ᱦ ᱰ ᱴ ᱷ ᱣ ᱡ",
@@ -238,7 +238,7 @@
         },
         {
           "id": "sat:long_5",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱒᱗",
+          "title": "ᱜᱟᱫᱮᱞ ᱒᱗",
           "titleEnglish": "Group 27",
           "grade": 3,
           "letters": "ᱟ ᱠ ᱱ ᱚ ᱛ ᱹ ᱩ ᱮ ᱫ ᱴ ᱷ ᱶ ᱣ ᱜ ᱞ ᱥ ᱢ ᱧ ᱨ ᱯ ᱪ ᱦ ᱽ ᱸ ᱭ",
@@ -246,7 +246,7 @@
         },
         {
           "id": "sat:long_6",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱒᱘",
+          "title": "ᱜᱟᱫᱮᱞ ᱒᱘",
           "titleEnglish": "Group 28",
           "grade": 3,
           "letters": "ᱫ ᱷ ᱟ ᱣ ᱨ ᱡ ᱽ ᱩ ᱥ ᱞ ᱠ ᱯ ᱮ ᱭ ᱱ ᱢ ᱹ ᱚ ᱤ ᱲ ᱵ ᱦ ᱛ ᱸ ᱰ ᱴ ᱜ ᱝ",
@@ -254,7 +254,7 @@
         },
         {
           "id": "sat:long_7",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱒᱙",
+          "title": "ᱜᱟᱫᱮᱞ ᱒᱙",
           "titleEnglish": "Group 29",
           "grade": 3,
           "letters": "ᱢ ᱮ ᱥ ᱟ ᱠ ᱩ ᱞ ᱱ ᱭ ᱪ ᱤ ᱦ ᱚ ᱛ ᱰ ᱸ ᱜ ᱺ ᱴ ᱷ ᱡ ᱫ ᱨ ᱵ",
@@ -262,7 +262,7 @@
         },
         {
           "id": "sat:long_8",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱓᱐",
+          "title": "ᱜᱟᱫᱮᱞ ᱓᱐",
           "titleEnglish": "Group 30",
           "grade": 3,
           "letters": "ᱵ ᱮ ᱱ ᱟ ᱣ ᱯ ᱚ ᱛ ᱜ ᱴ ᱝ ᱥ ᱤ ᱧ ᱷ ᱞ ᱢ ᱩ ᱨ ᱡ ᱠ ᱫ ᱶ ᱲ ᱪ ᱭ ᱦ",
@@ -270,7 +270,7 @@
         },
         {
           "id": "sat:long_9",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱓᱑",
+          "title": "ᱜᱟᱫᱮᱞ ᱓᱑",
           "titleEnglish": "Group 31",
           "grade": 3,
           "letters": "ᱥ ᱟ ᱢ ᱝ ᱡ ᱮ ᱜ ᱛ ᱪ ᱱ ᱞ ᱭ ᱚ ᱫ ᱨ ᱩ ᱬ ᱦ ᱣ ᱵ ᱰ ᱹ ᱸ ᱯ ᱠ ᱷ ᱲ ᱤ",
@@ -278,7 +278,7 @@
         },
         {
           "id": "sat:long_10",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱓᱒",
+          "title": "ᱜᱟᱫᱮᱞ ᱓᱒",
           "titleEnglish": "Group 32",
           "grade": 3,
           "letters": "ᱦ ᱤ ᱱ ᱫ ᱰ ᱟ ᱹ ᱚ ᱛ ᱜ ᱵ ᱭ ᱪ ᱞ ᱣ ᱢ ᱴ ᱨ ᱡ ᱥ ᱲ ᱝ ᱠ ᱮ ᱸ ᱳ ᱷ ᱩ",
@@ -286,7 +286,7 @@
         },
         {
           "id": "sat:long_11",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱓᱓",
+          "title": "ᱜᱟᱫᱮᱞ ᱓᱓",
           "titleEnglish": "Group 33",
           "grade": 3,
           "letters": "ᱥ ᱟ ᱬ ᱮ ᱯ ᱨ ᱴ ᱤ ᱚ ᱩ ᱛ ᱷ ᱫ ᱭ ᱵ ᱱ ᱡ ᱪ ᱸ ᱜ ᱹ ᱞ ᱢ ᱦ ᱝ",
@@ -294,7 +294,7 @@
         },
         {
           "id": "sat:long_12",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱓᱔",
+          "title": "ᱜᱟᱫᱮᱞ ᱓᱔",
           "titleEnglish": "Group 34",
           "grade": 3,
           "letters": "ᱦ ᱤ ᱱ ᱫ ᱩ ᱪ ᱮ ᱟ ᱜ ᱥ ᱠ ᱞ ᱛ ᱢ ᱚ ᱵ ᱷ ᱯ ᱴ ᱶ ᱸ ᱰ ᱭ ᱝ ᱡ ᱧ ᱨ",
@@ -302,7 +302,7 @@
         },
         {
           "id": "sat:long_13",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱓᱕",
+          "title": "ᱜᱟᱫᱮᱞ ᱓᱕",
           "titleEnglish": "Group 35",
           "grade": 3,
           "letters": "ᱚ ᱱ ᱟ ᱛ ᱮ ᱥ ᱤ ᱭ ᱣ ᱨ ᱰ ᱢ ᱹ ᱫ ᱽ ᱵ ᱲ ᱠ ᱜ ᱴ ᱩ ᱡ ᱺ ᱪ ᱸ ᱯ ᱳ ᱞ ᱦ",
@@ -310,7 +310,7 @@
         },
         {
           "id": "sat:long_14",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱓᱖",
+          "title": "ᱜᱟᱫᱮᱞ ᱓᱖",
           "titleEnglish": "Group 36",
           "grade": 3,
           "letters": "ᱵ ᱟ ᱹ ᱲ ᱛ ᱤ ᱷ ᱮ ᱜ ᱨ ᱪ ᱫ ᱚ ᱢ ᱥ ᱦ ᱠ ᱞ ᱡ ᱽ ᱯ ᱣ ᱩ ᱸ ᱱ ᱶ ᱰ ᱭ",
@@ -318,7 +318,7 @@
         },
         {
           "id": "sat:long_15",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱓᱗",
+          "title": "ᱜᱟᱫᱮᱞ ᱓᱗",
           "titleEnglish": "Group 37",
           "grade": 3,
           "letters": "ᱤ ᱱ ᱰ ᱭ ᱟ ᱞ ᱮ ᱫ ᱠ ᱪ ᱨ ᱣ ᱵ ᱷ ᱥ ᱯ ᱲ ᱩ ᱹ ᱛ ᱚ ᱜ ᱼ ᱴ ᱽ ᱦ ᱢ",
@@ -326,7 +326,7 @@
         },
         {
           "id": "sat:long_16",
-          "titleTamil": "ᱜᱟᱫᱮᱞ ᱓᱘",
+          "title": "ᱜᱟᱫᱮᱞ ᱓᱘",
           "titleEnglish": "Group 38",
           "grade": 3,
           "letters": "ᱠ ᱮ ᱨ ᱟ ᱞ ᱵ ᱤ ᱩ ᱫ ᱷ ᱢ ᱚ ᱱ ᱭ ᱦ ᱹ ᱪ ᱲ ᱡ ᱴ ᱥ ᱯ",

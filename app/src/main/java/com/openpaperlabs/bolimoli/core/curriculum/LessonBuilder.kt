@@ -56,7 +56,7 @@ object LessonBuilder {
 
         val target = unit.startingWords.firstOrNull()
         if (target != null) {
-            val containsLetter = !matcher.startsWith(target.wordTamil, unit)
+            val containsLetter = !matcher.startsWith(target.text, unit)
             val options = wordOptions(unit, target, containsLetter, words, matcher)
             if (options.size > 1) add("reading", ExerciseType.READING_SKILL_TEST, options, containsLetter)
         }
@@ -105,13 +105,13 @@ object LessonBuilder {
         matcher: LetterMatcher
     ): List<ExerciseOption> {
         val distractors = words
-            .filter { it.wordTamil != target.wordTamil && !matcher.couldBeAnswer(it.wordTamil, unit, containsLetter) }
-            .distinctBy { it.wordTamil }
+            .filter { it.text != target.text && !matcher.couldBeAnswer(it.text, unit, containsLetter) }
+            .distinctBy { it.text }
             .take(WORD_CHOICES - 1)
         val all = (listOf(target) + distractors).mapIndexed { n, word ->
             ExerciseOption(
                 id = "word_${unit.id}_$n",
-                text = word.wordTamil,
+                text = word.text,
                 subtext = word.wordEnglish,
                 isCorrect = n == 0,
                 concept = word.concept

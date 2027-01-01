@@ -149,7 +149,7 @@ fun LessonScreen(
                 .fillMaxWidth()
         ) {
             when (currentExercise.type) {
-                ExerciseType.PRECURSOR_HEAR_SOUND, ExerciseType.HEAR_AND_SEE -> {
+                ExerciseType.PRECURSOR_HEAR_SOUND -> {
                     PrecursorSoundView(
                         exercise = currentExercise,
                         onPlaySound = {
@@ -160,9 +160,7 @@ fun LessonScreen(
                 }
 
                 ExerciseType.LISTENING_SKILL_TEST,
-                ExerciseType.READING_SKILL_TEST,
-                ExerciseType.LISTEN_AND_TAP_LETTER,
-                ExerciseType.LISTEN_AND_TAP_PICTURE -> {
+                ExerciseType.READING_SKILL_TEST -> {
                     ListenAndTapView(
                         exercise = currentExercise,
                         selectedOptionId = selectedOptionId,
@@ -183,7 +181,7 @@ fun LessonScreen(
                     )
                 }
 
-                ExerciseType.WRITING_SKILL_TEST, ExerciseType.TRACE_LETTER -> {
+                ExerciseType.WRITING_SKILL_TEST -> {
                     TracingCanvas(
                         letterText = currentExercise.targetUnit.text,
                         templateStrokes = currentExercise.templateStrokes,
@@ -207,7 +205,7 @@ fun LessonScreen(
                     )
                 }
 
-                ExerciseType.SPEECH_PRECURSOR_TEST, ExerciseType.SAY_LETTER -> {
+                ExerciseType.SPEECH_PRECURSOR_TEST -> {
                     // key() gives each letter a fresh recognizer + state (otherwise the previous letter's
                     // target/passed state is reused when two speech exercises follow each other)
                     androidx.compose.runtime.key(currentExercise.id) {
@@ -253,7 +251,6 @@ fun LessonScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         val isInfoCard = currentExercise.type == ExerciseType.PRECURSOR_HEAR_SOUND ||
-                         currentExercise.type == ExerciseType.HEAR_AND_SEE ||
                          currentExercise.type == ExerciseType.SINGLE_LETTER_MEANING_TEST
 
         val isContinueEnabled = isInfoCard || isCorrectFeedback == true

@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "brx:reading",
-      "titleTamil": "हानजायै फरायनाय १",
+      "title": "हानजायै फरायनाय १",
       "titleEnglish": "Letters and short words",
       "groups": [
         {
           "id": "brx:group_1",
-          "titleTamil": "हानजा १",
+          "title": "हानजा १",
           "titleEnglish": "Group 1",
           "grade": 1,
           "letters": "अ न म ख",
@@ -17,7 +17,7 @@
         },
         {
           "id": "brx:group_2",
-          "titleTamil": "हानजा २",
+          "title": "हानजा २",
           "titleEnglish": "Group 2",
           "grade": 1,
           "letters": "ज ग द ल",
@@ -25,7 +25,7 @@
         },
         {
           "id": "brx:group_3",
-          "titleTamil": "हानजा ३",
+          "title": "हानजा ३",
           "titleEnglish": "Group 3",
           "grade": 1,
           "letters": "ब र थ स",
@@ -33,7 +33,7 @@
         },
         {
           "id": "brx:group_4",
-          "titleTamil": "हानजा ४",
+          "title": "हानजा ४",
           "titleEnglish": "Group 4",
           "grade": 1,
           "letters": "प फ ह म",
@@ -41,7 +41,7 @@
         },
         {
           "id": "brx:group_5",
-          "titleTamil": "हानजा ५",
+          "title": "हानजा ५",
           "titleEnglish": "Group 5",
           "grade": 1,
           "letters": "स न ख द",
@@ -49,7 +49,7 @@
         },
         {
           "id": "brx:group_6",
-          "titleTamil": "हानजा ६",
+          "title": "हानजा ६",
           "titleEnglish": "Group 6",
           "grade": 1,
           "letters": "म ग ज ल",
@@ -57,7 +57,7 @@
         },
         {
           "id": "brx:group_7",
-          "titleTamil": "हानजा ७",
+          "title": "हानजा ७",
           "titleEnglish": "Group 7",
           "grade": 1,
           "letters": "च ट ड प",
@@ -65,7 +65,7 @@
         },
         {
           "id": "brx:group_8",
-          "titleTamil": "थाम हांखो",
+          "title": "थाम हांखो",
           "titleEnglish": "Group 8",
           "grade": 1,
           "letters": "म स ल ग",
@@ -75,12 +75,12 @@
     },
     {
       "id": "brx:reading_2",
-      "titleTamil": "हानजायै फरायनाय २",
+      "title": "हानजायै फरायनाय २",
       "titleEnglish": "Vowel signs",
       "groups": [
         {
           "id": "brx:group_9",
-          "titleTamil": "आ",
+          "title": "आ",
           "titleEnglish": "Group 9",
           "grade": 2,
           "letters": "ा क म न",
@@ -88,7 +88,7 @@
         },
         {
           "id": "brx:group_10",
-          "titleTamil": "इ आरो ई",
+          "title": "इ आरो ई",
           "titleEnglish": "Group 10",
           "grade": 2,
           "letters": "ि ी ल र",
@@ -96,7 +96,7 @@
         },
         {
           "id": "brx:group_11",
-          "titleTamil": "उ आरो ऊ",
+          "title": "उ आरो ऊ",
           "titleEnglish": "Group 11",
           "grade": 2,
           "letters": "ु ू ग द",
@@ -104,7 +104,7 @@
         },
         {
           "id": "brx:group_12",
-          "titleTamil": "ए आरो ऐ",
+          "title": "ए आरो ऐ",
           "titleEnglish": "Group 12",
           "grade": 2,
           "letters": "े ै ग म",
@@ -112,7 +112,7 @@
         },
         {
           "id": "brx:group_13",
-          "titleTamil": "ओ आरो औ",
+          "title": "ओ आरो औ",
           "titleEnglish": "Group 13",
           "grade": 2,
           "letters": "ो ौ ज म",
@@ -120,7 +120,7 @@
         },
         {
           "id": "brx:group_14",
-          "titleTamil": "अनुस्वार",
+          "title": "अनुस्वार",
           "titleEnglish": "Group 14",
           "grade": 2,
           "letters": "ं थ ब स",
@@ -128,7 +128,7 @@
         },
         {
           "id": "brx:group_15",
-          "titleTamil": "नै मात्रा",
+          "title": "नै मात्रा",
           "titleEnglish": "Group 15",
           "grade": 2,
           "letters": "ा ि ो ै",
@@ -136,7 +136,7 @@
         },
         {
           "id": "brx:group_16",
-          "titleTamil": "थाम मात्रा",
+          "title": "थाम मात्रा",
           "titleEnglish": "Group 16",
           "grade": 2,
           "letters": "ा ि ु",
@@ -146,12 +146,12 @@
     },
     {
       "id": "brx:reading_3",
-      "titleTamil": "हानजायै फरायनाय ३",
+      "title": "हानजायै फरायनाय ३",
       "titleEnglish": "Joined letters",
       "groups": [
         {
           "id": "brx:group_17",
-          "titleTamil": "जुक्त हांखो",
+          "title": "जुक्त हांखो",
           "titleEnglish": "Group 17",
           "grade": 3,
           "letters": "्र ख स",
@@ -159,7 +159,7 @@
         },
         {
           "id": "brx:group_18",
-          "titleTamil": "र नि रूप",
+          "title": "र नि रूप",
           "titleEnglish": "Group 18",
           "grade": 3,
           "letters": "्र र",
@@ -167,7 +167,7 @@
         },
         {
           "id": "brx:group_19",
-          "titleTamil": "अं सोदोब",
+          "title": "अं सोदोब",
           "titleEnglish": "Group 19",
           "grade": 3,
           "letters": "ं फ ब",
@@ -175,7 +175,7 @@
         },
         {
           "id": "brx:group_20",
-          "titleTamil": "गोलाव सोदोब",
+          "title": "गोलाव सोदोब",
           "titleEnglish": "Group 20",
           "grade": 3,
           "letters": "फ स ल",
@@ -183,7 +183,7 @@
         },
         {
           "id": "brx:group_21",
-          "titleTamil": "'",
+          "title": "'",
           "titleEnglish": "Group 21",
           "grade": 3,
           "letters": "' न ग",
@@ -191,7 +191,7 @@
         },
         {
           "id": "brx:group_22",
-          "titleTamil": "एखे रोखोम सोदोब",
+          "title": "एखे रोखोम सोदोब",
           "titleEnglish": "Group 22",
           "grade": 3,
           "letters": "ग ख",
@@ -201,12 +201,12 @@
     },
     {
       "id": "brx:reading_4",
-      "titleTamil": "हानजायै फरायनाय ४",
+      "title": "हानजायै फरायनाय ४",
       "titleEnglish": "Longer words",
       "groups": [
         {
           "id": "brx:long_1",
-          "titleTamil": "हानजा २३",
+          "title": "हानजा २३",
           "titleEnglish": "Group 23",
           "grade": 3,
           "letters": "ङ र ब ए",

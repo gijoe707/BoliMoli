@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "mai:reading",
-      "titleTamil": "समूहमे पढ़ब १",
+      "title": "समूहमे पढ़ब १",
       "titleEnglish": "Letters and short words",
       "groups": [
         {
           "id": "mai:group_1",
-          "titleTamil": "समूह १",
+          "title": "समूह १",
           "titleEnglish": "Group 1",
           "grade": 1,
           "letters": "अ ब क म",
@@ -17,7 +17,7 @@
         },
         {
           "id": "mai:group_2",
-          "titleTamil": "समूह २",
+          "title": "समूह २",
           "titleEnglish": "Group 2",
           "grade": 1,
           "letters": "घ र ज ल",
@@ -25,7 +25,7 @@
         },
         {
           "id": "mai:group_3",
-          "titleTamil": "समूह ३",
+          "title": "समूह ३",
           "titleEnglish": "Group 3",
           "grade": 1,
           "letters": "न च प त",
@@ -33,7 +33,7 @@
         },
         {
           "id": "mai:group_4",
-          "titleTamil": "समूह ४",
+          "title": "समूह ४",
           "titleEnglish": "Group 4",
           "grade": 1,
           "letters": "स ट ड व",
@@ -41,7 +41,7 @@
         },
         {
           "id": "mai:group_5",
-          "titleTamil": "समूह ५",
+          "title": "समूह ५",
           "titleEnglish": "Group 5",
           "grade": 1,
           "letters": "ख ग द फ",
@@ -49,7 +49,7 @@
         },
         {
           "id": "mai:group_6",
-          "titleTamil": "समूह ६",
+          "title": "समूह ६",
           "titleEnglish": "Group 6",
           "grade": 1,
           "letters": "ह थ ध श",
@@ -57,7 +57,7 @@
         },
         {
           "id": "mai:group_7",
-          "titleTamil": "समूह ७",
+          "title": "समूह ७",
           "titleEnglish": "Group 7",
           "grade": 1,
           "letters": "य भ छ ण",
@@ -65,7 +65,7 @@
         },
         {
           "id": "mai:group_8",
-          "titleTamil": "तीन अक्षर",
+          "title": "तीन अक्षर",
           "titleEnglish": "Group 8",
           "grade": 1,
           "letters": "क म ल न",
@@ -75,12 +75,12 @@
     },
     {
       "id": "mai:reading_2",
-      "titleTamil": "समूहमे पढ़ब २",
+      "title": "समूहमे पढ़ब २",
       "titleEnglish": "Vowel signs",
       "groups": [
         {
           "id": "mai:group_9",
-          "titleTamil": "आकार",
+          "title": "आकार",
           "titleEnglish": "Group 9",
           "grade": 2,
           "letters": "ा क न म",
@@ -88,7 +88,7 @@
         },
         {
           "id": "mai:group_10",
-          "titleTamil": "इकार आ ईकार",
+          "title": "इकार आ ईकार",
           "titleEnglish": "Group 10",
           "grade": 2,
           "letters": "ि ी द न",
@@ -96,7 +96,7 @@
         },
         {
           "id": "mai:group_11",
-          "titleTamil": "उकार आ ऊकार",
+          "title": "उकार आ ऊकार",
           "titleEnglish": "Group 11",
           "grade": 2,
           "letters": "ु ू ग फ",
@@ -104,7 +104,7 @@
         },
         {
           "id": "mai:group_12",
-          "titleTamil": "एकार आ ऐकार",
+          "title": "एकार आ ऐकार",
           "titleEnglish": "Group 12",
           "grade": 2,
           "letters": "े ै श प",
@@ -112,7 +112,7 @@
         },
         {
           "id": "mai:group_13",
-          "titleTamil": "ओकार आ औकार",
+          "title": "ओकार आ औकार",
           "titleEnglish": "Group 13",
           "grade": 2,
           "letters": "ो ौ म र",
@@ -120,7 +120,7 @@
         },
         {
           "id": "mai:group_14",
-          "titleTamil": "अनुस्वार",
+          "title": "अनुस्वार",
           "titleEnglish": "Group 14",
           "grade": 2,
           "letters": "ं ँ अ च",
@@ -128,7 +128,7 @@
         },
         {
           "id": "mai:group_15",
-          "titleTamil": "दू मात्रा",
+          "title": "दू मात्रा",
           "titleEnglish": "Group 15",
           "grade": 2,
           "letters": "ा ी ो ू",
@@ -136,7 +136,7 @@
         },
         {
           "id": "mai:group_16",
-          "titleTamil": "तीन अक्षरक शब्द",
+          "title": "तीन अक्षरक शब्द",
           "titleEnglish": "Group 16",
           "grade": 2,
           "letters": "ा ि ु े",
@@ -146,12 +146,12 @@
     },
     {
       "id": "mai:reading_3",
-      "titleTamil": "समूहमे पढ़ब ३",
+      "title": "समूहमे पढ़ब ३",
       "titleEnglish": "Joined letters",
       "groups": [
         {
           "id": "mai:group_17",
-          "titleTamil": "दुगुन अक्षर",
+          "title": "दुगुन अक्षर",
           "titleEnglish": "Group 17",
           "grade": 3,
           "letters": "क्क च्च त्त ल्ल",
@@ -159,7 +159,7 @@
         },
         {
           "id": "mai:group_18",
-          "titleTamil": "आधा अक्षर",
+          "title": "आधा अक्षर",
           "titleEnglish": "Group 18",
           "grade": 3,
           "letters": "स्त न्म प्य श्व",
@@ -167,7 +167,7 @@
         },
         {
           "id": "mai:group_19",
-          "titleTamil": "रक रूप",
+          "title": "रक रूप",
           "titleEnglish": "Group 19",
           "grade": 3,
           "letters": "्र र्",
@@ -175,7 +175,7 @@
         },
         {
           "id": "mai:group_20",
-          "titleTamil": "संयुक्त अक्षर",
+          "title": "संयुक्त अक्षर",
           "titleEnglish": "Group 20",
           "grade": 3,
           "letters": "क्ष त्र ज्ञ श्र",
@@ -183,7 +183,7 @@
         },
         {
           "id": "mai:group_21",
-          "titleTamil": "पैघ शब्द",
+          "title": "पैघ शब्द",
           "titleEnglish": "Group 21",
           "grade": 3,
           "letters": "म ध प न",
@@ -191,7 +191,7 @@
         },
         {
           "id": "mai:group_22",
-          "titleTamil": "मिलैत ध्वनि",
+          "title": "मिलैत ध्वनि",
           "titleEnglish": "Group 22",
           "grade": 3,
           "letters": "न ण श ष स ब व",
@@ -201,12 +201,12 @@
     },
     {
       "id": "mai:reading_4",
-      "titleTamil": "समूहमे पढ़ब ४",
+      "title": "समूहमे पढ़ब ४",
       "titleEnglish": "Longer words",
       "groups": [
         {
           "id": "mai:long_1",
-          "titleTamil": "समूह २३",
+          "title": "समूह २३",
           "titleEnglish": "Group 23",
           "grade": 3,
           "letters": "ठ क ओ न",
@@ -214,7 +214,7 @@
         },
         {
           "id": "mai:long_2",
-          "titleTamil": "समूह २४",
+          "title": "समूह २४",
           "titleEnglish": "Group 24",
           "grade": 3,
           "letters": "उ न क ख",
@@ -222,7 +222,7 @@
         },
         {
           "id": "mai:long_3",
-          "titleTamil": "समूह २५",
+          "title": "समूह २५",
           "titleEnglish": "Group 25",
           "grade": 3,
           "letters": "क र त न",
@@ -230,7 +230,7 @@
         },
         {
           "id": "mai:long_4",
-          "titleTamil": "समूह २६",
+          "title": "समूह २६",
           "titleEnglish": "Group 26",
           "grade": 3,
           "letters": "न म क स",
@@ -238,7 +238,7 @@
         },
         {
           "id": "mai:long_5",
-          "titleTamil": "समूह २७",
+          "title": "समूह २७",
           "titleEnglish": "Group 27",
           "grade": 3,
           "letters": "क म ह त",
@@ -246,7 +246,7 @@
         },
         {
           "id": "mai:long_6",
-          "titleTamil": "समूह २८",
+          "title": "समूह २८",
           "titleEnglish": "Group 28",
           "grade": 3,
           "letters": "क य ल ब",

@@ -120,12 +120,12 @@ Category ids, in the order shown: `numbers days months body_parts family animals
   "sections": [
     {
       "id": "ur:letters",
-      "titleTamil": "حروف",
+      "title": "حروف",
       "titleEnglish": "Letters",
       "groups": [
         {
           "id": "ur:group_1",
-          "titleTamil": "پہلا گروہ",
+          "title": "پہلا گروہ",
           "titleEnglish": "Group 1",
           "grade": 1,
           "letters": "ا ب پ ت",
@@ -137,7 +137,7 @@ Category ids, in the order shown: `numbers days months body_parts family animals
 }
 ```
 
-`titleTamil` is the title in the learning language, whichever that is; the name is kept from the Tamil file. `letters` and `words` are separated by spaces, and both are needed. `grade` is optional, default 1. `showHandwrittenReference` is optional and only for Tamil. Group ids are saved with progress: unique in the file, never changed.
+`title` is the title in the learning language, whichever that is; the name is kept from the Tamil file. `letters` and `words` are separated by spaces, and both are needed. `grade` is optional, default 1. `showHandwrittenReference` is optional and only for Tamil. Group ids are saved with progress: unique in the file, never changed.
 
 The first format, a `groups` list with `title` and `items`, still loads. Do not write new files in it.
 

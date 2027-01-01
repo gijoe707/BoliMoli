@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "bn:reading",
-      "titleTamil": "দলে দলে পড়া ১",
+      "title": "দলে দলে পড়া ১",
       "titleEnglish": "Letters and short words",
       "groups": [
         {
           "id": "bn:group_1",
-          "titleTamil": "দল ১",
+          "title": "দল ১",
           "titleEnglish": "Group 1",
           "grade": 1,
           "letters": "অ ব ক ল",
@@ -17,7 +17,7 @@
         },
         {
           "id": "bn:group_2",
-          "titleTamil": "দল ২",
+          "title": "দল ২",
           "titleEnglish": "Group 2",
           "grade": 1,
           "letters": "ম ন র স",
@@ -25,7 +25,7 @@
         },
         {
           "id": "bn:group_3",
-          "titleTamil": "দল ৩",
+          "title": "দল ৩",
           "titleEnglish": "Group 3",
           "grade": 1,
           "letters": "জ ল ট প",
@@ -33,7 +33,7 @@
         },
         {
           "id": "bn:group_4",
-          "titleTamil": "দল ৪",
+          "title": "দল ৪",
           "titleEnglish": "Group 4",
           "grade": 1,
           "letters": "ফ ঘ দ শ",
@@ -41,7 +41,7 @@
         },
         {
           "id": "bn:group_5",
-          "titleTamil": "দল ৫",
+          "title": "দল ৫",
           "titleEnglish": "Group 5",
           "grade": 1,
           "letters": "ত থ গ ড",
@@ -49,7 +49,7 @@
         },
         {
           "id": "bn:group_6",
-          "titleTamil": "দল ৬",
+          "title": "দল ৬",
           "titleEnglish": "Group 6",
           "grade": 1,
           "letters": "চ ছ ধ য়",
@@ -57,7 +57,7 @@
         },
         {
           "id": "bn:group_7",
-          "titleTamil": "দল ৭",
+          "title": "দল ৭",
           "titleEnglish": "Group 7",
           "grade": 1,
           "letters": "আ ই উ এ",
@@ -65,7 +65,7 @@
         },
         {
           "id": "bn:group_8",
-          "titleTamil": "তিন অক্ষর",
+          "title": "তিন অক্ষর",
           "titleEnglish": "Group 8",
           "grade": 1,
           "letters": "ক ম ল স",
@@ -75,12 +75,12 @@
     },
     {
       "id": "bn:reading_2",
-      "titleTamil": "দলে দলে পড়া ২",
+      "title": "দলে দলে পড়া ২",
       "titleEnglish": "Vowel signs",
       "groups": [
         {
           "id": "bn:group_9",
-          "titleTamil": "আ-কার",
+          "title": "আ-কার",
           "titleEnglish": "Group 9",
           "grade": 2,
           "letters": "া ক ম ত",
@@ -88,7 +88,7 @@
         },
         {
           "id": "bn:group_10",
-          "titleTamil": "ই-কার ও ঈ-কার",
+          "title": "ই-কার ও ঈ-কার",
           "titleEnglish": "Group 10",
           "grade": 2,
           "letters": "ি ী দ ন",
@@ -96,7 +96,7 @@
         },
         {
           "id": "bn:group_11",
-          "titleTamil": "উ-কার ও ঊ-কার",
+          "title": "উ-কার ও ঊ-কার",
           "titleEnglish": "Group 11",
           "grade": 2,
           "letters": "ু ূ প ল",
@@ -104,7 +104,7 @@
         },
         {
           "id": "bn:group_12",
-          "titleTamil": "এ-কার ও ঐ-কার",
+          "title": "এ-কার ও ঐ-কার",
           "titleEnglish": "Group 12",
           "grade": 2,
           "letters": "ে ৈ ম ত",
@@ -112,7 +112,7 @@
         },
         {
           "id": "bn:group_13",
-          "titleTamil": "ও-কার ও ঔ-কার",
+          "title": "ও-কার ও ঔ-কার",
           "titleEnglish": "Group 13",
           "grade": 2,
           "letters": "ো ৌ ট ন",
@@ -120,7 +120,7 @@
         },
         {
           "id": "bn:group_14",
-          "titleTamil": "ং ঃ ঁ",
+          "title": "ং ঃ ঁ",
           "titleEnglish": "Group 14",
           "grade": 2,
           "letters": "ং ঁ অ ব",
@@ -128,7 +128,7 @@
         },
         {
           "id": "bn:group_15",
-          "titleTamil": "দুই চিহ্ন",
+          "title": "দুই চিহ্ন",
           "titleEnglish": "Group 15",
           "grade": 2,
           "letters": "া ি ু ে",
@@ -136,7 +136,7 @@
         },
         {
           "id": "bn:group_16",
-          "titleTamil": "তিন অক্ষরের শব্দ",
+          "title": "তিন অক্ষরের শব্দ",
           "titleEnglish": "Group 16",
           "grade": 2,
           "letters": "া ো ী",
@@ -146,12 +146,12 @@
     },
     {
       "id": "bn:reading_3",
-      "titleTamil": "দলে দলে পড়া ৩",
+      "title": "দলে দলে পড়া ৩",
       "titleEnglish": "Joined letters",
       "groups": [
         {
           "id": "bn:group_17",
-          "titleTamil": "দ্বিত্ব বর্ণ",
+          "title": "দ্বিত্ব বর্ণ",
           "titleEnglish": "Group 17",
           "grade": 3,
           "letters": "ক্ক চ্চ ল্ল ন্ন",
@@ -159,7 +159,7 @@
         },
         {
           "id": "bn:group_18",
-          "titleTamil": "যুক্তবর্ণ",
+          "title": "যুক্তবর্ণ",
           "titleEnglish": "Group 18",
           "grade": 3,
           "letters": "স্ত ন্ধ ঙ্গ ষ্ট",
@@ -167,7 +167,7 @@
         },
         {
           "id": "bn:group_19",
-          "titleTamil": "র-ফলা ও রেফ",
+          "title": "র-ফলা ও রেফ",
           "titleEnglish": "Group 19",
           "grade": 3,
           "letters": "্র র্",
@@ -175,7 +175,7 @@
         },
         {
           "id": "bn:group_20",
-          "titleTamil": "য-ফলা",
+          "title": "য-ফলা",
           "titleEnglish": "Group 20",
           "grade": 3,
           "letters": "্য স",
@@ -183,7 +183,7 @@
         },
         {
           "id": "bn:group_21",
-          "titleTamil": "লম্বা শব্দ",
+          "title": "লম্বা শব্দ",
           "titleEnglish": "Group 21",
           "grade": 3,
           "letters": "ম জ ন প",
@@ -191,7 +191,7 @@
         },
         {
           "id": "bn:group_22",
-          "titleTamil": "মিলের ধ্বনি",
+          "title": "মিলের ধ্বনি",
           "titleEnglish": "Group 22",
           "grade": 3,
           "letters": "ন ণ শ ষ স",
@@ -201,12 +201,12 @@
     },
     {
       "id": "bn:reading_4",
-      "titleTamil": "দলে দলে পড়া ৪",
+      "title": "দলে দলে পড়া ৪",
       "titleEnglish": "Longer words",
       "groups": [
         {
           "id": "bn:long_1",
-          "titleTamil": "দল ২৩",
+          "title": "দল ২৩",
           "titleEnglish": "Group 23",
           "grade": 3,
           "letters": "ত ভ ক ল",
@@ -214,7 +214,7 @@
         },
         {
           "id": "bn:long_2",
-          "titleTamil": "দল ২৪",
+          "title": "দল ২৪",
           "titleEnglish": "Group 24",
           "grade": 3,
           "letters": "ও ল য ভ",
@@ -222,7 +222,7 @@
         },
         {
           "id": "bn:long_3",
-          "titleTamil": "দল ২৫",
+          "title": "দল ২৫",
           "titleEnglish": "Group 25",
           "grade": 3,
           "letters": "র ত দ ম",
@@ -230,7 +230,7 @@
         },
         {
           "id": "bn:long_4",
-          "titleTamil": "দল ২৬",
+          "title": "দল ২৬",
           "titleEnglish": "Group 26",
           "grade": 3,
           "letters": "ড য ক ছ",
@@ -238,7 +238,7 @@
         },
         {
           "id": "bn:long_5",
-          "titleTamil": "দল ২৭",
+          "title": "দল ২৭",
           "titleEnglish": "Group 27",
           "grade": 3,
           "letters": "র ল ক ব",
@@ -246,7 +246,7 @@
         },
         {
           "id": "bn:long_6",
-          "titleTamil": "দল ২৮",
+          "title": "দল ২৮",
           "titleEnglish": "Group 28",
           "grade": 3,
           "letters": "ম র ছ ত",
@@ -254,7 +254,7 @@
         },
         {
           "id": "bn:long_7",
-          "titleTamil": "দল ২৯",
+          "title": "দল ২৯",
           "titleEnglish": "Group 29",
           "grade": 3,
           "letters": "য র ত ও",
@@ -262,7 +262,7 @@
         },
         {
           "id": "bn:long_8",
-          "titleTamil": "দল ৩০",
+          "title": "দল ৩০",
           "titleEnglish": "Group 30",
           "grade": 3,
           "letters": "য র ক ল",
@@ -270,7 +270,7 @@
         },
         {
           "id": "bn:long_9",
-          "titleTamil": "দল ৩১",
+          "title": "দল ৩১",
           "titleEnglish": "Group 31",
           "grade": 3,
           "letters": "র ল ব ন",

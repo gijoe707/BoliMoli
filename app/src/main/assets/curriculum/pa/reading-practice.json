@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "pa:reading",
-      "titleTamil": "ਸਮੂਹ ਪੜ੍ਹਾਈ ੧",
+      "title": "ਸਮੂਹ ਪੜ੍ਹਾਈ ੧",
       "titleEnglish": "Letters and short words",
       "groups": [
         {
           "id": "pa:group_1",
-          "titleTamil": "ਟੋਲੀ ੧",
+          "title": "ਟੋਲੀ ੧",
           "titleEnglish": "Group 1",
           "grade": 1,
           "letters": "ਅ ਸ ਬ ਕ",
@@ -17,7 +17,7 @@
         },
         {
           "id": "pa:group_2",
-          "titleTamil": "ਟੋਲੀ ੨",
+          "title": "ਟੋਲੀ ੨",
           "titleEnglish": "Group 2",
           "grade": 1,
           "letters": "ਘ ਰ ਜ ਲ",
@@ -25,7 +25,7 @@
         },
         {
           "id": "pa:group_3",
-          "titleTamil": "ਟੋਲੀ ੩",
+          "title": "ਟੋਲੀ ੩",
           "titleEnglish": "Group 3",
           "grade": 1,
           "letters": "ਨ ਚ ਪ ਤ",
@@ -33,7 +33,7 @@
         },
         {
           "id": "pa:group_4",
-          "titleTamil": "ਟੋਲੀ ੪",
+          "title": "ਟੋਲੀ ੪",
           "titleEnglish": "Group 4",
           "grade": 1,
           "letters": "ਟ ਮ ਵ ਡ",
@@ -41,7 +41,7 @@
         },
         {
           "id": "pa:group_5",
-          "titleTamil": "ਟੋਲੀ ੫",
+          "title": "ਟੋਲੀ ੫",
           "titleEnglish": "Group 5",
           "grade": 1,
           "letters": "ਫ ਖ ਗ ਦ",
@@ -49,7 +49,7 @@
         },
         {
           "id": "pa:group_6",
-          "titleTamil": "ਟੋਲੀ ੬",
+          "title": "ਟੋਲੀ ੬",
           "titleEnglish": "Group 6",
           "grade": 1,
           "letters": "ਹ ਥ ਧ ਛ",
@@ -57,7 +57,7 @@
         },
         {
           "id": "pa:group_7",
-          "titleTamil": "ਟੋਲੀ ੭",
+          "title": "ਟੋਲੀ ੭",
           "titleEnglish": "Group 7",
           "grade": 1,
           "letters": "ਯ ਭ ਠ ੜ",
@@ -65,7 +65,7 @@
         },
         {
           "id": "pa:group_8",
-          "titleTamil": "ਤਿੰਨ ਅੱਖਰ",
+          "title": "ਤਿੰਨ ਅੱਖਰ",
           "titleEnglish": "Group 8",
           "grade": 1,
           "letters": "ਕ ਮ ਲ ਸ",
@@ -75,12 +75,12 @@
     },
     {
       "id": "pa:reading_2",
-      "titleTamil": "ਸਮੂਹ ਪੜ੍ਹਾਈ ੨",
+      "title": "ਸਮੂਹ ਪੜ੍ਹਾਈ ੨",
       "titleEnglish": "Vowel signs",
       "groups": [
         {
           "id": "pa:group_9",
-          "titleTamil": "ਕੰਨਾ",
+          "title": "ਕੰਨਾ",
           "titleEnglish": "Group 9",
           "grade": 2,
           "letters": "ਾ ਕ ਨ ਮ",
@@ -88,7 +88,7 @@
         },
         {
           "id": "pa:group_10",
-          "titleTamil": "ਸਿਹਾਰੀ",
+          "title": "ਸਿਹਾਰੀ",
           "titleEnglish": "Group 10",
           "grade": 2,
           "letters": "ਿ ਦ ਨ ਸ",
@@ -96,7 +96,7 @@
         },
         {
           "id": "pa:group_11",
-          "titleTamil": "ਬਿਹਾਰੀ",
+          "title": "ਬਿਹਾਰੀ",
           "titleEnglish": "Group 11",
           "grade": 2,
           "letters": "ੀ ਪ ਨ ਖ",
@@ -104,7 +104,7 @@
         },
         {
           "id": "pa:group_12",
-          "titleTamil": "ਔਂਕੜ ਅਤੇ ਦੁਲੈਂਕੜ",
+          "title": "ਔਂਕੜ ਅਤੇ ਦੁਲੈਂਕੜ",
           "titleEnglish": "Group 12",
           "grade": 2,
           "letters": "ੁ ੂ ਗ ਫ",
@@ -112,7 +112,7 @@
         },
         {
           "id": "pa:group_13",
-          "titleTamil": "ਲਾਂ ਅਤੇ ਦੁਲਾਵਾਂ",
+          "title": "ਲਾਂ ਅਤੇ ਦੁਲਾਵਾਂ",
           "titleEnglish": "Group 13",
           "grade": 2,
           "letters": "ੇ ੈ ਸ਼ ਪ",
@@ -120,7 +120,7 @@
         },
         {
           "id": "pa:group_14",
-          "titleTamil": "ਹੋੜਾ ਅਤੇ ਕਨੌੜਾ",
+          "title": "ਹੋੜਾ ਅਤੇ ਕਨੌੜਾ",
           "titleEnglish": "Group 14",
           "grade": 2,
           "letters": "ੋ ੌ ਮ ਰ",
@@ -128,7 +128,7 @@
         },
         {
           "id": "pa:group_15",
-          "titleTamil": "ਬਿੰਦੀ ਅਤੇ ਟਿੱਪੀ",
+          "title": "ਬਿੰਦੀ ਅਤੇ ਟਿੱਪੀ",
           "titleEnglish": "Group 15",
           "grade": 2,
           "letters": "ਂ ੰ ਅ ਚ",
@@ -136,7 +136,7 @@
         },
         {
           "id": "pa:group_16",
-          "titleTamil": "ਦੋ ਲਗਾਂ",
+          "title": "ਦੋ ਲਗਾਂ",
           "titleEnglish": "Group 16",
           "grade": 2,
           "letters": "ਾ ੀ ੋ ੂ",
@@ -146,12 +146,12 @@
     },
     {
       "id": "pa:reading_3",
-      "titleTamil": "ਸਮੂਹ ਪੜ੍ਹਾਈ ੩",
+      "title": "ਸਮੂਹ ਪੜ੍ਹਾਈ ੩",
       "titleEnglish": "Joined letters",
       "groups": [
         {
           "id": "pa:group_17",
-          "titleTamil": "ਅੱਧਕ",
+          "title": "ਅੱਧਕ",
           "titleEnglish": "Group 17",
           "grade": 3,
           "letters": "ੱ ਪ ਬ ਕ",
@@ -159,7 +159,7 @@
         },
         {
           "id": "pa:group_18",
-          "titleTamil": "ਪੈਰੀਂ ਰਾਰਾ",
+          "title": "ਪੈਰੀਂ ਰਾਰਾ",
           "titleEnglish": "Group 18",
           "grade": 3,
           "letters": "੍ਰ ਪ ਗ",
@@ -167,7 +167,7 @@
         },
         {
           "id": "pa:group_19",
-          "titleTamil": "ਪੈਰੀਂ ਹਾਹਾ",
+          "title": "ਪੈਰੀਂ ਹਾਹਾ",
           "titleEnglish": "Group 19",
           "grade": 3,
           "letters": "੍ਹ ਪ ਕ",
@@ -175,7 +175,7 @@
         },
         {
           "id": "pa:group_20",
-          "titleTamil": "ਪੈਰ ਬਿੰਦੀ",
+          "title": "ਪੈਰ ਬਿੰਦੀ",
           "titleEnglish": "Group 20",
           "grade": 3,
           "letters": "਼ ਜ ਫ",
@@ -183,7 +183,7 @@
         },
         {
           "id": "pa:group_21",
-          "titleTamil": "ਲੰਬੇ ਸ਼ਬਦ",
+          "title": "ਲੰਬੇ ਸ਼ਬਦ",
           "titleEnglish": "Group 21",
           "grade": 3,
           "letters": "ਮ ਰ ਲ ਸ",
@@ -191,7 +191,7 @@
         },
         {
           "id": "pa:group_22",
-          "titleTamil": "ਰਲਦੀਆਂ ਧੁਨੀਆਂ",
+          "title": "ਰਲਦੀਆਂ ਧੁਨੀਆਂ",
           "titleEnglish": "Group 22",
           "grade": 3,
           "letters": "ਲ ਲ਼ ਨ ਣ ਸ ਸ਼",
@@ -201,12 +201,12 @@
     },
     {
       "id": "pa:reading_4",
-      "titleTamil": "ਸਮੂਹ ਪੜ੍ਹਾਈ ੪",
+      "title": "ਸਮੂਹ ਪੜ੍ਹਾਈ ੪",
       "titleEnglish": "Longer words",
       "groups": [
         {
           "id": "pa:long_1",
-          "titleTamil": "ਟੋਲੀ ੨੩",
+          "title": "ਟੋਲੀ ੨੩",
           "titleEnglish": "Group 23",
           "grade": 3,
           "letters": "ਈ ਏ ਹ ਉ",
@@ -214,7 +214,7 @@
         },
         {
           "id": "pa:long_2",
-          "titleTamil": "ਟੋਲੀ ੨੪",
+          "title": "ਟੋਲੀ ੨੪",
           "titleEnglish": "Group 24",
           "grade": 3,
           "letters": "ਰ ਲ ਹ ਤ",
@@ -222,7 +222,7 @@
         },
         {
           "id": "pa:long_3",
-          "titleTamil": "ਟੋਲੀ ੨੫",
+          "title": "ਟੋਲੀ ੨੫",
           "titleEnglish": "Group 25",
           "grade": 3,
           "letters": "ਢ ਨ ਉ ਲ",
@@ -230,7 +230,7 @@
         },
         {
           "id": "pa:long_4",
-          "titleTamil": "ਟੋਲੀ ੨੬",
+          "title": "ਟੋਲੀ ੨੬",
           "titleEnglish": "Group 26",
           "grade": 3,
           "letters": "ਰ ਵ ਖ ਮ",
@@ -238,7 +238,7 @@
         },
         {
           "id": "pa:long_5",
-          "titleTamil": "ਟੋਲੀ ੨੭",
+          "title": "ਟੋਲੀ ੨੭",
           "titleEnglish": "Group 27",
           "grade": 3,
           "letters": "ਕ ਉ ਪ ਮ",
@@ -246,7 +246,7 @@
         },
         {
           "id": "pa:long_6",
-          "titleTamil": "ਟੋਲੀ ੨੮",
+          "title": "ਟੋਲੀ ੨੮",
           "titleEnglish": "Group 28",
           "grade": 3,
           "letters": "ਰ ਦ ਵ ਆ",
@@ -254,7 +254,7 @@
         },
         {
           "id": "pa:long_7",
-          "titleTamil": "ਟੋਲੀ ੨੯",
+          "title": "ਟੋਲੀ ੨੯",
           "titleEnglish": "Group 29",
           "grade": 3,
           "letters": "ਆ ਦ ਰ ਲ",
@@ -262,7 +262,7 @@
         },
         {
           "id": "pa:long_8",
-          "titleTamil": "ਟੋਲੀ ੩੦",
+          "title": "ਟੋਲੀ ੩੦",
           "titleEnglish": "Group 30",
           "grade": 3,
           "letters": "ਆ ਸ ਲ ਵ",

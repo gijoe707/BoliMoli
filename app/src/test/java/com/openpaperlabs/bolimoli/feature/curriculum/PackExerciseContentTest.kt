@@ -19,10 +19,10 @@ class PackExerciseContentTest {
             PackStory("hi:story", "दो मित्र", "1", "रीमा पुस्तक पढ़ती है।")
         )
 
-        assertEquals("कमल", PackExerciseContent.vocabularyCategories(words).single().items.first().tamil)
-        assertEquals("कमल", PackExerciseContent.testWords(PackExerciseContent.dictionaryWords(words), wordsPerLevel = 1).first().wordTamil)
+        assertEquals("कमल", PackExerciseContent.vocabularyCategories(words).single().items.first().text)
+        assertEquals("कमल", PackExerciseContent.testWords(PackExerciseContent.dictionaryWords(words), wordsPerLevel = 1).first().text)
         assertEquals(2, PackExerciseContent.dictionaryWords(words).first().difficultyLevel)
-        assertEquals("दो मित्र", PackExerciseContent.stories(stories).single().titleTamil)
+        assertEquals("दो मित्र", PackExerciseContent.stories(stories).single().title)
         assertEquals("रीमा", PackExerciseContent.stories(stories).single().sentences.single().words.first())
     }
 
@@ -50,10 +50,10 @@ class PackExerciseContentTest {
             val texts = words.map { it.text }.toSet()
             val shown = PackExerciseContent.vocabularyCategories(words).flatMap { it.items }
             assertEquals(words.size, shown.size)
-            assertEquals(texts, shown.map { it.tamil }.toSet())
+            assertEquals(texts, shown.map { it.text }.toSet())
             val tested = PackExerciseContent.testWords(PackExerciseContent.dictionaryWords(words))
-            assertTrue(tested.isNotEmpty() && tested.all { it.wordTamil in texts })
-            assertEquals(stories.map { it.title }, PackExerciseContent.stories(stories).map { it.titleTamil })
+            assertTrue(tested.isNotEmpty() && tested.all { it.text in texts })
+            assertEquals(stories.map { it.title }, PackExerciseContent.stories(stories).map { it.title })
         }
     }
 }

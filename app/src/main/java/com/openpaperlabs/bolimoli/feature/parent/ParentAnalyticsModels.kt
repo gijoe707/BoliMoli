@@ -12,7 +12,7 @@ data class LetterMasteryItem(
     val unitId: String,
     val letter: String,
     val transliteration: String,
-    val category: String, // "Uyir", "Mei", "Uyirmei"
+    val category: String, // the name of the unit's kind
     /** Share of right answers; null when no answer has been recorded, as for progress saved before they were. */
     val accuracyPercentage: Int?,
     val attemptsCount: Int,

@@ -29,9 +29,9 @@ object PackRules {
             loaded.words.map { it.id to it.text } +
             loaded.stories.flatMap { listOf(it.id to it.title, it.id to it.text) } +
             content.curriculum.units.map { it.id to it.text } +
-            content.categories.flatMap { c -> c.items.map { c.id to it.tamil } } +
+            content.categories.flatMap { c -> c.items.map { c.id to it.text } } +
             content.stories.flatMap { s -> s.sentences.map { s.id to it.text } } +
-            content.reading.sections.flatMap { it.groups }.flatMap { g -> (g.letters + g.words + g.titleTamil).map { g.id to it } } +
+            content.reading.sections.flatMap { it.groups }.flatMap { g -> (g.letters + g.words + g.title).map { g.id to it } } +
             loaded.labels.allTexts().map { "labels.json" to it } +
             loaded.songs?.songs.orEmpty().flatMap { s ->
                 (s.letters + s.title + s.lines.filter { it != PackSong.REPEAT }).map { s.id to it }
@@ -52,7 +52,7 @@ object PackRules {
 
     fun repeatedWords(content: LanguageContent): List<String> {
         val inFile = content.loaded.words.groupBy { it.category }.flatMap { (category, words) -> repeats("$category", words.map { it.text }) }
-        return inFile + content.categories.flatMap { c -> repeats(c.id, c.items.map { it.tamil }) }
+        return inFile + content.categories.flatMap { c -> repeats(c.id, c.items.map { it.text }) }
     }
 
     private fun repeats(where: String, texts: List<String>) =

@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "sat:reading",
-      "titleTamil": "ᱯᱟᱲᱦᱟᱣ ᱥᱮᱪᱮᱫ",
+      "title": "ᱯᱟᱲᱦᱟᱣ ᱥᱮᱪᱮᱫ",
       "titleEnglish": "Reading practice",
       "groups": [
         {
           "id": "sat:group_1",
-          "titleTamil": "ᱯᱩᱭᱞᱩ ᱟᱠᱷᱚᱨ",
+          "title": "ᱯᱩᱭᱞᱩ ᱟᱠᱷᱚᱨ",
           "titleEnglish": "First letters",
           "grade": 1,
           "letters": "ᱚ ᱟ ᱠ ᱠᱟ ᱢ ᱢᱟ",

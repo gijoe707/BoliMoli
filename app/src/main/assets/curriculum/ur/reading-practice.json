@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "ur:reading",
-      "titleTamil": "مل کر پڑھنا ۱",
+      "title": "مل کر پڑھنا ۱",
       "titleEnglish": "Letters and short words",
       "groups": [
         {
           "id": "ur:group_1",
-          "titleTamil": "گروپ ۱",
+          "title": "گروپ ۱",
           "titleEnglish": "Group 1",
           "grade": 1,
           "letters": "ا ب ج د",
@@ -17,7 +17,7 @@
         },
         {
           "id": "ur:group_2",
-          "titleTamil": "گروپ ۲",
+          "title": "گروپ ۲",
           "titleEnglish": "Group 2",
           "grade": 1,
           "letters": "ر س ک م",
@@ -25,7 +25,7 @@
         },
         {
           "id": "ur:group_3",
-          "titleTamil": "گروپ ۳",
+          "title": "گروپ ۳",
           "titleEnglish": "Group 3",
           "grade": 1,
           "letters": "ت ل ن پ",
@@ -33,7 +33,7 @@
         },
         {
           "id": "ur:group_4",
-          "titleTamil": "گروپ ۴",
+          "title": "گروپ ۴",
           "titleEnglish": "Group 4",
           "grade": 1,
           "letters": "گ ھ چ",
@@ -41,7 +41,7 @@
         },
         {
           "id": "ur:group_5",
-          "titleTamil": "گروپ ۵",
+          "title": "گروپ ۵",
           "titleEnglish": "Group 5",
           "grade": 1,
           "letters": "ف ق ز ش",
@@ -49,7 +49,7 @@
         },
         {
           "id": "ur:group_6",
-          "titleTamil": "گروپ ۶",
+          "title": "گروپ ۶",
           "titleEnglish": "Group 6",
           "grade": 1,
           "letters": "ٹ ڈ ڑ و",
@@ -57,7 +57,7 @@
         },
         {
           "id": "ur:group_7",
-          "titleTamil": "گروپ ۷",
+          "title": "گروپ ۷",
           "titleEnglish": "Group 7",
           "grade": 1,
           "letters": "خ غ ح ع",
@@ -65,7 +65,7 @@
         },
         {
           "id": "ur:group_8",
-          "titleTamil": "تین حرف",
+          "title": "تین حرف",
           "titleEnglish": "Group 8",
           "grade": 1,
           "letters": "ک ل م ن",
@@ -75,12 +75,12 @@
     },
     {
       "id": "ur:reading_2",
-      "titleTamil": "مل کر پڑھنا ۲",
+      "title": "مل کر پڑھنا ۲",
       "titleEnglish": "Vowel signs",
       "groups": [
         {
           "id": "ur:group_9",
-          "titleTamil": "زبر",
+          "title": "زبر",
           "titleEnglish": "Group 9",
           "grade": 2,
           "letters": "َ ب ک ل",
@@ -88,7 +88,7 @@
         },
         {
           "id": "ur:group_10",
-          "titleTamil": "زیر",
+          "title": "زیر",
           "titleEnglish": "Group 10",
           "grade": 2,
           "letters": "ِ د ل م",
@@ -96,7 +96,7 @@
         },
         {
           "id": "ur:group_11",
-          "titleTamil": "پیش",
+          "title": "پیش",
           "titleEnglish": "Group 11",
           "grade": 2,
           "letters": "ُ پ ل م",
@@ -104,7 +104,7 @@
         },
         {
           "id": "ur:group_12",
-          "titleTamil": "الف کی آواز",
+          "title": "الف کی آواز",
           "titleEnglish": "Group 12",
           "grade": 2,
           "letters": "ا ک ن م",
@@ -112,7 +112,7 @@
         },
         {
           "id": "ur:group_13",
-          "titleTamil": "واو کی آواز",
+          "title": "واو کی آواز",
           "titleEnglish": "Group 13",
           "grade": 2,
           "letters": "و ر س د",
@@ -120,7 +120,7 @@
         },
         {
           "id": "ur:group_14",
-          "titleTamil": "چھوٹی ی",
+          "title": "چھوٹی ی",
           "titleEnglish": "Group 14",
           "grade": 2,
           "letters": "ی ت ن ر",
@@ -128,7 +128,7 @@
         },
         {
           "id": "ur:group_15",
-          "titleTamil": "بڑی ے",
+          "title": "بڑی ے",
           "titleEnglish": "Group 15",
           "grade": 2,
           "letters": "ے س ب م",
@@ -136,7 +136,7 @@
         },
         {
           "id": "ur:group_16",
-          "titleTamil": "دو آوازیں",
+          "title": "دو آوازیں",
           "titleEnglish": "Group 16",
           "grade": 2,
           "letters": "ا و ی ے",
@@ -146,12 +146,12 @@
     },
     {
       "id": "ur:reading_3",
-      "titleTamil": "مل کر پڑھنا ۳",
+      "title": "مل کر پڑھنا ۳",
       "titleEnglish": "Joined letters",
       "groups": [
         {
           "id": "ur:group_17",
-          "titleTamil": "تشدید",
+          "title": "تشدید",
           "titleEnglish": "Group 17",
           "grade": 3,
           "letters": "ّ ب ل ت",
@@ -159,7 +159,7 @@
         },
         {
           "id": "ur:group_18",
-          "titleTamil": "نون غنہ",
+          "title": "نون غنہ",
           "titleEnglish": "Group 18",
           "grade": 3,
           "letters": "ں م ہ",
@@ -167,7 +167,7 @@
         },
         {
           "id": "ur:group_19",
-          "titleTamil": "دو چشمی ھ",
+          "title": "دو چشمی ھ",
           "titleEnglish": "Group 19",
           "grade": 3,
           "letters": "ھ ب پ ک",
@@ -175,7 +175,7 @@
         },
         {
           "id": "ur:group_20",
-          "titleTamil": "ملتی آوازیں",
+          "title": "ملتی آوازیں",
           "titleEnglish": "Group 20",
           "grade": 3,
           "letters": "س ص ث",
@@ -183,7 +183,7 @@
         },
         {
           "id": "ur:group_21",
-          "titleTamil": "ملتی آوازیں ۲",
+          "title": "ملتی آوازیں ۲",
           "titleEnglish": "Group 21",
           "grade": 3,
           "letters": "ز ذ ض ظ",
@@ -191,7 +191,7 @@
         },
         {
           "id": "ur:group_22",
-          "titleTamil": "لمبے الفاظ",
+          "title": "لمبے الفاظ",
           "titleEnglish": "Group 22",
           "grade": 3,
           "letters": "ک ت خ ن",
@@ -201,12 +201,12 @@
     },
     {
       "id": "ur:reading_4",
-      "titleTamil": "مل کر پڑھنا ۴",
+      "title": "مل کر پڑھنا ۴",
       "titleEnglish": "Longer words",
       "groups": [
         {
           "id": "ur:long_1",
-          "titleTamil": "گروپ ۲۳",
+          "title": "گروپ ۲۳",
           "titleEnglish": "Group 23",
           "grade": 3,
           "letters": "ا ی ئ و",
@@ -214,7 +214,7 @@
         },
         {
           "id": "ur:long_2",
-          "titleTamil": "گروپ ۲۴",
+          "title": "گروپ ۲۴",
           "titleEnglish": "Group 24",
           "grade": 3,
           "letters": "ا ی ئ ے",
@@ -222,7 +222,7 @@
         },
         {
           "id": "ur:long_3",
-          "titleTamil": "گروپ ۲۵",
+          "title": "گروپ ۲۵",
           "titleEnglish": "Group 25",
           "grade": 3,
           "letters": "ا ی ھ ئ",

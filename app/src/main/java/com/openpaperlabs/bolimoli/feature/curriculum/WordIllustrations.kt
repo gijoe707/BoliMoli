@@ -71,7 +71,7 @@ fun WordPracticeCard(
                 WordIllustration(key = word.illustration, modifier = Modifier.size(88.dp))
             }
             Text(
-                text = word.wordTamil,
+                text = word.text,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 fontFamily = KidsTamil,

@@ -100,7 +100,7 @@ fun ReadAloudScreen(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 selectedStory?.let {
-                    LearningDirection { Text(text = it.titleTamil, style = BoliText.tamilTitle, modifier = Modifier.fillMaxWidth()) }
+                    LearningDirection { Text(text = it.title, style = BoliText.tamilTitle, modifier = Modifier.fillMaxWidth()) }
                 }
                 if (selectedStory == null || needsInterfaceLine()) {
                     Text(
@@ -276,7 +276,7 @@ private fun StoryCard(
 
                 LearningDirection {
                     Text(
-                        text = story.titleTamil,
+                        text = story.title,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
                         color = BoliTextPrimaryLight,

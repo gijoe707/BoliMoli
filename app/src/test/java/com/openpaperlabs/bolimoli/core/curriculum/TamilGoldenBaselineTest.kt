@@ -15,7 +15,7 @@ class TamilGoldenBaselineTest {
         assertEquals(247, tamil.units.size)
         assertEquals("unit_a", tamil.units.first().id)
         assertEquals("unit_uyirmei_18_11", tamil.units.last().id)
-        assertEquals(12, tamil.vowelsPage.count { it.kind == UnitKind.UYIR })
+        assertEquals(12, tamil.vowelsPage.count { it.kind == UnitKind.VOWEL })
         assertEquals(18, tamil.families.size)
         assertTrue(tamil.families.all { it.units.size == 13 })
     }

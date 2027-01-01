@@ -4,12 +4,12 @@
   "sections": [
     {
       "id": "hi:reading",
-      "titleTamil": "पढ़ने का अभ्यास",
+      "title": "पढ़ने का अभ्यास",
       "titleEnglish": "Reading practice",
       "groups": [
         {
           "id": "hi:group_1",
-          "titleTamil": "पहले अक्षर",
+          "title": "पहले अक्षर",
           "titleEnglish": "First letters",
           "grade": 1,
           "letters": "अ आ क का कि म मा",
