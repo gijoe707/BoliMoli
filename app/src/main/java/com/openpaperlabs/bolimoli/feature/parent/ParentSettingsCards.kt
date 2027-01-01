@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliDialog
+import com.openpaperlabs.bolimoli.ui.theme.BoliCard
 import com.openpaperlabs.bolimoli.ui.nav.LocalLearningLanguageId
 import com.openpaperlabs.bolimoli.ui.nav.LanguagePickerDialog
 import com.openpaperlabs.bolimoli.ui.nav.languageName
@@ -18,11 +20,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -49,11 +49,8 @@ import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
 fun DailyGoalCard(
     dailyGoalMinutes: Int, onDailyGoalChange: (Int) -> Unit
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+    BoliCard(
+        modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             ParentLines(ParentLabel.DAILY_GOAL)
@@ -117,7 +114,7 @@ fun ReportDialog(
         ${stringResource(R.string.ui_report_minutes)}: $minutesLearnedToday / $dailyGoalMinutes
     """.trimIndent()
 
-    AlertDialog(
+    BoliDialog(
         onDismissRequest = { onDismiss() },
         title = { ParentLines(ParentLabel.EXPORT) },
         text = {

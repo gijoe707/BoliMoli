@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliCard
 import com.openpaperlabs.bolimoli.ui.nav.needsInterfaceLine
 import com.openpaperlabs.bolimoli.ui.theme.BoliDanger
 import com.openpaperlabs.bolimoli.ui.theme.BoliDangerDark
@@ -36,8 +37,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.graphics.StrokeCap
@@ -87,11 +86,8 @@ fun WeeklyPracticeCard(
         stringResource(R.string.ui_day_sat),
         stringResource(R.string.ui_day_sun)
     )
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+    BoliCard(
+        modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
@@ -201,11 +197,8 @@ private fun GoalRing(percent: Int) {
 fun WeakSoundsCard(
     weakSounds: List<LetterMasteryItem>, onOpenLesson: (String) -> Unit
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+    BoliCard(
+        modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             ParentLines(ParentLabel.WEAK_SOUNDS)
@@ -323,11 +316,8 @@ fun MasteryMapCard(
     allMasteryGrid: List<LetterMasteryItem>, onOpenLesson: (String) -> Unit
 ) {
     var heatMapFilter by remember { mutableStateOf(MasteryFilter.NEEDS_PRACTICE) }
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+    BoliCard(
+        modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             ParentLines(ParentLabel.MASTERY_MAP)

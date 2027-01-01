@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliDialog
+import com.openpaperlabs.bolimoli.ui.theme.BoliCard
 import com.openpaperlabs.bolimoli.ui.theme.AvatarBadge
 import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
 import com.openpaperlabs.bolimoli.ui.theme.BoliError
@@ -25,11 +27,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
@@ -72,11 +71,8 @@ fun ProfilesCard(
     var editing by remember { mutableStateOf<ChildProfile?>(null) }
     var deleting by remember { mutableStateOf<ChildProfile?>(null) }
 
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+    BoliCard(
+        modifier = modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             ParentLines(ParentLabel.PROFILES)
@@ -211,7 +207,7 @@ fun ProfilesCard(
     }
 
     deleting?.let { profile ->
-        AlertDialog(
+        BoliDialog(
             onDismissRequest = { deleting = null },
             title = {
                 Column {

@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliCard
 import com.openpaperlabs.bolimoli.ui.nav.LocalMeanings
 import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.R
@@ -25,8 +26,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -76,13 +75,11 @@ fun PrecursorSoundView(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        Card(
+        BoliCard(
             modifier = Modifier
                 .width(200.dp)
                 .clickable { onPlaySound() },
-            shape = RoundedCornerShape(32.dp),
-            colors = CardDefaults.cardColors(containerColor = BoliPurpleContainer),
-            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+            container = BoliPurpleContainer
         ) {
             Box(
                 // Taller scripts, such as Urdu, need more than the usual square
@@ -151,14 +148,12 @@ fun SingleLetterMeaningView(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        Card(
+        BoliCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
                 .clickable { onPlaySound() },
-            shape = RoundedCornerShape(28.dp),
-            colors = CardDefaults.cardColors(containerColor = BoliPurpleContainer),
-            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+            container = BoliPurpleContainer
         ) {
             Column(
                 modifier = Modifier

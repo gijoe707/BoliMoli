@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.profile
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliDialog
 import com.openpaperlabs.bolimoli.ui.theme.AvatarBadge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -17,7 +18,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -216,7 +216,7 @@ fun ProfileEditorDialog(
     var avatar by remember { mutableStateOf(initial?.avatar ?: ProfileLogic.AVATARS.first()) }
     val error = ProfileLogic.validateName(name, existing, initial?.id)
 
-    AlertDialog(
+    BoliDialog(
         onDismissRequest = onDismiss,
         title = {
             ParentLines(

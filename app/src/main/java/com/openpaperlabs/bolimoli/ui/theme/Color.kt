@@ -128,3 +128,7 @@ val KiliBookCover = Color(0xFF5E50C8)
 val KiliBookShade = Color(0xFF271D6B)
 val KiliPageShade = Color(0xFFD5CFEE)
 val KiliPageLine = Color(0xFFB9B3E6)
+
+// Cards and dialogs
+val BoliHairline = Color(0x1F5B3FD6)
+val BoliShadow = Color(0xFF4A35B8)

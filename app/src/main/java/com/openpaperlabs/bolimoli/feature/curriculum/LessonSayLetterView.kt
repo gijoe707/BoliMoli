@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliCard
 import com.openpaperlabs.bolimoli.core.audio.rememberGuideVoice
 import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
 import com.openpaperlabs.bolimoli.ui.nav.LocalHasVoice
@@ -45,7 +46,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -311,15 +311,11 @@ fun SayLetterView(
         Spacer(modifier = Modifier.height(24.dp))
 
         // Target Letter Card
-        Card(
+        BoliCard(
             modifier = Modifier
                 .width(180.dp)
                 .clickable { audioEngine.speakText(exercise.targetUnit.text) },
-            shape = RoundedCornerShape(32.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = if (isPassed) BoliSuccessContainer else BoliPurpleContainer
-            ),
-            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+            container = if (isPassed) BoliSuccessContainer else BoliPurpleContainer
         ) {
             Box(
                 modifier = Modifier.fillMaxWidth().heightIn(min = 180.dp).padding(vertical = 4.dp),

@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliCard
 import com.openpaperlabs.bolimoli.core.audio.rememberGuideVoice
 import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
 import androidx.compose.ui.res.stringResource
@@ -48,7 +49,6 @@ import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -315,16 +315,12 @@ fun LetterSoundReviewDialog(
                         val isCurrentPassed = passedLetters.contains(currentLetter)
 
                         // Big Card for Current Letter
-                        Card(
+                        BoliCard(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .weight(1f)
                                 .clickable { audioEngine.speakText(currentLetter) },
-                            shape = RoundedCornerShape(24.dp),
-                            colors = CardDefaults.cardColors(
-                                containerColor = if (isCurrentPassed) BoliSuccessContainer else BoliPurpleContainer
-                            ),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+                            container = if (isCurrentPassed) BoliSuccessContainer else BoliPurpleContainer
                         ) {
                             Column(
                                 modifier = Modifier
@@ -538,18 +534,14 @@ fun LetterSoundReviewDialog(
                                     val isPassed = passedLetters.contains(letter)
                                     val translit = remember(letter, curriculum) { curriculum.transliterationOf(letter) }
 
-                                    Card(
+                                    BoliCard(
                                         modifier = Modifier
                                             .aspectRatio(1f)
                                             .clickable {
                                                 audioEngine.speakText(letter)
                                                 currentIndex = idx
                                             },
-                                        shape = RoundedCornerShape(16.dp),
-                                        colors = CardDefaults.cardColors(
-                                            containerColor = if (isPassed) BoliSuccessContainer else BoliPurpleContainer
-                                        ),
-                                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                                        container = if (isPassed) BoliSuccessContainer else BoliPurpleContainer
                                     ) {
                                         Column(
                                             modifier = Modifier

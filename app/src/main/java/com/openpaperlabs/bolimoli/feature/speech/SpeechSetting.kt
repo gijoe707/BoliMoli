@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.speech
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliDialog
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.height
@@ -8,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -126,7 +126,7 @@ private fun PackSetting(localeTag: String, modifier: Modifier = Modifier) {
 
 @Composable
 private fun DeleteDialog(onDismiss: () -> Unit, onDelete: () -> Unit) {
-    AlertDialog(
+    BoliDialog(
         onDismissRequest = onDismiss,
         confirmButton = { TextButton(onClick = onDelete) { Text(stringResource(R.string.ui_pack_delete)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.ui_close)) } },

@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliCard
 import com.openpaperlabs.bolimoli.ui.theme.AvatarBadge
 import com.openpaperlabs.bolimoli.ui.theme.StreakLip
 import com.openpaperlabs.bolimoli.ui.theme.FlameIcon
@@ -33,7 +34,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Surface
@@ -61,11 +61,8 @@ import com.openpaperlabs.bolimoli.ui.nav.interfaceLanguageOptions
 fun ProfileBanner(
     activeProfile: ChildProfile?, profileName: String, streakLabel: String
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+    BoliCard(
+        modifier = Modifier.fillMaxWidth()
     ) {
         Row(
             modifier = Modifier
@@ -130,11 +127,8 @@ fun ParentLanguageCards(
     interfaceLanguageTag: String,
     onInterfaceLanguageChange: (String) -> Unit
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+    BoliCard(
+        modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             ParentLanguageChoice(
@@ -154,11 +148,8 @@ fun ParentLanguageCards(
         }
     }
 
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+    BoliCard(
+        modifier = Modifier.fillMaxWidth()
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
@@ -184,11 +175,9 @@ fun SummaryCards(
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         // Letters Mastered Card
-        Card(
+        BoliCard(
             modifier = Modifier.weight(1f),
-            shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = BoliSuccessContainer),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            container = BoliSuccessContainer
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(
@@ -230,11 +219,9 @@ fun SummaryCards(
         }
 
         // Weak Sounds Card
-        Card(
+        BoliCard(
             modifier = Modifier.weight(1f),
-            shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = BoliErrorContainer),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            container = BoliErrorContainer
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(

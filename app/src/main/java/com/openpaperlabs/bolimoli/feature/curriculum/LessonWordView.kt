@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliCard
 import com.openpaperlabs.bolimoli.core.audio.rememberGuideVoice
 import com.openpaperlabs.bolimoli.ui.nav.LocalMeanings
 import androidx.compose.ui.res.stringResource
@@ -36,8 +37,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -191,16 +190,12 @@ fun VocabularyWordSpeechView(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        Card(
+        BoliCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
                 .clickable { audioEngine.speakText(targetWordText) },
-            shape = RoundedCornerShape(28.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = if (isPassed) BoliSuccessContainer else BoliChipIdle
-            ),
-            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+            container = if (isPassed) BoliSuccessContainer else BoliChipIdle
         ) {
             Column(
                 modifier = Modifier
