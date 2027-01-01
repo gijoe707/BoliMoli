@@ -224,7 +224,8 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 - [ ] Bundled fonts for scripts other than Tamil and Latin, where a phone shows them badly
 - [ ] Bengali, Assamese and Odia vowel signs show on a dotted circle; the top of the Bengali candrabindu is slightly cut
 - [ ] Accessibility pass: TalkBack, contrast, 56 dp targets, large text, right to left
-- [ ] Tablet and landscape layouts
+- [~] Tablet and landscape layouts
+  - *Screens are capped at 640 dp and centred, so nothing stretches across a tablet. No two-column layouts. Not seen on a tablet or in landscape.*
 
 ## 6. Later
 

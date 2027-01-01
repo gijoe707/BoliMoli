@@ -1,5 +1,9 @@
 package com.openpaperlabs.bolimoli
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.Box
 import com.openpaperlabs.bolimoli.core.settings.AppSettings
 import com.openpaperlabs.bolimoli.core.audio.BoliSoundFx
 import android.os.Bundle
@@ -391,16 +395,21 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
         },
         containerColor = androidx.compose.ui.graphics.Color.Transparent
     ) { innerPadding ->
-        AppScreenContent(
-            app = app,
-            content = content,
-            progressState = progressState,
-            commit = ::commit,
-            awardStars = ::awardStars,
-            stopProgress = stopProgress,
-            hiddenScreens = hiddenScreens,
-            innerPadding = innerPadding
-        )
+        // On a tablet or a phone on its side, screens keep a readable width. The sky behind them fills the rest.
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+            Box(Modifier.widthIn(max = 640.dp)) {
+                AppScreenContent(
+                    app = app,
+                    content = content,
+                    progressState = progressState,
+                    commit = ::commit,
+                    awardStars = ::awardStars,
+                    stopProgress = stopProgress,
+                    hiddenScreens = hiddenScreens,
+                    innerPadding = innerPadding
+                )
+            }
+        }
     }
     } // ModalNavigationDrawer
             }
