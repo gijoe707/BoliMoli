@@ -2,6 +2,7 @@ package com.openpaperlabs.bolimoli.core.curriculum
 
 import com.openpaperlabs.bolimoli.core.language.PackCustomExercise
 import com.openpaperlabs.bolimoli.core.language.PackLessonPlan
+import java.text.BreakIterator
 import kotlin.math.abs
 
 /** Decides whether a word starts with, or contains, a letter. The scripts differ in what counts as "the letter". */
@@ -18,6 +19,7 @@ interface LetterMatcher {
 object LessonBuilder {
     private const val LETTER_CHOICES = 3
     private const val WORD_CHOICES = 4
+    private const val BLANK = "_"
 
     /**
      * precursor sound -> listening -> word -> guided tracing -> freehand -> speech
@@ -96,8 +98,70 @@ object LessonBuilder {
                 )
             )
         }
+        // Further practice with a real word. A lesson gets one of them, unless the pack names them in its flow
+        fun puzzle(step: String, type: ExerciseType, word: StartingSoundWord, options: List<ExerciseOption>) {
+            if (options.size < 2) return
+            made[step] = listOf(
+                LessonExercise(
+                    id = "ex_${unit.id}_$step",
+                    type = type,
+                    targetUnit = unit,
+                    options = options,
+                    targetWord = word,
+                    say = word.text.takeIf { hasVoice }
+                )
+            )
+        }
+
+        val candidates = (unit.startingWords + words).distinctBy { it.text }
+        candidates.firstOrNull { maskLetter(it.text, unit.text) != null }?.let { word ->
+            puzzle("missing_letter", ExerciseType.MISSING_LETTER, word, letters)
+        }
+        if (hasVoice && target != null && matcher.startsWith(target.text, unit)) {
+            val startsIt = pool.filter { it.id == unit.id || !matcher.startsWith(target.text, it) }
+            puzzle("find_sound", ExerciseType.FIND_SOUND, target, letterOptions(unit, startsIt))
+        }
+        candidates.firstOrNull { it.illustration.isNotBlank() }?.let { word ->
+            puzzle("match_picture", ExerciseType.MATCH_PICTURE, word, pictureOptions(unit, word, words))
+        }
+        val puzzles = listOf("missing_letter", "find_sound", "match_picture").mapNotNull { made[it] }
+        if (puzzles.isNotEmpty()) made["puzzle"] = puzzles[(unit.id.hashCode() and Int.MAX_VALUE) % puzzles.size]
+
         flow.forEach { step -> list += made[step].orEmpty() }
         return list
+    }
+
+    /** [word] with the first place where [letter] stands alone blanked, or null if there is none or nothing is left. */
+    fun maskLetter(word: String, letter: String): String? {
+        val breaks = BreakIterator.getCharacterInstance()
+        breaks.setText(word)
+        val parts = mutableListOf<String>()
+        var start = breaks.first()
+        var end = breaks.next()
+        while (end != BreakIterator.DONE) {
+            parts += word.substring(start, end)
+            start = end
+            end = breaks.next()
+        }
+        val at = parts.indexOf(letter)
+        if (at < 0 || parts.size < 2) return null
+        parts[at] = BLANK
+        return parts.joinToString("")
+    }
+
+    private fun pictureOptions(
+        unit: PhonicsUnit,
+        target: StartingSoundWord,
+        words: List<StartingSoundWord>
+    ): List<ExerciseOption> {
+        val others = words
+            .filter { it.text != target.text && it.illustration != target.illustration }
+            .distinctBy { it.text }
+            .take(WORD_CHOICES - 1)
+        val all = (listOf(target) + others).mapIndexed { n, word ->
+            ExerciseOption("picture_${unit.id}_$n", word.text, "", isCorrect = n == 0)
+        }
+        return rotate(all, abs(unit.text.hashCode() % all.size))
     }
 
     /** The letter and its two nearest neighbours in [pool]. */

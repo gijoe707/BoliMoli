@@ -27,4 +27,7 @@
     <string name="ui_chest_done">ఈ వారం పెట్టె తెరిచారు.</string>
     <string name="ui_story_questions">కథ గురించి</string>
     <string name="ui_listen_first">చదవడానికి ముందు కథ పేజీని వినండి</string>
+    <string name="ui_prompt_missing">ఏ అక్షరం లేదు? %s</string>
+    <string name="ui_prompt_first_sound">పదం ఏ అక్షరంతో మొదలవుతుంది?</string>
+    <string name="ui_prompt_picture">బొమ్మకు సరిపోయే పదం ఏది?</string>
 </resources>

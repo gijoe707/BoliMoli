@@ -27,4 +27,7 @@
     <string name="ui_chest_done">ഈ ആഴ്ചത്തെ പെട്ടി തുറന്നു.</string>
     <string name="ui_story_questions">കഥയെക്കുറിച്ച്</string>
     <string name="ui_listen_first">വായിക്കുന്നതിനു മുമ്പ് കഥയുടെ താൾ കേൾക്കൂ</string>
+    <string name="ui_prompt_missing">ഏത് അക്ഷരമാണ് വിട്ടുപോയത്? %s</string>
+    <string name="ui_prompt_first_sound">വാക്ക് ഏത് അക്ഷരത്തിൽ തുടങ്ങുന്നു?</string>
+    <string name="ui_prompt_picture">ചിത്രത്തിനു ചേരുന്ന വാക്ക് ഏത്?</string>
 </resources>

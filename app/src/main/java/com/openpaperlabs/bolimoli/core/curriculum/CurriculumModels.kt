@@ -59,6 +59,9 @@ enum class ExerciseType {
     SPEECH_PRECURSOR_TEST,      // Skill 5: Speech test (isolated letter sound)
     SINGLE_LETTER_MEANING_TEST, // Single-letter word meaning (ஓரெழுத்து ஒருமொழி e.g. கை=Hand, ஆ=Cow)
     CUSTOM_CHOICE,              // A choose-the-answer step written by a language pack
+    MISSING_LETTER,             // A word with this letter blanked -> pick the letter
+    FIND_SOUND,                 // Hear a word -> pick the letter it starts with
+    MATCH_PICTURE,              // See a picture -> pick its word
     WORD_VOCABULARY_SPEECH_TEST  // Vocabulary word speech test (e.g. அம்மா, ஆடு, கப்பல்)
 }
 

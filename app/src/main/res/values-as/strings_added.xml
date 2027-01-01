@@ -27,4 +27,7 @@
     <string name="ui_chest_done">এই সপ্তাহৰ পেটেৰা খোলা হৈছে।</string>
     <string name="ui_story_questions">সাধুটোৰ বিষয়ে</string>
     <string name="ui_listen_first">পঢ়াৰ আগতে সাধুৰ পৃষ্ঠাটো শুনক</string>
+    <string name="ui_prompt_missing">কোনটো আখৰ নাই? %s</string>
+    <string name="ui_prompt_first_sound">শব্দটো কোনটো আখৰেৰে আৰম্ভ হয়?</string>
+    <string name="ui_prompt_picture">ছবিখনৰ লগত কোনটো শব্দ মিলে?</string>
 </resources>

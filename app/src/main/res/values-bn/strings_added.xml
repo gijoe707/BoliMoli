@@ -27,4 +27,7 @@
     <string name="ui_chest_done">এই সপ্তাহের বাক্স খোলা হয়েছে।</string>
     <string name="ui_story_questions">গল্পটি নিয়ে</string>
     <string name="ui_listen_first">পড়ার আগে গল্পের পাতাটি শোনো</string>
+    <string name="ui_prompt_missing">কোন অক্ষরটি নেই? %s</string>
+    <string name="ui_prompt_first_sound">শব্দটি কোন অক্ষর দিয়ে শুরু হয়?</string>
+    <string name="ui_prompt_picture">ছবির সঙ্গে কোন শব্দটি মেলে?</string>
 </resources>

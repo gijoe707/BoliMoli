@@ -27,4 +27,7 @@
     <string name="ui_chest_done">اس ہفتے کی صندوقچی کھل چکی ہے۔</string>
     <string name="ui_story_questions">کہانی کے بارے میں</string>
     <string name="ui_listen_first">پڑھنے سے پہلے کہانی کا صفحہ سنو</string>
+    <string name="ui_prompt_missing">کون سا حرف غائب ہے؟ %s</string>
+    <string name="ui_prompt_first_sound">لفظ کس حرف سے شروع ہوتا ہے؟</string>
+    <string name="ui_prompt_picture">تصویر سے کون سا لفظ ملتا ہے؟</string>
 </resources>

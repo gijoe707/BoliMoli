@@ -27,4 +27,7 @@
     <string name="ui_chest_done">ਇਸ ਹਫ਼ਤੇ ਦੀ ਪਟਾਰੀ ਖੁੱਲ੍ਹ ਗਈ ਹੈ।</string>
     <string name="ui_story_questions">ਕਹਾਣੀ ਬਾਰੇ</string>
     <string name="ui_listen_first">ਪੜ੍ਹਨ ਤੋਂ ਪਹਿਲਾਂ ਕਹਾਣੀ ਦਾ ਪੰਨਾ ਸੁਣੋ</string>
+    <string name="ui_prompt_missing">ਕਿਹੜਾ ਅੱਖਰ ਗਾਇਬ ਹੈ? %s</string>
+    <string name="ui_prompt_first_sound">ਸ਼ਬਦ ਕਿਹੜੇ ਅੱਖਰ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ?</string>
+    <string name="ui_prompt_picture">ਤਸਵੀਰ ਨਾਲ ਕਿਹੜਾ ਸ਼ਬਦ ਮਿਲਦਾ ਹੈ?</string>
 </resources>

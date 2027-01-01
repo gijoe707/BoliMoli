@@ -181,7 +181,8 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
   - *Done 2027-01-01 (see section 9).*
 - [~] Guided tracing shapes. Only அ, ஆ and க have them; stroke order needs a native check
   - *Blocked: the three shapes in stroke-guides.json are rough coordinates that do not follow the letters, so they stay undrawn until a native reviewer gives the shapes and stroke order.*
-- [ ] Fuller lessons: say-and-act, blend, find the sound, recall; more exercise types (build a word, missing letter, match picture)
+- [~] Fuller lessons: say-and-act, blend, find the sound, recall; more exercise types (build a word, missing letter, match picture)
+  - *Done: missing letter, first sound and match the picture, one per lesson. Match the picture only appears where words have drawings (Tamil today). Not done: say-and-act, blend, recall and build a word. Translations are drafts; not seen on a phone.*
 - [x] "Listen first, then you read" for stories; comprehension questions
   - *Done: each story page is read to the child first (a setting turns it off), and stories can carry questions. Questions are drafts for 6 Tamil and 5 Hindi stories and need a native check; the other languages have none. Not seen on a phone.*
 - [ ] Keyword, picture and short action for every letter

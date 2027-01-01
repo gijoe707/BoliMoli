@@ -1,5 +1,9 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.core.curriculum.ExerciseType
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
 import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.R
@@ -37,7 +41,7 @@ fun ListenAndTapView(
     onSelectOption: (com.openpaperlabs.bolimoli.core.curriculum.ExerciseOption) -> Unit
 ) {
     Column(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top
     ) {
@@ -51,6 +55,11 @@ fun ListenAndTapView(
         )
 
         Spacer(modifier = Modifier.height(16.dp))
+
+        if (exercise.type == ExerciseType.MATCH_PICTURE) {
+            exercise.targetWord?.let { WordIllustration(it.illustration, Modifier.size(120.dp)) }
+            Spacer(modifier = Modifier.height(12.dp))
+        }
 
         // Audio Prompt Play Button
         KidsIconButton(

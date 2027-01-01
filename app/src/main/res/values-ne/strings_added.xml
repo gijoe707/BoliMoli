@@ -27,4 +27,7 @@
     <string name="ui_chest_done">यो हप्ताको बाकस खुलिसक्यो।</string>
     <string name="ui_story_questions">कथाको बारेमा</string>
     <string name="ui_listen_first">पढ्नुअघि कथाको पाना सुन</string>
+    <string name="ui_prompt_missing">कुन अक्षर हरायो? %s</string>
+    <string name="ui_prompt_first_sound">शब्द कुन अक्षरबाट सुरु हुन्छ?</string>
+    <string name="ui_prompt_picture">चित्रसँग कुन शब्द मिल्छ?</string>
 </resources>

@@ -27,4 +27,7 @@
     <string name="ui_chest_done">இந்த வாரப் பெட்டி திறக்கப்பட்டது.</string>
     <string name="ui_story_questions">கதையைப் பற்றி</string>
     <string name="ui_listen_first">படிக்கும் முன் கதைப் பக்கத்தைக் கேள்</string>
+    <string name="ui_prompt_missing">எந்த எழுத்து விடுபட்டுள்ளது? %s</string>
+    <string name="ui_prompt_first_sound">சொல் எந்த எழுத்தில் தொடங்குகிறது?</string>
+    <string name="ui_prompt_picture">படத்துக்குப் பொருந்தும் சொல் எது?</string>
 </resources>

@@ -177,7 +177,10 @@ fun LessonScreen(
 
                 ExerciseType.LISTENING_SKILL_TEST,
                 ExerciseType.READING_SKILL_TEST,
-                ExerciseType.CUSTOM_CHOICE -> {
+                ExerciseType.CUSTOM_CHOICE,
+                ExerciseType.MISSING_LETTER,
+                ExerciseType.FIND_SOUND,
+                ExerciseType.MATCH_PICTURE -> {
                     ListenAndTapView(
                         exercise = currentExercise,
                         selectedOptionId = selectedOptionId,

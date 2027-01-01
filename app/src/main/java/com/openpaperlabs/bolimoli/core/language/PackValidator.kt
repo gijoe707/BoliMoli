@@ -74,7 +74,7 @@ object PackValidator {
 
     private fun planErrors(loaded: LoadedPack): List<String> = buildList {
         val plan = loaded.lessonPlan
-        (plan.flow + plan.flowByKind.values.flatten()).distinct().filterNot { it in PackLessonPlan.STEPS }
+        (plan.flow + plan.flowByKind.values.flatten()).distinct().filterNot { it in PackLessonPlan.STEPS || it in PackLessonPlan.PUZZLES }
             .forEach { add("Unknown lesson step $it") }
         plan.flowByKind.keys.filterNot { it in UNIT_KINDS }.forEach { add("Unknown kind $it in lessonFlowByKind") }
         val unitIds = loaded.units.map { it.id }.toSet()

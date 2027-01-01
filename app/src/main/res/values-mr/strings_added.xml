@@ -27,4 +27,7 @@
     <string name="ui_chest_done">या आठवड्याची पेटी उघडली आहे.</string>
     <string name="ui_story_questions">गोष्टीबद्दल</string>
     <string name="ui_listen_first">वाचण्याआधी गोष्टीचे पान ऐका</string>
+    <string name="ui_prompt_missing">कोणते अक्षर गाळले आहे? %s</string>
+    <string name="ui_prompt_first_sound">शब्द कोणत्या अक्षराने सुरू होतो?</string>
+    <string name="ui_prompt_picture">चित्राशी कोणता शब्द जुळतो?</string>
 </resources>

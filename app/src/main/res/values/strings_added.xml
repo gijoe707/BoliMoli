@@ -27,4 +27,7 @@
     <string name="ui_chest_done">This week\'s chest is open.</string>
     <string name="ui_story_questions">About the story</string>
     <string name="ui_listen_first">Listen to a story page before reading it</string>
+    <string name="ui_prompt_missing">Which letter is missing? %s</string>
+    <string name="ui_prompt_first_sound">Which letter does the word start with?</string>
+    <string name="ui_prompt_picture">Which word matches the picture?</string>
 </resources>

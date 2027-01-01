@@ -5,6 +5,7 @@ import com.openpaperlabs.bolimoli.R
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import com.openpaperlabs.bolimoli.core.curriculum.ExerciseType
+import com.openpaperlabs.bolimoli.core.curriculum.LessonBuilder
 import com.openpaperlabs.bolimoli.core.curriculum.LessonExercise
 
 /** The task line of a lesson step, in the interface language. */
@@ -21,6 +22,13 @@ internal fun lessonPrompt(context: android.content.Context, exercise: LessonExer
         ExerciseType.SINGLE_LETTER_MEANING_TEST -> exercise.singleLetterWord?.let {
             context.getString(R.string.ui_prompt_meaning, it.letter, meanings.of(it.concept, it.meaningEnglish), it.meaning)
         }.orEmpty()
+        ExerciseType.MISSING_LETTER -> exercise.targetWord?.let { word ->
+            val meaning = meanings.of(word.concept, word.wordEnglish)
+            val masked = LessonBuilder.maskLetter(word.text, unit.text).orEmpty()
+            context.getString(R.string.ui_prompt_missing, if (meaning.isBlank()) masked else "$masked ($meaning)")
+        }.orEmpty()
+        ExerciseType.FIND_SOUND -> context.getString(R.string.ui_prompt_first_sound)
+        ExerciseType.MATCH_PICTURE -> context.getString(R.string.ui_prompt_picture)
         else -> exercise.promptText
     }
 }

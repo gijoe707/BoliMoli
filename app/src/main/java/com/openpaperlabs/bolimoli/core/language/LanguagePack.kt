@@ -125,8 +125,11 @@ data class PackLessonPlan(
         /** "custom" is where the pack's own exercises of that letter go. */
         val STEPS = listOf(
             "precursor", "listening", "reading", "writing_guided", "writing_freehand", "speech",
-            "custom", "single_letter_meaning"
+            "puzzle", "custom", "single_letter_meaning"
         )
+
+        /** Steps a pack may name in a flow that are not there otherwise: \"puzzle\" picks one of them. */
+        val PUZZLES = listOf("missing_letter", "find_sound", "match_picture")
     }
 }
 

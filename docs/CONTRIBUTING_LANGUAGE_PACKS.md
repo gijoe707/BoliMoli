@@ -59,3 +59,8 @@ A story in `stories.json` may carry `questions`, asked after it has been read. `
 ```json
 "questions": [{"question": "बिल्ली क्या पीती है?", "options": ["पानी", "दूध", "चाय"], "answer": 1}]
 ```
+
+## Practice steps built from words
+
+By default a lesson gets one step called `puzzle`, picked from whatever the letter's words allow. A `lessonFlow` may name
+them instead: `missing_letter`, `find_sound` (needs a voice) and `match_picture` (needs a word with an `imageKey`).
