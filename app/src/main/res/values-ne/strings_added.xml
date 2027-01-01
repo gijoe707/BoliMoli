@@ -6,4 +6,16 @@
     <string name="ui_lic_speech">अफलाइन स्पिच</string>
     <string name="ui_lic_words">शब्द सूचीहरू</string>
     <string name="ui_lic_libraries">Android र Kotlin लाइब्रेरीहरू</string>
+    <string name="ui_settings">सेटिङ</string>
+    <string name="ui_speech_speed">बोल्ने गति</string>
+    <string name="ui_speed_slow">बिस्तारै</string>
+    <string name="ui_speed_normal">सामान्य</string>
+    <string name="ui_speed_fast">छिटो</string>
+    <string name="ui_sound_effects">ध्वनि प्रभाव</string>
+    <string name="ui_animations">एनिमेसन</string>
+    <string name="ui_haptics">छुँदा कम्पन</string>
+    <string name="ui_delete_data">सबै डेटा मेटाउनुहोस्</string>
+    <string name="ui_delete_data_ask">हरेक बालबालिकाको नाम, तारा र प्रगति यो फोनबाट मेटाउने हो? यो फिर्ता ल्याउन सकिँदैन।</string>
+    <string name="ui_privacy_title">यो एपले के राख्छ</string>
+    <string name="ui_privacy_body">BoliMoli ले हरेक बालबालिकाको नाम, चित्र, भाषा, तारा र प्रगति यही फोनमा राख्छ। फोनको ब्याकअपले तिनको प्रतिलिपि बनाउन सक्छ। एपले इन्टरनेट प्रयोग गर्न सक्दैन; कुनै खाता, विज्ञापन वा ट्र्याकिङ छैन। यसले तपाईंको आवाज सुरक्षित गर्दैन। केही भाषाका लागि फोनको आफ्नै स्पिच सेवाले सुन्छ, र त्यो सेवाले आवाज आफ्नो निर्मातालाई पठाउन सक्छ।</string>
 </resources>

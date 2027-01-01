@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.ui.theme
 
+import com.openpaperlabs.bolimoli.core.settings.AppSettings
 import com.openpaperlabs.bolimoli.ui.nav.needsInterfaceLine
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -117,7 +118,7 @@ fun KidsDepth(
     )
     val haptic = LocalHapticFeedback.current
     LaunchedEffect(pressed) {
-        if (pressed && canPress && motion) {
+        if (pressed && canPress && AppSettings.haptics) {
             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
         }
     }

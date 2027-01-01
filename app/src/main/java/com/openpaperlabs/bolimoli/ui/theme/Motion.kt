@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.ui.theme
 
+import com.openpaperlabs.bolimoli.core.settings.AppSettings
 import android.content.Context
 import android.database.ContentObserver
 import android.os.Handler
@@ -15,7 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 
-/** False when the phone's "remove animations" setting is on. Read it with [boliMotionEnabled]. */
+/** False when the phone's "remove animations" setting is on, or animations are off in the app. Read it with [boliMotionEnabled]. */
 val LocalMotionEnabled = staticCompositionLocalOf { true }
 
 private fun animationsOn(context: Context): Boolean =
@@ -38,5 +39,5 @@ fun ProvideMotionSetting(content: @Composable () -> Unit) {
         enabled = animationsOn(context)
         onDispose { context.contentResolver.unregisterContentObserver(observer) }
     }
-    CompositionLocalProvider(LocalMotionEnabled provides enabled, content = content)
+    CompositionLocalProvider(LocalMotionEnabled provides (enabled && AppSettings.animations), content = content)
 }

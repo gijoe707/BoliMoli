@@ -6,4 +6,16 @@
     <string name="ui_lic_speech">ଅଫଲାଇନ୍ ସ୍ପିଚ୍</string>
     <string name="ui_lic_words">ଶବ୍ଦ ତାଲିକା</string>
     <string name="ui_lic_libraries">Android ଓ Kotlin ଲାଇବ୍ରେରୀ</string>
+    <string name="ui_settings">ସେଟିଂସ୍</string>
+    <string name="ui_speech_speed">କହିବା ବେଗ</string>
+    <string name="ui_speed_slow">ଧୀରେ</string>
+    <string name="ui_speed_normal">ସାଧାରଣ</string>
+    <string name="ui_speed_fast">ଶୀଘ୍ର</string>
+    <string name="ui_sound_effects">ଧ୍ୱନି ପ୍ରଭାବ</string>
+    <string name="ui_animations">ଆନିମେସନ୍</string>
+    <string name="ui_haptics">ଛୁଇଁଲେ କମ୍ପନ</string>
+    <string name="ui_delete_data">ସମସ୍ତ ତଥ୍ୟ ବିଲୋପ କରନ୍ତୁ</string>
+    <string name="ui_delete_data_ask">ପ୍ରତ୍ୟେକ ପିଲାର ନାମ, ତାରା ଓ ପ୍ରଗତି ଏହି ଫୋନ୍‌ରୁ ବିଲୋପ କରିବେ କି? ଏହାକୁ ଫେରାଇ ଆଣିହେବ ନାହିଁ।</string>
+    <string name="ui_privacy_title">ଏହି ଆପ୍ କଣ ରଖେ</string>
+    <string name="ui_privacy_body">BoliMoli ପ୍ରତ୍ୟେକ ପିଲାର ନାମ, ଛବି, ଭାଷା, ତାରା ଓ ପ୍ରଗତି ଏହି ଫୋନ୍‌ରେ ରଖେ। ଫୋନ୍‌ର ବ୍ୟାକଅପ୍ ସେଗୁଡ଼ିକର ନକଲ ରଖିପାରେ। ଆପ୍ ଇଣ୍ଟରନେଟ୍ ବ୍ୟବହାର କରିପାରେ ନାହିଁ; କୌଣସି ଆକାଉଣ୍ଟ, ବିଜ୍ଞାପନ କିମ୍ବା ଟ୍ରାକିଂ ନାହିଁ। ଏହା ଆପଣଙ୍କ ସ୍ୱର ସଞ୍ଚୟ କରେ ନାହିଁ। କେତେକ ଭାଷା ପାଇଁ ଫୋନ୍‌ର ନିଜସ୍ୱ ସ୍ପିଚ୍ ସେବା ଶୁଣେ, ଓ ସେହି ସେବା ଶବ୍ଦକୁ ତାହାର ନିର୍ମାତାଙ୍କ ପାଖକୁ ପଠାଇପାରେ।</string>
 </resources>

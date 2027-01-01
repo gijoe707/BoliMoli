@@ -6,4 +6,16 @@
     <string name="ui_lic_speech">ઑફલાઇન સ્પીચ</string>
     <string name="ui_lic_words">શબ્દ યાદીઓ</string>
     <string name="ui_lic_libraries">Android અને Kotlin લાઇબ્રેરી</string>
+    <string name="ui_settings">સેટિંગ</string>
+    <string name="ui_speech_speed">બોલવાની ઝડપ</string>
+    <string name="ui_speed_slow">ધીમી</string>
+    <string name="ui_speed_normal">સામાન્ય</string>
+    <string name="ui_speed_fast">ઝડપી</string>
+    <string name="ui_sound_effects">ધ્વનિ અસરો</string>
+    <string name="ui_animations">એનિમેશન</string>
+    <string name="ui_haptics">અડતાં કંપન</string>
+    <string name="ui_delete_data">બધો ડેટા કાઢી નાખો</string>
+    <string name="ui_delete_data_ask">દરેક બાળકનું નામ, તારા અને પ્રગતિ આ ફોનમાંથી કાઢી નાખવા? આ પાછું લાવી શકાશે નહીં.</string>
+    <string name="ui_privacy_title">આ એપ શું રાખે છે</string>
+    <string name="ui_privacy_body">BoliMoli દરેક બાળકનું નામ, ચિત્ર, ભાષા, તારા અને પ્રગતિ આ ફોન પર જ રાખે છે. ફોનનો બૅકઅપ તેની નકલ કરી શકે છે. એપ ઇન્ટરનેટ વાપરી શકતી નથી; કોઈ ખાતાં, જાહેરાત કે ટ્રેકિંગ નથી. તે તમારો અવાજ સાચવતી નથી. કેટલીક ભાષાઓ માટે ફોનની પોતાની સ્પીચ સેવા સાંભળે છે, અને તે સેવા અવાજ તેના ઉત્પાદકને મોકલી શકે છે.</string>
 </resources>

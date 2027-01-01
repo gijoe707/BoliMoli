@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.ui.theme.KidsButton
 import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
 import com.openpaperlabs.bolimoli.ui.nav.needsInterfaceLine
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
@@ -59,8 +60,7 @@ fun ParentDashboardScreen(
     onDailyGoalChange: (Int) -> Unit,
     currentStreak: Int,
     weeklyMinutes: List<Int> = List(7) { 0 },
-    musicEnabled: Boolean = true,
-    onMusicEnabledChange: (Boolean) -> Unit = {},
+    onOpenSettings: () -> Unit = {},
     profiles: List<ChildProfile> = emptyList(),
     activeProfileId: String? = null,
     onCreateProfile: (name: String, avatar: String) -> Unit = { _, _ -> },
@@ -186,7 +186,11 @@ fun ParentDashboardScreen(
 
                 DailyGoalCard(dailyGoalMinutes, onDailyGoalChange)
 
-                MusicCard(musicEnabled, onMusicEnabledChange)
+                KidsButton(
+                    label = stringResource(R.string.ui_settings),
+                    onClick = onOpenSettings,
+                    modifier = Modifier.fillMaxWidth()
+                )
 
                 Spacer(modifier = Modifier.height(24.dp))
             }

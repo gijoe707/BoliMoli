@@ -190,9 +190,11 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 
 ### Child and parent
 - [x] Onboarding: welcome, interface and learning language, child's name, daily goal, microphone
-- [ ] Settings page: speech speed, sounds, animations, haptics, offline mode, delete data
+- [~] Settings page: speech speed, sounds, animations, haptics, offline mode, delete data
+  - *Speed, music, sound effects, animations, vibration and delete-all are on a Settings screen reached from the parent page. No offline-mode switch: the on-device recognizer is already preferred, and refusing the online one needs testing on a phone.*
 - [ ] Rewards: streak and daily goal on the finish page, stickers, avatar items, weekly chest. No purchases
-- [ ] Privacy page showing what is stored
+- [x] Privacy page showing what is stored
+  - *A section of the Settings screen. Translations are drafts.*
 - [x] Name the learning language in the shared report
 
 ### Look and accessibility
@@ -203,7 +205,8 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 - [x] Kili and confetti should follow the phone's reduced-motion setting
   - *Also covers the entrance animation and read-along burst.*
 - [ ] Replace the remaining emoji used as icons
-- [ ] Sound effects for correct, try again and finished; they follow the mute setting
+- [x] Sound effects for correct, try again and finished; they follow the mute setting
+  - *Computed tones, no recordings. They follow the home page mute and a switch in Settings. Not yet heard on a phone.*
 - [ ] Draw Boli and Moli; choose their animals and confirm Kili's role
 - [ ] Bundled fonts for scripts other than Tamil and Latin, where a phone shows them badly
 - [ ] Bengali, Assamese and Odia vowel signs show on a dotted circle; the top of the Bengali candrabindu is slightly cut

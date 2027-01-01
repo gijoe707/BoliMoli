@@ -6,4 +6,16 @@
     <string name="ui_lic_speech">ಆಫ್‌ಲೈನ್ ಸ್ಪೀಚ್</string>
     <string name="ui_lic_words">ಪದ ಪಟ್ಟಿಗಳು</string>
     <string name="ui_lic_libraries">Android ಮತ್ತು Kotlin ಲೈಬ್ರರಿಗಳು</string>
+    <string name="ui_settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="ui_speech_speed">ಮಾತಿನ ವೇಗ</string>
+    <string name="ui_speed_slow">ನಿಧಾನ</string>
+    <string name="ui_speed_normal">ಸಾಮಾನ್ಯ</string>
+    <string name="ui_speed_fast">ವೇಗ</string>
+    <string name="ui_sound_effects">ಧ್ವನಿ ಪರಿಣಾಮಗಳು</string>
+    <string name="ui_animations">ಅನಿಮೇಷನ್‌ಗಳು</string>
+    <string name="ui_haptics">ಮುಟ್ಟಿದಾಗ ಕಂಪನ</string>
+    <string name="ui_delete_data">ಎಲ್ಲಾ ಡೇಟಾ ಅಳಿಸಿ</string>
+    <string name="ui_delete_data_ask">ಪ್ರತಿ ಮಗುವಿನ ಹೆಸರು, ನಕ್ಷತ್ರಗಳು ಮತ್ತು ಪ್ರಗತಿಯನ್ನು ಈ ಫೋನ್‌ನಿಂದ ಅಳಿಸಬೇಕೆ? ಇದನ್ನು ಮರಳಿ ಪಡೆಯಲಾಗದು.</string>
+    <string name="ui_privacy_title">ಈ ಆ್ಯಪ್ ಏನನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ</string>
+    <string name="ui_privacy_body">ಪ್ರತಿ ಮಗುವಿನ ಹೆಸರು, ಚಿತ್ರ, ಭಾಷೆ, ನಕ್ಷತ್ರಗಳು ಮತ್ತು ಪ್ರಗತಿಯನ್ನು BoliMoli ಈ ಫೋನ್‌ನಲ್ಲಿ ಇಡುತ್ತದೆ. ಫೋನಿನ ಬ್ಯಾಕಪ್ ಅವುಗಳನ್ನು ನಕಲಿಸಬಹುದು. ಆ್ಯಪ್ ಇಂಟರ್ನೆಟ್ ಬಳಸಲಾರದು; ಖಾತೆ, ಜಾಹೀರಾತು ಅಥವಾ ಟ್ರ್ಯಾಕಿಂಗ್ ಇಲ್ಲ. ಅದು ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು ಉಳಿಸುವುದಿಲ್ಲ. ಕೆಲವು ಭಾಷೆಗಳಿಗೆ ಫೋನಿನ ಸ್ವಂತ ಸ್ಪೀಚ್ ಸೇವೆ ಕೇಳುತ್ತದೆ, ಆ ಸೇವೆ ಧ್ವನಿಯನ್ನು ಅದರ ತಯಾರಕರಿಗೆ ಕಳುಹಿಸಬಹುದು.</string>
 </resources>

@@ -30,6 +30,7 @@ import com.openpaperlabs.bolimoli.feature.profile.ProfileSelectScreen
 import com.openpaperlabs.bolimoli.feature.readaloud.CustomTextReaderScreen
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadAloudScreen
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadingStats
+import com.openpaperlabs.bolimoli.feature.settings.SettingsScreen
 import com.openpaperlabs.bolimoli.feature.songs.SongsScreen
 import com.openpaperlabs.bolimoli.feature.talk.TalkScreen
 import com.openpaperlabs.bolimoli.ui.nav.languageName
@@ -405,13 +406,7 @@ fun AppScreenContent(
                 onDailyGoalChange = { commit(progress.copy(dailyGoalMinutes = it)) },
                 currentStreak = streakDays,
                 weeklyMinutes = weeklyMinutes,
-                musicEnabled = musicEnabled,
-                onMusicEnabledChange = { enabled ->
-                    musicEnabled = enabled
-                    profileStore.saveMusicEnabled(enabled)
-                    // Switching music back on also clears the child's mute
-                    if (enabled) sessionMuted = false
-                },
+                onOpenSettings = { currentScreen = AppScreen.SETTINGS },
                 profiles = profiles,
                 activeProfileId = activeProfileId,
                 interfaceLanguageTag = interfaceLanguageTag,
@@ -424,6 +419,20 @@ fun AppScreenContent(
                 onDeleteProfile = { id -> app.deleteProfile(id) },
                 onSwitchProfile = { currentScreen = AppScreen.PROFILE_SELECT },
                 onLearningLanguageChange = { languageId -> app.chooseLearningLanguage(languageId) },
+                modifier = Modifier.padding(innerPadding)
+            )
+        }
+
+        AppScreen.SETTINGS -> {
+            SettingsScreen(
+                musicEnabled = musicEnabled,
+                onMusicEnabledChange = { enabled ->
+                    musicEnabled = enabled
+                    profileStore.saveMusicEnabled(enabled)
+                    // Switching music back on also clears the child's mute
+                    if (enabled) sessionMuted = false
+                },
+                onDeleteAllData = { app.deleteAllData() },
                 modifier = Modifier.padding(innerPadding)
             )
         }

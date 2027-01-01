@@ -102,6 +102,7 @@ object AppMenu {
     fun highlightFor(screen: AppScreen): AppScreen? = when (screen) {
         AppScreen.CONSONANT_FAMILY -> AppScreen.CONSONANTS
         AppScreen.LESSON -> null
+        AppScreen.SETTINGS -> AppScreen.PARENT_DASHBOARD
         else -> screen
     }
 
@@ -111,6 +112,7 @@ object AppMenu {
         AppScreen.LEARNING_PATH, AppScreen.PROFILE_SELECT, AppScreen.ONBOARDING -> null
         AppScreen.CONSONANT_FAMILY -> R.string.ui_menu_consonants
         AppScreen.LESSON -> R.string.ui_menu_lesson
+        AppScreen.SETTINGS -> R.string.ui_settings
         else -> allDestinations.firstOrNull { it.screen == screen }?.titleRes
     }
 

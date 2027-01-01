@@ -6,4 +6,16 @@
     <string name="ui_lic_speech">অফলাইন স্পিচ</string>
     <string name="ui_lic_words">শব্দ তালিকা</string>
     <string name="ui_lic_libraries">Android আৰু Kotlin লাইব্ৰেৰী</string>
+    <string name="ui_settings">ছেটিংছ</string>
+    <string name="ui_speech_speed">কোৱাৰ গতি</string>
+    <string name="ui_speed_slow">লাহে</string>
+    <string name="ui_speed_normal">সাধাৰণ</string>
+    <string name="ui_speed_fast">বেগাই</string>
+    <string name="ui_sound_effects">ধ্বনিৰ প্ৰভাৱ</string>
+    <string name="ui_animations">এনিমেচন</string>
+    <string name="ui_haptics">চুলে কম্পন</string>
+    <string name="ui_delete_data">সকলো তথ্য মচক</string>
+    <string name="ui_delete_data_ask">প্ৰতিটো শিশুৰ নাম, তৰা আৰু অগ্ৰগতি এই ফোনৰ পৰা মচিবনে? ইয়াক ঘূৰাই আনিব নোৱাৰি।</string>
+    <string name="ui_privacy_title">এই এপে কি ৰাখে</string>
+    <string name="ui_privacy_body">BoliMoli-এ প্ৰতিটো শিশুৰ নাম, ছবি, ভাষা, তৰা আৰু অগ্ৰগতি এই ফোনতে ৰাখে। ফোনৰ বেকআপে সেইবোৰৰ কপি কৰিব পাৰে। এপটোৱে ইণ্টাৰনেট ব্যৱহাৰ কৰিব নোৱাৰে; কোনো একাউণ্ট, বিজ্ঞাপন বা ট্ৰেকিং নাই। ই আপোনাৰ মাত সংৰক্ষণ নকৰে। কিছুমান ভাষাৰ বাবে ফোনৰ নিজা স্পিচ সেৱাই শুনে, আৰু সেই সেৱাই শব্দ নিৰ্মাতালৈ পঠিয়াব পাৰে।</string>
 </resources>

@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.ui.theme
 
+import androidx.compose.runtime.LaunchedEffect
+import com.openpaperlabs.bolimoli.core.audio.BoliSoundFx
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -44,6 +46,13 @@ fun KidsChoiceTile(
     shakeTrigger: Int = 0,
     letterFace: Boolean = true
 ) {
+    LaunchedEffect(state) {
+        when (state) {
+            KidsAnswer.Idle -> Unit
+            KidsAnswer.Correct -> BoliSoundFx.play(BoliSoundFx.Sound.CORRECT)
+            KidsAnswer.Wrong -> BoliSoundFx.play(BoliSoundFx.Sound.TRY_AGAIN)
+        }
+    }
     val container = when (state) {
         KidsAnswer.Idle -> Color.White
         KidsAnswer.Correct -> BoliSuccessContainer

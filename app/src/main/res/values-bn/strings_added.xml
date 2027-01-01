@@ -6,4 +6,16 @@
     <string name="ui_lic_speech">অফলাইন স্পিচ</string>
     <string name="ui_lic_words">শব্দ তালিকা</string>
     <string name="ui_lic_libraries">Android ও Kotlin লাইব্রেরি</string>
+    <string name="ui_settings">সেটিংস</string>
+    <string name="ui_speech_speed">কথা বলার গতি</string>
+    <string name="ui_speed_slow">ধীরে</string>
+    <string name="ui_speed_normal">স্বাভাবিক</string>
+    <string name="ui_speed_fast">দ্রুত</string>
+    <string name="ui_sound_effects">সাউন্ড এফেক্ট</string>
+    <string name="ui_animations">অ্যানিমেশন</string>
+    <string name="ui_haptics">ছুঁলে কম্পন</string>
+    <string name="ui_delete_data">সব ডেটা মুছুন</string>
+    <string name="ui_delete_data_ask">প্রতিটি শিশুর নাম, তারা ও অগ্রগতি এই ফোন থেকে মুছবেন? এটি আর ফেরানো যাবে না।</string>
+    <string name="ui_privacy_title">এই অ্যাপ কী রাখে</string>
+    <string name="ui_privacy_body">BoliMoli প্রতিটি শিশুর নাম, ছবি, ভাষা, তারা ও অগ্রগতি এই ফোনেই রাখে। ফোনের ব্যাকআপ সেগুলি কপি করতে পারে। অ্যাপটি ইন্টারনেট ব্যবহার করতে পারে না; কোনো অ্যাকাউন্ট, বিজ্ঞাপন বা ট্র্যাকিং নেই। এটি আপনার কণ্ঠ সংরক্ষণ করে না। কিছু ভাষায় ফোনের নিজস্ব স্পিচ পরিষেবা শোনে, এবং সেই পরিষেবা শব্দ তার নির্মাতার কাছে পাঠাতে পারে।</string>
 </resources>

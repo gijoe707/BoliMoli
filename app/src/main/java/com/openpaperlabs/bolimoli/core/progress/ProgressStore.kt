@@ -388,6 +388,11 @@ class ProgressStore(context: Context, private val profileId: String, private val
         }
 
         /** The parent's music switch as it was saved before it became a device-wide setting. */
+        /** The progress saved before there were profiles. */
+        fun deleteLegacy(context: Context) {
+            context.applicationContext.deleteSharedPreferences(LEGACY_PREFS_NAME)
+        }
+
         fun legacyMusicEnabled(context: Context): Boolean =
             context.applicationContext
                 .getSharedPreferences(LEGACY_PREFS_NAME, Context.MODE_PRIVATE)

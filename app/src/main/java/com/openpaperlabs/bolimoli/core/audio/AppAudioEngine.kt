@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.core.audio
 
+import com.openpaperlabs.bolimoli.core.settings.AppSettings
 import android.content.Context
 import android.os.Bundle
 import android.os.Handler
@@ -67,6 +68,11 @@ class AppAudioEngine(
         }
     }
 
+    private var chantRate: Float? = null
+
+    /** The speed chosen on the settings page. */
+    private fun usualRate() = NORMAL_RATE * AppSettings.speed.factor
+
     /** Run when this engine is about to speak, so that another voice can fall silent. */
     var onSpeak: (() -> Unit)? = null
 
@@ -74,6 +80,7 @@ class AppAudioEngine(
         onSpeak?.invoke()
         val job = {
             if (!isReleased && isTtsReady) {
+                tts?.setSpeechRate(usualRate())
                 tts?.speak(SpeechTextRules.forSpeech(text, loneConsonantCarrier, virama), TextToSpeech.QUEUE_FLUSH, null, "phonics_tts")
             }
         }
@@ -110,10 +117,10 @@ class AppAudioEngine(
                 mainHandler.post { onFinished(false) }
             } else {
                 tts?.setPitch(pitch)
-                tts?.setSpeechRate(rate)
+                chantRate = rate * AppSettings.speed.factor
                 speakSequenceThen(listOf(text), 0L, onFinished)
+                chantRate = null
                 tts?.setPitch(1f)
-                tts?.setSpeechRate(NORMAL_RATE)
             }
             Unit
         }
@@ -136,6 +143,7 @@ class AppAudioEngine(
             mainHandler.post { onFinished(false) }
             return
         }
+        engine.setSpeechRate(chantRate ?: usualRate())
         var queueMode = TextToSpeech.QUEUE_FLUSH
         var lastId = ""
         var allStarted = true
@@ -189,6 +197,8 @@ class AppAudioEngine(
             }
             val id = "synth_${synthesisCounter.incrementAndGet()}"
             synthesisCallbacks[id] = onDone
+            // Reference sounds are compared with the child's voice, so they are made at one speed
+            engine.setSpeechRate(NORMAL_RATE)
             val rc = engine.synthesizeToFile(SpeechTextRules.forSpeech(text, loneConsonantCarrier, virama), Bundle(), file, id)
             if (rc != TextToSpeech.SUCCESS) {
                 synthesisCallbacks.remove(id)?.invoke(false)

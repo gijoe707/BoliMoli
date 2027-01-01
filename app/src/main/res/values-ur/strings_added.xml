@@ -6,4 +6,16 @@
     <string name="ui_lic_speech">آف لائن اسپیچ</string>
     <string name="ui_lic_words">الفاظ کی فہرستیں</string>
     <string name="ui_lic_libraries">Android اور Kotlin لائبریریاں</string>
+    <string name="ui_settings">ترتیبات</string>
+    <string name="ui_speech_speed">بولنے کی رفتار</string>
+    <string name="ui_speed_slow">آہستہ</string>
+    <string name="ui_speed_normal">عام</string>
+    <string name="ui_speed_fast">تیز</string>
+    <string name="ui_sound_effects">صوتی اثرات</string>
+    <string name="ui_animations">اینیمیشن</string>
+    <string name="ui_haptics">چھونے پر تھرتھراہٹ</string>
+    <string name="ui_delete_data">تمام ڈیٹا مٹائیں</string>
+    <string name="ui_delete_data_ask">کیا اس فون سے ہر بچے کا نام، ستارے اور پیش رفت مٹا دیں؟ اسے واپس نہیں لایا جا سکتا۔</string>
+    <string name="ui_privacy_title">یہ ایپ کیا رکھتی ہے</string>
+    <string name="ui_privacy_body">BoliMoli ہر بچے کا نام، تصویر، زبان، ستارے اور پیش رفت اسی فون پر رکھتی ہے۔ فون کا بیک اپ ان کی نقل بنا سکتا ہے۔ ایپ انٹرنیٹ استعمال نہیں کر سکتی؛ نہ کوئی اکاؤنٹ ہے، نہ اشتہار، نہ ٹریکنگ۔ یہ آپ کی آواز محفوظ نہیں کرتی۔ کچھ زبانوں کے لیے فون کی اپنی اسپیچ سروس سنتی ہے، اور وہ سروس آواز اپنے بنانے والے کو بھیج سکتی ہے۔</string>
 </resources>

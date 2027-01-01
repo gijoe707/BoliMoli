@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.core.audio.BoliSoundFx
 import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
 import com.openpaperlabs.bolimoli.ui.nav.LocalHasVoice
 import com.openpaperlabs.bolimoli.ui.nav.LocalMeanings
@@ -216,6 +217,7 @@ fun LessonScreen(
                             speechLocale = speechLocale,
                             onSpeechPass = { isSelfCheck ->
                                 if (isSelfCheck) usedSelfCheckInLesson = true
+                                BoliSoundFx.play(BoliSoundFx.Sound.CORRECT)
                                 isCorrectFeedback = true
                             }
                         )
@@ -241,6 +243,7 @@ fun LessonScreen(
                             speechLocale = speechLocale,
                             onSpeechPass = { isSelfCheck ->
                                 if (isSelfCheck) usedSelfCheckInLesson = true
+                                BoliSoundFx.play(BoliSoundFx.Sound.CORRECT)
                                 isCorrectFeedback = true
                             }
                         )

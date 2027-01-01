@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import androidx.compose.runtime.LaunchedEffect
+import com.openpaperlabs.bolimoli.core.audio.BoliSoundFx
 import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
@@ -38,6 +40,7 @@ fun LessonCompletionView(
     onRandom: (() -> Unit)?,
     onBackToPath: () -> Unit
 ) {
+    LaunchedEffect(Unit) { BoliSoundFx.play(BoliSoundFx.Sound.FINISHED) }
     Box(modifier = Modifier.fillMaxSize().kidsSky()) {
         KidsConfetti(Modifier.fillMaxSize())
         Column(

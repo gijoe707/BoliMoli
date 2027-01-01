@@ -6,4 +6,16 @@
     <string name="ui_lic_speech">இணையமில்லா பேச்சு</string>
     <string name="ui_lic_words">சொல் பட்டியல்கள்</string>
     <string name="ui_lic_libraries">Android மற்றும் Kotlin நூலகங்கள்</string>
+    <string name="ui_settings">அமைப்புகள்</string>
+    <string name="ui_speech_speed">பேசும் வேகம்</string>
+    <string name="ui_speed_slow">மெதுவாக</string>
+    <string name="ui_speed_normal">இயல்பு</string>
+    <string name="ui_speed_fast">வேகமாக</string>
+    <string name="ui_sound_effects">ஒலி விளைவுகள்</string>
+    <string name="ui_animations">அசைவூட்டங்கள்</string>
+    <string name="ui_haptics">தொடும்போது அதிர்வு</string>
+    <string name="ui_delete_data">எல்லாத் தரவையும் அழி</string>
+    <string name="ui_delete_data_ask">ஒவ்வொரு குழந்தையின் பெயர், நட்சத்திரங்கள், முன்னேற்றம் ஆகியவற்றை இந்தத் தொலைபேசியிலிருந்து அழிக்கவா? இதைத் திரும்பப் பெற முடியாது.</string>
+    <string name="ui_privacy_title">இந்தச் செயலி எதை வைத்திருக்கிறது</string>
+    <string name="ui_privacy_body">ஒவ்வொரு குழந்தையின் பெயர், படம், மொழி, நட்சத்திரங்கள், முன்னேற்றம் ஆகியவற்றை BoliMoli இந்தத் தொலைபேசியில் வைத்திருக்கிறது. தொலைபேசியின் காப்புப்பிரதி அவற்றை நகலெடுக்கலாம். செயலியால் இணையத்தைப் பயன்படுத்த முடியாது; கணக்குகளோ விளம்பரங்களோ கண்காணிப்போ இல்லை. உங்கள் குரலை அது சேமிப்பதில்லை. சில மொழிகளுக்குத் தொலைபேசியின் சொந்தப் பேச்சுச் சேவை கேட்கிறது; அந்தச் சேவை ஒலியைத் தன் நிறுவனத்துக்கு அனுப்பலாம்.</string>
 </resources>

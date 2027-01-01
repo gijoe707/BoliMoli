@@ -109,6 +109,21 @@ class AppStateHolder(val profileStore: ProfileStore, private val context: Contex
         }
     }
 
+    /** Forgets every child. Downloaded languages stay. */
+    fun deleteAllData() {
+        profileStore.loadProfiles().forEach { profileStore.deleteProfile(it.id) }
+        ProgressStore.deleteLegacy(context)
+        profiles = profileStore.loadProfiles()
+        activeProfileId = null
+        activeUnitId = null
+        customDraftText = ""
+        customReadingText = null
+        customReadingStats = ""
+        storyResumeId = null
+        storyReadingStats = ""
+        currentScreen = screenWithoutChild()
+    }
+
     fun chooseLearningLanguage(languageId: String) {
         val profile = activeProfile ?: return
         if (languageId == profile.learningLanguageId) return

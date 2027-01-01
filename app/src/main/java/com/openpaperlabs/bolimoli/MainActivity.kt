@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli
 
+import com.openpaperlabs.bolimoli.core.settings.AppSettings
+import com.openpaperlabs.bolimoli.core.audio.BoliSoundFx
 import android.os.Bundle
 import android.os.SystemClock
 import androidx.activity.SystemBarStyle
@@ -71,12 +73,13 @@ enum class AppScreen {
     TEST_KNOWLEDGE,     // test speech + meaning based on 1 to 7+ letter word levels
     TAMIL_READING_PRACTICE,
     PARENT_DASHBOARD,   // parent/teacher analytics dashboard, profile management
-    LICENSES            // third-party licenses & credits (music)
+    LICENSES,           // third-party licenses & credits (music)
+    SETTINGS            // choices for the whole phone, and what the app keeps
 }
 
 /** Nothing is spoken on these, so they need no note about a missing voice. */
 private val SCREENS_WITHOUT_SPEECH =
-    setOf(AppScreen.ONBOARDING, AppScreen.PROFILE_SELECT, AppScreen.PARENT_DASHBOARD, AppScreen.LICENSES)
+    setOf(AppScreen.ONBOARDING, AppScreen.PROFILE_SELECT, AppScreen.PARENT_DASHBOARD, AppScreen.LICENSES, AppScreen.SETTINGS)
 
 class MainActivity : AppCompatActivity() {
     private lateinit var backgroundMusic: BackgroundMusicPlayer
@@ -93,6 +96,7 @@ class MainActivity : AppCompatActivity() {
         val lightBars = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT) { false }
         enableEdgeToEdge(statusBarStyle = lightBars, navigationBarStyle = lightBars)
         backgroundMusic = BackgroundMusicPlayer(this)
+        AppSettings.load(this)
         setContent {
             BoliMoliTheme {
                 // The list of languages is read from the assets; the sky shows for that moment
@@ -262,6 +266,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
     // Music is allowed only if the parent setting is on AND the child has not muted it
     LaunchedEffect(musicEnabled, sessionMuted, backgroundMusic) {
         backgroundMusic?.setAllowed(musicEnabled && !sessionMuted)
+        BoliSoundFx.muted = sessionMuted
     }
 
     // A screen can claim back for an inner level (open story, word list, pasted text).
@@ -275,6 +280,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
             currentScreen = when (currentScreen) {
                 AppScreen.CONSONANT_FAMILY -> AppScreen.CONSONANTS
                 AppScreen.LESSON -> lessonReturnScreen
+                AppScreen.SETTINGS -> AppScreen.PARENT_DASHBOARD
                 else -> AppScreen.LEARNING_PATH
             }
         }
@@ -302,7 +308,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
         AppScreen.READ_ALOUD -> SkyVariant.Dusk
         AppScreen.CUSTOM_READER -> SkyVariant.Sunrise
         AppScreen.TEST_KNOWLEDGE -> SkyVariant.Quiz
-        AppScreen.PARENT_DASHBOARD -> SkyVariant.Parent
+        AppScreen.PARENT_DASHBOARD, AppScreen.SETTINGS -> SkyVariant.Parent
         AppScreen.LICENSES -> SkyVariant.Plain
         else -> SkyVariant.Day
     }

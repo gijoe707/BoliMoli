@@ -6,4 +6,16 @@
     <string name="ui_lic_speech">ఆఫ్‌లైన్ స్పీచ్</string>
     <string name="ui_lic_words">పదాల జాబితాలు</string>
     <string name="ui_lic_libraries">Android, Kotlin లైబ్రరీలు</string>
+    <string name="ui_settings">సెట్టింగ్‌లు</string>
+    <string name="ui_speech_speed">మాట్లాడే వేగం</string>
+    <string name="ui_speed_slow">నెమ్మదిగా</string>
+    <string name="ui_speed_normal">సాధారణం</string>
+    <string name="ui_speed_fast">వేగంగా</string>
+    <string name="ui_sound_effects">ధ్వని ప్రభావాలు</string>
+    <string name="ui_animations">యానిమేషన్లు</string>
+    <string name="ui_haptics">తాకినప్పుడు కంపనం</string>
+    <string name="ui_delete_data">మొత్తం డేటాను తొలగించు</string>
+    <string name="ui_delete_data_ask">ప్రతి పిల్లవాడి పేరు, నక్షత్రాలు, పురోగతిని ఈ ఫోన్ నుండి తొలగించాలా? దీన్ని తిరిగి పొందలేరు.</string>
+    <string name="ui_privacy_title">ఈ యాప్ ఏమి ఉంచుకుంటుంది</string>
+    <string name="ui_privacy_body">ప్రతి పిల్లవాడి పేరు, బొమ్మ, భాష, నక్షత్రాలు, పురోగతిని BoliMoli ఈ ఫోన్‌లోనే ఉంచుతుంది. ఫోన్ బ్యాకప్ వాటిని కాపీ చేయవచ్చు. యాప్ ఇంటర్నెట్‌ను ఉపయోగించలేదు; ఖాతాలు, ప్రకటనలు, ట్రాకింగ్ లేవు. ఇది మీ గొంతును భద్రపరచదు. కొన్ని భాషలకు ఫోన్ సొంత స్పీచ్ సేవ వింటుంది, ఆ సేవ ధ్వనిని దాని తయారీదారుకు పంపవచ్చు.</string>
 </resources>

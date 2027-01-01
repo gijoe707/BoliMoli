@@ -6,4 +6,16 @@
     <string name="ui_lic_speech">ऑफलाइन स्पीच</string>
     <string name="ui_lic_words">शब्द याद्या</string>
     <string name="ui_lic_libraries">Android आणि Kotlin लायब्ररी</string>
+    <string name="ui_settings">सेटिंग्ज</string>
+    <string name="ui_speech_speed">बोलण्याचा वेग</string>
+    <string name="ui_speed_slow">हळू</string>
+    <string name="ui_speed_normal">सामान्य</string>
+    <string name="ui_speed_fast">जलद</string>
+    <string name="ui_sound_effects">ध्वनी परिणाम</string>
+    <string name="ui_animations">अ‍ॅनिमेशन</string>
+    <string name="ui_haptics">स्पर्श केल्यावर कंपन</string>
+    <string name="ui_delete_data">सर्व डेटा हटवा</string>
+    <string name="ui_delete_data_ask">प्रत्येक मुलाचे नाव, तारे आणि प्रगती या फोनवरून हटवायची का? हे परत आणता येणार नाही.</string>
+    <string name="ui_privacy_title">हे अ‍ॅप काय ठेवते</string>
+    <string name="ui_privacy_body">BoliMoli प्रत्येक मुलाचे नाव, चित्र, भाषा, तारे आणि प्रगती याच फोनवर ठेवते. फोनचा बॅकअप त्यांची प्रत घेऊ शकतो. अ‍ॅप इंटरनेट वापरू शकत नाही; खाती, जाहिराती किंवा ट्रॅकिंग नाही. ते तुमचा आवाज जतन करत नाही. काही भाषांसाठी फोनची स्वतःची स्पीच सेवा ऐकते, आणि ती सेवा आवाज तिच्या निर्मात्याकडे पाठवू शकते.</string>
 </resources>

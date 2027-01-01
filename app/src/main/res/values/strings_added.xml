@@ -6,4 +6,16 @@
     <string name="ui_lic_speech">Offline speech</string>
     <string name="ui_lic_words">Word lists</string>
     <string name="ui_lic_libraries">Android and Kotlin libraries</string>
+    <string name="ui_settings">Settings</string>
+    <string name="ui_speech_speed">Speaking speed</string>
+    <string name="ui_speed_slow">Slow</string>
+    <string name="ui_speed_normal">Normal</string>
+    <string name="ui_speed_fast">Fast</string>
+    <string name="ui_sound_effects">Sound effects</string>
+    <string name="ui_animations">Animations</string>
+    <string name="ui_haptics">Vibrate on touch</string>
+    <string name="ui_delete_data">Delete all data</string>
+    <string name="ui_delete_data_ask">Delete every child\'s name, stars and progress from this phone? This cannot be undone.</string>
+    <string name="ui_privacy_title">What this app keeps</string>
+    <string name="ui_privacy_body">BoliMoli keeps each child\'s name, picture, language, stars and progress on this phone. Your phone\'s backup may copy them. The app cannot use the internet, and has no accounts, ads or tracking. It does not save your voice. For some languages the phone\'s own speech service listens, and that service may send sound to its maker.</string>
 </resources>
