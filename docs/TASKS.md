@@ -445,8 +445,9 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
 - [ ] **Create one signature tactile elevation & surface system** (`ui/theme/KidsUi.kt`)
   - *Fix:* Define reusable surface tokens (`Canvas / Card / Raised / Sheet`) with consistent 20–24 dp corners, subtle 1 dp hairline tinted borders, warm soft-tinted shadows (not harsh grey/black drop shadows), and spring press-down (`scale 0.97f` + lip compression + subtle `TextHandleMove` haptic). Replace stock `Card`, `AlertDialog`, `OutlinedButton`, and flat `Surface` defaults across `ParentDashboardScreen`, `LicensesScreen`, `CustomTextReaderScreen`, and dialogs.
 
-- [ ] **Dual aesthetic polish: "Playful Storybook" for kids, "Calm Editorial" for parents**
+- [~] **Dual aesthetic polish: "Playful Storybook" for kids, "Calm Editorial" for parents**
   - *Fix:* Keep child screens bright, illustrated, and generous. Refine `ParentDashboardScreen` into a serene, magazine-grade dashboard: crisp 8 dp spacing grid, `fontFeatureSettings = "tnum"` tabular numerals for streaks/minutes/percentages, quiet eyebrow section headers, airy white-on-lavender cards, sleek progress rings instead of thick stock `LinearProgressIndicator`, and clean visual separation between quick stats, reports, and settings.
+  - *Today's practice shows a progress ring and the numbers use tabular figures. Not done: section headers, spacing pass and separating reports from settings.*
 
 - [ ] **Replace system emoji avatars with bespoke illustrated animal badges** (`core/profile/ChildProfile.kt`, `feature/profile/ProfileScreens.kt`, `feature/parent/ProfilesCard.kt`)
   - *Issue:* `ProfileLogic.AVATARS` uses raw Unicode emojis (`🦁 🐯 🐼 🦊 🐰 🐘 🦜 🐬`), which render inconsistently across Samsung/Google/Xiaomi/Moto and look generic compared to flagship kids apps.

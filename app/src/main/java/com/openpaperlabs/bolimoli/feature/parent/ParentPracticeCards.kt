@@ -38,7 +38,14 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import com.openpaperlabs.bolimoli.ui.theme.BoliTeal
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -58,6 +65,10 @@ import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
 import com.openpaperlabs.bolimoli.ui.nav.learningLine
 import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
+
+/** Digits of one width, so a number that changes does not shift its neighbours. */
+@Composable
+internal fun tabularNumbers() = LocalTextStyle.current.copy(fontFeatureSettings = "tnum")
 
 /** Daily Learning Time Line Chart (Weekly Practice Stats) */
 @Composable
@@ -102,22 +113,7 @@ fun WeeklyPracticeCard(
                         fontWeight = FontWeight.Medium
                     )
                 }
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = BoliPurpleContainer
-                ) {
-                    Text(
-                        text = stringResource(R.string.ui_percent_complete, completionPercent),
-                        fontSize = 12.sp,
-                        fontFamily = KidsTamil,
-                        fontWeight = FontWeight.Bold,
-                        color = BoliPurpleDark,
-                        modifier = Modifier.padding(
-                            horizontal = 10.dp,
-                            vertical = 6.dp
-                        )
-                    )
-                }
+                GoalRing(completionPercent)
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -146,6 +142,7 @@ fun WeeklyPracticeCard(
                         if (mins > 0) {
                             Text(
                                 text = "${mins}m",
+                                style = tabularNumbers(),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = BoliTextSecondaryLight
@@ -175,6 +172,27 @@ fun WeeklyPracticeCard(
                 }
             }
         }
+    }
+}
+
+/** How much of today's goal is done. A screen reader hears the sentence instead of the bare number. */
+@Composable
+private fun GoalRing(percent: Int) {
+    val label = stringResource(R.string.ui_percent_complete, percent)
+    Box(
+        modifier = Modifier.size(64.dp).clearAndSetSemantics { contentDescription = label },
+        contentAlignment = Alignment.Center
+    ) {
+        CircularProgressIndicator(
+            progress = { percent / 100f },
+            modifier = Modifier.fillMaxSize(),
+            color = BoliTeal,
+            trackColor = BoliTrack,
+            strokeWidth = 6.dp,
+            strokeCap = StrokeCap.Round,
+            gapSize = 0.dp
+        )
+        Text("$percent%", style = tabularNumbers(), fontSize = 14.sp, fontWeight = FontWeight.Bold)
     }
 }
 

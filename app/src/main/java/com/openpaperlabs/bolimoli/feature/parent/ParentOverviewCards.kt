@@ -211,6 +211,7 @@ fun SummaryCards(
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = "$totalMastered / $totalUnits",
+                    style = tabularNumbers(),
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     color = BoliUyirmeiText
