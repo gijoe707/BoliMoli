@@ -28,6 +28,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import com.openpaperlabs.bolimoli.core.audio.rememberGuideVoice
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -86,6 +89,8 @@ fun LessonScreen(
             )
         }
     }
+    // Reads the instruction to a child who cannot read it yet
+    val guide = rememberGuideVoice(audioEngine)
     var currentIndex by remember { mutableIntStateOf(0) }
     var selectedOptionId by remember { mutableStateOf<String?>(null) }
     var isCorrectFeedback by remember { mutableStateOf<Boolean?>(null) }
@@ -134,6 +139,13 @@ fun LessonScreen(
                     .padding(horizontal = 8.dp),
                 fill = BoliPurple
             )
+
+            KidsIconButton(
+                icon = Icons.AutoMirrored.Filled.VolumeUp,
+                contentDescription = stringResource(R.string.ui_tap_to_hear),
+                onClick = { guide.say(currentExercise.promptText) }
+            )
+            Spacer(modifier = Modifier.width(8.dp))
 
             KidsChip(
                 emoji = "★",

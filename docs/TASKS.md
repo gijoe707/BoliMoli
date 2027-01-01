@@ -185,7 +185,8 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 - [x] "Listen first, then you read" for stories; comprehension questions
   - *Done: each story page is read to the child first (a setting turns it off), and stories can carry questions. Questions are drafts for 6 Tamil and 5 Hindi stories and need a native check; the other languages have none. Not seen on a phone.*
 - [ ] Keyword, picture and short action for every letter
-- [ ] Voice prompts for instructions, for children who cannot read yet
+- [~] Voice prompts for instructions, for children who cannot read yet
+  - *Lessons have a speaker button that reads the instruction in the app's language. A phone voice may skip letters of another script, nothing is read automatically, and other screens have no button. Not heard on a phone.*
 - [x] After two misses, say the word and move on. Check what reading does today
   - *Reading kept the child on the word for ever. Now the app says it after the second miss and moves on; the word stays yellow.*
 - [ ] Recorded native-speaker audio for letters, words and songs. No recordings exist yet

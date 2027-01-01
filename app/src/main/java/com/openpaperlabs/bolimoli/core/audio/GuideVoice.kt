@@ -19,9 +19,11 @@ class GuideVoice(private val context: Context, private val learning: AppAudioEng
         learning.onSpeak = { engine.stop() }
     }
 
-    fun say(@StringRes line: Int) {
+    fun say(@StringRes line: Int) = say(context.getString(line))
+
+    fun say(line: String) {
         learning.stop()
-        engine.speakText(context.getString(line))
+        engine.speakText(line)
     }
 
     fun release() {
