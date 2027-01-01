@@ -42,9 +42,12 @@ private fun usesPhoneSpeech(localeTag: String): Boolean {
     val phone = OnDeviceSpeech.model(localeTag)
     LaunchedEffect(localeTag) { OnDeviceSpeech.check(context, localeTag) }
     val language = localeTag.substringBefore('-')
+    // Asking where a pack is goes through Play, so it is done once for each change of the download, not on every redraw
+    val packState = SpeechPacks.state(language)
+    val hasPack = remember(language, packState) { SpeechPacks.modelDir(context, language) != null }
     return language !in SpeechPacks.LANGUAGES ||
         phone == SpeechModel.Installed || phone is SpeechModel.Downloading || phone == SpeechModel.Scheduled ||
-        (language == "hi" && phone != SpeechModel.Unsupported && SpeechPacks.modelDir(context, language) == null)
+        (language == "hi" && phone != SpeechModel.Unsupported && !hasPack)
 }
 
 /** How speech of [localeTag] is checked, with the download or delete button that changes it. */

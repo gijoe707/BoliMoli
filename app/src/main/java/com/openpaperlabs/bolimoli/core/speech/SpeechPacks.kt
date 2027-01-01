@@ -3,6 +3,7 @@ package com.openpaperlabs.bolimoli.core.speech
 import android.app.ActivityManager
 import android.content.Context
 import android.os.Build
+import android.os.SystemClock
 import android.util.Log
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
@@ -34,8 +35,12 @@ object SpeechPacks {
     private val states = mutableStateMapOf<String, PackState>()
     private var manager: AssetPackManager? = null
 
-    /** Languages Play has been asked about. It throttles an app that asks often, so each is asked once. */
-    private val asked = mutableSetOf<String>()
+    /**
+     * When Play was asked about each language. It throttles an app that asks often, so an answer is kept, and a
+     * request that got none is repeated only after [RETRY_AFTER_MS].
+     */
+    private val asked = mutableMapOf<String, Long>()
+    private const val RETRY_AFTER_MS = 60_000L
 
     private fun name(language: String) = "speech_$language"
 
@@ -77,7 +82,10 @@ object SpeechPacks {
             states[language] = PackState.Installed
             return
         }
-        if (!asked.add(language)) return
+        val now = SystemClock.elapsedRealtime()
+        val before = asked[language]
+        if (before != null && (state(language) != PackState.Unavailable || now - before < RETRY_AFTER_MS)) return
+        asked[language] = now
         val pack = name(language)
         manager(context).getPackStates(listOf(pack))
             .addOnSuccessListener { result ->
@@ -114,7 +122,13 @@ object SpeechPacks {
 
     /** Asks the parent to agree to the download Play is holding back. */
     fun confirm(context: Context, launcher: ActivityResultLauncher<IntentSenderRequest>) {
-        manager(context).showConfirmationDialog(launcher)
+        try {
+            manager(context).showConfirmationDialog(launcher)
+        } catch (e: Exception) {
+            Log.w(TAG, "could not ask for the download to be allowed", e)
+            states.keys.filter { states[it] == PackState.NeedsConfirmation }
+                .forEach { states[it] = PackState.Failed(false) }
+        }
     }
 
     fun delete(context: Context, language: String) {

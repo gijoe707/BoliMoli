@@ -33,6 +33,17 @@ sealed interface SpeechModel {
 }
 
 /**
+ * What a check of the phone changes. A model that is there stays there: one answer that does not list it, which
+ * phones give now and then, must not bring the download button back.
+ */
+fun afterCheck(known: SpeechModel, installed: Boolean, offered: Boolean): SpeechModel = when {
+    installed -> SpeechModel.Installed
+    known == SpeechModel.Installed || known is SpeechModel.Downloading -> known
+    !offered -> SpeechModel.Unsupported
+    else -> SpeechModel.Missing
+}
+
+/**
  * Picks the recognizer that works without a network, and gets its language model onto the phone.
  *
  * The on-device recognizer is used whenever the phone has one. If it cannot take a language (none offered, or the
@@ -42,6 +53,7 @@ sealed interface SpeechModel {
 object OnDeviceSpeech {
     private const val TAG = "OnDeviceSpeech"
     private const val POLL_MS = 3_000L
+    private const val CONNECT_MS = 5_000L
     private const val CHECK_LIFETIME_MS = 10_000L
     private const val DOWNLOAD_LIFETIME_MS = 10 * 60_000L
 
@@ -84,21 +96,28 @@ object OnDeviceSpeech {
     fun check(context: Context, localeTag: String) {
         if (model(localeTag) is SpeechModel.Downloading) return
         val probe = open(context, localeTag) ?: return
+        var open = true
         val close = Runnable {
+            if (!open) return@Runnable
+            open = false
             // No answer: offer the download all the same
             if (model(localeTag) == SpeechModel.Unknown) models[localeTag] = SpeechModel.Missing
             destroy(probe)
         }
         ask(context, probe, localeTag) { support ->
+            if (!open) return@ask
             when {
                 // No answer says nothing: keep what is known
                 support == null -> if (model(localeTag) == SpeechModel.Unknown) models[localeTag] = SpeechModel.Missing
                 support.installedOnDeviceLanguages.has(localeTag) -> installed(localeTag)
-                !support.offers(localeTag) -> models[localeTag] = SpeechModel.Unsupported
-                else -> models[localeTag] = SpeechModel.Missing
+                else -> models[localeTag] = afterCheck(model(localeTag), installed = false, offered = support.offers(localeTag))
             }
+            // Answered: let go of the recognizer at once
+            open = false
+            main.removeCallbacks(close)
+            destroy(probe)
         }
-        main.postDelayed(close, CHECK_LIFETIME_MS)
+        if (open) main.postDelayed(close, CHECK_LIFETIME_MS)
     }
 
     /**
@@ -116,6 +135,15 @@ object OnDeviceSpeech {
     private class Download(val context: Context, val recognizer: SpeechRecognizer, val localeTag: String) {
         private var over = false
         private val timeout = Runnable { finish(SpeechModel.Scheduled) }
+        private var requested = false
+        private val requestAnyway = Runnable { requestOnce() }
+
+        private fun requestOnce() {
+            if (over || requested) return
+            requested = true
+            main.removeCallbacks(requestAnyway)
+            request()
+        }
 
         /** Not every phone reports the end of a download, so ask as well. */
         private val poll: Runnable = Runnable {
@@ -129,7 +157,9 @@ object OnDeviceSpeech {
         fun start() {
             main.postDelayed(timeout, DOWNLOAD_LIFETIME_MS)
             // The answer is not used: asking first only makes sure the recognizer is connected
-            ask(context, recognizer, localeTag) { if (!over) request() }
+            ask(context, recognizer, localeTag) { requestOnce() }
+            // A phone that never answers the question must still get the request
+            main.postDelayed(requestAnyway, CONNECT_MS)
         }
 
         private fun request() {
@@ -177,6 +207,7 @@ object OnDeviceSpeech {
             over = true
             main.removeCallbacks(timeout)
             main.removeCallbacks(poll)
+            main.removeCallbacks(requestAnyway)
             destroy(recognizer)
         }
     }
@@ -230,7 +261,8 @@ object OnDeviceSpeech {
     private fun destroy(recognizer: SpeechRecognizer) {
         try {
             recognizer.destroy()
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.w(TAG, "could not destroy a recognizer", e)
         }
     }
 }

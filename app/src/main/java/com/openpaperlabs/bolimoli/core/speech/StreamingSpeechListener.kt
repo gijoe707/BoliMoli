@@ -227,11 +227,13 @@ class StreamingSpeechListener(
         recognizer = null
         try {
             rec.cancel()
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.w(TAG, "could not cancel the recognizer", e)
         }
         try {
             rec.destroy()
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.w(TAG, "could not destroy the recognizer", e)
         }
     }
 

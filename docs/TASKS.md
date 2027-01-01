@@ -282,10 +282,11 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
   - *Verify:* Unit-test isolated letter matching on Hindi, Urdu, and Tamil, ensuring `"am"`/`"car"` fail strict sound checks and no crash occurs when no default recognizer exists.
   - *Done 2027-01-01: the rules follow the script of the target letter. Unit-tested on Hindi, Urdu and Tamil. The unused isUnitMatch was removed.*
 
-- [ ] **Fix `OnDeviceSpeech` leaking binder connections, overwriting `Installed`, & hanging downloads** (`core/speech/OnDeviceSpeech.kt`)
+- [x] **Fix `OnDeviceSpeech` leaking binder connections, overwriting `Installed`, & hanging downloads** (`core/speech/OnDeviceSpeech.kt`)
   - *Issue:* *(Re-opens Section A fault 5!)* In `check()`, line 99 still overwrites `models[localeTag] = SpeechModel.Missing` when `support != null && offers(localeTag)` is true, even if the state was already `SpeechModel.Installed`. `check()` never destroys `probe` when `ask()` responds early—it holds the binder open for 10 seconds every time. In `Download.start()`, if `ask()` never invokes its callback, `request()` never runs until the 10-minute timeout!
   - *Fix:* In `check()`, never downgrade `SpeechModel.Installed` (or `Downloading`) to `Missing` on a transient check; cancel `close` and call `destroy(probe)` immediately inside `ask()`'s callback; trigger `request()` with a short connection timeout fallback (e.g., 5 s) in `Download.start()`.
   - *Verify:* Unit-test state transitions (`Installed` stays `Installed` on transient false); verify `probe` is destroyed immediately in logcat.
+  - *Done 2027-01-01, with unit tests for the state rule.*
 
 - [x] **Fix `IsolatedSoundRecorder` generation race & blocking cancel** (`core/speech/IsolatedSoundRecorder.kt`)
   - *Issue:* `cancel()` sets `cancelled = true` without interrupting `audioRecord.read()` or incrementing a generation ID. Calling `cancel()` followed immediately by `start()` silently drops the new recording (because `thread?.isAlive` is still true), or if `cancelled` is flipped back to `false`, a stale `onSpeechStarted`/`onOutcome` from the cancelled thread fires for the new attempt!
@@ -359,14 +360,16 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
   - *Verify:* Test with a bad `audioAssetKey` and with TTS disabled—smooth fallback and helpful notice.
   - *Done 2027-01-01.*
 
-- [ ] **Harden `SpeechPacks` retry, threading, `confirm()` & composable IPC** (`core/speech/SpeechPacks.kt`, `feature/speech/SpeechSetting.kt`)
+- [x] **Harden `SpeechPacks` retry, threading, `confirm()` & composable IPC** (`core/speech/SpeechPacks.kt`, `feature/speech/SpeechSetting.kt`)
   - *Issue:* `asked` blocks `refresh()` permanently after transient offline/throttled failure. `states` (`SnapshotStateMap`) is mutated directly inside Play callbacks. `confirm()` lacks `try/catch` for `IllegalStateException`/`SendIntentException`, and `SpeechSetting`'s `confirm` launcher discards the result. `usesPhoneSpeech()` calls `SpeechPacks.modelDir()` (Play IPC) on **every recomposition** inside a composable body!
   - *Fix:* Add a retry cooldown for transient `Failed` states; post all `states[language]` writes to `Handler(Looper.getMainLooper())`; wrap `showConfirmationDialog()` in `try/catch` transitioning to `PackState.Failed(false)`; handle the confirmation launcher result (update state on cancel vs accept); memoize `SpeechPacks.modelDir()` inside `remember(context, language, state)`.
   - *Verify:* Simulate failed download → reconnect → retry; verify no IPC during scroll/recomposition.
+  - *Done 2027-01-01. Play already delivers its callbacks on the main thread, and a cancelled confirmation leaves the Allow button, so neither needed a change.*
 
-- [ ] **Stop swallowing silent exceptions in speech/audio** (`core/speech/IsolatedSoundRecorder.kt`, `OnDeviceSpeech.kt`, `SpeechRecognizerEngine.kt`, `StreamingSpeechListener.kt`)
+- [x] **Stop swallowing silent exceptions in speech/audio** (`core/speech/IsolatedSoundRecorder.kt`, `OnDeviceSpeech.kt`, `SpeechRecognizerEngine.kt`, `StreamingSpeechListener.kt`)
   - *Issue:* Empty `catch (_: Exception) {}` blocks hide real OEM mic/recognizer failures.
   - *Fix:* Route caught exceptions through `SpeechLog` (zero PII/audio in release) and surface user-friendly recovery hints ("Try again" or "I said it!").
+  - *Done 2027-01-01.*
 
 - [ ] **Fix `ParentDashboardScreen` share edge cases & missing language name** (`feature/parent/ParentDashboardScreen.kt`)
   - *Issue:* `reportText` omits the learning language name. `context.startActivity(Intent.createChooser(...))` lacks `try/catch (ActivityNotFoundException)`. `ParentLanguageChoice` uses `options.first()` without empty-list safety.
