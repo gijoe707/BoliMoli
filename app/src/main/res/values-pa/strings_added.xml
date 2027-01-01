@@ -156,4 +156,7 @@
     <string name="ui_bed_stop">ਸੌਣ ਦਾ ਵੇਲਾ ਬੰਦ ਕਰੋ</string>
     <string name="ui_bed_night">ਸ਼ੁਭ ਰਾਤ</string>
     <string name="ui_bed_wake">ਵੱਡੇ: ਜਗਾਉਣ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ</string>
+    <string name="ui_bridge">ਦੂਜੀ ਭਾਸ਼ਾ ਵਿੱਚ ਵੇਖੋ</string>
+    <string name="ui_bridge_in">%s ਵਿੱਚ</string>
+    <string name="ui_bridge_none">ਉਸ ਭਾਸ਼ਾ ਵਿੱਚ ਅਜੇ ਇਹ ਸ਼ਬਦ ਨਹੀਂ</string>
 </resources>

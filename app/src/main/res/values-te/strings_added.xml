@@ -156,4 +156,7 @@
     <string name="ui_bed_stop">నిద్ర వేళ ఆపండి</string>
     <string name="ui_bed_night">శుభరాత్రి</string>
     <string name="ui_bed_wake">పెద్దలు: లేపడానికి నొక్కి పట్టండి</string>
+    <string name="ui_bridge">మరో భాషలో చూడండి</string>
+    <string name="ui_bridge_in">%s భాషలో</string>
+    <string name="ui_bridge_none">ఆ భాషలో ఇంకా ఈ పదం లేదు</string>
 </resources>

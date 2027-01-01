@@ -156,4 +156,7 @@
     <string name="ui_bed_stop">सुत्ने बेला बन्द</string>
     <string name="ui_bed_night">शुभ रात्रि</string>
     <string name="ui_bed_wake">ठूलाले: ब्युँझाउन थिचिराख्नुहोस्</string>
+    <string name="ui_bridge">अर्को भाषामा हेर्नुहोस्</string>
+    <string name="ui_bridge_in">%s मा</string>
+    <string name="ui_bridge_none">त्यो भाषामा अझै यो शब्द छैन</string>
 </resources>

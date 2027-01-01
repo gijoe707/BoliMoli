@@ -18,6 +18,7 @@ object AppSettings {
     private const val LISTEN_FIRST = "listen_first"
     private const val SOUND_HINTS = "sound_hints"
     private const val SKY = "sky"
+    private const val BRIDGE = "bridge_language"
 
     var speed by mutableStateOf(SpeechSpeed.NORMAL)
         private set
@@ -50,6 +51,7 @@ object AppSettings {
         listenFirst = prefs.getBoolean(LISTEN_FIRST, true)
         soundHints = prefs.getBoolean(SOUND_HINTS, false)
         sky = prefs.getString(SKY, "").orEmpty()
+        bridgeLanguage = prefs.getString(BRIDGE, "").orEmpty()
     }
 
     private fun edit() = appContext?.getSharedPreferences(PREFS, Context.MODE_PRIVATE)?.edit()
@@ -72,6 +74,15 @@ object AppSettings {
     fun chooseHaptics(on: Boolean) {
         haptics = on
         edit()?.putBoolean(HAPTICS, on)?.apply()
+    }
+
+    /** The language a tapped word is also shown in, empty until one is chosen. */
+    var bridgeLanguage by mutableStateOf("")
+        private set
+
+    fun chooseBridgeLanguage(id: String) {
+        bridgeLanguage = id
+        edit()?.putString(BRIDGE, id)?.apply()
     }
 
     fun chooseSky(id: String) {

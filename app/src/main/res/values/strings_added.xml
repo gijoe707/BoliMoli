@@ -156,4 +156,7 @@
     <string name="ui_bed_stop">End bedtime</string>
     <string name="ui_bed_night">Good night</string>
     <string name="ui_bed_wake">Grown-ups: press and hold to wake</string>
+    <string name="ui_bridge">See it in another language</string>
+    <string name="ui_bridge_in">In %s</string>
+    <string name="ui_bridge_none">That language has no word for this yet</string>
 </resources>

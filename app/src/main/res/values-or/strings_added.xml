@@ -156,4 +156,7 @@
     <string name="ui_bed_stop">ଶୋଇବା ବେଳ ବନ୍ଦ</string>
     <string name="ui_bed_night">ଶୁଭ ରାତ୍ରି</string>
     <string name="ui_bed_wake">ବଡ଼ମାନେ: ଉଠାଇବାକୁ ଦାବି ଧରନ୍ତୁ</string>
+    <string name="ui_bridge">ଅନ୍ୟ ଭାଷାରେ ଦେଖନ୍ତୁ</string>
+    <string name="ui_bridge_in">%s ଭାଷାରେ</string>
+    <string name="ui_bridge_none">ସେହି ଭାଷାରେ ଏପର୍ଯ୍ୟନ୍ତ ଏହି ଶବ୍ଦ ନାହିଁ</string>
 </resources>

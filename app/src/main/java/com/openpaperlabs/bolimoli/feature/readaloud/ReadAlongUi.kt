@@ -559,6 +559,8 @@ private fun WordBreakdownDialog(
                     )
                 }
 
+                known?.concept?.let { InterfaceDirection { LanguageBridge(it) } }
+
                 Spacer(modifier = Modifier.height(12.dp))
 
                 // Attempt Badge & Subtitle

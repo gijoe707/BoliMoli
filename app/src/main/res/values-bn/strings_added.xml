@@ -156,4 +156,7 @@
     <string name="ui_bed_stop">ঘুমের সময় বন্ধ</string>
     <string name="ui_bed_night">শুভরাত্রি</string>
     <string name="ui_bed_wake">বড়রা: জাগাতে চেপে ধরুন</string>
+    <string name="ui_bridge">অন্য ভাষায় দেখুন</string>
+    <string name="ui_bridge_in">%s ভাষায়</string>
+    <string name="ui_bridge_none">সেই ভাষায় এখনও এই শব্দ নেই</string>
 </resources>

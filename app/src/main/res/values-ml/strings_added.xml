@@ -156,4 +156,7 @@
     <string name="ui_bed_stop">ഉറക്കസമയം നിർത്തുക</string>
     <string name="ui_bed_night">ശുഭരാത്രി</string>
     <string name="ui_bed_wake">മുതിർന്നവർ: ഉണർത്താൻ അമർത്തിപ്പിടിക്കുക</string>
+    <string name="ui_bridge">മറ്റൊരു ഭാഷയിൽ കാണുക</string>
+    <string name="ui_bridge_in">%s ഭാഷയിൽ</string>
+    <string name="ui_bridge_none">ആ ഭാഷയിൽ ഇതുവരെ ഈ വാക്ക് ഇല്ല</string>
 </resources>
