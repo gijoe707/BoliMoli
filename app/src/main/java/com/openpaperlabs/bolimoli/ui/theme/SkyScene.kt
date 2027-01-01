@@ -1,8 +1,17 @@
 package com.openpaperlabs.bolimoli.ui.theme
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
@@ -16,6 +25,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
 
@@ -25,7 +35,8 @@ val LocalSceneHosted = staticCompositionLocalOf { false }
 enum class SkyVariant { Day, Sunrise, Dusk, Quiz, Plain, Parent }
 
 /**
- * Static full-screen scene: sun, clouds, far ridges, meadow and coconut palms. Nothing animates.
+ * Full-screen scene: sun, clouds, two ranges of hills, meadow and coconut palms. Only the clouds move, slowly, and
+ * they stay still when motion is off.
  * [SkyVariant.Plain] and [SkyVariant.Parent] skip scenery.
  */
 @Composable
@@ -50,6 +61,8 @@ fun SkyScene(variant: SkyVariant, modifier: Modifier = Modifier) {
         else -> SkyBottom
     }
     val showScenery = variant != SkyVariant.Plain && variant != SkyVariant.Parent
+    // Read only while drawing, so a moving cloud redraws the sky without recomposing anything
+    val drift = if (showScenery && boliMotionEnabled()) cloudDrift() else remember { mutableFloatStateOf(0f) }
     Box(
         modifier
             .fillMaxSize()
@@ -68,6 +81,7 @@ fun SkyScene(variant: SkyVariant, modifier: Modifier = Modifier) {
                     center = sunCenter,
                     radius = 110.dp.toPx()
                 )
+                val hazeRidge = ridge(w, h, h * 0.79f, -26.dp.toPx())
                 val farRidge = ridge(w, h, h * 0.83f, 34.dp.toPx())
                 val nearMeadow = ridge(w, h, h * 0.91f, -22.dp.toPx())
                 // Joining the puffs is costly, so the clouds are shaped once per size
@@ -84,8 +98,15 @@ fun SkyScene(variant: SkyVariant, modifier: Modifier = Modifier) {
                     drawCircle(glow, radius = 110.dp.toPx(), center = sunCenter)
                     drawCircle(lerp(sun, Color.White, 0.35f), radius = 30.dp.toPx(), center = sunCenter)
 
-                    clouds.forEach { drawPath(it, CloudWhite) }
+                    // Each cloud leaves on the right and comes back on the left
+                    val span = w + 110.dp.toPx()
+                    clouds.forEach { cloud ->
+                        val left = cloud.getBounds().left
+                        val moved = (left + 100.dp.toPx() + drift.value * span).mod(span) - 100.dp.toPx()
+                        translate(left = moved - left) { drawPath(cloud, CloudWhite) }
+                    }
 
+                    drawPath(hazeRidge, lerp(HillDark, bottom, 0.65f))
                     drawPath(farRidge, lerp(HillDark, bottom, 0.35f))
                     palm(Offset(w * 0.07f, h * 0.90f), 108.dp.toPx(), lean = 16.dp.toPx())
                     palm(Offset(w * 0.93f, h * 0.89f), 84.dp.toPx(), lean = -14.dp.toPx())
@@ -94,6 +115,15 @@ fun SkyScene(variant: SkyVariant, modifier: Modifier = Modifier) {
             }
     )
 }
+
+/** How far the clouds have crossed the sky, from 0 to 1, over four minutes. */
+@Composable
+private fun cloudDrift(): State<Float> = rememberInfiniteTransition(label = "sky").animateFloat(
+    initialValue = 0f,
+    targetValue = 1f,
+    animationSpec = infiniteRepeatable(tween(240_000, easing = LinearEasing), RepeatMode.Restart),
+    label = "clouds"
+)
 
 /** A rolling hill line that closes along the bottom edge. */
 private fun ridge(w: Float, h: Float, baseline: Float, swell: Float): Path = Path().apply {
