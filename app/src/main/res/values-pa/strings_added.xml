@@ -63,4 +63,12 @@
     <string name="ui_game_asleep">ਜ਼ੱਜ਼ੱ… ਉਹ ਸੁੱਤਾ ਹੈ</string>
     <string name="ui_game_awake">ਉਹ ਜਾਗ ਪਿਆ!</string>
     <string name="ui_game_no_mic">ਮਾਈਕ੍ਰੋਫੋਨ ਨਹੀਂ ਵਰਤਿਆ ਜਾ ਸਕਦਾ। “ਮੈਂ ਕਰ ਲਿਆ!” ਛੂਹੋ</string>
+    <string name="ui_dress_up">ਆਪਣੇ ਜਾਨਵਰ ਨੂੰ ਸਜਾਓ</string>
+    <string name="ui_wear_none">ਕੁਝ ਨਹੀਂ</string>
+    <string name="ui_wear_bow">ਬੋ</string>
+    <string name="ui_wear_flower">ਫੁੱਲ</string>
+    <string name="ui_wear_cap">ਟੋਪੀ</string>
+    <string name="ui_wear_glasses">ਐਨਕ</string>
+    <string name="ui_wear_crown">ਤਾਜ</string>
+    <string name="ui_wear_locked">%1$d ਸਟਿੱਕਰ</string>
 </resources>

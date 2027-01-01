@@ -349,6 +349,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                 currentScreen = currentScreen,
                 profileName = activeProfile?.name,
                 profileAvatar = activeProfile?.avatar,
+                profileItem = activeProfile?.item.orEmpty(),
                 learningLanguageName = listOf(content.pack.nativeName, languageName(activeLearningLanguageId))
                     .distinct().joinToString(" / "),
                 learningLanguageId = activeLearningLanguageId,

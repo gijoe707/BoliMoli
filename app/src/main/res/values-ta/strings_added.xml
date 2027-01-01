@@ -63,4 +63,12 @@
     <string name="ui_game_asleep">ஸ்ஸ்ஸ்… அது தூங்குகிறது</string>
     <string name="ui_game_awake">அது விழித்துவிட்டது!</string>
     <string name="ui_game_no_mic">மைக்ரோஃபோனைப் பயன்படுத்த முடியவில்லை. “நான் செய்தேன்!” என்பதைத் தொடுங்கள்</string>
+    <string name="ui_dress_up">உங்கள் விலங்கை அலங்கரியுங்கள்</string>
+    <string name="ui_wear_none">எதுவும் இல்லை</string>
+    <string name="ui_wear_bow">போ</string>
+    <string name="ui_wear_flower">பூ</string>
+    <string name="ui_wear_cap">தொப்பி</string>
+    <string name="ui_wear_glasses">கண்ணாடி</string>
+    <string name="ui_wear_crown">கிரீடம்</string>
+    <string name="ui_wear_locked">%1$d ஸ்டிக்கர்கள்</string>
 </resources>

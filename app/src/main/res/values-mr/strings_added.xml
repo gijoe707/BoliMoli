@@ -63,4 +63,12 @@
     <string name="ui_game_asleep">झ्झ्झ… तो झोपला आहे</string>
     <string name="ui_game_awake">तो जागा झाला!</string>
     <string name="ui_game_no_mic">मायक्रोफोन वापरता येत नाही. “मी केलं!” ला स्पर्श करा</string>
+    <string name="ui_dress_up">तुमच्या प्राण्याला सजवा</string>
+    <string name="ui_wear_none">काही नाही</string>
+    <string name="ui_wear_bow">बो</string>
+    <string name="ui_wear_flower">फूल</string>
+    <string name="ui_wear_cap">टोपी</string>
+    <string name="ui_wear_glasses">चष्मा</string>
+    <string name="ui_wear_crown">मुकुट</string>
+    <string name="ui_wear_locked">%1$d स्टिकर</string>
 </resources>

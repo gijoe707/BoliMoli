@@ -16,10 +16,34 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.annotation.StringRes
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.openpaperlabs.bolimoli.core.profile.AvatarItems
+import com.openpaperlabs.bolimoli.ui.theme.AvatarBadge
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.progress.StickerBook
 import com.openpaperlabs.bolimoli.ui.theme.BoliText
 import com.openpaperlabs.bolimoli.ui.theme.KidsButton
+
+@StringRes
+private fun itemName(item: String): Int = when (item) {
+    "bow" -> R.string.ui_wear_bow
+    "flower" -> R.string.ui_wear_flower
+    "cap" -> R.string.ui_wear_cap
+    "glasses" -> R.string.ui_wear_glasses
+    "crown" -> R.string.ui_wear_crown
+    else -> R.string.ui_wear_none
+}
 
 /** The stickers collected so far, and this week's chest. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -29,7 +53,10 @@ fun StickerDialog(
     chestReady: Boolean,
     chestOpened: Boolean,
     onOpenChest: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    avatar: String? = null,
+    wornItem: String = AvatarItems.NONE,
+    onWearItem: (String) -> Unit = {}
 ) {
     BoliDialog(
         onDismissRequest = onDismiss,
@@ -44,6 +71,31 @@ fun StickerDialog(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     stickers.forEach { WordIllustration(it, Modifier.size(56.dp)) }
+                }
+                if (avatar != null) {
+                    Text(stringResource(R.string.ui_dress_up), style = BoliText.heading)
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        (listOf(AvatarItems.NONE to 0) + AvatarItems.ALL).forEach { (item, needed) ->
+                            val open = AvatarItems.unlocked(item, stickers.size)
+                            val worn = item == wornItem
+                            val name = stringResource(itemName(item))
+                            Column(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .border(3.dp, if (worn) BoliPurple else Color.Transparent, RoundedCornerShape(16.dp))
+                                    .selectable(selected = worn, enabled = open) { onWearItem(item) }
+                                    .semantics { contentDescription = name }
+                                    .padding(6.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                AvatarBadge(avatar, 56.dp, Modifier.alpha(if (open) 1f else 0.35f), item)
+                                if (!open) Text(stringResource(R.string.ui_wear_locked, needed), style = BoliText.caption)
+                            }
+                        }
+                    }
                 }
                 Text(
                     stringResource(R.string.ui_stickers_hint, StickerBook.LESSONS_PER_STICKER),

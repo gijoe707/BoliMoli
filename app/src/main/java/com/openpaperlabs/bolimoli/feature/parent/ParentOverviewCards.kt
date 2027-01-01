@@ -78,7 +78,7 @@ fun ProfileBanner(
                     color = BoliPurpleContainer
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        AvatarBadge(activeProfile?.avatar ?: "👶", 48.dp)
+                        AvatarBadge(activeProfile?.avatar ?: "👶", 48.dp, item = activeProfile?.item.orEmpty())
                     }
                 }
                 Spacer(modifier = Modifier.width(12.dp))

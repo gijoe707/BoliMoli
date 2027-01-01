@@ -109,6 +109,9 @@ fun LearningPathScreen(
     onOpenSongs: (() -> Unit)? = null,
     onOpenTalk: (() -> Unit)? = null,
     onOpenVoiceGames: () -> Unit = {},
+    avatar: String? = null,
+    wornItem: String = "",
+    onWearItem: (String) -> Unit = {},
     /** Missed letters that are due again; [onReview] opens the first of them. */
     reviewCount: Int = 0,
     onReview: () -> Unit = {},
@@ -202,7 +205,7 @@ fun LearningPathScreen(
                 modifier = Modifier.fillMaxWidth().testTag("map_stickers")
             )
             if (showStickers) {
-                StickerDialog(stickers, chestReady, chestOpened, onOpenChest, onDismiss = { showStickers = false })
+                StickerDialog(stickers, chestReady, chestOpened, onOpenChest, onDismiss = { showStickers = false }, avatar, wornItem, onWearItem)
             }
             Spacer(Modifier.height(8.dp))
             KidsButton(

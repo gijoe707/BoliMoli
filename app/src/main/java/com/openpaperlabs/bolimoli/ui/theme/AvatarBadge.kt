@@ -32,7 +32,7 @@ private class Badge(val name: Int, val disc: Color, val draw: DrawScope.() -> Un
  * their animal. An id with no drawing is shown as it is.
  */
 @Composable
-fun AvatarBadge(avatar: String, size: Dp, modifier: Modifier = Modifier) {
+fun AvatarBadge(avatar: String, size: Dp, modifier: Modifier = Modifier, item: String = "") {
     val badge = badges[avatar]
     if (badge == null) {
         Text(avatar, fontSize = with(LocalDensity.current) { (size * 0.6f).toSp() }, modifier = modifier)
@@ -43,6 +43,7 @@ fun AvatarBadge(avatar: String, size: Dp, modifier: Modifier = Modifier) {
         scale(this.size.width / 100f, this.size.height / 100f, pivot = Offset.Zero) {
             drawCircle(badge.disc, 50f, Offset(50f, 50f))
             badge.draw(this)
+            drawItem(item)
         }
     }
 }
@@ -57,6 +58,45 @@ private fun DrawScope.triangle(color: Color, ax: Float, ay: Float, bx: Float, by
 
 private fun DrawScope.line(color: Color, ax: Float, ay: Float, bx: Float, by: Float, width: Float) =
     drawLine(color, Offset(ax, ay), Offset(bx, by), width, StrokeCap.Round)
+
+private fun DrawScope.drawItem(item: String) {
+    val gold = Color(0xFFFFC531)
+    val red = Color(0xFFE4506A)
+    val blue = Color(0xFF3B6FE0)
+    when (item) {
+        "bow" -> {
+            triangle(red, 50f, 86f, 32f, 76f, 32f, 96f)
+            triangle(red, 50f, 86f, 68f, 76f, 68f, 96f)
+            dot(gold, 50f, 86f, 6f)
+        }
+        "flower" -> {
+            for (i in 0 until 5) {
+                val a = i * 2 * Math.PI / 5
+                dot(Pink, 75f + 9f * kotlin.math.cos(a).toFloat(), 27f + 9f * kotlin.math.sin(a).toFloat(), 7f)
+            }
+            dot(gold, 75f, 27f, 6f)
+        }
+        "cap" -> {
+            drawArc(blue, 180f, 180f, useCenter = true, topLeft = Offset(28f, 10f), size = Size(44f, 40f))
+            line(blue, 40f, 30f, 82f, 30f, 7f)
+            dot(gold, 50f, 11f, 4f)
+        }
+        "glasses" -> {
+            for (x in listOf(36f, 64f)) drawCircle(Ink, 11f, Offset(x, 52f), style = Stroke(3f))
+            line(Ink, 47f, 51f, 53f, 51f, 3f)
+        }
+        "crown" -> {
+            drawPath(
+                Path().apply {
+                    moveTo(29f, 31f); lineTo(26f, 8f); lineTo(39f, 19f); lineTo(50f, 4f)
+                    lineTo(61f, 19f); lineTo(74f, 8f); lineTo(71f, 31f); close()
+                },
+                gold
+            )
+            dot(red, 50f, 22f, 4f)
+        }
+    }
+}
 
 private fun DrawScope.eyes(y: Float = 52f, apart: Float = 13f) {
     for (x in listOf(50f - apart, 50f + apart)) {

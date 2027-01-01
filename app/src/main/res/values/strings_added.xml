@@ -63,4 +63,12 @@
     <string name="ui_game_asleep">Zzz… it is asleep</string>
     <string name="ui_game_awake">It is awake!</string>
     <string name="ui_game_no_mic">The microphone cannot be used. Tap “I did it!”</string>
+    <string name="ui_dress_up">Dress up your animal</string>
+    <string name="ui_wear_none">Nothing</string>
+    <string name="ui_wear_bow">Bow</string>
+    <string name="ui_wear_flower">Flower</string>
+    <string name="ui_wear_cap">Cap</string>
+    <string name="ui_wear_glasses">Glasses</string>
+    <string name="ui_wear_crown">Crown</string>
+    <string name="ui_wear_locked">%1$d stickers</string>
 </resources>

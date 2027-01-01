@@ -92,6 +92,12 @@ class AppStateHolder(val profileStore: ProfileStore, private val context: Contex
         selectProfile(child.id)
     }
 
+    fun wearItem(item: String) {
+        val id = activeProfileId ?: return
+        profileStore.updateItem(id, item)
+        profiles = profileStore.loadProfiles()
+    }
+
     fun editProfile(id: String, name: String, avatar: String) {
         profileStore.updateProfile(id, name, avatar)
         profiles = profileStore.loadProfiles()

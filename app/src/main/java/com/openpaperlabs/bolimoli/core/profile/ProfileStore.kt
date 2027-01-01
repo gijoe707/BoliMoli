@@ -46,6 +46,11 @@ class ProfileStore(context: Context) {
         prefs.edit().putString(KEY_PROFILES, ProfileLogic.encode(updated)).apply()
     }
 
+    fun updateItem(id: String, item: String) {
+        val updated = loadProfiles().map { if (it.id == id) it.copy(item = item) else it }
+        prefs.edit().putString(KEY_PROFILES, ProfileLogic.encode(updated)).apply()
+    }
+
     /** Removes the profile and erases its saved progress. */
     fun deleteProfile(id: String) {
         val remaining = loadProfiles().filterNot { it.id == id }

@@ -163,6 +163,9 @@ fun AppScreenContent(
                 onOpenTalk = if (AppScreen.TALK in hiddenScreens) null else {
                     { currentScreen = AppScreen.TALK }
                 },
+                avatar = activeProfile?.avatar,
+                wornItem = activeProfile?.item.orEmpty(),
+                onWearItem = { app.wearItem(it) },
                 onOpenVoiceGames = { currentScreen = AppScreen.VOICE_GAMES },
                 modifier = Modifier.padding(innerPadding)
             )

@@ -63,4 +63,12 @@
     <string name="ui_game_asleep">ززز… وہ سو رہا ہے</string>
     <string name="ui_game_awake">وہ جاگ گیا!</string>
     <string name="ui_game_no_mic">مائیکروفون استعمال نہیں ہو سکتا۔ “میں نے کر لیا!” چھوؤ</string>
+    <string name="ui_dress_up">اپنے جانور کو سجاؤ</string>
+    <string name="ui_wear_none">کچھ نہیں</string>
+    <string name="ui_wear_bow">بو</string>
+    <string name="ui_wear_flower">پھول</string>
+    <string name="ui_wear_cap">ٹوپی</string>
+    <string name="ui_wear_glasses">چشمہ</string>
+    <string name="ui_wear_crown">تاج</string>
+    <string name="ui_wear_locked">%1$d اسٹیکر</string>
 </resources>

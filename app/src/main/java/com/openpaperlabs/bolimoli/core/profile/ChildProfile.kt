@@ -9,7 +9,9 @@ data class ChildProfile(
     val id: String,
     val name: String,
     val avatar: String,
-    val learningLanguageId: String = "ta"
+    val learningLanguageId: String = "ta",
+    /** What the animal is wearing, see [AvatarItems]. */
+    val item: String = ""
 )
 
 /** Pure rules for profiles, so they can be unit tested without Android. */
@@ -43,19 +45,22 @@ object ProfileLogic {
 
     fun encode(profiles: List<ChildProfile>): String =
         profiles.joinToString(",") { profile ->
-            listOf(profile.id, profile.name, profile.avatar, profile.learningLanguageId).joinToString(":") { encodeField(it) }
+            // The item is left out when there is none, so such a profile is stored as before
+            listOfNotNull(profile.id, profile.name, profile.avatar, profile.learningLanguageId, profile.item.ifEmpty { null })
+                .joinToString(":") { encodeField(it) }
         }
 
     fun decode(text: String): List<ChildProfile> =
         text.split(",").mapNotNull { record ->
             runCatching {
                 val fields = record.split(":")
-                if (fields.size !in 3..4) return@runCatching null
+                if (fields.size !in 3..5) return@runCatching null
                 val id = decodeField(fields[0])
                 val name = decodeField(fields[1])
                 val avatar = decodeField(fields[2])
-                val learningLanguageId = if (fields.size == 4) decodeField(fields[3]).ifBlank { "ta" } else "ta"
-                if (id.isBlank() || name.isBlank()) null else ChildProfile(id, name, avatar, learningLanguageId)
+                val learningLanguageId = if (fields.size >= 4) decodeField(fields[3]).ifBlank { "ta" } else "ta"
+                val item = if (fields.size == 5) decodeField(fields[4]) else ""
+                if (id.isBlank() || name.isBlank()) null else ChildProfile(id, name, avatar, learningLanguageId, item)
             }.getOrNull()
         }
 

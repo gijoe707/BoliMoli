@@ -174,7 +174,7 @@ private fun ProfileCard(
                         .background(BoliPurpleContainer),
                     contentAlignment = Alignment.Center
                 ) {
-                    AvatarBadge(profile.avatar, 88.dp)
+                    AvatarBadge(profile.avatar, 88.dp, item = profile.item)
                 }
             }
             Spacer(modifier = Modifier.height(8.dp))

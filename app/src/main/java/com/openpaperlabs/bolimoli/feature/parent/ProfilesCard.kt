@@ -105,7 +105,7 @@ fun ProfilesCard(
                                 color = BoliPurpleContainer
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
-                                    AvatarBadge(profile.avatar, 40.dp)
+                                    AvatarBadge(profile.avatar, 40.dp, item = profile.item)
                                 }
                             }
                             Spacer(modifier = Modifier.width(12.dp))

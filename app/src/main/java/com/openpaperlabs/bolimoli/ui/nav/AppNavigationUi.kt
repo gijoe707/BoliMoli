@@ -301,6 +301,7 @@ fun AppDrawerContent(
     currentScreen: AppScreen,
     profileName: String? = null,
     profileAvatar: String? = null,
+    profileItem: String = "",
     learningLanguageName: String,
     learningLanguageId: String,
     onLearningLanguageChange: (String) -> Unit = {},
@@ -339,7 +340,7 @@ fun AppDrawerContent(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    profileAvatar?.let { AvatarBadge(it, 32.dp) }
+                    profileAvatar?.let { AvatarBadge(it, 32.dp, item = profileItem) }
                     Text(profileName, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 MenuRow(

@@ -202,8 +202,9 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 - [x] Onboarding: welcome, interface and learning language, child's name, daily goal, microphone
 - [~] Settings page: speech speed, sounds, animations, haptics, offline mode, delete data
   - *Speed, music, sound effects, animations, vibration and delete-all are on a Settings screen reached from the parent page. No offline-mode switch: the on-device recognizer is already preferred, and refusing the online one needs testing on a phone.*
-- [~] Rewards: streak and daily goal on the finish page, stickers, avatar items, weekly chest. No purchases
-  - *Done: goal and streak on the finish page, stickers (drawn word pictures) and a weekly chest. Not done: avatar items, which wait for the illustrated avatars. Translations are drafts; not seen on a phone.*
+- [x] Rewards: streak and daily goal on the finish page, stickers, avatar items, weekly chest. No purchases
+  - *Done: goal and streak on the finish page, stickers (drawn word pictures) and a weekly chest. Translations are drafts; not seen on a phone.*
+  - *Added 2027-01-02: avatar items (bow, flower, cap, glasses, crown), opened by stickers and chosen in the sticker window.*
 - [x] Privacy page showing what is stored
   - *A section of the Settings screen. Translations are drafts.*
 - [x] Name the learning language in the shared report
