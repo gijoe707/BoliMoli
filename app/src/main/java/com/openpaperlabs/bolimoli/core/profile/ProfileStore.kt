@@ -67,6 +67,13 @@ class ProfileStore(context: Context) {
         prefs.edit().putBoolean(KEY_MUSIC_ENABLED, enabled).apply()
     }
 
+    /** Minutes a week the children try for together; 0 when there is no such goal. */
+    fun loadTogetherGoal(): Int = prefs.getInt(KEY_TOGETHER_GOAL, 0)
+
+    fun saveTogetherGoal(minutes: Int) {
+        prefs.edit().putInt(KEY_TOGETHER_GOAL, minutes).apply()
+    }
+
     fun loadInterfaceLanguage(): String {
         return prefs.getString(KEY_INTERFACE_LANGUAGE, "en")?.ifBlank { "en" } ?: "en"
     }
@@ -85,5 +92,6 @@ class ProfileStore(context: Context) {
         const val KEY_LEGACY_ADOPTED = "legacy_progress_adopted"
         const val KEY_MUSIC_ENABLED = "music_enabled"
         const val KEY_INTERFACE_LANGUAGE = "interface_language"
+        const val KEY_TOGETHER_GOAL = "together_goal_minutes"
     }
 }

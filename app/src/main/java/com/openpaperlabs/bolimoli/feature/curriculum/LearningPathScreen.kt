@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.feature.parent.GoalStatus
+import com.openpaperlabs.bolimoli.feature.parent.goalLines
 import com.openpaperlabs.bolimoli.ui.theme.KidsButton
 import com.openpaperlabs.bolimoli.core.language.PackLabels
 import com.openpaperlabs.bolimoli.ui.nav.LocalPackLabels
@@ -112,6 +114,7 @@ fun LearningPathScreen(
     avatar: String? = null,
     wornItem: String = "",
     onWearItem: (String) -> Unit = {},
+    goals: GoalStatus = GoalStatus(),
     /** Missed letters that are due again; [onReview] opens the first of them. */
     reviewCount: Int = 0,
     onReview: () -> Unit = {},
@@ -205,7 +208,7 @@ fun LearningPathScreen(
                 modifier = Modifier.fillMaxWidth().testTag("map_stickers")
             )
             if (showStickers) {
-                StickerDialog(stickers, chestReady, chestOpened, onOpenChest, onDismiss = { showStickers = false }, avatar, wornItem, onWearItem)
+                StickerDialog(stickers, chestReady, chestOpened, onOpenChest, onDismiss = { showStickers = false }, avatar, wornItem, onWearItem, goalLines(goals))
             }
             Spacer(Modifier.height(8.dp))
             KidsButton(

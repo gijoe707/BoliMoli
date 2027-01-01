@@ -139,4 +139,16 @@
     <string name="ui_voice_stop">ನಿಲ್ಲಿಸಿ</string>
     <string name="ui_voice_play">ಕೇಳಿ</string>
     <string name="ui_voice_delete">ಅಳಿಸಿ</string>
+    <string name="ui_goal">ಗುರಿ ಮತ್ತು ಬಹುಮಾನ</string>
+    <string name="ui_goal_hint">ಕೆಲವು ಪಾಠಗಳಿಗೆ ಏನಾದರೂ ಮಾತು ಕೊಡಿ. ಮಗು ಅದನ್ನು ತನ್ನ ಸ್ಟಿಕರ್‌ಗಳ ಜೊತೆ ನೋಡುತ್ತದೆ.</string>
+    <string name="ui_goal_lessons">%d ಪಾಠ</string>
+    <string name="ui_goal_reward">ಬಹುಮಾನ, ಉದಾ: ಉದ್ಯಾನಕ್ಕೆ ಹೋಗುವುದು</string>
+    <string name="ui_goal_set">ಗುರಿ ಇಡಿ</string>
+    <string name="ui_goal_clear">ಗುರಿ ತೆಗೆಯಿರಿ</string>
+    <string name="ui_goal_progress">ಮುಗಿದ ಪಾಠ: %1$d / %2$d</string>
+    <string name="ui_goal_then">ನಂತರ: %1$s</string>
+    <string name="ui_together">ಎಲ್ಲ ಮಕ್ಕಳ ಒಟ್ಟು ವಾರದ ಗುರಿ</string>
+    <string name="ui_together_off">ಇಲ್ಲ</string>
+    <string name="ui_together_minutes">%d ನಿಮಿಷ</string>
+    <string name="ui_together_progress">ಈ ವಾರ ಒಟ್ಟಿಗೆ: %1$d / %2$d ನಿಮಿಷ</string>
 </resources>

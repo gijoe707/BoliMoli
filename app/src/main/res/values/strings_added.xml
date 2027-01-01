@@ -139,4 +139,16 @@
     <string name="ui_voice_stop">Stop</string>
     <string name="ui_voice_play">Play</string>
     <string name="ui_voice_delete">Delete</string>
+    <string name="ui_goal">Goals and rewards</string>
+    <string name="ui_goal_hint">Promise something for a few lessons. Your child sees it with their stickers.</string>
+    <string name="ui_goal_lessons">%d lessons</string>
+    <string name="ui_goal_reward">Reward, for example: a trip to the park</string>
+    <string name="ui_goal_set">Set goal</string>
+    <string name="ui_goal_clear">Remove goal</string>
+    <string name="ui_goal_progress">Lessons done: %1$d of %2$d</string>
+    <string name="ui_goal_then">Then: %1$s</string>
+    <string name="ui_together">A goal for all the children together, each week</string>
+    <string name="ui_together_off">None</string>
+    <string name="ui_together_minutes">%d minutes</string>
+    <string name="ui_together_progress">Together this week: %1$d of %2$d minutes</string>
 </resources>

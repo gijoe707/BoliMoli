@@ -139,4 +139,16 @@
     <string name="ui_voice_stop">रोक्नुहोस्</string>
     <string name="ui_voice_play">सुन्नुहोस्</string>
     <string name="ui_voice_delete">मेटाउनुहोस्</string>
+    <string name="ui_goal">लक्ष्य र पुरस्कार</string>
+    <string name="ui_goal_hint">केही पाठका लागि केही वाचा गर्नुहोस्। बच्चाले आफ्ना स्टिकरसँगै देख्छ।</string>
+    <string name="ui_goal_lessons">%d पाठ</string>
+    <string name="ui_goal_reward">पुरस्कार, जस्तै: पार्क घुम्न</string>
+    <string name="ui_goal_set">लक्ष्य राख्नुहोस्</string>
+    <string name="ui_goal_clear">लक्ष्य हटाउनुहोस्</string>
+    <string name="ui_goal_progress">सकिएका पाठ: %1$d / %2$d</string>
+    <string name="ui_goal_then">अनि: %1$s</string>
+    <string name="ui_together">सबै बच्चाको मिलेर साप्ताहिक लक्ष्य</string>
+    <string name="ui_together_off">छैन</string>
+    <string name="ui_together_minutes">%d मिनेट</string>
+    <string name="ui_together_progress">यो हप्ता मिलेर: %1$d / %2$d मिनेट</string>
 </resources>

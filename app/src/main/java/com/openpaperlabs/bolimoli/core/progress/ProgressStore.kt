@@ -31,6 +31,8 @@ data class ProgressState(
     val correctByUnit: Map<String, Int> = emptyMap(),
     /** Seconds spent inside lessons and activities in every language, per epoch day. Only recent days are kept. */
     val secondsByEpochDay: Map<Long, Int> = emptyMap(),
+    /** What a grown-up promised this child, if anything. */
+    val lessonGoal: LessonGoal? = null,
     /** One goal per child, whichever language is practised. */
     val dailyGoalMinutes: Int = DEFAULT_GOAL_MINUTES,
     /** Missed letters by unit id, and missed quiz words by their text, waiting to be practised again. */
@@ -325,6 +327,9 @@ class ProgressStore(context: Context, private val profileId: String, private val
                 ProgressLogic.decodeCounts(prefs.getString(KEY_WORD_REVIEWS, "") ?: "")
             ),
             readingPace = ReadingPace.decode(prefs.getString(KEY_PACE, "") ?: ""),
+            lessonGoal = sharedPrefs.getInt(KEY_LESSON_TARGET, 0).takeIf { it > 0 }?.let { target ->
+                LessonGoal(target, sharedPrefs.getInt(KEY_LESSON_START, 0), sharedPrefs.getString(KEY_REWARD, "").orEmpty())
+            },
             secondsByEpochDay =
                 if (oldFiles.isEmpty()) ProgressLogic.decodeSeconds(sharedPrefs.getString(KEY_SECONDS, "") ?: "")
                 else ProgressLogic.mergeSeconds(
@@ -365,6 +370,9 @@ class ProgressStore(context: Context, private val profileId: String, private val
             .putLong(KEY_LAST_ACTIVE, state.lastActiveEpochDay)
             .putString(KEY_SECONDS, ProgressLogic.encodeSeconds(state.secondsByEpochDay))
             .putInt(KEY_GOAL, state.dailyGoalMinutes)
+            .putInt(KEY_LESSON_TARGET, state.lessonGoal?.target ?: 0)
+            .putInt(KEY_LESSON_START, state.lessonGoal?.start ?: 0)
+            .putString(KEY_REWARD, state.lessonGoal?.reward.orEmpty())
             .apply()
     }
 
@@ -384,6 +392,9 @@ class ProgressStore(context: Context, private val profileId: String, private val
         private const val KEY_COMPLETED_ACTIVITIES = "completed_activity_keys"
         private const val KEY_SECONDS = "seconds_by_day"
         private const val KEY_GOAL = "daily_goal_minutes"
+        private const val KEY_LESSON_TARGET = "lesson_goal_target"
+        private const val KEY_LESSON_START = "lesson_goal_start"
+        private const val KEY_REWARD = "lesson_goal_reward"
         private const val KEY_ATTEMPTS = "attempts_by_unit"
         private const val KEY_LETTER_REVIEWS = "letter_reviews"
         private const val KEY_WORD_REVIEWS = "word_reviews"

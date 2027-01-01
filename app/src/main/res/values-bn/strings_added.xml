@@ -139,4 +139,16 @@
     <string name="ui_voice_stop">থামান</string>
     <string name="ui_voice_play">শুনুন</string>
     <string name="ui_voice_delete">মুছুন</string>
+    <string name="ui_goal">লক্ষ্য ও পুরস্কার</string>
+    <string name="ui_goal_hint">কয়েকটি পাঠের জন্য কিছু কথা দিন। শিশু তার স্টিকারের সঙ্গে দেখবে।</string>
+    <string name="ui_goal_lessons">%dটি পাঠ</string>
+    <string name="ui_goal_reward">পুরস্কার, যেমন: পার্কে বেড়ানো</string>
+    <string name="ui_goal_set">লক্ষ্য রাখুন</string>
+    <string name="ui_goal_clear">লক্ষ্য সরান</string>
+    <string name="ui_goal_progress">পাঠ হয়েছে: %1$d / %2$d</string>
+    <string name="ui_goal_then">তারপর: %1$s</string>
+    <string name="ui_together">সব শিশুর একসঙ্গে সাপ্তাহিক লক্ষ্য</string>
+    <string name="ui_together_off">নেই</string>
+    <string name="ui_together_minutes">%d মিনিট</string>
+    <string name="ui_together_progress">এই সপ্তাহে একসঙ্গে: %1$d / %2$d মিনিট</string>
 </resources>

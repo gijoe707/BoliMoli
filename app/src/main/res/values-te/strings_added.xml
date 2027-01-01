@@ -139,4 +139,16 @@
     <string name="ui_voice_stop">ఆపండి</string>
     <string name="ui_voice_play">వినండి</string>
     <string name="ui_voice_delete">తొలగించండి</string>
+    <string name="ui_goal">లక్ష్యం, బహుమతి</string>
+    <string name="ui_goal_hint">కొన్ని పాఠాలకు ఏదైనా మాట ఇవ్వండి. పిల్లలు దాన్ని తమ స్టిక్కర్లతో చూస్తారు.</string>
+    <string name="ui_goal_lessons">%d పాఠాలు</string>
+    <string name="ui_goal_reward">బహుమతి, ఉదా: పార్కుకు వెళ్దాం</string>
+    <string name="ui_goal_set">లక్ష్యం పెట్టు</string>
+    <string name="ui_goal_clear">లక్ష్యం తీసేయి</string>
+    <string name="ui_goal_progress">పూర్తైన పాఠాలు: %1$d / %2$d</string>
+    <string name="ui_goal_then">తర్వాత: %1$s</string>
+    <string name="ui_together">పిల్లలందరూ కలిసి వారపు లక్ష్యం</string>
+    <string name="ui_together_off">లేదు</string>
+    <string name="ui_together_minutes">%d నిమిషాలు</string>
+    <string name="ui_together_progress">ఈ వారం కలిసి: %1$d / %2$d నిమిషాలు</string>
 </resources>

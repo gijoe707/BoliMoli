@@ -139,4 +139,16 @@
     <string name="ui_voice_stop">روکیں</string>
     <string name="ui_voice_play">سنیں</string>
     <string name="ui_voice_delete">مٹائیں</string>
+    <string name="ui_goal">ہدف اور انعام</string>
+    <string name="ui_goal_hint">چند اسباق کے لیے کوئی وعدہ کریں۔ بچہ اسے اپنے اسٹیکرز کے ساتھ دیکھے گا۔</string>
+    <string name="ui_goal_lessons">%d اسباق</string>
+    <string name="ui_goal_reward">انعام، جیسے: پارک کی سیر</string>
+    <string name="ui_goal_set">ہدف رکھیں</string>
+    <string name="ui_goal_clear">ہدف ہٹائیں</string>
+    <string name="ui_goal_progress">مکمل اسباق: %1$d / %2$d</string>
+    <string name="ui_goal_then">پھر: %1$s</string>
+    <string name="ui_together">سب بچوں کا مل کر ہفتہ وار ہدف</string>
+    <string name="ui_together_off">کوئی نہیں</string>
+    <string name="ui_together_minutes">%d منٹ</string>
+    <string name="ui_together_progress">اس ہفتے مل کر: %1$d / %2$d منٹ</string>
 </resources>

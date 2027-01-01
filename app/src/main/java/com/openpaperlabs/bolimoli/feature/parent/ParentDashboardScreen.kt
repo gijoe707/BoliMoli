@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.core.language.SpeechMetadata
+import com.openpaperlabs.bolimoli.core.progress.LessonGoal
 import com.openpaperlabs.bolimoli.core.progress.ReadingPace
 import com.openpaperlabs.bolimoli.ui.nav.languageName
 import com.openpaperlabs.bolimoli.ui.nav.LocalLearningLanguageId
@@ -63,6 +64,9 @@ fun ParentDashboardScreen(
     minutesLearnedToday: Int,
     dailyGoalMinutes: Int,
     onDailyGoalChange: (Int) -> Unit,
+    goals: GoalStatus = GoalStatus(),
+    onLessonGoal: (LessonGoal?) -> Unit = {},
+    onTogetherGoal: (Int) -> Unit = {},
     currentStreak: Int,
     weeklyMinutes: List<Int> = List(7) { 0 },
     readingPace: Map<Long, ReadingPace.Day> = emptyMap(),
@@ -207,6 +211,8 @@ fun ParentDashboardScreen(
                 )
 
                 DailyGoalCard(dailyGoalMinutes, onDailyGoalChange)
+
+                GoalsCard(goals, profiles.size > 1, onLessonGoal, onTogetherGoal)
 
                 FamilyVoiceCard()
 

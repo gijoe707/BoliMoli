@@ -139,4 +139,16 @@
     <string name="ui_voice_stop">રોકો</string>
     <string name="ui_voice_play">સાંભળો</string>
     <string name="ui_voice_delete">કાઢી નાખો</string>
+    <string name="ui_goal">લક્ષ્ય અને ઇનામ</string>
+    <string name="ui_goal_hint">થોડા પાઠ માટે કંઈક વચન આપો. બાળક તેને પોતાના સ્ટિકર સાથે જોશે.</string>
+    <string name="ui_goal_lessons">%d પાઠ</string>
+    <string name="ui_goal_reward">ઇનામ, જેમ કે: બગીચામાં ફરવું</string>
+    <string name="ui_goal_set">લક્ષ્ય મૂકો</string>
+    <string name="ui_goal_clear">લક્ષ્ય કાઢો</string>
+    <string name="ui_goal_progress">પાઠ થયા: %1$d / %2$d</string>
+    <string name="ui_goal_then">પછી: %1$s</string>
+    <string name="ui_together">બધાં બાળકોનું સાથે મળીને અઠવાડિક લક્ષ્ય</string>
+    <string name="ui_together_off">કોઈ નહીં</string>
+    <string name="ui_together_minutes">%d મિનિટ</string>
+    <string name="ui_together_progress">આ અઠવાડિયે સાથે: %1$d / %2$d મિનિટ</string>
 </resources>

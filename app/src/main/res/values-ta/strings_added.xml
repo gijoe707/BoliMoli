@@ -139,4 +139,16 @@
     <string name="ui_voice_stop">நிறுத்து</string>
     <string name="ui_voice_play">கேள்</string>
     <string name="ui_voice_delete">நீக்கு</string>
+    <string name="ui_goal">இலக்கும் பரிசும்</string>
+    <string name="ui_goal_hint">சில பாடங்களுக்கு ஒன்றை வாக்களியுங்கள். குழந்தை அதைத் தன் ஒட்டுப்படங்களுடன் பார்க்கும்.</string>
+    <string name="ui_goal_lessons">%d பாடங்கள்</string>
+    <string name="ui_goal_reward">பரிசு, எடுத்துக்காட்டு: பூங்காவுக்குப் போகலாம்</string>
+    <string name="ui_goal_set">இலக்கு வை</string>
+    <string name="ui_goal_clear">இலக்கை நீக்கு</string>
+    <string name="ui_goal_progress">முடித்த பாடங்கள்: %1$d / %2$d</string>
+    <string name="ui_goal_then">பிறகு: %1$s</string>
+    <string name="ui_together">எல்லாக் குழந்தைகளுக்கும் சேர்த்து வார இலக்கு</string>
+    <string name="ui_together_off">இல்லை</string>
+    <string name="ui_together_minutes">%d நிமிடம்</string>
+    <string name="ui_together_progress">இந்த வாரம் சேர்ந்து: %1$d / %2$d நிமிடம்</string>
 </resources>

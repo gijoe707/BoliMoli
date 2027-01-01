@@ -1,5 +1,11 @@
 package com.openpaperlabs.bolimoli
 
+import com.openpaperlabs.bolimoli.feature.parent.GoalStatus
+import com.openpaperlabs.bolimoli.core.progress.ProgressStore
+import com.openpaperlabs.bolimoli.core.progress.Goals
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import com.openpaperlabs.bolimoli.feature.games.GamesScreen
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
@@ -79,6 +85,20 @@ fun AppScreenContent(
     val minutesLearnedToday = ProgressLogic.minutesToday(progress, today)
     val weeklyMinutes = ProgressLogic.weeklyMinutes(progress, today)
     val completedUnitIds = progress.completedUnitIds
+
+    val context = LocalContext.current
+    var togetherGoal by remember { mutableIntStateOf(profileStore.loadTogetherGoal()) }
+    // The other children's time is read from their files; it does not change while they are not the one playing
+    val otherChildrenSeconds = remember(profiles, activeProfileId) {
+        profiles.filter { it.id != activeProfileId }
+            .map { ProgressStore(context, it.id, it.learningLanguageId).load().secondsByEpochDay }
+    }
+    val goals = GoalStatus(
+        lesson = progress.lessonGoal,
+        lessonsFinished = progress.lessonsFinished,
+        togetherTarget = if (profiles.size > 1) togetherGoal else 0,
+        togetherMinutes = Goals.togetherMinutes(otherChildrenSeconds + progress.secondsByEpochDay, today)
+    )
 
     when (currentScreen) {
         AppScreen.ONBOARDING -> {
@@ -167,6 +187,7 @@ fun AppScreenContent(
                 avatar = activeProfile?.avatar,
                 wornItem = activeProfile?.item.orEmpty(),
                 onWearItem = { app.wearItem(it) },
+                goals = goals,
                 onOpenGames = { currentScreen = AppScreen.GAMES },
                 modifier = Modifier.padding(innerPadding)
             )
@@ -446,6 +467,12 @@ fun AppScreenContent(
                 minutesLearnedToday = minutesLearnedToday,
                 dailyGoalMinutes = dailyGoalMinutes,
                 onDailyGoalChange = { commit(progress.copy(dailyGoalMinutes = it)) },
+                goals = goals,
+                onLessonGoal = { commit(progressState.value.copy(lessonGoal = it)) },
+                onTogetherGoal = {
+                    togetherGoal = it
+                    profileStore.saveTogetherGoal(it)
+                },
                 currentStreak = streakDays,
                 weeklyMinutes = weeklyMinutes,
                 readingPace = progress.readingPace,

@@ -67,7 +67,8 @@ fun StickerDialog(
     onDismiss: () -> Unit,
     avatar: String? = null,
     wornItem: String = AvatarItems.NONE,
-    onWearItem: (String) -> Unit = {}
+    onWearItem: (String) -> Unit = {},
+    goalLines: List<String> = emptyList()
 ) {
     BoliDialog(
         onDismissRequest = onDismiss,
@@ -77,6 +78,7 @@ fun StickerDialog(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                goalLines.forEach { Text(it, style = BoliText.heading) }
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)

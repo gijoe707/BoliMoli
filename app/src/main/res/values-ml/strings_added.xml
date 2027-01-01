@@ -139,4 +139,16 @@
     <string name="ui_voice_stop">നിർത്തുക</string>
     <string name="ui_voice_play">കേൾക്കുക</string>
     <string name="ui_voice_delete">മായ്ക്കുക</string>
+    <string name="ui_goal">ലക്ഷ്യവും സമ്മാനവും</string>
+    <string name="ui_goal_hint">കുറച്ച് പാഠങ്ങൾക്ക് ഒരു വാക്ക് കൊടുക്കൂ. കുട്ടി അത് സ്റ്റിക്കറുകൾക്കൊപ്പം കാണും.</string>
+    <string name="ui_goal_lessons">%d പാഠം</string>
+    <string name="ui_goal_reward">സമ്മാനം, ഉദാ: പാർക്കിൽ പോകാം</string>
+    <string name="ui_goal_set">ലക്ഷ്യം വെക്കുക</string>
+    <string name="ui_goal_clear">ലക്ഷ്യം നീക്കുക</string>
+    <string name="ui_goal_progress">തീർന്ന പാഠം: %1$d / %2$d</string>
+    <string name="ui_goal_then">പിന്നെ: %1$s</string>
+    <string name="ui_together">എല്ലാ കുട്ടികൾക്കും ചേർന്നുള്ള ആഴ്ചയിലെ ലക്ഷ്യം</string>
+    <string name="ui_together_off">ഒന്നുമില്ല</string>
+    <string name="ui_together_minutes">%d മിനിറ്റ്</string>
+    <string name="ui_together_progress">ഈ ആഴ്ച ഒരുമിച്ച്: %1$d / %2$d മിനിറ്റ്</string>
 </resources>
