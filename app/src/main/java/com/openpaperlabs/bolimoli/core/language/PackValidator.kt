@@ -49,6 +49,18 @@ object PackValidator {
         loaded.stories.forEach { story ->
             if (story.grade !in setOf("1", "2", "3")) errors += "Grade ${story.grade} of ${story.id}"
         }
+        val lessonWords = loaded.lessonWords.map { it.text }.toSet()
+        loaded.units.forEach { unit ->
+            unit.words.orEmpty().filterNot { it in lessonWords }
+                .forEach { errors += "Unknown lesson word $it of ${unit.id}" }
+        }
+        val unitIds = loaded.units.map { it.id }.toSet()
+        loaded.strokes.keys.filterNot { it in unitIds }.forEach { errors += "Stroke guide for unknown unit $it" }
+        loaded.strokes.values.flatten().flatten()
+            .filter { (x, y) -> x !in 0f..1f || y !in 0f..1f }
+            .forEach { errors += "Stroke point outside the square: $it" }
+        loaded.units.mapNotNull { it.savedId }.groupingBy { it }.eachCount().filterValues { it > 1 }.keys
+            .forEach { errors += "savedId used twice: $it" }
         loaded.songs?.let { errors += songErrors(it) }
         loaded.talk?.let { errors += talkErrors(it) }
         return errors

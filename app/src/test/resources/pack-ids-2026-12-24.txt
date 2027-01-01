@@ -245,13 +245,6 @@ ta:unit_uyirmei_18_8
 ta:unit_uyirmei_18_9
 ta:unit_uyirmei_18_10
 ta:unit_uyirmei_18_11
-ta:word_1
-ta:word_2
-ta:word_3
-ta:word_4
-ta:word_5
-ta:word_6
-ta:story_1
 consonant-group-1
 consonant-group-2
 consonant-group-3

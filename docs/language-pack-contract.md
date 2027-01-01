@@ -76,9 +76,24 @@ A consonant with syllables opens a family page: the consonant first, then its sy
 
 The word step of a lesson is made from `words.json`: one word that starts with the letter (or contains it) and up to three others that do not. "Starts with" goes by whole letters, so क्षमा starts with क्ष, not क. When there is no such word, or no wrong answer, the step is left out.
 
-There is no field for stroke data. Letters without it use free tracing.
+These are *optional* too:
+
+| Field | Meaning |
+|---|---|
+| `words` | Texts of the `lessonWords` this letter shows, in order. `[]` means none. Left out, the app takes words from `words.json` that start with the letter |
+| `meaning` | The letter as a word of its own: `text` (the meaning in this language), `english`, `transliteration`, `concept` |
+| `apart` | `true` for a letter that stands on the vowels page but is never a wrong answer for a vowel, such as ஃ |
+| `savedId` | The id progress is saved under when it is not `id`. Only Tamil needs it, because its letters were once written in Kotlin. Never change one |
+
+`units.json` may also have `lessonWords`: words with pictures that appear in lessons only, each with `text`, `englishMeaning`, `transliteration`, `syllables`, `imageKey` and `concept`.
+
+### `stroke-guides.json` (optional)
+
+Tracing shapes, `{"schemaVersion": 1, "reviewStatus": "draft", "guides": {"<unit id>": [[[x, y], ...], ...]}}`: a list of strokes per letter, each a list of points from 0 to 1. Letters without a guide use free tracing. Add a guide only when a native reader has checked the stroke order.
 
 ## `words.json`
+
+*Optional:* a word may have an `icon` (an emoji) of its own. A `quizWords` list (`text`, `meaning` in this language, `englishMeaning`, `transliteration`, `imageKey`, `audioAssetKey`, `concept`) replaces the vocabulary as the questions of the quiz; how hard such a word is goes by its length.
 
 `{"schemaVersion": 1, "reviewStatus": "draft", "words": [ ... ]}`
 
@@ -127,6 +142,8 @@ Category ids, in the order shown: `numbers days months body_parts family animals
 The first format, a `groups` list with `title` and `items`, still loads. Do not write new files in it.
 
 ## `stories.json`
+
+*Optional* per story: `englishTitle`, `icon`, `description`, its own `reviewStatus`, `savedId`, and `sentences` (`id`, `text`, `english`, and `words` where they differ from the text split at spaces) in place of `text`.
 
 `{"schemaVersion": 1, "reviewStatus": "draft", "stories": [{"id", "title", "grade", "text"}]}`. `grade` is `"1"`, `"2"` or `"3"`. `text` is the whole story; the app splits it into sentences and words. Stories are original, or retold in your own words.
 
@@ -199,4 +216,4 @@ References to the shared exercise templates only. Copy the file from another pac
 
 ## Tamil
 
-Tamil's letters, vocabulary, quiz words and stories are in Kotlin: `CurriculumRepository`, `VOCABULARY_CATEGORIES`, `TamilDictionaryRepository` and `STORIES_LIBRARY`. Its reading practice, labels and `pack.json` are read from the pack. A `VocabularyItem` has an optional `grade`.
+Tamil is a pack like the others. It uses `savedId`, `lessonWords`, `meaning`, `stroke-guides.json`, its own `quizWords`, and stories written out as `sentences`. Its letters are matched as whole graphemes (`"script": "Tamil"`).

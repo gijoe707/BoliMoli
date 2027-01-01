@@ -257,8 +257,7 @@ fun AppScreenContent(
                     onReadingStatsChange = { storyReadingStats = it.encode() },
                     onStoryCompleted = { storyId, stars -> awardStars(ActivityKeys.story(storyId), stars) },
                     stories = content.stories,
-                    hasEnglishText = content.isTamil,
-                    reviewStatus = content.storyReviewStatus,
+                    hasEnglishText = content.stories.any { story -> story.sentences.any { it.englishTranslation.isNotBlank() } },
                     speechLocale = content.pack.speech.sttLocale,
                     modifier = Modifier.padding(innerPadding)
                 )

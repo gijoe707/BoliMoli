@@ -21,6 +21,12 @@ object TestPacks {
 
     fun installApp() = LanguageRegistry.install(source(appFolder))
 
+    /** One language of the app. */
+    fun app(id: String): LanguageContent {
+        installApp()
+        return LanguageContent.of(LanguageRegistry.loadPack(id), source(appFolder).read("$id/reading-practice.json"))
+    }
+
     /** The content of every folder of [root]. The registry lists the languages of [root] afterwards. */
     fun contents(root: File): List<LanguageContent> {
         val files = source(root)

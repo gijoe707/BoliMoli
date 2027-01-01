@@ -14,7 +14,9 @@ data class ReadAloudStory(
     val gradeLevel: String,
     val iconEmoji: String,
     val description: String,
-    val sentences: List<ReadAloudSentence>
+    val sentences: List<ReadAloudSentence>,
+    /** Not yet checked by a native speaker. */
+    val isDraft: Boolean = false
 )
 
 enum class BreakdownMode {

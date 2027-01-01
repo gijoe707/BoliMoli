@@ -69,9 +69,60 @@ object PackJsonParser {
                 sampleForms = unit.optJSONArray("sampleForms")?.let { forms ->
                     List(forms.length()) { forms.getString(it) }
                 }.orEmpty(),
-                containsOnly = unit.optBoolean("containsOnly")
+                containsOnly = unit.optBoolean("containsOnly"),
+                savedId = unit.text("savedId"),
+                words = if (unit.has("words")) unit.texts("words") else null,
+                meaning = unit.optJSONObject("meaning")?.let {
+                    PackLetterMeaning(it.getString("text"), it.getString("english"), it.optString("transliteration"), it.text("concept"))
+                },
+                apart = unit.optBoolean("apart")
             )
         }
+    }
+
+    /** The "lessonWords" of units.json; most packs have none. */
+    fun parseLessonWordsJson(json: String): List<PackLessonWord> = JSONObject(json).objects("lessonWords") {
+        PackLessonWord(
+            text = it.getString("text"),
+            englishMeaning = it.getString("englishMeaning"),
+            transliteration = it.optString("transliteration"),
+            syllables = it.texts("syllables"),
+            imageKey = it.optString("imageKey"),
+            concept = it.text("concept")
+        )
+    }
+
+    /** The "quizWords" of words.json. Without them the quiz asks the vocabulary. */
+    fun parseQuizWordsJson(json: String): List<PackQuizWord> = JSONObject(json).objects("quizWords") {
+        PackQuizWord(
+            text = it.getString("text"),
+            meaning = it.getString("meaning"),
+            englishMeaning = it.getString("englishMeaning"),
+            transliteration = it.optString("transliteration"),
+            imageKey = it.optString("imageKey"),
+            audioAssetKey = it.optString("audioAssetKey"),
+            concept = it.text("concept")
+        )
+    }
+
+    /** stroke-guides.json: tracing shapes by unit id, each a list of strokes of [x, y] points from 0 to 1. */
+    fun parseStrokeGuidesJson(json: String): Map<String, List<List<Pair<Float, Float>>>> {
+        val guides = JSONObject(json).getJSONObject("guides")
+        return guides.keys().asSequence().associateWith { id ->
+            val strokes = guides.getJSONArray(id)
+            List(strokes.length()) { s ->
+                val points = strokes.getJSONArray(s)
+                List(points.length()) { p ->
+                    val point = points.getJSONArray(p)
+                    point.getDouble(0).toFloat() to point.getDouble(1).toFloat()
+                }
+            }
+        }
+    }
+
+    private fun <T> JSONObject.objects(key: String, read: (JSONObject) -> T): List<T> {
+        val array = optJSONArray(key) ?: return emptyList()
+        return List(array.length()) { read(array.getJSONObject(it)) }
     }
 
     fun parseWordsJson(json: String): List<PackWord> {
@@ -89,7 +140,8 @@ object PackJsonParser {
                 audioAssetKey = word.optString("audioAssetKey"),
                 grade = word.optInt("grade", 1),
                 category = word.text("category"),
-                concept = word.text("concept")
+                concept = word.text("concept"),
+                icon = word.text("icon")
             )
         }
     }
@@ -97,13 +149,29 @@ object PackJsonParser {
     fun parseStoriesJson(json: String): List<PackStory> {
         val root = JSONObject(json)
         val stories = root.optJSONArray("stories") ?: return emptyList()
+        val fileStatus = root.optString("reviewStatus", "draft")
         return (0 until stories.length()).map { index ->
             val story = stories.getJSONObject(index)
+            val sentences = story.objects("sentences") {
+                val text = it.getString("text")
+                PackSentence(
+                    id = it.getString("id"),
+                    text = text,
+                    words = if (it.has("words")) it.texts("words") else text.split(" "),
+                    english = it.optString("english")
+                )
+            }
             PackStory(
                 id = story.getString("id"),
                 title = story.optString("title"),
                 grade = story.optString("grade", "1"),
-                text = story.optString("text")
+                text = story.optString("text"),
+                savedId = story.text("savedId"),
+                englishTitle = story.optString("englishTitle"),
+                icon = story.text("icon"),
+                description = story.optString("description"),
+                reviewStatus = story.text("reviewStatus") ?: fileStatus,
+                sentences = sentences
             )
         }
     }

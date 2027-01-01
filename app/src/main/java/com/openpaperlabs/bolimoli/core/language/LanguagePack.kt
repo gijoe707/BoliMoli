@@ -37,7 +37,39 @@ data class PackUnit(
     /** The shapes of a letter that changes with its place in a word (Perso-Arabic scripts). */
     val sampleForms: List<String> = emptyList(),
     /** No word starts with this letter, so the lesson asks which word contains it. */
-    val containsOnly: Boolean = false
+    val containsOnly: Boolean = false,
+    /** The id progress is saved under, where it is not [id]: Tamil's letters were once written in Kotlin. */
+    val savedId: String? = null,
+    /** Texts of the lesson words of this letter, in order. Null: the words of the pack that start with it. */
+    val words: List<String>? = null,
+    /** What the letter means, where it is a word on its own. */
+    val meaning: PackLetterMeaning? = null,
+    /** On the vowels page, but never a wrong answer for the vowels. */
+    val apart: Boolean = false
+)
+
+/** [text] says the meaning in the pack's own language. */
+data class PackLetterMeaning(val text: String, val english: String, val transliteration: String, val concept: String?)
+
+/** A word shown inside lessons only, not in the vocabulary. */
+data class PackLessonWord(
+    val text: String,
+    val englishMeaning: String,
+    val transliteration: String,
+    val syllables: List<String>,
+    val imageKey: String,
+    val concept: String?
+)
+
+/** A word of "test your knowledge", with its meaning in the pack's own language. */
+data class PackQuizWord(
+    val text: String,
+    val meaning: String,
+    val englishMeaning: String,
+    val transliteration: String,
+    val imageKey: String,
+    val audioAssetKey: String,
+    val concept: String?
 )
 
 data class PackWord(
@@ -52,15 +84,27 @@ data class PackWord(
     /** One of [VocabularyCategoryIds.ALL]; null for old words, which stay in one common category. */
     val category: String? = null,
     /** Shared English key, e.g. "water". Finds the same word in the pack of another language. */
-    val concept: String? = null
+    val concept: String? = null,
+    /** An emoji of its own; without one the category's is shown. */
+    val icon: String? = null
 )
 
 data class PackStory(
     val id: String,
     val title: String,
     val grade: String,
-    val text: String
+    /** Split into sentences by the app, unless [sentences] gives them. */
+    val text: String,
+    /** The id reading places are saved under, where it is not [id]. */
+    val savedId: String? = null,
+    val englishTitle: String = "",
+    val icon: String? = null,
+    val description: String = "",
+    val reviewStatus: String = "draft",
+    val sentences: List<PackSentence> = emptyList()
 )
+
+data class PackSentence(val id: String, val text: String, val words: List<String>, val english: String)
 
 data class PackActivity(
     val id: String,

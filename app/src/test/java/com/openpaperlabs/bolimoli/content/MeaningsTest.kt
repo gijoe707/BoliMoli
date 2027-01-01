@@ -1,7 +1,7 @@
 package com.openpaperlabs.bolimoli.content
 
 import com.openpaperlabs.bolimoli.core.curriculum.MeaningLookup
-import com.openpaperlabs.bolimoli.core.curriculum.TamilDictionaryRepository
+import com.openpaperlabs.bolimoli.core.language.LanguageRegistry
 import com.openpaperlabs.bolimoli.feature.curriculum.LanguageContent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
@@ -33,7 +33,7 @@ class MeaningsTest {
         assertEquals("மரம்", tamil.of("tree", "Tree"))
         assertEquals("அம்மா", tamil.of("mother", "Mother"))
         assertEquals("வெங்காயம்", tamil.of("onion", "Onion"))
-        assertTrue(TamilDictionaryRepository.ALL_WORDS.all { !it.concept.isNullOrBlank() })
+        assertTrue(LanguageRegistry.loadPack("ta").quizWords.all { !it.concept.isNullOrBlank() })
     }
 
     @Test

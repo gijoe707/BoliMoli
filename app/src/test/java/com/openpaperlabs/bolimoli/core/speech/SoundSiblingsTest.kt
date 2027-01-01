@@ -1,17 +1,18 @@
 package com.openpaperlabs.bolimoli.core.speech
 
-import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
+import com.openpaperlabs.bolimoli.content.TestPacks
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SoundSiblingsTest {
-    private val units = CurriculumRepository.ALL_UNITS
+    private val tamil = TestPacks.app("ta").curriculum
+    private val units = tamil.units
 
     private fun peersOf(text: String): List<String> {
         val unit = units.first { it.text == text }
-        return SoundSiblings.comparisonPeers(unit, CurriculumRepository.poolFor(unit)).map { it.text }
+        return SoundSiblings.comparisonPeers(unit, tamil.poolFor(unit)).map { it.text }
     }
 
     @Test
@@ -33,7 +34,7 @@ class SoundSiblingsTest {
 
     @Test
     fun diphthongsHaveNoTwinInThePool() {
-        val vowels = CurriculumRepository.poolFor(units.first { it.text == "ஐ" })
+        val vowels = tamil.poolFor(units.first { it.text == "ஐ" })
         for (letter in listOf("ஐ", "ஔ")) assertEquals(letter, vowels.size - 1, peersOf(letter).size)
     }
 }

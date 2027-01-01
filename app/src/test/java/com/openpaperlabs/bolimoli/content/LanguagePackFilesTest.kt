@@ -1,10 +1,7 @@
 package com.openpaperlabs.bolimoli.content
 
-import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
 import com.openpaperlabs.bolimoli.core.language.PackJsonParser
 import com.openpaperlabs.bolimoli.feature.curriculum.LanguageContent
-import com.openpaperlabs.bolimoli.feature.curriculum.VOCABULARY_CATEGORIES
-import com.openpaperlabs.bolimoli.feature.readaloud.STORIES_LIBRARY
 import java.io.File
 import java.lang.Character.UnicodeScript
 import org.junit.Assert.assertEquals
@@ -71,13 +68,18 @@ class LanguagePackFilesTest {
     fun noIdHasDisappeared() {
         val present = app.flatMap { content ->
             PackRules.ids(content) + content.reading.sections.flatMap { it.groups }.map { it.id }
-        }.toSet() +
-            CurriculumRepository.ALL_UNITS.map { "ta kotlin ${it.id}" } +
-            VOCABULARY_CATEGORIES.map { "ta kotlin category ${it.id}" } +
-            STORIES_LIBRARY.map { "ta kotlin story ${it.id}" }
+        }.toSet() + tamilSavedIds()
         val saved = TestPacks.resource("pack-ids-2026-12-24.txt").lines().filter { it.isNotBlank() }
         assertTrue(saved.size > 700)
         assertEquals(emptyList<String>(), saved.filterNot { it in present })
+    }
+
+    /** Tamil was once written in Kotlin, so progress on it is saved under ids without "ta:". */
+    private fun tamilSavedIds(): List<String> {
+        val tamil = app.single { it.id == "ta" }
+        return tamil.curriculum.units.map { "ta kotlin ${it.id}" } +
+            tamil.categories.map { "ta kotlin category ${it.id}" } +
+            tamil.stories.map { "ta kotlin story ${it.id}" }
     }
 
     @Test

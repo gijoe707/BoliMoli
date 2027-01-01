@@ -32,7 +32,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openpaperlabs.bolimoli.core.curriculum.ConsonantFamily
-import com.openpaperlabs.bolimoli.core.curriculum.CurriculumRepository
 import com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit
 import com.openpaperlabs.bolimoli.core.curriculum.UnitKind
 import com.openpaperlabs.bolimoli.core.progress.ItemProgress
@@ -72,7 +71,7 @@ fun VowelsScreen(
     val (special, vowels) = page.partition { it.kind == UnitKind.AYTHAM }
     val nextUp = nextUnitId(progress, page)
     // Tamil's one special letter has a name of its own; in a pack they are signs such as the anusvara
-    val isAytham = special.singleOrNull()?.id == CurriculumRepository.UNIT_AYTHAM.id
+    val isAytham = special.singleOrNull()?.kind == UnitKind.AYTHAM
     val specialTitle = LocalPackLabels.current.section("special")
     GridPage(
         modifier = modifier

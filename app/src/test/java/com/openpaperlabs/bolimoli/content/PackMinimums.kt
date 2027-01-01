@@ -1,7 +1,7 @@
 package com.openpaperlabs.bolimoli.content
 
-import com.openpaperlabs.bolimoli.core.curriculum.TamilDictionaryRepository
 import com.openpaperlabs.bolimoli.feature.curriculum.LanguageContent
+import com.openpaperlabs.bolimoli.feature.curriculum.PackExerciseContent
 import com.openpaperlabs.bolimoli.feature.readaloud.ReadAloudStory
 
 /** What a pack that says "complete" must hold. The numbers are those of docs/language-pack-contract.md. */
@@ -22,8 +22,12 @@ object PackMinimums {
         content.curriculum.units.filter { it.transliteration.isBlank() }.forEach { found += "No transliteration: ${it.id}" }
 
         val words = content.categories.flatMap { it.items }
-        val levels = if (content.isTamil) TamilDictionaryRepository.ALL_WORDS.map { it.difficultyLevel }
-        else content.loaded.words.map { it.difficulty }
+        // A pack with its own quiz list is counted by that: how hard a word is goes by its length
+        val levels = if (content.loaded.quizWords.isNotEmpty()) {
+            PackExerciseContent.quizWords(content.loaded).map { it.difficultyLevel }
+        } else {
+            content.loaded.words.map { it.difficulty }
+        }
         val counts = buildMap {
             for (grade in 1..3) {
                 put("reading.$grade", content.reading.sections.flatMap { it.groups }.count { it.grade == grade } to readingGroups.getValue(grade))

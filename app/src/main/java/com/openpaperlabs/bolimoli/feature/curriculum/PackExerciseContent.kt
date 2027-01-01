@@ -1,6 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
 import com.openpaperlabs.bolimoli.core.curriculum.DictionaryWord
+import com.openpaperlabs.bolimoli.core.language.LoadedPack
 import com.openpaperlabs.bolimoli.core.language.PackLabels
 import com.openpaperlabs.bolimoli.core.language.PackStory
 import com.openpaperlabs.bolimoli.core.language.PackWord
@@ -30,7 +31,7 @@ object PackExerciseContent {
                             tamil = word.text,
                             english = word.englishMeaning,
                             transliteration = word.transliteration,
-                            emoji = CATEGORY_EMOJI[id] ?: "🔤",
+                            emoji = word.icon ?: CATEGORY_EMOJI[id] ?: "🔤",
                             concept = word.concept,
                             grade = word.grade
                         )
@@ -40,7 +41,9 @@ object PackExerciseContent {
         }
     }
 
-    private val CATEGORY_EMOJI: Map<String, String> = VOCABULARY_CATEGORIES.associate { it.id to it.iconEmoji } + mapOf(
+    private val CATEGORY_EMOJI: Map<String, String> = mapOf(
+        "numbers" to "🔢", "days" to "📅", "months" to "🗓️", "body_parts" to "👤", "family" to "👨‍👩‍👧‍👦",
+        "animals" to "🐅", "colors" to "🎨", "flowers" to "🌺", "greetings" to "🤝", "phrases" to "💡",
         "food" to "🍚", "fruits_vegetables" to "🥭", "home" to "🏠", "school" to "🏫", "nature" to "🌳",
         "vehicles" to "🚌", "actions" to "🏃", "describing" to "✨", "opposites" to "↔️"
     )
@@ -59,8 +62,24 @@ object PackExerciseContent {
             )
         }
 
-    fun testWords(words: List<PackWord>, wordsPerLevel: Int = 2): List<DictionaryWord> {
-        val dictionaryWords = dictionaryWords(words)
+    /** The quiz words of a pack that has its own list, or else its vocabulary. */
+    fun quizWords(loaded: LoadedPack): List<DictionaryWord> =
+        if (loaded.quizWords.isEmpty()) dictionaryWords(loaded.words)
+        else loaded.quizWords.map { word ->
+            // How hard it is goes by its length
+            DictionaryWord(
+                wordTamil = word.text,
+                meaningTamil = word.meaning,
+                meaningEnglish = word.englishMeaning,
+                transliteration = word.transliteration,
+                illustration = word.imageKey,
+                audioKey = word.audioAssetKey,
+                concept = word.concept
+            )
+        }
+
+    /** A few words of every level, easiest first. */
+    fun testWords(dictionaryWords: List<DictionaryWord>, wordsPerLevel: Int = 2): List<DictionaryWord> {
         val selected = (1..7).flatMap { level ->
             dictionaryWords.filter { it.difficultyLevel == level }.shuffled().take(wordsPerLevel)
         }
@@ -69,23 +88,28 @@ object PackExerciseContent {
 
     fun stories(stories: List<PackStory>): List<ReadAloudStory> =
         stories.map { story ->
-            val sentences = SentenceSplitter.split(story.text)
-                .mapIndexed { index, text ->
+            val id = story.savedId ?: story.id
+            val sentences = if (story.sentences.isNotEmpty()) {
+                story.sentences.map { ReadAloudSentence(it.id, it.text, it.words, it.english) }
+            } else {
+                SentenceSplitter.split(story.text).mapIndexed { index, text ->
                     ReadAloudSentence(
-                        id = "${story.id}:sentence:$index",
+                        id = "$id:sentence:$index",
                         text = text,
                         words = text.trim().split(Regex("\\s+")).filter(String::isNotBlank),
                         englishTranslation = ""
                     )
                 }
+            }
             ReadAloudStory(
-                id = story.id,
+                id = id,
                 titleTamil = story.title,
-                titleEnglish = "Grade ${story.grade}",
+                titleEnglish = story.englishTitle.ifBlank { "Grade ${story.grade}" },
                 gradeLevel = "Grade ${story.grade}",
-                iconEmoji = "📖",
-                description = "",
-                sentences = sentences
+                iconEmoji = story.icon ?: "📖",
+                description = story.description,
+                sentences = sentences,
+                isDraft = story.reviewStatus != "reviewed"
             )
         }.filter { it.sentences.isNotEmpty() }
 }

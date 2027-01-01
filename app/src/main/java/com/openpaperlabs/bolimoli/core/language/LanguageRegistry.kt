@@ -50,9 +50,14 @@ object LanguageRegistry {
         checkNotNull(source) { "No language packs installed" }.readOrNull(path)
 
     fun loadPack(languageId: String): LoadedPack {
+        val unitsJson = read("$languageId/units.json")
         val loaded = LoadedPack(
             pack = get(languageId),
-            units = PackJsonParser.parseUnitsJson(read("$languageId/units.json")),
+            units = PackJsonParser.parseUnitsJson(unitsJson),
+            lessonWords = PackJsonParser.parseLessonWordsJson(unitsJson),
+            quizWords = PackJsonParser.parseQuizWordsJson(read("$languageId/words.json")),
+            strokes = readOrNull("$languageId/stroke-guides.json")
+                ?.let(PackJsonParser::parseStrokeGuidesJson).orEmpty(),
             words = loadWords(languageId),
             stories = PackJsonParser.parseStoriesJson(read("$languageId/stories.json")),
             activities = PackJsonParser.parseActivitiesJson(read("$languageId/exercises.json")),
@@ -107,5 +112,9 @@ data class LoadedPack(
     /** Null when the pack has no songs.json; the section is hidden then. */
     val songs: PackSongs? = null,
     /** Null when the pack has no phrases.json; the section is hidden then. */
-    val talk: PackTalk? = null
+    val talk: PackTalk? = null,
+    val lessonWords: List<PackLessonWord> = emptyList(),
+    val quizWords: List<PackQuizWord> = emptyList(),
+    /** Tracing shapes by unit id. */
+    val strokes: Map<String, List<List<Pair<Float, Float>>>> = emptyMap()
 )

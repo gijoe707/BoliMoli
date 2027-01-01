@@ -154,7 +154,8 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 - [x] Letters, words, stories, songs, phrases and labels in all 22 languages. Start with Santali, Kashmiri, Bodo, Manipuri and Dogri
 - [x] Interface texts in all 22 languages, including land names and language names
 - [x] Tamil teacher: worksheet spellings and groups, teaching order, keywords, word meanings, aytham, tricky words, and whether Kili should say a letter's sound or its name
-- [ ] The app shows all Tamil stories as approved (`LanguageContent.storyReviewStatus`), although the newer ones are drafts. Show the draft note for them
+- [x] The app shows all Tamil stories as approved (`LanguageContent.storyReviewStatus`), although the newer ones are drafts. Show the draft note for them
+  - *Each story now has its own status; drafts carry the draft note.*
 
 ## 4. Checks on a real phone
 
@@ -184,7 +185,8 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 - [ ] After two misses, say the word and move on. Check what reading does today
 - [ ] Recorded native-speaker audio for letters, words and songs. No recordings exist yet
 - [ ] Voice games in the five lands: wake the animal, hold a note, echo Kili, join letters
-- [ ] Move Tamil letters, words and stories from Kotlin to JSON like the other 21 languages
+- [x] Move Tamil letters, words and stories from Kotlin to JSON like the other 21 languages
+  - *See section 10.*
 
 ### Child and parent
 - [x] Onboarding: welcome, interface and learning language, child's name, daily goal, microphone
@@ -460,10 +462,11 @@ Added 2026-12-31 to align the existing codebase with [language-pack-contract.md]
 
 ### A. Gaps & Hardcoded Coupling Found in the Existing Codebase
 
-- [ ] **Migrate Tamil completely off Kotlin into `assets/curriculum/ta/*.json`** (`feature/curriculum/LanguageContent.kt`, `core/curriculum/CurriculumRepository.kt`, `core/curriculum/TamilDictionaryRepository.kt`, `VOCABULARY_CATEGORIES`, `STORIES_LIBRARY`)
+- [x] **Migrate Tamil completely off Kotlin into `assets/curriculum/ta/*.json`** (`feature/curriculum/LanguageContent.kt`, `core/curriculum/CurriculumRepository.kt`, `core/curriculum/TamilDictionaryRepository.kt`, `VOCABULARY_CATEGORIES`, `STORIES_LIBRARY`)
   - *Issue:* Tamil is the **only** language still backed by hardcoded Kotlin repositories (421 lines in `CurriculumRepository.kt` alone, plus Kotlin vocab, quiz dictionary, and stories). `LanguageContent.kt` branches on `if (isTamil)` in 5 places (`curriculum`, `categories`, `stories`, `quizWords`, `quizChoices`, `loadMeanings`) and even hardcodes `storyReviewStatus = "approved"` for Tamil even though newer Tamil stories are drafts!
   - *Fix:* Export Tamil's letters, words (with `concept` + `illustration` keys), single-letter meanings, stories (with real per-story `reviewStatus`), and stroke guides into `assets/curriculum/ta/*.json` preserving **every existing saved `unitId` and story ID**. Delete the Kotlin data duplicates once parity unit tests confirm identical IDs, counts, and lessons for Tamil.
   - *Verify:* Remove `if (isTamil)` branches from `LanguageContent.kt`; all 22 languages load through `PackCurriculum` and `PackExerciseContent`, and existing saved Tamil progress still maps 1:1.
+  - *Done. Tamil now loads from its pack; a temporary test compared every lesson, pool, letter lookup, vocabulary item, story sentence, quiz word and meaning with the Kotlin originals before they were deleted. Saved ids are kept through savedId. Six placeholder ta: words and one placeholder story that the app never read were removed. Not yet walked through on a phone.*
 
 - [ ] **Turn `exercises.json` from dead metadata into real data-driven lesson & exercise templates** (`core/language/LanguagePack.kt`, `core/curriculum/LessonBuilder.kt`, `app/src/main/assets/curriculum/*/exercises.json`)
   - *Issue:* `exercises.json` is parsed into `LoadedPack.activities` by `LanguageRegistry.loadPack()`, **but `.activities` is never read anywhere in the app**. Right now it only lists 5 top-level screen IDs, while actual lesson steps, sequence, choice counts, and prompts are hardcoded in `LessonBuilder.kt`. Contributors **cannot** define new lesson steps, reorder exercises, disable a step, or author custom exercises per language via JSON.

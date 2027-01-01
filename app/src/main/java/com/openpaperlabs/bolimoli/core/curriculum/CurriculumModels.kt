@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.core.curriculum
 
+import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
+
 enum class UnitKind { UYIR, MEI, UYIRMEI, AYTHAM }
 
 /**
@@ -114,4 +116,39 @@ data class ConsonantFamily(
 ) {
     /** The mei first, then the 12 uyirmei forms in vowel order. */
     val units: List<PhonicsUnit> get() = listOf(mei) + uyirmei
+}
+
+/**
+ * A word of "test your knowledge". [wordTamil] and [meaningTamil] are in the learning language.
+ */
+data class DictionaryWord(
+    val wordTamil: String,
+    val meaningTamil: String,
+    val meaningEnglish: String,
+    val transliteration: String,
+    val illustration: String = "",
+    val audioKey: String = "",
+    private val difficultyLevelOverride: Int? = null,
+    /** Shared English key, e.g. "water". Finds the meaning in the interface language. */
+    val concept: String? = conceptKey(meaningEnglish)
+) {
+    /**
+     * Number of visible letters (e.g., "அம்மா" -> [அ, ம், மா] -> 3 graphemes)
+     */
+    val graphemeCount: Int
+        get() = TamilTextSegmenter.segmentGraphemes(wordTamil).size
+
+    /**
+     * Maps grapheme count directly to difficulty level (1, 2, 3, 4, 5, 6, 7+)
+     */
+    val difficultyLevel: Int
+        get() = difficultyLevelOverride ?: when (graphemeCount) {
+            1 -> 1
+            2 -> 2
+            3 -> 3
+            4 -> 4
+            5 -> 5
+            6 -> 6
+            else -> 7
+        }
 }

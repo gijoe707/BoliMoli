@@ -1,6 +1,6 @@
 package com.openpaperlabs.bolimoli.core.curriculum
 
-/** The letters of one learning language and their lessons. Tamil's are in Kotlin, every other language's in its pack. */
+/** The letters of one learning language and their lessons. All of it comes from the language's pack. */
 interface Curriculum {
     /** The vowels page: every vowel, then the special letters. */
     val vowelsPage: List<PhonicsUnit>

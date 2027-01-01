@@ -1,37 +1,57 @@
 package com.openpaperlabs.bolimoli.core.curriculum
 
 import com.openpaperlabs.bolimoli.core.language.LoadedPack
+import com.openpaperlabs.bolimoli.core.language.PackLessonWord
 import com.openpaperlabs.bolimoli.core.language.PackWord
 import com.openpaperlabs.bolimoli.core.text.LetterSplitter
+import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
 import java.text.Normalizer
 
 /** The letters and lessons of a language pack. */
-class PackCurriculum(pack: LoadedPack) : Curriculum {
-    private val matcher = PackLetterMatcher(pack.units.filter { it.kind != "SYLLABLE" }.map { it.text })
+class PackCurriculum(private val pack: LoadedPack) : Curriculum {
+    /** A Tamil letter is a whole grapheme: "காகம்" starts with கா, not with க. */
+    private val tamil = pack.pack.script == "Tamil"
+    private val letters = PackLetterMatcher(pack.units.filter { it.kind != "SYLLABLE" }.map { it.text })
+    private val matcher: LetterMatcher = if (tamil) GraphemeLetterMatcher else letters
     private val words: List<StartingSoundWord> =
         pack.words.sortedWith(compareBy({ it.grade }, { it.difficulty })).map(::toWord)
+    private val lessonWords: Map<String, StartingSoundWord> = pack.lessonWords.associate { it.text to toWord(it) }
 
     override val units: List<PhonicsUnit> = PackCurriculumSource.toPhonicsUnits(pack).mapIndexed { index, unit ->
-        val examples = if (pack.units[index].containsOnly) {
-            words.filter { matcher.contains(it.wordTamil, unit) }
+        val source = pack.units[index]
+        val examples = source.words?.map(lessonWords::getValue) ?: if (source.containsOnly) {
+            words.filter { matcher.contains(it.wordTamil, unit) }.take(EXAMPLE_WORDS)
         } else {
-            words.filter { matcher.startsWith(it.wordTamil, unit) }
-        }.take(EXAMPLE_WORDS)
+            words.filter { matcher.startsWith(it.wordTamil, unit) }.take(EXAMPLE_WORDS)
+        }
         unit.copy(
+            id = source.savedId ?: source.id,
             startingWords = examples,
             keywordTamil = examples.firstOrNull()?.wordTamil.orEmpty(),
-            keywordEnglish = examples.firstOrNull()?.wordEnglish.orEmpty()
+            keywordEnglish = examples.firstOrNull()?.wordEnglish.orEmpty(),
+            singleLetterWord = source.meaning?.let {
+                SingleLetterWord(source.text, it.text, it.english, it.transliteration, it.concept)
+            }
         )
     }
 
     private val byId = units.associateBy { it.id }
 
+    /** By the id in the pack, which [PackUnit.base] and the stroke guides use. */
+    private val byPackId = pack.units.indices.associate { pack.units[it].id to units[it] }
+    private val apart: Set<String> =
+        pack.units.indices.filter { pack.units[it].apart }.map { units[it].id }.toSet()
+    private val strokes: Map<String, List<List<NormalizedPoint>>> = pack.strokes.entries.associate { (id, guide) ->
+        byPackId.getValue(id).id to guide.map { stroke -> stroke.map { (x, y) -> NormalizedPoint(x, y) } }
+    }
+
     override val vowelsPage = units.filter { it.kind == UnitKind.UYIR || it.kind == UnitKind.AYTHAM }
 
     override val families: List<ConsonantFamily> = run {
-        val forms = pack.units.filter { it.base != null }.groupBy({ it.base }, { byId.getValue(it.id) })
-        units.filter { it.kind == UnitKind.MEI }.mapIndexed { index, consonant ->
-            ConsonantFamily(index + 1, consonant, forms[consonant.id].orEmpty())
+        val forms = pack.units.filter { it.base != null }.groupBy({ it.base }, { byPackId.getValue(it.id) })
+        val consonants = pack.units.filter { it.kind == "CONSONANT" }
+        consonants.mapIndexed { index, consonant ->
+            ConsonantFamily(index + 1, byPackId.getValue(consonant.id), forms[consonant.id].orEmpty())
         }
     }
 
@@ -42,7 +62,7 @@ class PackCurriculum(pack: LoadedPack) : Curriculum {
 
     override fun poolFor(unit: PhonicsUnit): List<PhonicsUnit> {
         val near = when (unit.kind) {
-            UnitKind.UYIR, UnitKind.AYTHAM -> vowelsPage
+            UnitKind.UYIR, UnitKind.AYTHAM -> vowelsPage.filterNot { it.id in apart }
             UnitKind.MEI -> families.map { it.mei }
             UnitKind.UYIRMEI -> familyOf[unit.id]?.uyirmei.orEmpty()
         }
@@ -52,13 +72,21 @@ class PackCurriculum(pack: LoadedPack) : Curriculum {
 
     override fun exercisesFor(unitId: String, hasVoice: Boolean): List<LessonExercise> {
         val unit = byId[unitId] ?: return emptyList()
-        // Start at another word for every letter, so the wrong answers are not always the same three
-        val start = units.indexOf(unit) % words.size.coerceAtLeast(1)
+        val pool = poolFor(unit)
+        val candidates = if (lessonWords.isNotEmpty()) {
+            // Words of the sibling letters first, then any other word
+            pool.filter { it.id != unit.id }.mapNotNull { it.startingWords.firstOrNull() } + lessonWords.values
+        } else {
+            // Start at another word for every letter, so the wrong answers are not always the same three
+            val start = units.indexOf(unit) % words.size.coerceAtLeast(1)
+            words.drop(start) + words.take(start)
+        }
         return LessonBuilder.build(
             unit = unit,
-            pool = poolFor(unit),
-            words = words.drop(start) + words.take(start),
+            pool = pool,
+            words = candidates,
             matcher = matcher,
+            strokes = strokes[unit.id].orEmpty(),
             hasVoice = hasVoice
         )
     }
@@ -66,14 +94,33 @@ class PackCurriculum(pack: LoadedPack) : Curriculum {
     override fun unitIdForLetter(letter: String): String? {
         val wanted = Normalizer.normalize(letter.trim(), Normalizer.Form.NFC)
         if (wanted.isEmpty()) return null
-        return units.firstOrNull { matcher.key(it.text) == wanted }?.id
-            ?: matcher.letterAt(wanted, 0)?.let { found -> units.firstOrNull { matcher.key(it.text) == found }?.id }
+        if (tamil) {
+            // The letter itself, or else the consonant it is built on
+            return units.firstOrNull { it.text == wanted }?.id
+                ?: TamilTextSegmenter.classifyGrapheme(wanted).baseConsonant
+                    ?.let { base -> units.firstOrNull { it.text == base }?.id }
+        }
+        return units.firstOrNull { letters.key(it.text) == wanted }?.id
+            ?: letters.letterAt(wanted, 0)?.let { found -> units.firstOrNull { letters.key(it.text) == found }?.id }
     }
+
+    private fun toWord(word: PackLessonWord) = StartingSoundWord(
+        wordTamil = word.text,
+        wordEnglish = word.englishMeaning,
+        startingLetter = letterStarting(word.text),
+        transliteration = word.transliteration,
+        syllables = word.syllables,
+        illustration = word.imageKey,
+        concept = word.concept
+    )
+
+    private fun letterStarting(word: String): String =
+        letters.letterAt(Normalizer.normalize(word, Normalizer.Form.NFC), 0).orEmpty()
 
     private fun toWord(word: PackWord) = StartingSoundWord(
         wordTamil = word.text,
         wordEnglish = word.englishMeaning,
-        startingLetter = matcher.letterAt(Normalizer.normalize(word.text, Normalizer.Form.NFC), 0).orEmpty(),
+        startingLetter = letterStarting(word.text),
         transliteration = word.transliteration,
         syllables = LetterSplitter.syllables(word.text),
         illustration = word.imageKey,
@@ -84,6 +131,12 @@ class PackCurriculum(pack: LoadedPack) : Curriculum {
         /** As many as the richest Tamil letters have. */
         const val EXAMPLE_WORDS = 4
     }
+}
+
+private object GraphemeLetterMatcher : LetterMatcher {
+    private fun letters(word: String) = TamilTextSegmenter.segmentGraphemes(word).map { it.text }
+    override fun startsWith(word: String, unit: PhonicsUnit) = letters(word).firstOrNull() == unit.text
+    override fun contains(word: String, unit: PhonicsUnit) = unit.text in letters(word)
 }
 
 /**
