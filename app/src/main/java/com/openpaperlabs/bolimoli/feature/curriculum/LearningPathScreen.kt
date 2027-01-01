@@ -21,6 +21,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -108,6 +111,10 @@ fun LearningPathScreen(
     /** Missed letters that are due again; [onReview] opens the first of them. */
     reviewCount: Int = 0,
     onReview: () -> Unit = {},
+    stickers: List<String> = emptyList(),
+    chestReady: Boolean = false,
+    chestOpened: Boolean = false,
+    onOpenChest: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val marks = pathMarks(LocalPackLabels.current)
@@ -185,6 +192,16 @@ fun LearningPathScreen(
                     onClick = onReview,
                     modifier = Modifier.fillMaxWidth().testTag("map_review")
                 )
+            }
+            Spacer(Modifier.height(8.dp))
+            var showStickers by rememberSaveable { mutableStateOf(false) }
+            KidsButton(
+                label = stringResource(if (chestReady) R.string.ui_chest_open else R.string.ui_stickers, stickers.size),
+                onClick = { showStickers = true },
+                modifier = Modifier.fillMaxWidth().testTag("map_stickers")
+            )
+            if (showStickers) {
+                StickerDialog(stickers, chestReady, chestOpened, onOpenChest, onDismiss = { showStickers = false })
             }
             Spacer(Modifier.height(8.dp))
             WindingMap(lands)

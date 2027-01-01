@@ -13,6 +13,7 @@ import com.openpaperlabs.bolimoli.core.curriculum.LessonCategories
 import com.openpaperlabs.bolimoli.core.progress.ActivityKeys
 import com.openpaperlabs.bolimoli.core.progress.ItemProgress
 import com.openpaperlabs.bolimoli.core.progress.ProgressLogic
+import com.openpaperlabs.bolimoli.core.progress.StickerBook
 import com.openpaperlabs.bolimoli.core.progress.ProgressState
 import com.openpaperlabs.bolimoli.core.progress.ReviewSchedule
 import com.openpaperlabs.bolimoli.feature.curriculum.ConsonantFamilyScreen
@@ -108,6 +109,10 @@ fun AppScreenContent(
                 .filter { content.curriculum.unit(it) != null }
             LearningPathScreen(
                 reviewCount = dueLetters.size,
+                stickers = StickerBook.earned(progress),
+                chestReady = StickerBook.chestReady(progress, today),
+                chestOpened = StickerBook.chestOpened(progress, today),
+                onOpenChest = { commit(StickerBook.openChest(progress, today)) },
                 onReview = {
                     activeUnitId = dueLetters.firstOrNull()
                     lessonReturnScreen = AppScreen.LEARNING_PATH

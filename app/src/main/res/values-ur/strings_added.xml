@@ -20,4 +20,9 @@
     <string name="ui_privacy_body">BoliMoli ہر بچے کا نام، تصویر، زبان، ستارے اور پیش رفت اسی فون پر رکھتی ہے۔ فون کا بیک اپ ان کی نقل بنا سکتا ہے۔ ایپ انٹرنیٹ استعمال نہیں کر سکتی؛ نہ کوئی اکاؤنٹ ہے، نہ اشتہار، نہ ٹریکنگ۔ یہ آپ کی آواز محفوظ نہیں کرتی۔ کچھ زبانوں کے لیے فون کی اپنی اسپیچ سروس سنتی ہے، اور وہ سروس آواز اپنے بنانے والے کو بھیج سکتی ہے۔</string>
     <string name="ui_no_meaning">یہ لفظ ہمیں ابھی معلوم نہیں۔</string>
     <string name="ui_review_due">دوبارہ مشق: %1$d</string>
+    <string name="ui_stickers">میرے اسٹیکر: %d</string>
+    <string name="ui_stickers_hint">ہر %d نئے اسباق کے بعد ایک نیا اسٹیکر۔</string>
+    <string name="ui_chest_hint">صندوقچی کھولنے کے لیے اس ہفتے %d دن مشق کرو۔</string>
+    <string name="ui_chest_open">صندوقچی کھولو</string>
+    <string name="ui_chest_done">اس ہفتے کی صندوقچی کھل چکی ہے۔</string>
 </resources>

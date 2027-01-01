@@ -20,4 +20,9 @@
     <string name="ui_privacy_body">BoliMoli-এ প্ৰতিটো শিশুৰ নাম, ছবি, ভাষা, তৰা আৰু অগ্ৰগতি এই ফোনতে ৰাখে। ফোনৰ বেকআপে সেইবোৰৰ কপি কৰিব পাৰে। এপটোৱে ইণ্টাৰনেট ব্যৱহাৰ কৰিব নোৱাৰে; কোনো একাউণ্ট, বিজ্ঞাপন বা ট্ৰেকিং নাই। ই আপোনাৰ মাত সংৰক্ষণ নকৰে। কিছুমান ভাষাৰ বাবে ফোনৰ নিজা স্পিচ সেৱাই শুনে, আৰু সেই সেৱাই শব্দ নিৰ্মাতালৈ পঠিয়াব পাৰে।</string>
     <string name="ui_no_meaning">এই শব্দটো আমি এতিয়াও নাজানো।</string>
     <string name="ui_review_due">আকৌ অভ্যাস: %1$d</string>
+    <string name="ui_stickers">মোৰ ষ্টিকাৰ: %d</string>
+    <string name="ui_stickers_hint">প্ৰতি %d টা নতুন পাঠৰ পিছত এটা নতুন ষ্টিকাৰ।</string>
+    <string name="ui_chest_hint">পেটেৰা খুলিবলৈ এই সপ্তাহত %d দিন অনুশীলন কৰক।</string>
+    <string name="ui_chest_open">পেটেৰা খোলক</string>
+    <string name="ui_chest_done">এই সপ্তাহৰ পেটেৰা খোলা হৈছে।</string>
 </resources>

@@ -20,4 +20,9 @@
     <string name="ui_privacy_body">ప్రతి పిల్లవాడి పేరు, బొమ్మ, భాష, నక్షత్రాలు, పురోగతిని BoliMoli ఈ ఫోన్‌లోనే ఉంచుతుంది. ఫోన్ బ్యాకప్ వాటిని కాపీ చేయవచ్చు. యాప్ ఇంటర్నెట్‌ను ఉపయోగించలేదు; ఖాతాలు, ప్రకటనలు, ట్రాకింగ్ లేవు. ఇది మీ గొంతును భద్రపరచదు. కొన్ని భాషలకు ఫోన్ సొంత స్పీచ్ సేవ వింటుంది, ఆ సేవ ధ్వనిని దాని తయారీదారుకు పంపవచ్చు.</string>
     <string name="ui_no_meaning">ఈ పదం మాకు ఇంకా తెలియదు.</string>
     <string name="ui_review_due">మళ్లీ సాధన: %1$d</string>
+    <string name="ui_stickers">నా స్టిక్కర్లు: %d</string>
+    <string name="ui_stickers_hint">ప్రతి %d కొత్త పాఠాల తర్వాత ఒక కొత్త స్టిక్కర్.</string>
+    <string name="ui_chest_hint">పెట్టె తెరవడానికి ఈ వారం %d రోజులు సాధన చేయండి.</string>
+    <string name="ui_chest_open">పెట్టె తెరవండి</string>
+    <string name="ui_chest_done">ఈ వారం పెట్టె తెరిచారు.</string>
 </resources>

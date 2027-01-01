@@ -35,7 +35,10 @@ data class ProgressState(
     val dailyGoalMinutes: Int = DEFAULT_GOAL_MINUTES,
     /** Missed letters by unit id, and missed quiz words by their text, waiting to be practised again. */
     val letterReviews: Map<String, Review> = emptyMap(),
-    val wordReviews: Map<String, Review> = emptyMap()
+    val wordReviews: Map<String, Review> = emptyMap(),
+    /** Lessons finished for the first time, in every language, and the weeks whose chest was opened. */
+    val lessonsFinished: Int = 0,
+    val chestWeeks: Set<Long> = emptySet()
 ) {
     /** Total stars shown in the header: the sum of the best result of every lesson and activity. */
     val totalStars: Int get() = starsByUnit.values.sum() + activityStars
@@ -108,6 +111,8 @@ object ProgressLogic {
         val bestStars = maxOf(touched.starsByUnit[unitId] ?: 0, stars.coerceIn(1, 3))
         return touched.copy(
             starsByUnit = touched.starsByUnit + (unitId to bestStars),
+            lessonsFinished =
+                if (unitId in touched.completedUnitIds) touched.lessonsFinished else touched.lessonsFinished + 1,
             completedUnitIds = touched.completedUnitIds + unitId,
             genuineCompletedUnitIds =
                 if (usedSelfCheck) touched.genuineCompletedUnitIds else touched.genuineCompletedUnitIds + unitId
@@ -301,6 +306,9 @@ class ProgressStore(context: Context, private val profileId: String, private val
             starsByActivity = activity,
             activityStars = activity.values.sum(),
             streakDays = sharedPrefs.getInt(KEY_STREAK, 0),
+            // Saves from before stickers count the lessons of the language that is open
+            lessonsFinished = sharedPrefs.getInt(KEY_LESSONS_FINISHED, completed.size),
+            chestWeeks = sharedPrefs.getStringSet(KEY_CHEST_WEEKS, null).orEmpty().mapNotNull { it.toLongOrNull() }.toSet(),
             lastActiveEpochDay = sharedPrefs.getLong(KEY_LAST_ACTIVE, ProgressState.NEVER),
             completedUnitIds = completed,
             completedActivityKeys = ProgressLogic.restoreCompletedActivities(
@@ -348,6 +356,8 @@ class ProgressStore(context: Context, private val profileId: String, private val
             .apply()
         sharedPrefs.edit()
             .putInt(KEY_STREAK, state.streakDays)
+            .putInt(KEY_LESSONS_FINISHED, state.lessonsFinished)
+            .putStringSet(KEY_CHEST_WEEKS, state.chestWeeks.map { it.toString() }.toMutableSet())
             .putLong(KEY_LAST_ACTIVE, state.lastActiveEpochDay)
             .putString(KEY_SECONDS, ProgressLogic.encodeSeconds(state.secondsByEpochDay))
             .putInt(KEY_GOAL, state.dailyGoalMinutes)
@@ -362,6 +372,8 @@ class ProgressStore(context: Context, private val profileId: String, private val
         private const val KEY_STARS = "stars_by_unit"
         private const val KEY_ACTIVITY_STARS = "stars_by_activity"
         private const val KEY_STREAK = "streak_days"
+        private const val KEY_LESSONS_FINISHED = "lessons_finished"
+        private const val KEY_CHEST_WEEKS = "chest_weeks"
         private const val KEY_LAST_ACTIVE = "last_active_epoch_day"
         private const val KEY_COMPLETED = "completed_unit_ids"
         private const val KEY_GENUINE = "genuine_completed_unit_ids"

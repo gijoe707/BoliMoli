@@ -20,4 +20,9 @@
     <string name="ui_privacy_body">BoliMoli ପ୍ରତ୍ୟେକ ପିଲାର ନାମ, ଛବି, ଭାଷା, ତାରା ଓ ପ୍ରଗତି ଏହି ଫୋନ୍‌ରେ ରଖେ। ଫୋନ୍‌ର ବ୍ୟାକଅପ୍ ସେଗୁଡ଼ିକର ନକଲ ରଖିପାରେ। ଆପ୍ ଇଣ୍ଟରନେଟ୍ ବ୍ୟବହାର କରିପାରେ ନାହିଁ; କୌଣସି ଆକାଉଣ୍ଟ, ବିଜ୍ଞାପନ କିମ୍ବା ଟ୍ରାକିଂ ନାହିଁ। ଏହା ଆପଣଙ୍କ ସ୍ୱର ସଞ୍ଚୟ କରେ ନାହିଁ। କେତେକ ଭାଷା ପାଇଁ ଫୋନ୍‌ର ନିଜସ୍ୱ ସ୍ପିଚ୍ ସେବା ଶୁଣେ, ଓ ସେହି ସେବା ଶବ୍ଦକୁ ତାହାର ନିର୍ମାତାଙ୍କ ପାଖକୁ ପଠାଇପାରେ।</string>
     <string name="ui_no_meaning">ଏହି ଶବ୍ଦ ଆମକୁ ଏପର୍ଯ୍ୟନ୍ତ ଜଣାନାହିଁ।</string>
     <string name="ui_review_due">ପୁଣି ଅଭ୍ୟାସ: %1$d</string>
+    <string name="ui_stickers">ମୋ ଷ୍ଟିକର: %d</string>
+    <string name="ui_stickers_hint">ପ୍ରତି %d ଟି ନୂଆ ପାଠ ପରେ ଗୋଟିଏ ନୂଆ ଷ୍ଟିକର।</string>
+    <string name="ui_chest_hint">ପେଡ଼ି ଖୋଲିବା ପାଇଁ ଏହି ସପ୍ତାହରେ %d ଦିନ ଅଭ୍ୟାସ କର।</string>
+    <string name="ui_chest_open">ପେଡ଼ି ଖୋଲ</string>
+    <string name="ui_chest_done">ଏହି ସପ୍ତାହର ପେଡ଼ି ଖୋଲା ହୋଇସାରିଛି।</string>
 </resources>
