@@ -205,7 +205,7 @@ fun VocabularyWordSpeechView(
             ) {
                 Text(
                     text = targetWordText,
-                    fontSize = 54.sp,
+                    fontSize = 48.sp,
                     fontWeight = FontWeight.Bold,
                     color = if (isPassed) BoliSuccessInk else BoliTextPrimaryLight
                 )

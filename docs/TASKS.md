@@ -210,7 +210,8 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 - [x] Name the learning language in the shared report
 
 ### Look and accessibility
-- [~] Text styles: many screens still set their own text size
+- [x] Text styles: many screens still set their own text size
+  - *2027-01-02: every size is on one scale (12 to 32, with larger sizes for single letters) and a test keeps it so. Screens still set the size inline rather than through named styles.*
 - [~] Drawer, dialogs and language picker in the app's own style
   - *Drawer, menus and dialogs now take the app's surface colours from the theme. Their layout is unchanged; not seen on a phone.*
 - [x] Section ribbons on the letter pages

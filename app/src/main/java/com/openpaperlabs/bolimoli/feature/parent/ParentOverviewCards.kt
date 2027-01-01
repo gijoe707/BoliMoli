@@ -92,7 +92,7 @@ fun ProfileBanner(
                     ParentLines(
                         ParentLabel.ACTIVE_PROFILE,
                         titleColor = BoliTextSecondaryLight,
-                        titleSize = 13.sp,
+                        titleSize = 14.sp,
                         subtitleColor = BoliTextSecondaryLight
                     )
                 }
@@ -113,7 +113,7 @@ fun ProfileBanner(
                         text = streakLabel,
                         fontWeight = FontWeight.Bold,
                         color = BoliTextPrimaryLight,
-                        fontSize = 13.sp
+                        fontSize = 14.sp
                     )
                 }
             }
@@ -188,7 +188,7 @@ fun SummaryCards(
                     ParentLines(
                         ParentLabel.LETTERS_LEARNED,
                         titleColor = BoliSuccessInk,
-                        titleSize = 13.sp,
+                        titleSize = 14.sp,
                         subtitleColor = BoliSuccessInk
                     )
                     Icon(
@@ -232,7 +232,7 @@ fun SummaryCards(
                     ParentLines(
                         ParentLabel.NEEDS_ATTENTION,
                         titleColor = BoliError,
-                        titleSize = 13.sp,
+                        titleSize = 14.sp,
                         subtitleColor = BoliError
                     )
                     Icon(

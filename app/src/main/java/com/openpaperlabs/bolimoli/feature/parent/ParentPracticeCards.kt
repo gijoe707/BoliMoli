@@ -104,7 +104,7 @@ fun WeeklyPracticeCard(
                             minutesLearnedToday,
                             dailyGoalMinutes
                         ),
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                         fontFamily = KidsTamil,
                         color = BoliPurple,
                         fontWeight = FontWeight.Medium
@@ -279,7 +279,7 @@ fun WeakSoundsCard(
                                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                         Text(
                                             learningLine(MenuLabel.PRACTICE),
-                                            fontSize = 13.sp,
+                                            fontSize = 14.sp,
                                             fontFamily = KidsTamil,
                                             fontWeight = FontWeight.Bold,
                                             maxLines = 1,
@@ -389,7 +389,7 @@ fun MasteryMapCard(
                                         color = textClr
                                     )
                                     item.accuracyPercentage?.let {
-                                        Text(text = "$it%", fontSize = 10.sp, color = textClr)
+                                        Text(text = "$it%", fontSize = 12.sp, color = textClr)
                                     }
                                 }
                             }

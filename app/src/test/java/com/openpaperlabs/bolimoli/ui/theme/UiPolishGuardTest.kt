@@ -102,6 +102,23 @@ class UiPolishGuardTest {
         assertTrue("Text under 14sp on a child screen: $offenders", offenders.isEmpty())
     }
 
+    /** One scale, so screens cannot drift apart again. The large sizes are for single letters. */
+    @Test
+    fun textSizesStayOnTheScale() {
+        val scale = setOf("12", "14", "16", "18", "20", "24", "28", "32", "40", "48", "64", "72", "80", "96")
+        val source = File(projectRoot(), "app/src/main/java/com/openpaperlabs/bolimoli")
+        val offenders = source.walkTopDown()
+            .filter { it.extension == "kt" }
+            .flatMap { file ->
+                Regex("fontSize = ([0-9.]+)\\.sp").findAll(file.readText())
+                    .map { it.groupValues[1] }
+                    .filterNot { it in scale }
+                    .map { "${file.name}: $it" }
+            }
+            .toList()
+        assertTrue("Text sizes off the scale: $offenders", offenders.isEmpty())
+    }
+
     /** [face] under the brightest part of the gloss that every raised control has. */
     private fun glossy(face: Long): Long = listOf(16, 8, 0).fold(0xFFL) { color, shift ->
         val channel = ((face shr shift) and 0xFF).toDouble()

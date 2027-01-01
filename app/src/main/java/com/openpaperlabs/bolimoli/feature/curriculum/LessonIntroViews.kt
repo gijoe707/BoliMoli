@@ -163,7 +163,7 @@ fun SingleLetterMeaningView(
             ) {
                 Text(
                     text = singleWord?.letter ?: exercise.targetUnit.text,
-                    fontSize = 90.sp,
+                    fontSize = 96.sp,
                     fontWeight = FontWeight.Bold,
                     color = BoliPurpleDark
                 )

@@ -179,7 +179,7 @@ private fun GameView(game: VoiceGame, curriculum: Curriculum, audioEngine: AppAu
         ) {
             Text(
                 stringResource(game.title()),
-                fontSize = 22.sp,
+                fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = BoliTextPrimaryLight,
                 textAlign = TextAlign.Center

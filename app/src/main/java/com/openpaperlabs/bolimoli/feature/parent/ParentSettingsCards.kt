@@ -80,7 +80,7 @@ fun DailyGoalCard(
                         Text(
                             "${mins}m",
                             fontWeight = FontWeight.Bold,
-                            fontSize = 13.sp
+                            fontSize = 14.sp
                         )
                     }
                 }
@@ -118,7 +118,7 @@ fun ReportDialog(
         onDismissRequest = { onDismiss() },
         title = { ParentLines(ParentLabel.EXPORT) },
         text = {
-            Text(reportText, fontSize = 13.sp, fontFamily = KidsTamil)
+            Text(reportText, fontSize = 14.sp, fontFamily = KidsTamil)
         },
         confirmButton = {
             Button(onClick = {

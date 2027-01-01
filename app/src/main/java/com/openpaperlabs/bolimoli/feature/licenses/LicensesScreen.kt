@@ -114,7 +114,7 @@ fun LicensesScreen(
         Column {
             Text(
                 text = stringResource(R.string.ui_licence_tap),
-                fontSize = 13.sp,
+                fontSize = 14.sp,
                 color = BoliTextSecondaryLight
             )
         }
@@ -170,7 +170,7 @@ private fun LicenseCard(license: LicenseItem) {
                         text = license.subtitlePrefixRes
                             ?.let { stringResource(it) + " · " + license.subtitle }
                             ?: license.subtitle,
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                         color = BoliTextSecondaryLight
                     )
                 }
