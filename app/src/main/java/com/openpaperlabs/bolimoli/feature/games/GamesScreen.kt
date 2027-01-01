@@ -48,6 +48,19 @@ fun GamesScreen(content: LanguageContent, modifier: Modifier = Modifier) {
         if (content.soundPairs.isNotEmpty()) {
             add(Game("tricky", R.string.ui_game_tricky, R.string.ui_games_listening) { TrickySoundsGame(content) })
         }
+        fun party(id: String, @StringRes title: Int, play: @Composable () -> Unit) =
+            add(Game(id, title, R.string.ui_games_party, play))
+        if (content.categories.isNotEmpty()) {
+            party("chain", R.string.ui_party_chain) { WordChainGame(content) }
+            party("act", R.string.ui_party_act) { ActAndGuessGame(content) }
+            party("potato", R.string.ui_party_potato) { HotPotatoGame(content) }
+            party("hunt", R.string.ui_party_hunt) { TreasureHuntGame(content) }
+        }
+        party("housie", R.string.ui_party_housie) { LetterHousieGame(content) }
+        if (content.categories.any { it.items.size >= 3 }) {
+            party("taboo", R.string.ui_party_taboo) { DontSayItGame(content) }
+        }
+        if (content.stories.isNotEmpty()) party("relay", R.string.ui_party_relay) { ReadingRelayGame(content) }
     }
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     val game = games.firstOrNull { it.id == open }

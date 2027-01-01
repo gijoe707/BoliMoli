@@ -107,6 +107,22 @@ object PrintablePdf {
         return save(context, doc, "boli-practice.pdf")
     }
 
+    /** Four housie tickets a page, three letters across, to cut apart. */
+    fun tickets(context: Context, title: String, tickets: List<List<String>>): File {
+        val doc = PdfDocument()
+        tickets.chunked(4).forEachIndexed { number, page ->
+            doc.page(number + 1, title) {
+                page.forEachIndexed { n, letters ->
+                    val top = 96f + n * 176f
+                    grid(3, 3, top, 156f, line()) { i, cx, cy, w, _ ->
+                        letters.getOrNull(i)?.let { fitted(it, cx, cy, w - 16f, paint(32f)) }
+                    }
+                }
+            }
+        }
+        return save(context, doc, "boli-housie.pdf")
+    }
+
     fun certificate(context: Context, childName: String, learned: Int, languageName: String, date: String): File {
         val doc = PdfDocument()
         doc.page(1, "") {
