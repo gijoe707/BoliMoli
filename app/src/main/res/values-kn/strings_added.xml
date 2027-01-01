@@ -75,4 +75,16 @@
     <string name="ui_games_listening">ಕೇಳುವ ಆಟಗಳು</string>
     <string name="ui_game_tricky">ಹೋಲುವ ಶಬ್ದಗಳು</string>
     <string name="ui_game_tricky_hint">ಕೇಳಿ, ನಂತರ ಕೇಳಿದ ಅಕ್ಷರವನ್ನು ಮುಟ್ಟಿ</string>
+    <string name="ui_printables">ಮುದ್ರಿಸುವ ಅಭ್ಯಾಸ</string>
+    <string name="ui_printables_hint">ನಿಮ್ಮ ಮಗುವಿಗೆ ಬೇಕಾದ ಅಕ್ಷರಗಳ ಪುಟಗಳು: ತಿದ್ದುವುದು, ಕಾರ್ಡ್‌ಗಳು, ಹುಡುಕಿ ವೃತ್ತ ಹಾಕಿ, ಮತ್ತು ಬಿಂಗೊ.</string>
+    <string name="ui_print">ಮುದ್ರಿಸಿ</string>
+    <string name="ui_print_failed">ಪುಟಗಳನ್ನು ಮುದ್ರಿಸಲು ಅಥವಾ ಹಂಚಲು ಆಗಲಿಲ್ಲ.</string>
+    <string name="ui_sheet_name">ಹೆಸರು: ______________</string>
+    <string name="ui_sheet_trace">ಅಕ್ಷರಗಳನ್ನು ತಿದ್ದಿ</string>
+    <string name="ui_sheet_cards">ಕಾರ್ಡ್‌ಗಳನ್ನು ಕತ್ತರಿಸಿ</string>
+    <string name="ui_sheet_find">%1$s ಹುಡುಕಿ ವೃತ್ತ ಹಾಕಿ</string>
+    <string name="ui_sheet_bingo">ಓದುವ ಬಿಂಗೊ</string>
+    <string name="ui_cert_title">ಪ್ರಮಾಣಪತ್ರ</string>
+    <string name="ui_cert_body">%1$d ಅಕ್ಷರಗಳನ್ನು ಕಲಿತಿದ್ದಾರೆ</string>
+    <string name="ui_cert_none">ಮೊದಲ 5 ಅಕ್ಷರಗಳ ನಂತರ ಪ್ರಮಾಣಪತ್ರ ಸಿಗುತ್ತದೆ.</string>
 </resources>

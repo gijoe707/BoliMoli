@@ -75,4 +75,16 @@
     <string name="ui_games_listening">ਸੁਣਨ ਦੀਆਂ ਖੇਡਾਂ</string>
     <string name="ui_game_tricky">ਮਿਲਦੀਆਂ ਧੁਨੀਆਂ</string>
     <string name="ui_game_tricky_hint">ਸੁਣੋ, ਫਿਰ ਸੁਣੇ ਹੋਏ ਅੱਖਰ ਨੂੰ ਛੂਹੋ</string>
+    <string name="ui_printables">ਛਾਪਣ ਵਾਲਾ ਅਭਿਆਸ</string>
+    <string name="ui_printables_hint">ਤੁਹਾਡੇ ਬੱਚੇ ਨੂੰ ਲੋੜੀਂਦੇ ਅੱਖਰਾਂ ਦੇ ਪੰਨੇ: ਲਿਖਣਾ, ਕਾਰਡ, ਲੱਭੋ ਤੇ ਘੇਰਾ ਲਾਓ, ਅਤੇ ਬਿੰਗੋ।</string>
+    <string name="ui_print">ਛਾਪੋ</string>
+    <string name="ui_print_failed">ਪੰਨੇ ਛਾਪੇ ਜਾਂ ਸਾਂਝੇ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕੇ।</string>
+    <string name="ui_sheet_name">ਨਾਂ: ______________</string>
+    <string name="ui_sheet_trace">ਅੱਖਰਾਂ ਉੱਤੇ ਲਿਖੋ</string>
+    <string name="ui_sheet_cards">ਕਾਰਡ ਕੱਟੋ</string>
+    <string name="ui_sheet_find">%1$s ਲੱਭੋ ਤੇ ਘੇਰਾ ਲਾਓ</string>
+    <string name="ui_sheet_bingo">ਪੜ੍ਹਨ ਦਾ ਬਿੰਗੋ</string>
+    <string name="ui_cert_title">ਸਰਟੀਫਿਕੇਟ</string>
+    <string name="ui_cert_body">ਨੇ %1$d ਅੱਖਰ ਸਿੱਖ ਲਏ ਹਨ</string>
+    <string name="ui_cert_none">ਪਹਿਲੇ 5 ਅੱਖਰਾਂ ਤੋਂ ਬਾਅਦ ਸਰਟੀਫਿਕੇਟ ਮਿਲੇਗਾ।</string>
 </resources>

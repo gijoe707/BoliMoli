@@ -75,4 +75,16 @@
     <string name="ui_games_listening">सुन्ने खेल</string>
     <string name="ui_game_tricky">उस्तै सुनिने ध्वनि</string>
     <string name="ui_game_tricky_hint">सुन, अनि सुनेको अक्षर छोऊ</string>
+    <string name="ui_printables">छाप्न मिल्ने अभ्यास</string>
+    <string name="ui_printables_hint">तपाईंको बच्चालाई चाहिने अक्षरका पानाहरू: लेख्ने, कार्ड, खोज र घेरा लगाऊ, र बिंगो।</string>
+    <string name="ui_print">छाप्नुहोस्</string>
+    <string name="ui_print_failed">पानाहरू छाप्न वा बाँड्न सकिएन।</string>
+    <string name="ui_sheet_name">नाम: ______________</string>
+    <string name="ui_sheet_trace">अक्षरमाथि लेख</string>
+    <string name="ui_sheet_cards">कार्डहरू काट</string>
+    <string name="ui_sheet_find">%1$s खोज र घेरा लगाऊ</string>
+    <string name="ui_sheet_bingo">पढाइ बिंगो</string>
+    <string name="ui_cert_title">प्रमाणपत्र</string>
+    <string name="ui_cert_body">ले %1$d अक्षर सिके</string>
+    <string name="ui_cert_none">पहिलो 5 अक्षरपछि प्रमाणपत्र पाइन्छ।</string>
 </resources>

@@ -75,4 +75,16 @@
     <string name="ui_games_listening">കേൾവിക്കളികൾ</string>
     <string name="ui_game_tricky">സാമ്യമുള്ള ശബ്ദങ്ങൾ</string>
     <string name="ui_game_tricky_hint">കേൾക്കൂ, എന്നിട്ട് കേട്ട അക്ഷരം തൊടൂ</string>
+    <string name="ui_printables">അച്ചടിക്കാവുന്ന പരിശീലനം</string>
+    <string name="ui_printables_hint">നിങ്ങളുടെ കുട്ടിക്ക് വേണ്ട അക്ഷരങ്ങളുടെ താളുകൾ: എഴുത്ത്, കാർഡുകൾ, കണ്ടെത്തി വട്ടമിടുക, ബിംഗോ.</string>
+    <string name="ui_print">അച്ചടിക്കുക</string>
+    <string name="ui_print_failed">താളുകൾ അച്ചടിക്കാനോ പങ്കിടാനോ കഴിഞ്ഞില്ല.</string>
+    <string name="ui_sheet_name">പേര്: ______________</string>
+    <string name="ui_sheet_trace">അക്ഷരങ്ങൾക്കു മുകളിലൂടെ എഴുതൂ</string>
+    <string name="ui_sheet_cards">കാർഡുകൾ മുറിച്ചെടുക്കൂ</string>
+    <string name="ui_sheet_find">%1$s കണ്ടെത്തി വട്ടമിടൂ</string>
+    <string name="ui_sheet_bingo">വായനാ ബിംഗോ</string>
+    <string name="ui_cert_title">സർട്ടിഫിക്കറ്റ്</string>
+    <string name="ui_cert_body">%1$d അക്ഷരങ്ങൾ പഠിച്ചു</string>
+    <string name="ui_cert_none">ആദ്യത്തെ 5 അക്ഷരങ്ങൾക്കു ശേഷം സർട്ടിഫിക്കറ്റ് ലഭിക്കും.</string>
 </resources>

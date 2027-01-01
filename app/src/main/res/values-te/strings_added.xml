@@ -75,4 +75,16 @@
     <string name="ui_games_listening">వినే ఆటలు</string>
     <string name="ui_game_tricky">దగ్గరగా ఉండే శబ్దాలు</string>
     <string name="ui_game_tricky_hint">విని, విన్న అక్షరాన్ని తాకండి</string>
+    <string name="ui_printables">ముద్రించే సాధన</string>
+    <string name="ui_printables_hint">మీ పిల్లలకు కావలసిన అక్షరాల పేజీలు: దిద్దడం, కార్డులు, వెతికి సున్నా చుట్టడం, బింగో.</string>
+    <string name="ui_print">ముద్రించండి</string>
+    <string name="ui_print_failed">పేజీలను ముద్రించలేకపోయాం లేదా పంచుకోలేకపోయాం.</string>
+    <string name="ui_sheet_name">పేరు: ______________</string>
+    <string name="ui_sheet_trace">అక్షరాలను దిద్దండి</string>
+    <string name="ui_sheet_cards">కార్డులు కత్తిరించండి</string>
+    <string name="ui_sheet_find">%1$s వెతికి సున్నా చుట్టండి</string>
+    <string name="ui_sheet_bingo">పఠన బింగో</string>
+    <string name="ui_cert_title">ప్రశంసాపత్రం</string>
+    <string name="ui_cert_body">%1$d అక్షరాలు నేర్చుకున్నారు</string>
+    <string name="ui_cert_none">మొదటి 5 అక్షరాల తర్వాత ప్రశంసాపత్రం లభిస్తుంది.</string>
 </resources>

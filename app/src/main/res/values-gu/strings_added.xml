@@ -75,4 +75,16 @@
     <string name="ui_games_listening">સાંભળવાની રમતો</string>
     <string name="ui_game_tricky">મળતી આવતી ધ્વનિઓ</string>
     <string name="ui_game_tricky_hint">સાંભળો, પછી સાંભળેલા અક્ષરને અડો</string>
+    <string name="ui_printables">છાપવા માટે મહાવરો</string>
+    <string name="ui_printables_hint">તમારા બાળકને જરૂરી અક્ષરોનાં પાનાં: લખવું, કાર્ડ, શોધો અને વર્તુળ કરો, અને બિંગો.</string>
+    <string name="ui_print">છાપો</string>
+    <string name="ui_print_failed">પાનાં છાપી કે શેર કરી શકાયાં નહીં.</string>
+    <string name="ui_sheet_name">નામ: ______________</string>
+    <string name="ui_sheet_trace">અક્ષરો પર ઘૂંટો</string>
+    <string name="ui_sheet_cards">કાર્ડ કાપો</string>
+    <string name="ui_sheet_find">%1$s શોધો અને વર્તુળ કરો</string>
+    <string name="ui_sheet_bingo">વાંચન બિંગો</string>
+    <string name="ui_cert_title">પ્રમાણપત્ર</string>
+    <string name="ui_cert_body">%1$d અક્ષરો શીખ્યા છે</string>
+    <string name="ui_cert_none">પહેલા 5 અક્ષરો પછી પ્રમાણપત્ર મળશે.</string>
 </resources>

@@ -75,4 +75,16 @@
     <string name="ui_games_listening">ऐकण्याचे खेळ</string>
     <string name="ui_game_tricky">सारखे वाटणारे ध्वनी</string>
     <string name="ui_game_tricky_hint">ऐका, मग ऐकलेल्या अक्षराला स्पर्श करा</string>
+    <string name="ui_printables">छापण्याचा सराव</string>
+    <string name="ui_printables_hint">तुमच्या मुलाला हव्या असलेल्या अक्षरांची पाने: गिरवणे, कार्डे, शोधा आणि गोल करा, आणि बिंगो.</string>
+    <string name="ui_print">छापा</string>
+    <string name="ui_print_failed">पाने छापता किंवा शेअर करता आली नाहीत.</string>
+    <string name="ui_sheet_name">नाव: ______________</string>
+    <string name="ui_sheet_trace">अक्षरे गिरवा</string>
+    <string name="ui_sheet_cards">कार्डे कापा</string>
+    <string name="ui_sheet_find">%1$s शोधा आणि गोल करा</string>
+    <string name="ui_sheet_bingo">वाचन बिंगो</string>
+    <string name="ui_cert_title">प्रमाणपत्र</string>
+    <string name="ui_cert_body">%1$d अक्षरे शिकली आहेत</string>
+    <string name="ui_cert_none">पहिल्या 5 अक्षरांनंतर प्रमाणपत्र मिळेल.</string>
 </resources>

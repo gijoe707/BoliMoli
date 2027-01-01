@@ -75,4 +75,16 @@
     <string name="ui_games_listening">ଶୁଣିବା ଖେଳ</string>
     <string name="ui_game_tricky">ପାଖାପାଖି ଧ୍ୱନି</string>
     <string name="ui_game_tricky_hint">ଶୁଣ, ତାପରେ ଶୁଣିଥିବା ଅକ୍ଷରକୁ ଛୁଅଁ</string>
+    <string name="ui_printables">ଛାପିବା ଅଭ୍ୟାସ</string>
+    <string name="ui_printables_hint">ଆପଣଙ୍କ ପିଲାର ଆବଶ୍ୟକ ଅକ୍ଷରର ପୃଷ୍ଠା: ଲେଖା, କାର୍ଡ, ଖୋଜି ଗୋଲ କର ଏବଂ ବିଙ୍ଗୋ।</string>
+    <string name="ui_print">ଛାପନ୍ତୁ</string>
+    <string name="ui_print_failed">ପୃଷ୍ଠାଗୁଡ଼ିକ ଛାପି କିମ୍ବା ସେୟାର କରି ହେଲା ନାହିଁ।</string>
+    <string name="ui_sheet_name">ନାମ: ______________</string>
+    <string name="ui_sheet_trace">ଅକ୍ଷର ଉପରେ ଲେଖ</string>
+    <string name="ui_sheet_cards">କାର୍ଡ କାଟ</string>
+    <string name="ui_sheet_find">%1$s ଖୋଜି ଗୋଲ କର</string>
+    <string name="ui_sheet_bingo">ପଢ଼ା ବିଙ୍ଗୋ</string>
+    <string name="ui_cert_title">ପ୍ରମାଣପତ୍ର</string>
+    <string name="ui_cert_body">%1$dଟି ଅକ୍ଷର ଶିଖିଛି</string>
+    <string name="ui_cert_none">ପ୍ରଥମ 5ଟି ଅକ୍ଷର ପରେ ପ୍ରମାଣପତ୍ର ମିଳିବ।</string>
 </resources>

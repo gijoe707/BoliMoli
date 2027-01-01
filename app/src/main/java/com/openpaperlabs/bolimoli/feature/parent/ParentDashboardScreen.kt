@@ -38,6 +38,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
+import com.openpaperlabs.bolimoli.ui.nav.languageName
+import com.openpaperlabs.bolimoli.ui.nav.LocalLearningLanguageId
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
 import com.openpaperlabs.bolimoli.ui.nav.learningLine
@@ -184,6 +186,13 @@ fun ParentDashboardScreen(
                 WeakSoundsCard(weakSounds, onOpenLesson)
 
                 MasteryMapCard(allMasteryGrid, onOpenLesson)
+
+                PrintablesCard(
+                    grid = allMasteryGrid,
+                    learned = totalMastered,
+                    childName = profileName,
+                    languageName = languageName(LocalLearningLanguageId.current)
+                )
 
                 DailyGoalCard(dailyGoalMinutes, onDailyGoalChange)
 

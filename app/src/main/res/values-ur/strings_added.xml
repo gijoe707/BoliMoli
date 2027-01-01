@@ -75,4 +75,16 @@
     <string name="ui_games_listening">سننے کے کھیل</string>
     <string name="ui_game_tricky">ملتی جلتی آوازیں</string>
     <string name="ui_game_tricky_hint">سنو، پھر سنا ہوا حرف چھوؤ</string>
+    <string name="ui_printables">چھاپنے کی مشق</string>
+    <string name="ui_printables_hint">آپ کے بچے کو درکار حروف کے صفحے: لکھنا، کارڈ، ڈھونڈو اور گھیرا لگاؤ، اور بنگو۔</string>
+    <string name="ui_print">چھاپیں</string>
+    <string name="ui_print_failed">صفحے چھاپے یا شیئر نہیں ہو سکے۔</string>
+    <string name="ui_sheet_name">نام: ______________</string>
+    <string name="ui_sheet_trace">حروف پر لکھو</string>
+    <string name="ui_sheet_cards">کارڈ کاٹو</string>
+    <string name="ui_sheet_find">%1$s ڈھونڈو اور گھیرا لگاؤ</string>
+    <string name="ui_sheet_bingo">پڑھائی بنگو</string>
+    <string name="ui_cert_title">سند</string>
+    <string name="ui_cert_body">نے %1$d حروف سیکھ لیے ہیں</string>
+    <string name="ui_cert_none">پہلے 5 حروف کے بعد سند ملے گی۔</string>
 </resources>

@@ -75,4 +75,16 @@
     <string name="ui_games_listening">Listening games</string>
     <string name="ui_game_tricky">Tricky sounds</string>
     <string name="ui_game_tricky_hint">Listen, then tap the letter you heard</string>
+    <string name="ui_printables">Printable practice</string>
+    <string name="ui_printables_hint">Pages made from the letters your child needs: tracing, cards, find and circle, and bingo.</string>
+    <string name="ui_print">Print</string>
+    <string name="ui_print_failed">The pages could not be printed or shared.</string>
+    <string name="ui_sheet_name">Name: ______________</string>
+    <string name="ui_sheet_trace">Trace the letters</string>
+    <string name="ui_sheet_cards">Cut out the cards</string>
+    <string name="ui_sheet_find">Find and circle %1$s</string>
+    <string name="ui_sheet_bingo">Reading bingo</string>
+    <string name="ui_cert_title">Certificate</string>
+    <string name="ui_cert_body">has learned %1$d letters</string>
+    <string name="ui_cert_none">A certificate is ready after the first 5 letters.</string>
 </resources>
