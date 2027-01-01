@@ -270,10 +270,11 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
   - *Verify:* Unit-test IDs with `:` and `,`, negative day deltas (`delta = -1`), and fresh-profile creation with StrictMode disk-read detection.
   - *Done 2027-01-01: ids are escaped, only existing language files are opened, deleted profiles remove their files, and the streak ignores a clock moved back. The two files are still written separately; a loss there costs at most the last change.*
 
-- [ ] **Fix `TamilTextSegmenter` misclassifying Grantha `க்ஷ` & deprecated `Locale` constructor** (`core/text/TamilTextSegmenter.kt`)
+- [x] **Fix `TamilTextSegmenter` misclassifying Grantha `க்ஷ` & deprecated `Locale` constructor** (`core/text/TamilTextSegmenter.kt`)
   - *Issue:* `GRANTHA_CONSONANT_STEMS` includes `"க்ஷ"` (4 UTF-16 code units), but `classifyGrapheme()` only checks `cluster.firstOrNull()?.toString()` (1 char = `"க"`). So `க்ஷ`, `க்ஷா`, `க்ஷி`, etc. are always misclassified as native `UYIRMEI` with base `க்` and vowel `"அ"`. Also uses deprecated `Locale("ta", "IN")`.
   - *Fix:* Match multi-char stems (`ALL_CONSONANT_STEMS.filter { cluster.startsWith(it) }.maxByOrNull { it.length }`) before slicing `signPart`; switch to `Locale.forLanguageTag("ta-IN")`; add unit tests for `க்ஷ`, `க்ஷா`, `க்ஷி`, `க்ஷ்`.
   - *Verify:* Unit tests pass for all Grantha ligatures and vowel signs; mixed Tamil+English phrases remain classified cleanly.
+  - *Done 2027-01-01, with unit tests; the segmenter also joins க்ஷ, which the phone splits.*
 
 - [x] **Fix `SpeechRecognizerEngine` running Tamil-specific matching on all 22 languages + constructor side effects** (`core/speech/SpeechRecognizerEngine.kt`)
   - *Issue:* `isLenientSoundMatch()`, `isUnitMatch()`, `acceptedTamilForms()`, and `isSingleSoundToken()` call `TamilTextSegmenter` / `TamilTransliteration` / `UnitKind.UYIR` / `"அ"` rules for **all 22 languages** (e.g., Devanagari, Bengali, Arabic-script Urdu/Kashmiri/Sindhi). `isPhoneticApprox()` accepts real English words (`"am"`, `"and"`, `"car"`) as valid bare letter sounds. `init` invokes `onStateChanged(SpeechState.Error(...))` during construction. `onResults()` fabricates a fake `0.8f` confidence when `CONFIDENCE_SCORES` is absent. `onError()` fallback to default recognizer does not catch `createSpeechRecognizer` exceptions.

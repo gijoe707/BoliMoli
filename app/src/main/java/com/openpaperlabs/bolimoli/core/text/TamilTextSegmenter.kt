@@ -32,6 +32,9 @@ object TamilTextSegmenter {
     // Pulli (Virama) symbol
     const val PULLI = "்"
 
+    private const val KSHA_FIRST = "க்"
+    private const val KSHA_SECOND = "ஷ"
+
     // Map of combining vowel signs to their full Uyir equivalent
     val VOWEL_SIGN_MAP = mapOf(
         "ா" to "ஆ",
@@ -60,7 +63,7 @@ object TamilTextSegmenter {
         if (!hasTamil(text)) return LetterSplitter.split(text).map(::classifyGrapheme)
 
         val normalized = Normalizer.normalize(text, Normalizer.Form.NFC)
-        val iterator = BreakIterator.getCharacterInstance(Locale("ta", "IN"))
+        val iterator = BreakIterator.getCharacterInstance(Locale.forLanguageTag("ta-IN"))
         iterator.setText(normalized)
 
         val graphemes = mutableListOf<TamilGrapheme>()
@@ -70,7 +73,12 @@ object TamilTextSegmenter {
         while (end != BreakIterator.DONE) {
             val clusterText = normalized.substring(start, end)
             if (clusterText.isNotBlank()) {
-                graphemes.add(classifyGrapheme(clusterText))
+                // The phone splits the Grantha ligature க்ஷ after the pulli; it is one letter
+                if (clusterText.startsWith(KSHA_SECOND) && graphemes.lastOrNull()?.text == KSHA_FIRST) {
+                    graphemes[graphemes.lastIndex] = classifyGrapheme(KSHA_FIRST + clusterText)
+                } else {
+                    graphemes.add(classifyGrapheme(clusterText))
+                }
             }
             start = end
             end = iterator.next()
@@ -113,14 +121,14 @@ object TamilTextSegmenter {
             )
         }
 
-        // Check if Uyirmei or Grantha combined form
-        val firstChar = cluster.firstOrNull()?.toString() ?: ""
-        if (ALL_CONSONANT_STEMS.contains(firstChar)) {
-            val isGrantha = GRANTHA_CONSONANT_STEMS.contains(firstChar)
-            val baseMei = firstChar + PULLI
+        // Check if Uyirmei or Grantha combined form. The longest stem counts: க்ஷ is not க with something after it.
+        val stem = ALL_CONSONANT_STEMS.filter { cluster.startsWith(it) }.maxByOrNull { it.length }
+        if (stem != null) {
+            val isGrantha = stem in GRANTHA_CONSONANT_STEMS
+            val baseMei = stem + PULLI
 
             // Extract vowel sign if present, else implicit 'அ'
-            val signPart = cluster.substring(firstChar.length)
+            val signPart = cluster.substring(stem.length)
             val vowelFull = VOWEL_SIGN_MAP[signPart] ?: "அ"
 
             return TamilGrapheme(
