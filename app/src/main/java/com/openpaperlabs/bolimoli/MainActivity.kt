@@ -41,6 +41,7 @@ import com.openpaperlabs.bolimoli.core.progress.PathProgress
 import com.openpaperlabs.bolimoli.core.progress.ProgressLogic
 import com.openpaperlabs.bolimoli.core.progress.ProgressState
 import com.openpaperlabs.bolimoli.core.progress.ProgressStore
+import com.openpaperlabs.bolimoli.core.progress.ReadingPace
 import com.openpaperlabs.bolimoli.feature.curriculum.LanguageContent
 import com.openpaperlabs.bolimoli.feature.curriculum.rememberHasVoice
 import com.openpaperlabs.bolimoli.feature.curriculum.rememberLanguageContent
@@ -197,6 +198,11 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                 today = ProgressLogic.today()
             )
         )
+    }
+
+    // Reads the progress of the moment, so stars saved a moment before are kept
+    fun recordPace(words: Int, millis: Long) {
+        commit(progress.copy(readingPace = ReadingPace.record(progress.readingPace, words, millis, ProgressLogic.today())))
     }
 
     // Safety net: without an active profile the only places to be are the onboarding and the picker
@@ -407,6 +413,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     progressState = progressState,
                     commit = ::commit,
                     awardStars = ::awardStars,
+                    recordPace = ::recordPace,
                     stopProgress = stopProgress,
                     hiddenScreens = hiddenScreens,
                     innerPadding = innerPadding

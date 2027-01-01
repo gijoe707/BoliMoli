@@ -112,4 +112,12 @@
     <string name="ui_party_time_up">நேரம் முடிந்தது!</string>
     <string name="ui_party_call">அடுத்ததைச் சொல்</string>
     <string name="ui_party_seconds">%1$d வி.</string>
+    <string name="ui_pace">வாசிப்பு வேகம்</string>
+    <string name="ui_pace_change">நிமிடத்திற்கு %1$d இலிருந்து %2$d சொற்கள்</string>
+    <string name="ui_pace_now">இந்த வாரம் நிமிடத்திற்கு %1$d சொற்கள்</string>
+    <string name="ui_pace_none">அளக்க ஒரு முழுக் கதையை உரக்கப் படியுங்கள்.</string>
+    <string name="ui_plan">இந்த வாரத்தின் 3 நிமிடத் திட்டம்</string>
+    <string name="ui_plan_letters">இந்த எழுத்துகளைப் பயிலுங்கள்:</string>
+    <string name="ui_plan_words">இந்தச் சொற்களை மீண்டும் சொல்லுங்கள்: %1$s</string>
+    <string name="ui_plan_story">பிறகு சேர்ந்து ஒரு கதை படியுங்கள்.</string>
 </resources>

@@ -112,4 +112,12 @@
     <string name="ui_party_time_up">ସମୟ ଶେଷ!</string>
     <string name="ui_party_call">ପରବର୍ତ୍ତୀଟି ଡାକ</string>
     <string name="ui_party_seconds">%1$d ସେ.</string>
+    <string name="ui_pace">ପଢ଼ିବା ବେଗ</string>
+    <string name="ui_pace_change">ମିନିଟରେ %1$d ରୁ %2$d ଶବ୍ଦ</string>
+    <string name="ui_pace_now">ଏହି ସପ୍ତାହରେ ମିନିଟରେ %1$d ଶବ୍ଦ</string>
+    <string name="ui_pace_none">ମାପିବା ପାଇଁ ପୂରା ଗପଟିଏ ବଡ଼ ପାଟିରେ ପଢ଼ନ୍ତୁ।</string>
+    <string name="ui_plan">ଏହି ସପ୍ତାହର 3 ମିନିଟ ଯୋଜନା</string>
+    <string name="ui_plan_letters">ଏହି ଅକ୍ଷରଗୁଡ଼ିକ ଅଭ୍ୟାସ କରନ୍ତୁ:</string>
+    <string name="ui_plan_words">ଏହି ଶବ୍ଦଗୁଡ଼ିକ ପୁଣି କୁହନ୍ତୁ: %1$s</string>
+    <string name="ui_plan_story">ତାପରେ ଏକାଠି ଗପଟିଏ ପଢ଼ନ୍ତୁ।</string>
 </resources>

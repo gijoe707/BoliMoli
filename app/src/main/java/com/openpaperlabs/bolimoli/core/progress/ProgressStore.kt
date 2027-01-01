@@ -38,7 +38,9 @@ data class ProgressState(
     val wordReviews: Map<String, Review> = emptyMap(),
     /** Lessons finished for the first time, in every language, and the weeks whose chest was opened. */
     val lessonsFinished: Int = 0,
-    val chestWeeks: Set<Long> = emptySet()
+    val chestWeeks: Set<Long> = emptySet(),
+    /** Words a minute in stories of this language, see [ReadingPace]. */
+    val readingPace: Map<Long, ReadingPace.Day> = emptyMap()
 ) {
     /** Total stars shown in the header: the sum of the best result of every lesson and activity. */
     val totalStars: Int get() = starsByUnit.values.sum() + activityStars
@@ -322,6 +324,7 @@ class ProgressStore(context: Context, private val profileId: String, private val
             wordReviews = ReviewSchedule.decode(
                 ProgressLogic.decodeCounts(prefs.getString(KEY_WORD_REVIEWS, "") ?: "")
             ),
+            readingPace = ReadingPace.decode(prefs.getString(KEY_PACE, "") ?: ""),
             secondsByEpochDay =
                 if (oldFiles.isEmpty()) ProgressLogic.decodeSeconds(sharedPrefs.getString(KEY_SECONDS, "") ?: "")
                 else ProgressLogic.mergeSeconds(
@@ -353,6 +356,7 @@ class ProgressStore(context: Context, private val profileId: String, private val
             .putString(KEY_CORRECT, encodeCounts(state.correctByUnit))
             .putString(KEY_LETTER_REVIEWS, encodeCounts(ReviewSchedule.encode(state.letterReviews)))
             .putString(KEY_WORD_REVIEWS, ProgressLogic.encodeStars(ReviewSchedule.encode(state.wordReviews)))
+            .putString(KEY_PACE, ReadingPace.encode(state.readingPace))
             .apply()
         sharedPrefs.edit()
             .putInt(KEY_STREAK, state.streakDays)
@@ -384,6 +388,7 @@ class ProgressStore(context: Context, private val profileId: String, private val
         private const val KEY_LETTER_REVIEWS = "letter_reviews"
         private const val KEY_WORD_REVIEWS = "word_reviews"
         private const val KEY_CORRECT = "correct_by_unit"
+        private const val KEY_PACE = "reading_pace"
 
         private fun fileName(profileId: String, languageId: String) = "${LEGACY_PREFS_NAME}_${profileId}_$languageId"
 

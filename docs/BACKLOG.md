@@ -19,3 +19,15 @@ Work carries on around them. The task list is [TASKS.md](TASKS.md).
 - TalkBack, low-end phone and tablet checks.
 - Play Console: speech-pack download from a Play install, promotion to production.
 - Bengali, Assamese and Odia vowel signs on a dotted circle: needs checking on other phones.
+
+## Premium features (PREMIUM_FEATURES.md)
+Features are being built without a paywall. Decide before any of them is released: once shipped free they are
+hard to charge for.
+- Billing, prices, parental gate around purchases, and the INTERNET permission they need.
+- Content that cannot be made up: tongue twisters, riddles, graded story packs, festival bundles, exam-board
+  word lists, studio voices, stroke orders, mouth and tongue pictures.
+- Book About Me: sentence templates need a native writer for each language, because names and animals change
+  the grammar around them.
+- Snap & Read and handwriting photos: on-device text recognition does not cover every script (no Tamil in
+  Google's ML Kit), so a model or service has to be chosen.
+- Cloud sync and classroom mode: need a server, accounts and a privacy decision.

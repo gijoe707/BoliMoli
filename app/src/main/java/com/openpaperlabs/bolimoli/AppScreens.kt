@@ -48,6 +48,7 @@ fun AppScreenContent(
     progressState: State<ProgressState>,
     commit: (ProgressState) -> Unit,
     awardStars: (activityKey: String, stars: Int) -> Unit,
+    recordPace: (words: Int, millis: Long) -> Unit,
     stopProgress: List<ItemProgress>,
     hiddenScreens: Set<AppScreen>,
     innerPadding: PaddingValues
@@ -283,6 +284,8 @@ fun AppScreenContent(
                     readingStats = ReadingStats.decode(storyReadingStats),
                     onReadingStatsChange = { storyReadingStats = it.encode() },
                     onStoryCompleted = { storyId, stars -> awardStars(ActivityKeys.story(storyId), stars) },
+                    // Reads the progress of the moment, so the stars just saved are kept
+                    onPaceMeasured = recordPace,
                     stories = content.stories,
                     hasEnglishText = content.stories.any { story -> story.sentences.any { it.englishTranslation.isNotBlank() } },
                     speechLocale = content.pack.speech.sttLocale,
@@ -444,6 +447,8 @@ fun AppScreenContent(
                 onDailyGoalChange = { commit(progress.copy(dailyGoalMinutes = it)) },
                 currentStreak = streakDays,
                 weeklyMinutes = weeklyMinutes,
+                readingPace = progress.readingPace,
+                missedWords = progress.wordReviews.keys.toList(),
                 onOpenSettings = { currentScreen = AppScreen.SETTINGS },
                 profiles = profiles,
                 activeProfileId = activeProfileId,

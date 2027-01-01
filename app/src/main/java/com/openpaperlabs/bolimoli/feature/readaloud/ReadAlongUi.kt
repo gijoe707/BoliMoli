@@ -150,6 +150,8 @@ fun ReadAlongPlayer(
     onStatsChanged: ((ReadingStats) -> Unit)? = null,
     /** Set for stories: called with the stars earned when the last word is read. */
     onStarsEarned: ((Int) -> Unit)? = null,
+    /** Set for stories: words and time of a story read without "I said it!". */
+    onPaceMeasured: ((words: Int, millis: Long) -> Unit)? = null,
     /** Stories: asked between the last word and the completion card. */
     questions: List<com.openpaperlabs.bolimoli.core.language.PackQuestion> = emptyList(),
     /** Stories: a new page is read to the child first, unless switched off in the settings. */
@@ -252,7 +254,9 @@ fun ReadAlongPlayer(
     LaunchedEffect(controller, controller.finished) {
         if (controller.finished) {
             // Saved straight away, so leaving during the last burst does not lose the stars.
-            latestOnStarsEarned?.invoke(StoryStars.starsFor(controller.words.size, controller.stats()))
+            val stats = controller.stats()
+            latestOnStarsEarned?.invoke(StoryStars.starsFor(controller.words.size, stats))
+            if (stats.selfChecks == 0) onPaceMeasured?.invoke(controller.words.size, stats.activeMillis)
             delay(COMPLETION_DELAY_MS)
             showCompletion = true
         }

@@ -112,4 +112,12 @@
     <string name="ui_party_time_up">वेळ संपली!</string>
     <string name="ui_party_call">पुढचे पुकारा</string>
     <string name="ui_party_seconds">%1$d से.</string>
+    <string name="ui_pace">वाचण्याचा वेग</string>
+    <string name="ui_pace_change">मिनिटाला %1$d वरून %2$d शब्द</string>
+    <string name="ui_pace_now">या आठवड्यात मिनिटाला %1$d शब्द</string>
+    <string name="ui_pace_none">मोजण्यासाठी पूर्ण गोष्ट मोठ्याने वाचा.</string>
+    <string name="ui_plan">या आठवड्याची 3 मिनिटांची योजना</string>
+    <string name="ui_plan_letters">या अक्षरांचा सराव करा:</string>
+    <string name="ui_plan_words">हे शब्द पुन्हा म्हणा: %1$s</string>
+    <string name="ui_plan_story">मग एकत्र एक गोष्ट वाचा.</string>
 </resources>

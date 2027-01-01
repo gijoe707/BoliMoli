@@ -74,6 +74,7 @@ fun ReadAloudScreen(
     onResumeStoryChange: (String) -> Unit = {},
     readingStats: ReadingStats = ReadingStats(),
     onReadingStatsChange: (ReadingStats) -> Unit = {},
+    onPaceMeasured: (words: Int, millis: Long) -> Unit = { _, _ -> },
     onStoryCompleted: (storyId: String, stars: Int) -> Unit = { _, _ -> }
 ) {
     val storyLibrary = stories
@@ -198,6 +199,7 @@ fun ReadAloudScreen(
                 initialStats = readingStats,
                 onStatsChanged = onReadingStatsChange,
                 onStarsEarned = { stars -> onStoryCompleted(selectedStory!!.id, stars) },
+                onPaceMeasured = onPaceMeasured,
                 questions = selectedStory!!.questions,
                 listenFirst = true,
                 onOpenLesson = onOpenLesson,

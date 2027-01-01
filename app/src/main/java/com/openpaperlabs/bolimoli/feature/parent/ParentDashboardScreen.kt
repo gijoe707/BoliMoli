@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
+import com.openpaperlabs.bolimoli.core.progress.ReadingPace
 import com.openpaperlabs.bolimoli.ui.nav.languageName
 import com.openpaperlabs.bolimoli.ui.nav.LocalLearningLanguageId
 import com.openpaperlabs.bolimoli.R
@@ -62,6 +63,8 @@ fun ParentDashboardScreen(
     onDailyGoalChange: (Int) -> Unit,
     currentStreak: Int,
     weeklyMinutes: List<Int> = List(7) { 0 },
+    readingPace: Map<Long, ReadingPace.Day> = emptyMap(),
+    missedWords: List<String> = emptyList(),
     onOpenSettings: () -> Unit = {},
     profiles: List<ChildProfile> = emptyList(),
     activeProfileId: String? = null,
@@ -182,6 +185,8 @@ fun ParentDashboardScreen(
 
                 val goalPercent = (minutesLearnedToday * 100 / dailyGoalMinutes.coerceAtLeast(1)).coerceAtMost(100)
                 WeeklyPracticeCard(minutesLearnedToday, dailyGoalMinutes, goalPercent, weeklyMinutes)
+
+                InsightsCard(readingPace, weakSounds, missedWords, onOpenLesson)
 
                 WeakSoundsCard(weakSounds, onOpenLesson)
 

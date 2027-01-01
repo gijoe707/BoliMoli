@@ -112,4 +112,12 @@
     <string name="ui_party_time_up">Time is up!</string>
     <string name="ui_party_call">Call the next</string>
     <string name="ui_party_seconds">%1$d s</string>
+    <string name="ui_pace">Reading speed</string>
+    <string name="ui_pace_change">From %1$d to %2$d words a minute</string>
+    <string name="ui_pace_now">%1$d words a minute this week</string>
+    <string name="ui_pace_none">Read a whole story aloud to measure it.</string>
+    <string name="ui_plan">This week’s 3-minute plan</string>
+    <string name="ui_plan_letters">Practise these letters:</string>
+    <string name="ui_plan_words">Say these words again: %1$s</string>
+    <string name="ui_plan_story">Then read one story together.</string>
 </resources>
