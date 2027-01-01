@@ -151,4 +151,9 @@
     <string name="ui_together_off">ନାହିଁ</string>
     <string name="ui_together_minutes">%d ମିନିଟ୍</string>
     <string name="ui_together_progress">ଏହି ସପ୍ତାହରେ ମିଶି: %1$d / %2$d ମିନିଟ୍</string>
+    <string name="ui_bed">ଶୋଇବା ବେଳ</string>
+    <string name="ui_bed_hint">ଉଷୁମ, ମଳିନ ପରଦା ଓ ଧୀର କଥା। ସମୟ ସରିଲେ ଆପ୍ ଶୁଭ ରାତ୍ରି କହିବ।</string>
+    <string name="ui_bed_stop">ଶୋଇବା ବେଳ ବନ୍ଦ</string>
+    <string name="ui_bed_night">ଶୁଭ ରାତ୍ରି</string>
+    <string name="ui_bed_wake">ବଡ଼ମାନେ: ଉଠାଇବାକୁ ଦାବି ଧରନ୍ତୁ</string>
 </resources>

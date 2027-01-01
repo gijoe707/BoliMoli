@@ -151,4 +151,9 @@
     <string name="ui_together_off">இல்லை</string>
     <string name="ui_together_minutes">%d நிமிடம்</string>
     <string name="ui_together_progress">இந்த வாரம் சேர்ந்து: %1$d / %2$d நிமிடம்</string>
+    <string name="ui_bed">உறங்கும் நேரம்</string>
+    <string name="ui_bed_hint">மெல்லிய இதமான திரையும் மெதுவான பேச்சும். நேரம் முடிந்ததும் செயலி இனிய இரவு சொல்லும்.</string>
+    <string name="ui_bed_stop">உறங்கும் நேரத்தை நிறுத்து</string>
+    <string name="ui_bed_night">இனிய இரவு</string>
+    <string name="ui_bed_wake">பெரியவர்கள்: எழுப்ப அழுத்திப் பிடிக்கவும்</string>
 </resources>

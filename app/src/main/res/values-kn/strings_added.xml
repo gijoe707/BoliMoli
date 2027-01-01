@@ -151,4 +151,9 @@
     <string name="ui_together_off">ಇಲ್ಲ</string>
     <string name="ui_together_minutes">%d ನಿಮಿಷ</string>
     <string name="ui_together_progress">ಈ ವಾರ ಒಟ್ಟಿಗೆ: %1$d / %2$d ನಿಮಿಷ</string>
+    <string name="ui_bed">ಮಲಗುವ ಸಮಯ</string>
+    <string name="ui_bed_hint">ಬೆಚ್ಚನೆಯ ಮಂದ ಪರದೆ ಮತ್ತು ನಿಧಾನ ಮಾತು. ಸಮಯ ಮುಗಿದಾಗ ಆ್ಯಪ್ ಶುಭ ರಾತ್ರಿ ಹೇಳುತ್ತದೆ.</string>
+    <string name="ui_bed_stop">ಮಲಗುವ ಸಮಯ ನಿಲ್ಲಿಸಿ</string>
+    <string name="ui_bed_night">ಶುಭ ರಾತ್ರಿ</string>
+    <string name="ui_bed_wake">ಹಿರಿಯರು: ಎಬ್ಬಿಸಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ</string>
 </resources>

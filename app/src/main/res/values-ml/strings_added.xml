@@ -151,4 +151,9 @@
     <string name="ui_together_off">ഒന്നുമില്ല</string>
     <string name="ui_together_minutes">%d മിനിറ്റ്</string>
     <string name="ui_together_progress">ഈ ആഴ്ച ഒരുമിച്ച്: %1$d / %2$d മിനിറ്റ്</string>
+    <string name="ui_bed">ഉറങ്ങാൻ സമയം</string>
+    <string name="ui_bed_hint">ഇളം ചൂടുള്ള മങ്ങിയ സ്ക്രീനും പതുക്കെയുള്ള സംസാരവും. സമയം തീരുമ്പോൾ ആപ്പ് ശുഭരാത്രി പറയും.</string>
+    <string name="ui_bed_stop">ഉറക്കസമയം നിർത്തുക</string>
+    <string name="ui_bed_night">ശുഭരാത്രി</string>
+    <string name="ui_bed_wake">മുതിർന്നവർ: ഉണർത്താൻ അമർത്തിപ്പിടിക്കുക</string>
 </resources>

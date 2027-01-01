@@ -151,4 +151,9 @@
     <string name="ui_together_off">లేదు</string>
     <string name="ui_together_minutes">%d నిమిషాలు</string>
     <string name="ui_together_progress">ఈ వారం కలిసి: %1$d / %2$d నిమిషాలు</string>
+    <string name="ui_bed">నిద్ర వేళ</string>
+    <string name="ui_bed_hint">వెచ్చని మసక తెర, నెమ్మది మాటలు. సమయం అయ్యాక యాప్ శుభరాత్రి చెబుతుంది.</string>
+    <string name="ui_bed_stop">నిద్ర వేళ ఆపండి</string>
+    <string name="ui_bed_night">శుభరాత్రి</string>
+    <string name="ui_bed_wake">పెద్దలు: లేపడానికి నొక్కి పట్టండి</string>
 </resources>

@@ -151,4 +151,9 @@
     <string name="ui_together_off">নাই</string>
     <string name="ui_together_minutes">%d মিনিট</string>
     <string name="ui_together_progress">এই সপ্তাহত একেলগে: %1$d / %2$d মিনিট</string>
+    <string name="ui_bed">শোৱাৰ সময়</string>
+    <string name="ui_bed_hint">উমাল, ম্লান পৰ্দা আৰু লাহে কথা। সময় শেষ হ\'লে এপে শুভৰাত্ৰি ক\'ব।</string>
+    <string name="ui_bed_stop">শোৱাৰ সময় বন্ধ</string>
+    <string name="ui_bed_night">শুভৰাত্ৰি</string>
+    <string name="ui_bed_wake">ডাঙৰে: জগাবলৈ টিপি ধৰক</string>
 </resources>

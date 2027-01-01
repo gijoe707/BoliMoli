@@ -216,6 +216,8 @@ fun ParentDashboardScreen(
 
                 FamilyVoiceCard()
 
+                BedtimeCard()
+
                 KidsButton(
                     label = stringResource(R.string.ui_settings),
                     onClick = onOpenSettings,

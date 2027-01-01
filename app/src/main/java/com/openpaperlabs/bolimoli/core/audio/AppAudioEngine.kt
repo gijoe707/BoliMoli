@@ -1,6 +1,7 @@
 package com.openpaperlabs.bolimoli.core.audio
 
 import com.openpaperlabs.bolimoli.core.settings.AppSettings
+import com.openpaperlabs.bolimoli.core.settings.Bedtime
 import android.content.Context
 import android.os.Bundle
 import android.os.Handler
@@ -71,7 +72,7 @@ class AppAudioEngine(
     private var chantRate: Float? = null
 
     /** The speed chosen on the settings page. */
-    private fun usualRate() = NORMAL_RATE * AppSettings.speed.factor
+    private fun usualRate() = NORMAL_RATE * AppSettings.speed.factor * Bedtime.speechRate
 
     /** Run when this engine is about to speak, so that another voice can fall silent. */
     var onSpeak: (() -> Unit)? = null

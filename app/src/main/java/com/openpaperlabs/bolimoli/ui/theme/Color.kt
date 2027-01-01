@@ -143,3 +143,8 @@ val SkyHarvestMid = Color(0xFFFFEFC0)
 val RainDrop = Color(0x995B8FC9)
 val LanternGlow = Color(0xFFFF8A3D)
 val LanternCap = Color(0xFF8A3A12)
+
+// Bedtime: a warm shade over every screen, and the night behind "good night"
+val BedtimeShade = Color(0x4D3A1600)
+val NightSky = Color(0xFF1B1A3A)
+val NightText = Color(0xFFF5E9D0)

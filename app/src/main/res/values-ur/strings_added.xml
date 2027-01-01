@@ -151,4 +151,9 @@
     <string name="ui_together_off">کوئی نہیں</string>
     <string name="ui_together_minutes">%d منٹ</string>
     <string name="ui_together_progress">اس ہفتے مل کر: %1$d / %2$d منٹ</string>
+    <string name="ui_bed">سونے کا وقت</string>
+    <string name="ui_bed_hint">گرم مدھم اسکرین اور دھیمی آواز۔ وقت پورا ہونے پر ایپ شب بخیر کہے گی۔</string>
+    <string name="ui_bed_stop">سونے کا وقت ختم کریں</string>
+    <string name="ui_bed_night">شب بخیر</string>
+    <string name="ui_bed_wake">بڑے: جگانے کے لیے دبا کر رکھیں</string>
 </resources>

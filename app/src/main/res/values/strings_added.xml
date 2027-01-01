@@ -151,4 +151,9 @@
     <string name="ui_together_off">None</string>
     <string name="ui_together_minutes">%d minutes</string>
     <string name="ui_together_progress">Together this week: %1$d of %2$d minutes</string>
+    <string name="ui_bed">Bedtime</string>
+    <string name="ui_bed_hint">A warm, dim screen and slower speech. When the time is up, the app says good night.</string>
+    <string name="ui_bed_stop">End bedtime</string>
+    <string name="ui_bed_night">Good night</string>
+    <string name="ui_bed_wake">Grown-ups: press and hold to wake</string>
 </resources>

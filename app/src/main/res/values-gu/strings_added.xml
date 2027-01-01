@@ -151,4 +151,9 @@
     <string name="ui_together_off">કોઈ નહીં</string>
     <string name="ui_together_minutes">%d મિનિટ</string>
     <string name="ui_together_progress">આ અઠવાડિયે સાથે: %1$d / %2$d મિનિટ</string>
+    <string name="ui_bed">ઊંઘવાનો સમય</string>
+    <string name="ui_bed_hint">હૂંફાળી, ઝાંખી સ્ક્રીન અને ધીમો અવાજ. સમય પૂરો થાય ત્યારે ઍપ શુભ રાત્રિ કહેશે.</string>
+    <string name="ui_bed_stop">ઊંઘવાનો સમય બંધ</string>
+    <string name="ui_bed_night">શુભ રાત્રિ</string>
+    <string name="ui_bed_wake">મોટા: જગાડવા દબાવી રાખો</string>
 </resources>

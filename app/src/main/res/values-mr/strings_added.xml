@@ -151,4 +151,9 @@
     <string name="ui_together_off">नाही</string>
     <string name="ui_together_minutes">%d मिनिटे</string>
     <string name="ui_together_progress">या आठवड्यात मिळून: %1$d / %2$d मिनिटे</string>
+    <string name="ui_bed">झोपण्याची वेळ</string>
+    <string name="ui_bed_hint">उबदार, मंद स्क्रीन आणि सावकाश बोलणे. वेळ संपल्यावर ॲप शुभ रात्री म्हणेल.</string>
+    <string name="ui_bed_stop">झोपण्याची वेळ बंद करा</string>
+    <string name="ui_bed_night">शुभ रात्री</string>
+    <string name="ui_bed_wake">मोठ्यांनी: उठवण्यासाठी दाबून धरा</string>
 </resources>

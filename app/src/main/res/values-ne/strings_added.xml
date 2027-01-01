@@ -151,4 +151,9 @@
     <string name="ui_together_off">छैन</string>
     <string name="ui_together_minutes">%d मिनेट</string>
     <string name="ui_together_progress">यो हप्ता मिलेर: %1$d / %2$d मिनेट</string>
+    <string name="ui_bed">सुत्ने बेला</string>
+    <string name="ui_bed_hint">न्यानो, मधुरो पर्दा र बिस्तारै बोली। समय सकिएपछि एपले शुभ रात्रि भन्छ।</string>
+    <string name="ui_bed_stop">सुत्ने बेला बन्द</string>
+    <string name="ui_bed_night">शुभ रात्रि</string>
+    <string name="ui_bed_wake">ठूलाले: ब्युँझाउन थिचिराख्नुहोस्</string>
 </resources>

@@ -151,4 +151,9 @@
     <string name="ui_together_off">নেই</string>
     <string name="ui_together_minutes">%d মিনিট</string>
     <string name="ui_together_progress">এই সপ্তাহে একসঙ্গে: %1$d / %2$d মিনিট</string>
+    <string name="ui_bed">ঘুমের সময়</string>
+    <string name="ui_bed_hint">উষ্ণ, আবছা পর্দা আর ধীর কথা। সময় শেষ হলে অ্যাপ শুভরাত্রি বলবে।</string>
+    <string name="ui_bed_stop">ঘুমের সময় বন্ধ</string>
+    <string name="ui_bed_night">শুভরাত্রি</string>
+    <string name="ui_bed_wake">বড়রা: জাগাতে চেপে ধরুন</string>
 </resources>

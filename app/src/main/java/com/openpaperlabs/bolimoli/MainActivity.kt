@@ -279,8 +279,9 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
         )
     }
     // Music is allowed only if the parent setting is on AND the child has not muted it
-    LaunchedEffect(musicEnabled, sessionMuted, backgroundMusic) {
-        backgroundMusic?.setAllowed(musicEnabled && !sessionMuted)
+    val bedtimeAsleep = com.openpaperlabs.bolimoli.core.settings.Bedtime.asleep
+    LaunchedEffect(musicEnabled, sessionMuted, bedtimeAsleep, backgroundMusic) {
+        backgroundMusic?.setAllowed(musicEnabled && !sessionMuted && !bedtimeAsleep)
         BoliSoundFx.muted = sessionMuted
     }
 
@@ -428,5 +429,6 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
     } // ModalNavigationDrawer
             }
         }
+        com.openpaperlabs.bolimoli.feature.parent.BedtimeLayer()
     }
 }
