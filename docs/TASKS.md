@@ -438,8 +438,9 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
   - *Verify:* Inspect English, Tamil, Hindi, and Urdu screenshots side by side—English visibly renders rounded Nunito everywhere, Tamil renders Noto Sans Tamil / Baloo Thambi 2, and non-Tamil scripts render cleanly.
   - *Seen on a phone 2027-01-01: Tamil and Latin both render correctly in onboarding, home, letters, lesson, stories, drawer and dashboard.*
 
-- [ ] **Expand Material 3 color hierarchy & retire stock Material hexes** (`ui/theme/Theme.kt`, `ui/theme/Color.kt`)
+- [x] **Expand Material 3 color hierarchy & retire stock Material hexes** (`ui/theme/Theme.kt`, `ui/theme/Color.kt`)
   - *Fix:* Assign distinct brand roles (`primary` = deep iris-violet `BoliPurple`, `secondary` = warm lagoon teal for calm progress/info, `tertiary` = sunlit marigold/saffron for stars/highlights). Replace generic Material hexes (`#C8E6C9`, `#FFCDD2`, `#F0F0F0`, `#E0E0E0`, `#BDBDBD`, `#90CAF9`, `#F5F5F5`, `#616161`) with warm, paper-tinted pastels and ink tones matching the storybook palette. Verify WCAG AA contrast (≥ 4.5:1 body, ≥ 3:1 large text/icons).
+  - *Teal secondary and marigold tertiary; the stock greys, greens, reds and blues are now warm tints; a contrast test covers the main text pairs (not every pair in the app). Word drawings keep their own colours.*
 
 - [ ] **Create one signature tactile elevation & surface system** (`ui/theme/KidsUi.kt`)
   - *Fix:* Define reusable surface tokens (`Canvas / Card / Raised / Sheet`) with consistent 20–24 dp corners, subtle 1 dp hairline tinted borders, warm soft-tinted shadows (not harsh grey/black drop shadows), and spring press-down (`scale 0.97f` + lip compression + subtle `TextHandleMove` haptic). Replace stock `Card`, `AlertDialog`, `OutlinedButton`, and flat `Surface` defaults across `ParentDashboardScreen`, `LicensesScreen`, `CustomTextReaderScreen`, and dialogs.
