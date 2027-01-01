@@ -126,4 +126,10 @@
     <string name="ui_sky_monsoon">ಮಳೆ</string>
     <string name="ui_sky_lanterns">ಗೂಡುದೀಪ</string>
     <string name="ui_sky_harvest">ಸುಗ್ಗಿ</string>
+    <string name="ui_place">ಎಲ್ಲಿಂದ ಶುರು</string>
+    <string name="ui_place_hint">ಕೆಲವು ಅಕ್ಷರ ತಿಳಿದ ಮಗುವಿಗೆ ಚಿಕ್ಕ ಆಲಿಸುವ ಪರೀಕ್ಷೆ. ಇದು ಯಾವುದನ್ನೂ ಕಲಿತದ್ದೆಂದು ಗುರುತಿಸುವುದಿಲ್ಲ.</string>
+    <string name="ui_place_start">ಪರೀಕ್ಷೆ ಶುರು</string>
+    <string name="ui_place_question">ಪ್ರಶ್ನೆ %1$d / %2$d</string>
+    <string name="ui_place_unsure">ಖಚಿತವಿಲ್ಲ</string>
+    <string name="ui_place_result">ಮುಂದೆ ಕಲಿಯಲು:</string>
 </resources>

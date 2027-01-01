@@ -126,4 +126,10 @@
     <string name="ui_sky_monsoon">वर्षा</string>
     <string name="ui_sky_lanterns">लालटिन</string>
     <string name="ui_sky_harvest">बाली</string>
+    <string name="ui_place">कहाँबाट सुरु गर्ने</string>
+    <string name="ui_place_hint">केही अक्षर चिन्ने बच्चाका लागि सुन्ने सानो जाँच। यसले केही पनि सिकेको मान्दैन।</string>
+    <string name="ui_place_start">जाँच सुरु गर्नुहोस्</string>
+    <string name="ui_place_question">प्रश्न %1$d / %2$d</string>
+    <string name="ui_place_unsure">थाहा छैन</string>
+    <string name="ui_place_result">अब सिक्न सकिने:</string>
 </resources>

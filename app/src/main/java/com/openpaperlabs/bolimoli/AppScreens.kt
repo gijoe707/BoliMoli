@@ -438,6 +438,7 @@ fun AppScreenContent(
                     lessonReturnScreen = AppScreen.PARENT_DASHBOARD
                     currentScreen = AppScreen.LESSON
                 },
+                speech = content.pack.speech,
                 completedUnitIds = completedUnitIds,
                 starsByUnit = progress.starsByUnit,
                 attemptsByUnit = progress.attemptsByUnit,

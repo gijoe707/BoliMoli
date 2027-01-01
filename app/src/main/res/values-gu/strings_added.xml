@@ -126,4 +126,10 @@
     <string name="ui_sky_monsoon">વરસાદ</string>
     <string name="ui_sky_lanterns">ફાનસ</string>
     <string name="ui_sky_harvest">લણણી</string>
+    <string name="ui_place">ક્યાંથી શરૂ કરવું</string>
+    <string name="ui_place_hint">થોડા અક્ષર જાણતા બાળક માટે સાંભળવાની ટૂંકી તપાસ. તેમાં કંઈ શીખેલું ગણાતું નથી.</string>
+    <string name="ui_place_start">તપાસ શરૂ કરો</string>
+    <string name="ui_place_question">પ્રશ્ન %1$d / %2$d</string>
+    <string name="ui_place_unsure">ખાતરી નથી</string>
+    <string name="ui_place_result">હવે આ શીખી શકાય:</string>
 </resources>

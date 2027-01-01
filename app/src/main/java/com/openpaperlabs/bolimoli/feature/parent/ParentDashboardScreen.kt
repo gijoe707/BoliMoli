@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
+import com.openpaperlabs.bolimoli.core.language.SpeechMetadata
 import com.openpaperlabs.bolimoli.core.progress.ReadingPace
 import com.openpaperlabs.bolimoli.ui.nav.languageName
 import com.openpaperlabs.bolimoli.ui.nav.LocalLearningLanguageId
@@ -54,6 +55,7 @@ import com.openpaperlabs.bolimoli.ui.theme.KidsTamil
 fun ParentDashboardScreen(
     onBack: () -> Unit,
     onOpenLesson: (String) -> Unit,
+    speech: SpeechMetadata,
     completedUnitIds: Set<String>,
     starsByUnit: Map<String, Int> = emptyMap(),
     attemptsByUnit: Map<String, Int> = emptyMap(),
@@ -81,7 +83,10 @@ fun ParentDashboardScreen(
     val activeProfile = profiles.firstOrNull { it.id == activeProfileId }
     val profileName = activeProfile?.name ?: "—"
 
-    val units = LocalCurriculum.current.units
+    val curriculum = LocalCurriculum.current
+    val units = curriculum.units
+    // Plain vowels and consonants: what a placement question can ask by ear
+    val placementLetters = remember(curriculum) { curriculum.vowelsPage + curriculum.families.map { it.mei } }
 
     // Generate mastery grid dynamically based on actual completedUnitIds and starsByUnit
     val allMasteryGrid = remember(units, completedUnitIds, starsByUnit, attemptsByUnit, correctByUnit) {
@@ -191,6 +196,8 @@ fun ParentDashboardScreen(
                 WeakSoundsCard(weakSounds, onOpenLesson)
 
                 MasteryMapCard(allMasteryGrid, onOpenLesson)
+
+                PlacementCard(placementLetters, completedUnitIds, speech, onOpenLesson)
 
                 PrintablesCard(
                     grid = allMasteryGrid,

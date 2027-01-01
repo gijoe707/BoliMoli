@@ -126,4 +126,10 @@
     <string name="ui_sky_monsoon">বৃষ্টি</string>
     <string name="ui_sky_lanterns">ফানুস</string>
     <string name="ui_sky_harvest">ফসল</string>
+    <string name="ui_place">কোথা থেকে শুরু</string>
+    <string name="ui_place_hint">যে শিশু কিছু অক্ষর চেনে, তার জন্য শোনার ছোট পরীক্ষা। এতে কিছুই শেখা বলে ধরা হয় না।</string>
+    <string name="ui_place_start">পরীক্ষা শুরু</string>
+    <string name="ui_place_question">প্রশ্ন %1$d / %2$d</string>
+    <string name="ui_place_unsure">নিশ্চিত নই</string>
+    <string name="ui_place_result">এবার শেখা যায়:</string>
 </resources>

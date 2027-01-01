@@ -126,4 +126,10 @@
     <string name="ui_sky_monsoon">Rainy</string>
     <string name="ui_sky_lanterns">Lanterns</string>
     <string name="ui_sky_harvest">Harvest</string>
+    <string name="ui_place">Where to start</string>
+    <string name="ui_place_hint">A short listening check for a child who already knows some letters. It does not mark anything as learned.</string>
+    <string name="ui_place_start">Start the check</string>
+    <string name="ui_place_question">Question %1$d of %2$d</string>
+    <string name="ui_place_unsure">Not sure</string>
+    <string name="ui_place_result">Ready to learn next:</string>
 </resources>
