@@ -43,6 +43,11 @@ android {
         }
     }
 
+    // Android calls that only write the log do nothing in unit tests
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true

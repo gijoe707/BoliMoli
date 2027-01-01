@@ -4,11 +4,15 @@ import com.openpaperlabs.bolimoli.R
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit
 import com.openpaperlabs.bolimoli.core.audio.TamilSpeechText
+import com.openpaperlabs.bolimoli.core.text.LetterSplitter
 import java.text.Normalizer
 import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
 import com.openpaperlabs.bolimoli.core.text.TamilTransliteration
@@ -24,7 +28,7 @@ sealed interface SpeechState {
     object Idle : SpeechState
     object Listening : SpeechState
     object Processing : SpeechState
-    data class Recognized(val candidates: List<String>, val topMatch: String, val confidence: Float) : SpeechState
+    data class Recognized(val candidates: List<String>, val topMatch: String, val confidence: Float?) : SpeechState
     data class Error(val message: String) : SpeechState
 }
 
@@ -59,15 +63,23 @@ class SpeechRecognizerEngine(
         } else if (SpeechRecognizer.isRecognitionAvailable(context)) {
             createRecognizer()
         } else {
-            onStateChanged(SpeechState.Error(context.getString(R.string.ui_speech_unavailable)))
+            // Not from inside the constructor: the caller does not hold the engine yet
+            Handler(Looper.getMainLooper()).post {
+                onStateChanged(SpeechState.Error(context.getString(R.string.ui_speech_unavailable)))
+            }
         }
     }
 
-    private fun createRecognizer() {
+    /** False if the phone could not make a recognizer. */
+    private fun createRecognizer(): Boolean = try {
         val (recognizer, isOnDevice) = OnDeviceSpeech.create(context, localeTag)
         recognizer.setRecognitionListener(this)
         speechRecognizer = recognizer
         onDevice = isOnDevice
+        true
+    } catch (e: Exception) {
+        Log.w(TAG, "no recognizer for $localeTag", e)
+        false
     }
 
     fun startListening() {
@@ -111,6 +123,7 @@ class SpeechRecognizerEngine(
             isListening = true
             onStateChanged(SpeechState.Listening)
         } catch (e: Exception) {
+            Log.w(TAG, "startListening failed", e)
             onStateChanged(SpeechState.Error(context.getString(R.string.ui_mic_unavailable)))
         }
     }
@@ -162,7 +175,9 @@ class SpeechRecognizerEngine(
             cancelModel()
             try {
                 speechRecognizer?.stopListening()
-            } catch (_: Exception) {}
+            } catch (e: Exception) {
+                Log.w(TAG, "stopListening failed", e)
+            }
             isListening = false
             onStateChanged(SpeechState.Idle)
         }
@@ -172,7 +187,9 @@ class SpeechRecognizerEngine(
         cancelModel()
         try {
             speechRecognizer?.destroy()
-        } catch (_: Exception) {}
+        } catch (e: Exception) {
+            Log.w(TAG, "destroy failed", e)
+        }
         speechRecognizer = null
     }
 
@@ -192,8 +209,8 @@ class SpeechRecognizerEngine(
         if (onDevice && speechRecognizer != null && OnDeviceSpeech.isLanguageError(error)) {
             OnDeviceSpeech.refuse(localeTag)
             destroy()
-            createRecognizer()
-            startListening()
+            if (createRecognizer()) startListening()
+            else onStateChanged(SpeechState.Error(context.getString(R.string.ui_speech_unavailable)))
             return
         }
         val message = when (error) {
@@ -216,7 +233,7 @@ class SpeechRecognizerEngine(
         val scores = results?.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES)
 
         val topMatch = matches.firstOrNull() ?: ""
-        val confidence = scores?.firstOrNull() ?: 0.8f
+        val confidence = scores?.firstOrNull() // null: the recognizer did not say
 
         speechLog(TAG) { "onResults: candidates=$matches, scores=${scores?.toList()}" }
 
@@ -293,10 +310,10 @@ class SpeechRecognizerEngine(
             if (candidates.isEmpty()) return false
 
             val target = Normalizer.normalize(unit.text.trim(), Normalizer.Form.NFC)
-            val tamilForms = acceptedTamilForms(target)
+            val ownForms = acceptedOwnForms(target)
             val latinForms = acceptedLatinForms(unit)
 
-            speechLog(TAG) { "isIsolatedSoundMatch: target='$target' tamilForms=$tamilForms latinForms=$latinForms" }
+            speechLog(TAG) { "isIsolatedSoundMatch: target='$target' ownForms=$ownForms latinForms=$latinForms" }
             speechLog(TAG) { "  candidates: $candidates" }
 
             for (cand in candidates) {
@@ -306,7 +323,7 @@ class SpeechRecognizerEngine(
                     speechLog(TAG) { "  reject (too many tokens, looks like a phrase): '$cand'" }
                     continue
                 }
-                if (tokens.all { isSingleSoundToken(it, tamilForms, latinForms) }) {
+                if (tokens.all { isSingleSoundToken(it, ownForms, latinForms) }) {
                     speechLog(TAG) { "  MATCH isolated sound: '$cand' tokens=$tokens" }
                     return true
                 }
@@ -332,9 +349,9 @@ class SpeechRecognizerEngine(
 
         /**
          * Lenient fallback rules:
-         * 1. first Tamil grapheme of any word equals the target
+         * 1. first letter of any word equals the target
          * 2. candidate/word equals the unit's keyword or one of its starting words
-         * 3. a word contains an explicit vowel sign equal to the target vowel (UYIR, except அ)
+         * 3. Tamil only: a word contains an explicit vowel sign equal to the target vowel (UYIR, except அ)
          * 4. transliteration prefix match and phonetic approximations
          */
         private fun isLenientSoundMatch(candidates: List<String>, unit: PhonicsUnit): Boolean {
@@ -349,6 +366,9 @@ class SpeechRecognizerEngine(
                 Normalizer.normalize(it.wordTamil, Normalizer.Form.NFC)
             }.toSet()
             val startingWordsEnglish = unit.startingWords.map { it.wordEnglish.lowercase() }.toSet()
+
+            // The letter rules below (signs, transliteration) are written for Tamil only
+            val tamil = isTamil(targetText)
 
             for (cand in candidates) {
                 val candStr = Normalizer.normalize(cand.trim(), Normalizer.Form.NFC)
@@ -367,12 +387,12 @@ class SpeechRecognizerEngine(
                     if (wordNfc == keywordTamil || wordLower == keywordEnglish
                         || wordNfc in startingWordsTamil || wordLower in startingWordsEnglish) return true
 
-                    val wordGraphemes = TamilTextSegmenter.segmentGraphemes(wordNfc)
-                    val firstGrapheme = wordGraphemes.firstOrNull()?.text
-                    if (firstGrapheme != null && firstGrapheme == targetText) return true
+                    if (letters(wordNfc).firstOrNull() == targetText) return true
 
                     if (isPhoneticApprox(wordLower, targetTranslit)) return true
 
+                    if (!tamil) continue
+                    val wordGraphemes = TamilTextSegmenter.segmentGraphemes(wordNfc)
                     val wordTranslit = TamilTransliteration.transliterateWord(wordGraphemes).lowercase()
                     if (isStrictTransliterationMatch(wordTranslit, targetTranslit)) return true
 
@@ -404,10 +424,10 @@ class SpeechRecognizerEngine(
 
         private fun isPhoneticApprox(candLower: String, targetTranslit: String): Boolean {
             return when (targetTranslit) {
-                "a"   -> candLower in setOf("a", "ah", "uh", "aah", "um", "and")
+                "a"   -> candLower in setOf("a", "ah", "uh", "aah")
                 "aa"  -> candLower in setOf("aa", "aah", "ah ah", "aw")
                 "k"   -> candLower in setOf("k", "ik", "kk", "kay")
-                "ka"  -> candLower in setOf("ka", "kah", "car", "k")
+                "ka"  -> candLower in setOf("ka", "kah", "k")
                 else  -> false
             }
         }
@@ -425,20 +445,30 @@ class SpeechRecognizerEngine(
             return cleaned.split(WHITESPACE_REGEX).filter { it.isNotEmpty() }
         }
 
+        private fun isTamil(text: String) = text.any { it in '\u0B80'..'\u0BFF' }
+
+        /** The letters of [text], split by the rules of its script. */
+        private fun letters(text: String): List<String> =
+            if (isTamil(text)) TamilTextSegmenter.segmentGraphemes(text).map { it.text } else LetterSplitter.split(text)
+
         /**
-         * Tamil graphemes that count as "the target sound".
+         * Letters of the taught script that count as "the target sound".
          *  - the target itself
-         *  - for a consonant with pulli ("க்") also the bare stem ("க"): that is how the recognizer writes a spoken "k"
-         *  - for a bare consonant stem ("க") also its pulli form ("க்")
+         *  - for a consonant without its vowel ("क्", "க்") also the bare stem: that is how a recognizer writes it
+         *  - Tamil: the carrier vowel of a lone mei, and for a bare stem ("க") its pulli form ("க்")
          */
-        private fun acceptedTamilForms(target: String): Set<String> {
+        private fun acceptedOwnForms(target: String): Set<String> {
             val forms = mutableSetOf(target)
-            if (target.endsWith(TamilTextSegmenter.PULLI)) {
-                forms += target.removeSuffix(TamilTextSegmenter.PULLI)
-                // A lone mei is taught (and spoken by the TTS) with a vowel in front: "ல்" is said "இல்".
-                forms += TamilSpeechText.CARRIER_VOWEL
-            } else if (target in TamilTextSegmenter.ALL_CONSONANT_STEMS) {
-                forms += target + TamilTextSegmenter.PULLI
+            if (isTamil(target)) {
+                if (target.endsWith(TamilTextSegmenter.PULLI)) {
+                    forms += target.removeSuffix(TamilTextSegmenter.PULLI)
+                    // A lone mei is taught (and spoken by the TTS) with a vowel in front: "ல்" is said "இல்".
+                    forms += TamilSpeechText.CARRIER_VOWEL
+                } else if (target in TamilTextSegmenter.ALL_CONSONANT_STEMS) {
+                    forms += target + TamilTextSegmenter.PULLI
+                }
+            } else if (target.length > 1 && target.last() in LetterSplitter.VIRAMAS) {
+                forms += target.dropLast(1)
             }
             return forms
         }
@@ -461,17 +491,15 @@ class SpeechRecognizerEngine(
 
         private fun isSingleSoundToken(
             token: String,
-            tamilForms: Set<String>,
+            ownForms: Set<String>,
             latinForms: Set<String>
         ): Boolean {
             // Any script but Latin: Tamil, Devanagari, Arabic, Ol Chiki ...
             val isOwnScript = token.any { it.isLetter() && Character.UnicodeScript.of(it.code) != Character.UnicodeScript.LATIN }
             if (isOwnScript) {
                 // e.g. "அ", "அஅ" (elongated / repeated). Every grapheme must be the target sound.
-                val graphemes = TamilTextSegmenter.segmentGraphemes(token)
-                return graphemes.isNotEmpty() &&
-                        graphemes.size <= MAX_REPEATS &&
-                        graphemes.all { it.text in tamilForms }
+                val heard = letters(token)
+                return heard.isNotEmpty() && heard.size <= MAX_REPEATS && heard.all { it in ownForms }
             }
             // Latin: "aaaa" (stretched sound) is collapsed to "aa" before comparing
             val collapsed = token.replace(ELONGATION_REGEX, "$1$1")
@@ -479,60 +507,12 @@ class SpeechRecognizerEngine(
         }
 
         /**
-         * Evaluates speech candidates against target PhonicsUnit (text, transliteration, keywords).
-         */
-        fun isUnitMatch(candidates: List<String>, unit: PhonicsUnit): Boolean {
-            if (candidates.isEmpty()) return false
-
-            val targetText = unit.text.trim()
-            val targetTransliteration = unit.transliteration.trim().lowercase()
-            val keywordTamil = unit.keywordTamil.trim()
-            val keywordEnglish = unit.keywordEnglish.trim().lowercase()
-
-            for (cand in candidates) {
-                val candidateStr = cand.trim()
-                val candidateLower = candidateStr.lowercase()
-
-                // 1. Direct text or transliteration match
-                if (candidateStr == targetText || candidateLower == targetTransliteration) {
-                    return true
-                }
-
-                // 2. Transliterated candidate match
-                val candGraphemes = TamilTextSegmenter.segmentGraphemes(candidateStr)
-                val candTransliterated = TamilTransliteration.transliterateWord(candGraphemes).lowercase()
-                if (candTransliterated == targetTransliteration) {
-                    return true
-                }
-
-                // 3. Keyword match (e.g. "அன்னம்" or "swan" for 'அ', "ஆடு" or "goat" for 'ஆ')
-                if (candidateStr == keywordTamil || candidateLower == keywordEnglish) {
-                    return true
-                }
-
-                // 4. Candidate starts with target letter (e.g. "அன்னம்" starts with 'அ')
-                val firstGrapheme = candGraphemes.firstOrNull()?.text
-                if (firstGrapheme == targetText) {
-                    return true
-                }
-
-                // 5. Short vowel sound English approximations ("a", "aa", "ka", "ah", "uh")
-                if (targetTransliteration == "a" && (candidateLower == "a" || candidateLower == "ah" || candidateLower == "uh")) return true
-                if (targetTransliteration == "aa" && (candidateLower == "aa" || candidateLower == "aah")) return true
-                if (targetTransliteration == "ka" && (candidateLower == "ka" || candidateLower == "kah" || candidateLower == "k")) return true
-            }
-
-            // 6. Generic grapheme edit distance match on top candidates
-            return candidates.any { isMatch(it, targetText, tolerance = 0.60f) }
-        }
-
-        /**
-         * Compares child spoken text against target Tamil word using grapheme cluster edit distance.
+         * Compares what the child said with the target word, by edit distance over its letters.
          */
         fun isMatch(spoken: String, target: String, tolerance: Float = 0.70f): Boolean {
             if (spoken.isBlank() || target.isBlank()) return false
-            val spokenGraphemes = TamilTextSegmenter.segmentGraphemes(WordMatching.fold(spoken)).map { it.text }
-            val targetGraphemes = TamilTextSegmenter.segmentGraphemes(WordMatching.fold(target)).map { it.text }
+            val spokenGraphemes = letters(WordMatching.fold(spoken))
+            val targetGraphemes = letters(WordMatching.fold(target))
 
             if (spokenGraphemes == targetGraphemes) return true
 
