@@ -108,6 +108,16 @@ class ReadAlongTracker(
         return events
     }
 
+    /** The child could not get this word: it stays marked, and reading goes on with the next one. */
+    fun giveUp(index: Int): List<ReadAlongEvent> {
+        if (isFinished || index != position || status[index] != WordStatus.WRONG) return emptyList()
+        position = index + 1
+        isBlocked = false
+        skipUnreadable()
+        consumed = maxOf(consumed, seenTokens)
+        return if (isFinished) listOf(ReadAlongEvent.Finished) else emptyList()
+    }
+
     /** Back to the first word, nothing read. */
     fun reset() {
         for (i in status.indices) status[i] = WordStatus.PENDING

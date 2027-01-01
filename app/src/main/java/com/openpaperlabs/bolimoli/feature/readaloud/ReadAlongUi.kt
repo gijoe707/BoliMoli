@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Check
 import com.openpaperlabs.bolimoli.ui.theme.boliMotionEnabled
 import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
 import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
@@ -858,13 +860,26 @@ private fun ReadAlongWordChip(
             color = background,
             shadowElevation = if (isNext && status == WordStatus.PENDING) 2.dp else 0.dp
         ) {
-            Text(
-                text = word,
-                fontSize = fontSize,
-                fontWeight = if (status == WordStatus.CORRECT || status == WordStatus.WRONG) FontWeight.Bold else FontWeight.Medium,
-                color = textColor,
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-            )
+            // A mark beside the colour, for those who cannot tell green from yellow
+            val mark = when (status) {
+                WordStatus.CORRECT -> Icons.Filled.Check
+                WordStatus.WRONG -> Icons.Filled.Refresh
+                else -> null
+            }
+            Row(
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = word,
+                    fontSize = fontSize,
+                    fontWeight = if (status == WordStatus.CORRECT || status == WordStatus.WRONG) FontWeight.Bold else FontWeight.Medium,
+                    color = textColor
+                )
+                if (mark != null) {
+                    Icon(mark, contentDescription = null, tint = textColor, modifier = Modifier.padding(start = 2.dp).size(14.dp))
+                }
+            }
         }
         PartyBurst(progress = burst, modifier = Modifier.matchParentSize())
     }

@@ -182,7 +182,8 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 - [ ] "Listen first, then you read" for stories; comprehension questions
 - [ ] Keyword, picture and short action for every letter
 - [ ] Voice prompts for instructions, for children who cannot read yet
-- [ ] After two misses, say the word and move on. Check what reading does today
+- [x] After two misses, say the word and move on. Check what reading does today
+  - *Reading kept the child on the word for ever. Now the app says it after the second miss and moves on; the word stays yellow.*
 - [ ] Recorded native-speaker audio for letters, words and songs. No recordings exist yet
 - [ ] Voice games in the five lands: wake the animal, hold a note, echo Kili, join letters
 - [x] Move Tamil letters, words and stories from Kotlin to JSON like the other 21 languages
@@ -201,7 +202,8 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 - [~] Text styles: many screens still set their own text size
 - [ ] Drawer, dialogs and language picker in the app's own style
 - [ ] Section ribbons on the letter pages
-- [ ] Icon next to green and yellow words, so colour is not the only sign
+- [x] Icon next to green and yellow words, so colour is not the only sign
+  - *A tick on green words, a retry arrow on yellow ones.*
 - [x] Kili and confetti should follow the phone's reduced-motion setting
   - *Also covers the entrance animation and read-along burst.*
 - [ ] Replace the remaining emoji used as icons

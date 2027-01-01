@@ -385,6 +385,16 @@ class ReadAlongController(
         mistakes++
         publishStats()
         message = listeningMessage
+        if (misses >= MOVE_ON_AFTER_MISSES) moveOnFrom(index)
+    }
+
+    /** Say the word for the child and go on, so that nobody is stuck on one word. */
+    private fun moveOnFrom(index: Int) {
+        if (index != tracker.position) return
+        val events = tracker.giveUp(index)
+        speakWithMicClosed(listOf(WordMatching.key(words[index]).ifEmpty { words[index] }), 0L, listenMessage)
+        publish()
+        handleEvents(events)
     }
 
     /**
@@ -533,6 +543,9 @@ class ReadAlongController(
 
         /** From this many misses of the same word on, the helper says it syllable by syllable first. */
         const val SYLLABLES_AFTER_MISSES = 2
+
+        /** After this many misses the word is said and reading goes on. */
+        const val MOVE_ON_AFTER_MISSES = 2
         const val SYLLABLE_PAUSE_MS = 450L
 
     }
