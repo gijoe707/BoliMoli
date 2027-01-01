@@ -121,4 +121,9 @@
     <string name="ui_plan_words">ഈ വാക്കുകൾ വീണ്ടും പറയൂ: %1$s</string>
     <string name="ui_plan_story">പിന്നെ ഒരുമിച്ച് ഒരു കഥ വായിക്കൂ.</string>
     <string name="ui_sound_hints">കഥയിലെ വാക്കുകൾക്കു താഴെ ഉച്ചാരണം കാണിക്കുക</string>
+    <string name="ui_sky">നിങ്ങളുടെ ആകാശം</string>
+    <string name="ui_sky_clear">വെയിൽ</string>
+    <string name="ui_sky_monsoon">മഴ</string>
+    <string name="ui_sky_lanterns">വിളക്കുകൾ</string>
+    <string name="ui_sky_harvest">കൊയ്ത്ത്</string>
 </resources>

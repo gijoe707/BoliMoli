@@ -121,4 +121,9 @@
     <string name="ui_plan_words">ఈ పదాలను మళ్ళీ పలకండి: %1$s</string>
     <string name="ui_plan_story">తర్వాత కలిసి ఒక కథ చదవండి.</string>
     <string name="ui_sound_hints">కథలోని పదాల కింద ఉచ్చారణ చూపు</string>
+    <string name="ui_sky">మీ ఆకాశం</string>
+    <string name="ui_sky_clear">ఎండ</string>
+    <string name="ui_sky_monsoon">వాన</string>
+    <string name="ui_sky_lanterns">దీపాలు</string>
+    <string name="ui_sky_harvest">పంట</string>
 </resources>

@@ -121,4 +121,9 @@
     <string name="ui_plan_words">ਇਹ ਸ਼ਬਦ ਫਿਰ ਬੋਲੋ: %1$s</string>
     <string name="ui_plan_story">ਫਿਰ ਇਕੱਠੇ ਇੱਕ ਕਹਾਣੀ ਪੜ੍ਹੋ।</string>
     <string name="ui_sound_hints">ਕਹਾਣੀ ਦੇ ਸ਼ਬਦਾਂ ਹੇਠ ਉਚਾਰਨ ਦਿਖਾਓ</string>
+    <string name="ui_sky">ਤੁਹਾਡਾ ਅਸਮਾਨ</string>
+    <string name="ui_sky_clear">ਧੁੱਪ</string>
+    <string name="ui_sky_monsoon">ਮੀਂਹ</string>
+    <string name="ui_sky_lanterns">ਲਾਲਟੈਣ</string>
+    <string name="ui_sky_harvest">ਵਾਢੀ</string>
 </resources>

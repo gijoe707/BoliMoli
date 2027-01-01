@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
+import com.openpaperlabs.bolimoli.core.settings.AppSettings
 
 /** True when [SkyScene] is already painted behind this content, so screens do not stack a second sky. */
 val LocalSceneHosted = staticCompositionLocalOf { false }
@@ -41,20 +42,32 @@ enum class SkyVariant { Day, Sunrise, Dusk, Quiz, Plain, Parent }
  */
 @Composable
 fun SkyScene(variant: SkyVariant, modifier: Modifier = Modifier) {
+    // The chosen sky changes only the everyday one; the others say where the child is
+    val theme = if (variant == SkyVariant.Day) SkyTheme.of(AppSettings.sky) else SkyTheme.CLEAR
     val top = when (variant) {
         SkyVariant.Sunrise -> SkySunriseTop
         SkyVariant.Dusk -> SkyDuskTop
         SkyVariant.Quiz -> SkyQuizTop
         SkyVariant.Parent -> BoliParentCanvas
         SkyVariant.Plain -> SkyMid
-        SkyVariant.Day -> SkyTop
+        SkyVariant.Day -> when (theme) {
+            SkyTheme.CLEAR -> SkyTop
+            SkyTheme.MONSOON -> SkyMonsoonTop
+            SkyTheme.LANTERNS -> SkyLanternTop
+            SkyTheme.HARVEST -> SkyHarvestTop
+        }
     }
     val mid = when (variant) {
         SkyVariant.Sunrise -> SkySunriseMid
         SkyVariant.Dusk -> SkyDuskMid
         SkyVariant.Quiz -> SkyMid
         SkyVariant.Parent -> BoliParentCanvas
-        else -> SkyMid
+        else -> when (theme) {
+            SkyTheme.CLEAR -> SkyMid
+            SkyTheme.MONSOON -> SkyMonsoonMid
+            SkyTheme.LANTERNS -> SkyLanternMid
+            SkyTheme.HARVEST -> SkyHarvestMid
+        }
     }
     val bottom = when (variant) {
         SkyVariant.Parent -> BoliParentCanvas
@@ -111,9 +124,35 @@ fun SkyScene(variant: SkyVariant, modifier: Modifier = Modifier) {
                     palm(Offset(w * 0.07f, h * 0.90f), 108.dp.toPx(), lean = 16.dp.toPx())
                     palm(Offset(w * 0.93f, h * 0.89f), 84.dp.toPx(), lean = -14.dp.toPx())
                     drawPath(nearMeadow, Grass)
+                    if (theme == SkyTheme.MONSOON) rain(drift.value)
+                    if (theme == SkyTheme.LANTERNS) lanterns()
                 }
             }
     )
+}
+
+/** Slanting drops, which fall while the clouds move. */
+private fun DrawScope.rain(time: Float) {
+    val fall = (time * 160f) % 1f
+    val length = 10.dp.toPx()
+    for (i in 0 until 60) {
+        val x = size.width * ((i * 0.618f) % 1f)
+        val y = size.height * (((i * 0.377f) + fall) % 1f)
+        drawLine(RainDrop, Offset(x, y), Offset(x - length * 0.3f, y + length), 2.dp.toPx(), StrokeCap.Round)
+    }
+}
+
+/** A string of paper lanterns along the top. */
+private fun DrawScope.lanterns() {
+    val r = 11.dp.toPx()
+    for (i in 0 until 6) {
+        val x = size.width * (i + 0.5f) / 6f
+        val y = (if (i % 2 == 0) 34 else 52).dp.toPx()
+        drawLine(LanternCap, Offset(x, 0f), Offset(x, y - r), 1.5.dp.toPx())
+        drawCircle(LanternGlow, r, Offset(x, y))
+        drawLine(LanternCap, Offset(x - r / 2, y - r), Offset(x + r / 2, y - r), 3.dp.toPx(), StrokeCap.Round)
+        drawLine(LanternCap, Offset(x - r / 2, y + r), Offset(x + r / 2, y + r), 3.dp.toPx(), StrokeCap.Round)
+    }
 }
 
 /** How far the clouds have crossed the sky, from 0 to 1, over four minutes. */

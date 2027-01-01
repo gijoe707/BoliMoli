@@ -17,6 +17,7 @@ object AppSettings {
     private const val HAPTICS = "haptics"
     private const val LISTEN_FIRST = "listen_first"
     private const val SOUND_HINTS = "sound_hints"
+    private const val SKY = "sky"
 
     var speed by mutableStateOf(SpeechSpeed.NORMAL)
         private set
@@ -32,6 +33,9 @@ object AppSettings {
     /** Latin letters under story words, for the letters not yet learned. */
     var soundHints by mutableStateOf(false)
         private set
+    /** The id of the chosen sky, empty for the usual one. */
+    var sky by mutableStateOf("")
+        private set
 
     private var appContext: Context? = null
 
@@ -45,6 +49,7 @@ object AppSettings {
         haptics = prefs.getBoolean(HAPTICS, true)
         listenFirst = prefs.getBoolean(LISTEN_FIRST, true)
         soundHints = prefs.getBoolean(SOUND_HINTS, false)
+        sky = prefs.getString(SKY, "").orEmpty()
     }
 
     private fun edit() = appContext?.getSharedPreferences(PREFS, Context.MODE_PRIVATE)?.edit()
@@ -67,6 +72,11 @@ object AppSettings {
     fun chooseHaptics(on: Boolean) {
         haptics = on
         edit()?.putBoolean(HAPTICS, on)?.apply()
+    }
+
+    fun chooseSky(id: String) {
+        sky = id
+        edit()?.putString(SKY, id)?.apply()
     }
 
     fun chooseSoundHints(on: Boolean) {

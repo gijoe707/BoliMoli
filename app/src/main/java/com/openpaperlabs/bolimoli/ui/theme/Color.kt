@@ -132,3 +132,14 @@ val KiliPageLine = Color(0xFFB9B3E6)
 // Cards and dialogs
 val BoliHairline = Color(0x1F5B3FD6)
 val BoliShadow = Color(0xFF4A35B8)
+
+// Skies a child can unlock. All light, so the same dark text reads on each.
+val SkyMonsoonTop = Color(0xFFBDD2E4)
+val SkyMonsoonMid = Color(0xFFD2E0EC)
+val SkyLanternTop = Color(0xFFFFD0B5)
+val SkyLanternMid = Color(0xFFFFE4D3)
+val SkyHarvestTop = Color(0xFFFFE08A)
+val SkyHarvestMid = Color(0xFFFFEFC0)
+val RainDrop = Color(0x995B8FC9)
+val LanternGlow = Color(0xFFFF8A3D)
+val LanternCap = Color(0xFF8A3A12)

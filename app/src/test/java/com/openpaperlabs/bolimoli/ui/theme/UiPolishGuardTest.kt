@@ -58,7 +58,11 @@ class UiPolishGuardTest {
             Triple("ink on finished stop", hex("BoliTextPrimaryLight"), hex("BoliSuccess")),
             Triple("ink on star gold", hex("BoliStarInk"), hex("BoliStarGold")),
             Triple("try again ink on amber", hex("TryAgainInk"), hex("TryAgainAmber")),
-            Triple("white on listening", 0xFFFFFFFF, hex("BoliError"))
+            Triple("white on listening", 0xFFFFFFFF, hex("BoliError")),
+            Triple("secondary on the rainy sky", hex("BoliTextSecondaryLight"), hex("SkyMonsoonTop")),
+            Triple("secondary on the lantern sky", hex("BoliTextSecondaryLight"), hex("SkyLanternTop")),
+            Triple("secondary on the harvest sky", hex("BoliTextSecondaryLight"), hex("SkyHarvestTop")),
+            Triple("green text on the rainy sky", hex("BoliSuccessInk"), hex("SkyMonsoonTop"))
         )
         pairs.forEach { (name, fg, bg) ->
             val ratio = contrast(fg, bg)

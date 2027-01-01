@@ -30,6 +30,9 @@ import androidx.compose.ui.semantics.semantics
 import com.openpaperlabs.bolimoli.core.profile.AvatarItems
 import com.openpaperlabs.bolimoli.ui.theme.AvatarBadge
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
+import androidx.compose.material3.FilterChip
+import com.openpaperlabs.bolimoli.core.settings.AppSettings
+import com.openpaperlabs.bolimoli.ui.theme.SkyTheme
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.progress.StickerBook
 import com.openpaperlabs.bolimoli.ui.theme.BoliText
@@ -43,6 +46,14 @@ private fun itemName(item: String): Int = when (item) {
     "glasses" -> R.string.ui_wear_glasses
     "crown" -> R.string.ui_wear_crown
     else -> R.string.ui_wear_none
+}
+
+@StringRes
+private fun skyName(sky: SkyTheme): Int = when (sky) {
+    SkyTheme.CLEAR -> R.string.ui_sky_clear
+    SkyTheme.MONSOON -> R.string.ui_sky_monsoon
+    SkyTheme.LANTERNS -> R.string.ui_sky_lanterns
+    SkyTheme.HARVEST -> R.string.ui_sky_harvest
 }
 
 /** The stickers collected so far, and this week's chest. */
@@ -95,6 +106,20 @@ fun StickerDialog(
                                 if (!open) Text(stringResource(R.string.ui_wear_locked, needed), style = BoliText.caption)
                             }
                         }
+                    }
+                }
+                Text(stringResource(R.string.ui_sky), style = BoliText.heading)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SkyTheme.entries.forEach { sky ->
+                        val open = stickers.size >= sky.stickers
+                        FilterChip(
+                            selected = AppSettings.sky == sky.id,
+                            enabled = open,
+                            onClick = { AppSettings.chooseSky(sky.id) },
+                            label = {
+                                Text(stringResource(skyName(sky)) + if (open) "" else " (${sky.stickers})")
+                            }
+                        )
                     }
                 }
                 Text(

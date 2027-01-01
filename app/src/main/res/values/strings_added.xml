@@ -121,4 +121,9 @@
     <string name="ui_plan_words">Say these words again: %1$s</string>
     <string name="ui_plan_story">Then read one story together.</string>
     <string name="ui_sound_hints">Show sounds under story words</string>
+    <string name="ui_sky">Your sky</string>
+    <string name="ui_sky_clear">Sunny</string>
+    <string name="ui_sky_monsoon">Rainy</string>
+    <string name="ui_sky_lanterns">Lanterns</string>
+    <string name="ui_sky_harvest">Harvest</string>
 </resources>

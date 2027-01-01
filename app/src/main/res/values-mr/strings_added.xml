@@ -121,4 +121,9 @@
     <string name="ui_plan_words">हे शब्द पुन्हा म्हणा: %1$s</string>
     <string name="ui_plan_story">मग एकत्र एक गोष्ट वाचा.</string>
     <string name="ui_sound_hints">गोष्टीतील शब्दांखाली उच्चार दाखवा</string>
+    <string name="ui_sky">तुमचं आकाश</string>
+    <string name="ui_sky_clear">ऊन</string>
+    <string name="ui_sky_monsoon">पाऊस</string>
+    <string name="ui_sky_lanterns">कंदील</string>
+    <string name="ui_sky_harvest">सुगी</string>
 </resources>

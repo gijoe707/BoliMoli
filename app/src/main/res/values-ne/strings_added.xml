@@ -121,4 +121,9 @@
     <string name="ui_plan_words">यी शब्द फेरि भन्नुहोस्: %1$s</string>
     <string name="ui_plan_story">त्यसपछि सँगै एउटा कथा पढ्नुहोस्।</string>
     <string name="ui_sound_hints">कथाका शब्दमुनि उच्चारण देखाउनुहोस्</string>
+    <string name="ui_sky">तिम्रो आकाश</string>
+    <string name="ui_sky_clear">घाम</string>
+    <string name="ui_sky_monsoon">वर्षा</string>
+    <string name="ui_sky_lanterns">लालटिन</string>
+    <string name="ui_sky_harvest">बाली</string>
 </resources>
