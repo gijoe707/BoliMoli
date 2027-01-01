@@ -40,11 +40,9 @@ private const val ROUNDS = 6
 @Composable
 internal fun TrickySoundsGame(content: LanguageContent) {
     val audio = rememberGameVoice(content.pack.speech)
-    val pairs = content.loaded.soundPairs
+    val pairs = content.soundPairs
     var pairIndex by rememberSaveable { mutableIntStateOf((0..999).random()) }
-    val letters = remember(content, pairIndex) {
-        pairs[pairIndex % pairs.size].unitIds.mapNotNull { content.curriculum.unit(it) }
-    }
+    val letters = pairs[pairIndex % pairs.size]
     var round by remember(pairIndex) { mutableIntStateOf(0) }
     // Each round asks for one of the letters, chosen afresh
     var asked by remember(pairIndex, round) { mutableStateOf(letters.random()) }

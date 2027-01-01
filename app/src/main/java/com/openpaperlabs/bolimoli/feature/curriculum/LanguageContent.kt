@@ -3,6 +3,7 @@ package com.openpaperlabs.bolimoli.feature.curriculum
 import com.openpaperlabs.bolimoli.core.curriculum.Curriculum
 import com.openpaperlabs.bolimoli.core.curriculum.DictionaryWord
 import com.openpaperlabs.bolimoli.core.curriculum.MeaningLookup
+import com.openpaperlabs.bolimoli.core.curriculum.PhonicsUnit
 import com.openpaperlabs.bolimoli.core.curriculum.PackCurriculum
 import com.openpaperlabs.bolimoli.core.curriculum.WordLookup
 import com.openpaperlabs.bolimoli.core.curriculum.ReadingPracticePack
@@ -26,6 +27,14 @@ class LanguageContent(
     val isTamil: Boolean get() = id == LanguageIds.TAMIL
 
     val dictionary: WordLookup by lazy { WordLookup.of(loaded) }
+
+    /** The letters of each sound pair. The curriculum knows a letter by its saved id, which Tamil's differ from. */
+    val soundPairs: List<List<PhonicsUnit>> by lazy {
+        val saved = loaded.units.associate { it.id to (it.savedId ?: it.id) }
+        loaded.soundPairs
+            .map { pair -> pair.unitIds.mapNotNull { id -> saved[id]?.let(curriculum::unit) } }
+            .filter { it.size > 1 }
+    }
 
     private val allQuizWords: List<DictionaryWord> by lazy { PackExerciseContent.quizWords(loaded) }
     val hasQuiz: Boolean get() = loaded.words.isNotEmpty() || loaded.quizWords.isNotEmpty()

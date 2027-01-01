@@ -45,7 +45,7 @@ fun GamesScreen(content: LanguageContent, modifier: Modifier = Modifier) {
                 VoiceGameView(game, content.curriculum, content.pack.speech)
             })
         }
-        if (content.loaded.soundPairs.isNotEmpty()) {
+        if (content.soundPairs.isNotEmpty()) {
             add(Game("tricky", R.string.ui_game_tricky, R.string.ui_games_listening) { TrickySoundsGame(content) })
         }
     }
