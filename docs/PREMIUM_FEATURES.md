@@ -23,6 +23,19 @@ To protect user trust, Play Store ratings, and organic word-of-mouth, the follow
 
 Each feature notes its **Retention Role** (*Convert* = drives trial signup, *Habit* = weekly use, *Retain* = prevents cancellation, *Expand* = higher tier / B2B) and **Server Cost** (*$0* = fully offline/on-device, *Low* = static CDN packs, *Med* = optional cloud/API).
 
+## Build status (2027-01-02)
+
+Built without a paywall. New interface text is a draft awaiting native review.
+
+| State | Features |
+|---|---|
+| Built | 3 worksheets, 5 tricky sounds, 6 sound hints, 7 placement check, 10 voice games, 15 bedtime, 16 bilingual bridge, 17 keepsakes, 18 insights and plan, 19 goals and rewards, 21 family cheers, 24–27, 29, 30 party games, Forbidden Word from 31 |
+| Partly | 8 spaced review (existing), 22 sky themes and stickers, 23 shared weekly goal and certificates |
+| Waiting on the owner (see [BACKLOG.md](BACKLOG.md)) | 1, 2, 4, 9, 11–14, 20, 28, 31 riddles, 32, 33 |
+
+Differences from the descriptions below: the transliteration fader became hints under story words that fade as letters
+are learned; bedtime has no lullaby or special folktales; keepsakes are not noise-trimmed.
+
 ### A. Smart Reading, Writing & Speech Tools
 
 1. **Snap & Read (Textbook / Storybook OCR Scanner)** — *Convert · $0–Low*

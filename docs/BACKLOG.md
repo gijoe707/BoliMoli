@@ -31,3 +31,9 @@ hard to charge for.
 - Snap & Read and handwriting photos: on-device text recognition does not cover every script (no Tamil in
   Google's ML Kit), so a model or service has to be chosen.
 - Cloud sync and classroom mode: need a server, accounts and a privacy decision.
+- Reading comprehension questions (#9): each story needs questions written per language.
+- Bedtime: a lullaby or tanpura track and calm folktales need to be supplied.
+- Before release: update the privacy policy and Play data safety answers for family cheers and reading keepsakes
+  (voice is recorded, kept on the phone, and sent only when a grown-up shares it).
+- The new parent page cards are reachable by a child who opens the parent page; check the gate is enough for
+  recording and sharing.
