@@ -160,13 +160,14 @@ fun LessonScreen(
                 }
 
                 ExerciseType.LISTENING_SKILL_TEST,
-                ExerciseType.READING_SKILL_TEST -> {
+                ExerciseType.READING_SKILL_TEST,
+                ExerciseType.CUSTOM_CHOICE -> {
                     ListenAndTapView(
                         exercise = currentExercise,
                         selectedOptionId = selectedOptionId,
                         isCorrectFeedback = isCorrectFeedback,
                         onPlaySound = {
-                            audioEngine.speakText(currentExercise.targetUnit.text)
+                            audioEngine.speakText(currentExercise.say ?: currentExercise.targetUnit.text)
                         },
                         onSelectOption = { option ->
                             selectedOptionId = option.id

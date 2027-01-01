@@ -468,7 +468,7 @@ Added 2026-12-31 to align the existing codebase with [language-pack-contract.md]
   - *Verify:* Remove `if (isTamil)` branches from `LanguageContent.kt`; all 22 languages load through `PackCurriculum` and `PackExerciseContent`, and existing saved Tamil progress still maps 1:1.
   - *Done. Tamil now loads from its pack; a temporary test compared every lesson, pool, letter lookup, vocabulary item, story sentence, quiz word and meaning with the Kotlin originals before they were deleted. Saved ids are kept through savedId. Six placeholder ta: words and one placeholder story that the app never read were removed. Not yet walked through on a phone.*
 
-- [ ] **Turn `exercises.json` from dead metadata into real data-driven lesson & exercise templates** (`core/language/LanguagePack.kt`, `core/curriculum/LessonBuilder.kt`, `app/src/main/assets/curriculum/*/exercises.json`)
+- [~] **Turn `exercises.json` from dead metadata into real data-driven lesson & exercise templates** (`core/language/LanguagePack.kt`, `core/curriculum/LessonBuilder.kt`, `app/src/main/assets/curriculum/*/exercises.json`)
   - *Issue:* `exercises.json` is parsed into `LoadedPack.activities` by `LanguageRegistry.loadPack()`, **but `.activities` is never read anywhere in the app**. Right now it only lists 5 top-level screen IDs, while actual lesson steps, sequence, choice counts, and prompts are hardcoded in `LessonBuilder.kt`. Contributors **cannot** define new lesson steps, reorder exercises, disable a step, or author custom exercises per language via JSON.
   - *Fix:* Evolve `exercises.json` (bumping to `schemaVersion: 2` or adding optional `lessonFlow` + `customExercises[]` fields while remaining backward-compatible with `v1`) so packs declare:
     - Ordered lesson step templates (`precursor`, `listening`, `reading`, `writing_guided`, `writing_freehand`, `speech`, `single_letter_meaning`, plus future `blend`, `missing_letter`, `build_word`, `match_picture`)
@@ -476,6 +476,7 @@ Added 2026-12-31 to align the existing codebase with [language-pack-contract.md]
     - Contributor-authored custom exercises (`id`, `unitId`, `type`, `promptKey`, `options[]`, `correctIndex`, `reviewStatus`) rendered generically by `LessonScreen`.
     Wire `LoadedPack.activities` / `lessonFlow` into `AppMenu`, `LearningPathScreen`, and `LessonBuilder`.
   - *Verify:* Reordering a step or adding a custom exercise in a sample test pack JSON changes the generated lesson with zero Kotlin edits.
+  - *lessonFlow, lessonFlowByKind and customExercises are done and tested. Not done: hiding menu entries by activities (every pack lists all five), and the new step types (blend, missing letter, build a word, match picture), which belong to Fuller lessons in section 5.*
 
 - [x] **Remove hardcoded English & Tamil prompt strings from `LessonBuilder.kt`** (`core/curriculum/LessonBuilder.kt`)
   - *Issue:* Lines 54–96 hardcode English instructional prompts (`"Precursor Sound: ..."`, `"Skill 1 (Listening): ..."`, etc.) and literally embed Tamil `"Single-Letter Word Meaning (ஓரெழுத்து ஒருமொழி)"` directly in shared Kotlin logic used by all 22 languages! `PackCurriculum.kt` also omits `strokes` when calling `LessonBuilder.build(...)`.
@@ -518,7 +519,8 @@ Added 2026-12-31 to align the existing codebase with [language-pack-contract.md]
 - [ ] **Extract packs into a standalone library / module (optional future repo split)**
   - *Idea:* Once Tamil moves to JSON, every language folder `curriculum/<id>/` is pure data with zero Android/Kotlin dependencies. Package `curriculum/` + `PackValidator` CLI as a reusable library module (`:language-packs` or separate data repo with a GitHub Action validator), enabling community/native-speaker PRs that auto-validate schema, ID immutability, grapheme rules, and `shortfalls` without needing Android Studio!
   - *Sub-tasks:*
-    - [ ] Add `docs/CONTRIBUTING_LANGUAGE_PACKS.md` with step-by-step PR guide, JSON examples, and native-review checklist.
+    - [x] Add `docs/CONTRIBUTING_LANGUAGE_PACKS.md` with step-by-step PR guide, JSON examples, and native-review checklist.
+      - *Written.*
     - [ ] Support optional contributor-expandable files defined in [PREMIUM_FEATURES.md](PREMIUM_FEATURES.md) Section 4.1 (`stroke-guides.json`, `sound-pairs.json`, `story-templates.json`, `game-decks.json`, `tongue-twisters.json`, `riddles.json`, `bundles.json`, `voices.json`) with honest capability gating when absent.
     - [ ] Extend unit tests in `app/src/test/.../content/` with `PremiumPackValidator` checking all 22 folders uniformly (including RTL checks, unique IDs, valid `concept` refs, and `shortfalls`).
 

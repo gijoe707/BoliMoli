@@ -227,6 +227,26 @@ object PackJsonParser {
     private fun JSONObject.texts(key: String): List<String> =
         getJSONArray(key).let { array -> List(array.length()) { array.getString(it) } }
 
+    fun parseLessonPlanJson(json: String): PackLessonPlan {
+        val root = JSONObject(json)
+        val byKind = root.optJSONObject("lessonFlowByKind")
+        return PackLessonPlan(
+            flow = if (root.has("lessonFlow")) root.texts("lessonFlow") else emptyList(),
+            flowByKind = byKind?.keys()?.asSequence()?.associateWith { byKind.texts(it) }.orEmpty(),
+            custom = root.objects("customExercises") {
+                PackCustomExercise(
+                    id = it.getString("id"),
+                    unitId = it.getString("unitId"),
+                    prompt = it.getString("prompt"),
+                    say = it.text("say"),
+                    options = it.texts("options"),
+                    correctIndex = it.getInt("correctIndex"),
+                    reviewStatus = it.optString("reviewStatus", "draft")
+                )
+            }
+        )
+    }
+
     fun parseActivitiesJson(json: String): List<PackActivity> {
         val root = JSONObject(json)
         val activities = root.optJSONArray("activities") ?: return emptyList()

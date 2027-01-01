@@ -58,6 +58,7 @@ enum class ExerciseType {
     FREEHAND_WRITING_TEST,      // Skill 4: Freehand Writing (write without template)
     SPEECH_PRECURSOR_TEST,      // Skill 5: Speech test (isolated letter sound)
     SINGLE_LETTER_MEANING_TEST, // Single-letter word meaning (ஓரெழுத்து ஒருமொழி e.g. கை=Hand, ஆ=Cow)
+    CUSTOM_CHOICE,              // A choose-the-answer step written by a language pack
     WORD_VOCABULARY_SPEECH_TEST  // Vocabulary word speech test (e.g. அம்மா, ஆடு, கப்பல்)
 }
 
@@ -86,7 +87,9 @@ data class LessonExercise(
     val targetWord: StartingSoundWord? = null,
     val singleLetterWord: SingleLetterWord? = null,
     /** The word step asks which word contains the letter, because no word starts with it. */
-    val asksContains: Boolean = false
+    val asksContains: Boolean = false,
+    /** What the play button of a pack's own step reads aloud; null reads the letter. */
+    val say: String? = null
 )
 
 data class LetterGroup(

@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.core.curriculum
 
+import com.openpaperlabs.bolimoli.core.language.PackCustomExercise
+import com.openpaperlabs.bolimoli.core.language.PackLessonPlan
 import kotlin.math.abs
 
 /** Decides whether a word starts with, or contains, a letter. The scripts differ in what counts as "the letter". */
@@ -30,9 +32,12 @@ object LessonBuilder {
         words: List<StartingSoundWord>,
         matcher: LetterMatcher,
         strokes: List<List<NormalizedPoint>> = emptyList(),
-        hasVoice: Boolean = true
+        hasVoice: Boolean = true,
+        flow: List<String> = PackLessonPlan.STEPS,
+        custom: List<PackCustomExercise> = emptyList()
     ): List<LessonExercise> {
         val list = mutableListOf<LessonExercise>()
+        val made = mutableMapOf<String, List<LessonExercise>>()
         // The lesson screen writes each step's task line, in the interface language
         fun add(
             step: String,
@@ -40,12 +45,14 @@ object LessonBuilder {
             options: List<ExerciseOption> = emptyList(),
             containsLetter: Boolean = false
         ) {
-            list += LessonExercise(
-                id = "ex_${unit.id}_$step",
-                type = type,
-                targetUnit = unit,
-                options = options,
-                asksContains = containsLetter
+            made[step] = listOf(
+                LessonExercise(
+                    id = "ex_${unit.id}_$step",
+                    type = type,
+                    targetUnit = unit,
+                    options = options,
+                    asksContains = containsLetter
+                )
             )
         }
 
@@ -62,18 +69,34 @@ object LessonBuilder {
         }
 
         add("writing_guided", ExerciseType.WRITING_SKILL_TEST)
-        list[list.lastIndex] = list.last().copy(templateStrokes = strokes)
+        made["writing_guided"] = made.getValue("writing_guided").map { it.copy(templateStrokes = strokes) }
         add("writing_freehand", ExerciseType.FREEHAND_WRITING_TEST)
         add("speech", ExerciseType.SPEECH_PRECURSOR_TEST)
 
-        unit.singleLetterWord?.let { single ->
-            list += LessonExercise(
-                id = "ex_${unit.id}_single_meaning",
-                type = ExerciseType.SINGLE_LETTER_MEANING_TEST,
+        made["custom"] = custom.map { exercise ->
+            LessonExercise(
+                id = "ex_${unit.id}_${exercise.id}",
+                type = ExerciseType.CUSTOM_CHOICE,
                 targetUnit = unit,
-                singleLetterWord = single
+                promptText = exercise.prompt,
+                say = exercise.say,
+                options = exercise.options.mapIndexed { n, text ->
+                    ExerciseOption("custom_${unit.id}_$n", text, "", isCorrect = n == exercise.correctIndex)
+                }
             )
         }
+
+        unit.singleLetterWord?.let { single ->
+            made["single_letter_meaning"] = listOf(
+                LessonExercise(
+                    id = "ex_${unit.id}_single_meaning",
+                    type = ExerciseType.SINGLE_LETTER_MEANING_TEST,
+                    targetUnit = unit,
+                    singleLetterWord = single
+                )
+            )
+        }
+        flow.forEach { step -> list += made[step].orEmpty() }
         return list
     }
 

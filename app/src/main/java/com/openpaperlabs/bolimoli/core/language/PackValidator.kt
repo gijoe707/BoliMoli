@@ -61,9 +61,30 @@ object PackValidator {
             .forEach { errors += "Stroke point outside the square: $it" }
         loaded.units.mapNotNull { it.savedId }.groupingBy { it }.eachCount().filterValues { it > 1 }.keys
             .forEach { errors += "savedId used twice: $it" }
+        errors += planErrors(loaded)
         loaded.songs?.let { errors += songErrors(it) }
         loaded.talk?.let { errors += talkErrors(it) }
         return errors
+    }
+
+    private fun planErrors(loaded: LoadedPack): List<String> = buildList {
+        val plan = loaded.lessonPlan
+        (plan.flow + plan.flowByKind.values.flatten()).distinct().filterNot { it in PackLessonPlan.STEPS }
+            .forEach { add("Unknown lesson step $it") }
+        plan.flowByKind.keys.filterNot { it in UNIT_KINDS }.forEach { add("Unknown kind $it in lessonFlowByKind") }
+        val unitIds = loaded.units.map { it.id }.toSet()
+        plan.custom.groupingBy { it.id }.eachCount().filterValues { it > 1 }.keys.forEach { add("Id used twice: $it") }
+        plan.custom.forEach { exercise ->
+            if (!exercise.id.startsWith("${loaded.pack.id}:")) add("Id does not start with ${loaded.pack.id}: ${exercise.id}")
+            if (exercise.unitId !in unitIds) add("Unknown unit ${exercise.unitId} of ${exercise.id}")
+            if (exercise.options.size !in 2..4 || exercise.options.toSet().size != exercise.options.size) {
+                add("${exercise.id} needs 2 to 4 different options")
+            }
+            if (exercise.correctIndex !in exercise.options.indices) add("No right answer in ${exercise.id}")
+            if (exercise.reviewStatus !in REVIEW) add("Invalid reviewStatus ${exercise.reviewStatus} of ${exercise.id}")
+            (listOfNotNull(exercise.prompt, exercise.say) + exercise.options)
+                .forEach { textError(exercise.id, it)?.let(::add) }
+        }
     }
 
     private fun songErrors(book: PackSongs): List<String> = buildList {

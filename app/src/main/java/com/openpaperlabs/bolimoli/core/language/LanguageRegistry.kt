@@ -61,6 +61,7 @@ object LanguageRegistry {
             words = loadWords(languageId),
             stories = PackJsonParser.parseStoriesJson(read("$languageId/stories.json")),
             activities = PackJsonParser.parseActivitiesJson(read("$languageId/exercises.json")),
+            lessonPlan = PackJsonParser.parseLessonPlanJson(read("$languageId/exercises.json")),
             labels = PackJsonParser.parseLabelsJson(read("$languageId/labels.json")),
             songs = readOrNull("$languageId/songs.json")?.let(PackJsonParser::parseSongsJson),
             talk = loadTalk(languageId)
@@ -113,6 +114,7 @@ data class LoadedPack(
     val songs: PackSongs? = null,
     /** Null when the pack has no phrases.json; the section is hidden then. */
     val talk: PackTalk? = null,
+    val lessonPlan: PackLessonPlan = PackLessonPlan(),
     val lessonWords: List<PackLessonWord> = emptyList(),
     val quizWords: List<PackQuizWord> = emptyList(),
     /** Tracing shapes by unit id. */

@@ -106,6 +106,37 @@ data class PackStory(
 
 data class PackSentence(val id: String, val text: String, val words: List<String>, val english: String)
 
+/** The lesson steps of a pack, from exercises.json. Empty lists mean the app's usual lesson. */
+data class PackLessonPlan(
+    /** Step names in order; a step left out is not shown. */
+    val flow: List<String> = emptyList(),
+    /** A different order for one kind of letter, e.g. "VOWEL". */
+    val flowByKind: Map<String, List<String>> = emptyMap(),
+    val custom: List<PackCustomExercise> = emptyList()
+) {
+    fun flowFor(kind: String): List<String> = flowByKind[kind] ?: flow.ifEmpty { STEPS }
+
+    companion object {
+        /** "custom" is where the pack's own exercises of that letter go. */
+        val STEPS = listOf(
+            "precursor", "listening", "reading", "writing_guided", "writing_freehand", "speech",
+            "custom", "single_letter_meaning"
+        )
+    }
+}
+
+/** A choose-the-answer step written by the pack, in the pack's own language. */
+data class PackCustomExercise(
+    val id: String,
+    val unitId: String,
+    val prompt: String,
+    /** Read aloud by the play button; the letter itself when left out. */
+    val say: String?,
+    val options: List<String>,
+    val correctIndex: Int,
+    val reviewStatus: String
+)
+
 data class PackActivity(
     val id: String,
     val title: String,

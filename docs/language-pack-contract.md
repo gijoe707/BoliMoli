@@ -212,7 +212,24 @@ Every text the app shows or speaks in the learning language. All keys are requir
 
 ## `exercises.json`
 
-References to the shared exercise templates only. Copy the file from another pack; it is the same for every language.
+`templates` and `activities` are references to the shared screens. Copy them from another pack.
+
+Three *optional* keys change the lesson of a letter. Without them a pack gets the usual lesson.
+
+| Key | Meaning |
+|---|---|
+| `lessonFlow` | Step names in order. A step left out is not shown |
+| `lessonFlowByKind` | A different order for one kind of letter, for example `{"SPECIAL": ["precursor", "speech"]}` |
+| `customExercises` | Choose-the-answer steps of your own |
+
+Step names: `precursor`, `listening`, `reading`, `writing_guided`, `writing_freehand`, `speech`, `custom`, `single_letter_meaning`. `custom` is where your own exercises of that letter appear. A step the app cannot build for a letter (no example word, no voice on the phone) is skipped.
+
+```json
+{"id": "hi:x_1", "unitId": "hi:unit_v_1", "prompt": "<the question, in this language>",
+ "say": "<optional: what the play button reads>", "options": ["अ", "आ"], "correctIndex": 0, "reviewStatus": "draft"}
+```
+
+An exercise needs 2 to 4 different options. Its `id` starts with the language id and is never reused.
 
 ## Tamil
 

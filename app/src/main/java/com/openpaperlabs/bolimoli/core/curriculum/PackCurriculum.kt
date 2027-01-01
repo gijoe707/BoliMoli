@@ -38,6 +38,9 @@ class PackCurriculum(private val pack: LoadedPack) : Curriculum {
 
     private val byId = units.associateBy { it.id }
 
+    /** The kind of each unit as units.json names it, and its id there, by the unit's own id. */
+    private val sourceOf = pack.units.indices.associate { units[it].id to pack.units[it] }
+
     /** By the id in the pack, which [PackUnit.base] and the stroke guides use. */
     private val byPackId = pack.units.indices.associate { pack.units[it].id to units[it] }
     private val apart: Set<String> =
@@ -88,7 +91,9 @@ class PackCurriculum(private val pack: LoadedPack) : Curriculum {
             words = candidates,
             matcher = matcher,
             strokes = strokes[unit.id].orEmpty(),
-            hasVoice = hasVoice
+            hasVoice = hasVoice,
+            flow = pack.lessonPlan.flowFor(sourceOf.getValue(unit.id).kind),
+            custom = pack.lessonPlan.custom.filter { it.unitId == sourceOf.getValue(unit.id).id }
         )
     }
 
