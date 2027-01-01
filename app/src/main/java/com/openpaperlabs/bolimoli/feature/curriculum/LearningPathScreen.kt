@@ -30,7 +30,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -82,10 +82,8 @@ private data class MapLand(
  * Lands, from [strings_lands.xml]: vowels, consonants, joining (reading + words),
  * letter porch (stories), playground (quiz + own text).
  */
-@Suppress("UNUSED_PARAMETER")
 @Composable
 fun LearningPathScreen(
-    currentStars: Int,
     currentStreak: Int,
     minutesLearnedToday: Int = 0,
     dailyGoalMinutes: Int = 15,
@@ -106,8 +104,6 @@ fun LearningPathScreen(
     /** Null when the language has no songs or phrases: the stop is left out. */
     onOpenSongs: (() -> Unit)? = null,
     onOpenTalk: (() -> Unit)? = null,
-    onOpenParentDashboard: () -> Unit,
-    onOpenLicenses: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val goalProgress = if (dailyGoalMinutes > 0) {
@@ -222,11 +218,12 @@ private fun WindingMap(lands: List<MapLand>) {
     val stops = lands.flatMap { it.stops }
     val nextUp = PathProgress.nextUp(stops.map { it.progress })
     val centers = remember { mutableStateMapOf<Int, Offset>() }
-    val mapOrigin = remember { mutableStateOf(Offset.Zero) }
+    // Icon centres are measured against the map itself, so scrolling or an entrance slide cannot shift the road
+    val map = remember { mutableStateOf<LayoutCoordinates?>(null) }
     Box(
         Modifier
             .fillMaxWidth()
-            .onGloballyPositioned { mapOrigin.value = it.positionInRoot() }
+            .onGloballyPositioned { map.value = it }
     ) {
         Canvas(Modifier.matchParentSize()) {
             // One piece of road per stop, so the piece leading into a done stop can be green.
@@ -273,7 +270,9 @@ private fun WindingMap(lands: List<MapLand>) {
                         title = if (land.stops.size > 1) "${land.title} ${stopInLand + 1}" else land.title,
                         index = index,
                         bouncing = index == nextUp,
-                        onIconPlaced = { center -> centers[index] = center - mapOrigin.value }
+                        onIconPlaced = { icon, inIcon ->
+                            map.value?.takeIf { it.isAttached }?.let { centers[index] = it.localPositionOf(icon, inIcon) }
+                        }
                     )
                 }
             }
@@ -288,7 +287,8 @@ private fun MapStop(
     title: String,
     index: Int,
     bouncing: Boolean,
-    onIconPlaced: (Offset) -> Unit
+    /** The bubble's layout and the centre of the icon within it. */
+    onIconPlaced: (LayoutCoordinates, Offset) -> Unit
 ) {
     val iconAtEnd = index % 2 == 1
     val doneText = stringResource(R.string.ui_done)
@@ -305,7 +305,7 @@ private fun MapStop(
                 .fillMaxWidth(0.86f)
                 .onGloballyPositioned { coords ->
                     val x = if (iconOnRight) coords.size.width - iconFromEdge else iconFromEdge
-                    onIconPlaced(coords.positionInRoot() + Offset(x, coords.size.height / 2f))
+                    onIconPlaced(coords, Offset(x, coords.size.height / 2f))
                 }
         ) {
             KidsPathNode(

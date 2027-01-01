@@ -443,9 +443,10 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
 - [ ] **Graceful loading & download progress polish** (`feature/curriculum/LanguageLoading.kt`, `feature/speech/SpeechSetting.kt`)
   - *Fix:* Replace plain sky/spinner waits and abrupt `LinearProgressIndicator` updates with soft pulsing skeleton cards, animated progress ring/bar (`animateFloatAsState`), MB downloaded/remaining readout, and clear Cancel/Retry pills.
 
-- [ ] **Check `LearningPathScreen` coordinate alignment across aspect ratios** (`feature/curriculum/LearningPathScreen.kt`)
+- [~] **Check `LearningPathScreen` coordinate alignment across aspect ratios** (`feature/curriculum/LearningPathScreen.kt`)
   - *Issue:* `onGloballyPositioned` + `positionInRoot()` inside animated/scrollable containers can momentarily misalign the winding road path relative to stops during entrance animations, split-screen, or rotation.
   - *Fix:* Compute road anchor positions using `localPositionOf` relative to the map container `LayoutCoordinates`, and verify with screenshot tests on compact (360×640), tall (412×915), and tablet aspect ratios.
+  - *Road anchors now use localPositionOf against the map. Screenshot checks on compact, tall and tablet sizes still to do.*
 
 ## 10. Data-Driven Architecture & Contributor Pack Library Audit
 

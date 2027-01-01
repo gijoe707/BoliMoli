@@ -15,6 +15,10 @@ class SpeechLogGuardTest {
             "core/speech/SpeechRecognizerEngine.kt",
             "core/speech/StreamingSpeechListener.kt",
             "feature/curriculum/LessonScreen.kt",
+            "feature/curriculum/LessonListenViews.kt",
+            "feature/curriculum/LessonIntroViews.kt",
+            "feature/curriculum/LessonWordView.kt",
+            "feature/curriculum/LessonSayLetterView.kt",
             "feature/readaloud/LetterDrillController.kt",
             "feature/readaloud/ReadAlongController.kt"
         )
