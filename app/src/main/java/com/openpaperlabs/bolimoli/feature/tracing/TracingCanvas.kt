@@ -2,6 +2,8 @@ package com.openpaperlabs.bolimoli.feature.tracing
 
 import com.openpaperlabs.bolimoli.R
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.core.content.res.ResourcesCompat
 import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.ui.theme.BoliGuideBase
 import com.openpaperlabs.bolimoli.ui.theme.BoliGuideLine
@@ -64,6 +66,10 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
 import com.openpaperlabs.bolimoli.ui.theme.TryAgainContainer
 import com.openpaperlabs.bolimoli.ui.theme.TryAgainInk
 
+/** Finger tolerance: the width of the band around the outline of the letter. */
+private val CORRIDOR = 24.dp
+private val MIN_STROKE_LENGTH = 64.dp
+
 private enum class TracingResult {
     SUCCESS,
     TOO_SHORT,
@@ -71,17 +77,53 @@ private enum class TracingResult {
     INCOMPLETE_COVERAGE
 }
 
-private fun evaluateTracing(
+/** Where the letter stands on a canvas of one size, and how far from it a finger may stray. */
+private class LetterShape(
     letterText: String,
-    allStrokes: List<List<Offset>>,
-    canvasWidth: Float,
-    canvasHeight: Float
-): TracingResult {
-    if (allStrokes.isEmpty() || canvasWidth <= 0f || canvasHeight <= 0f) {
-        return TracingResult.TOO_SHORT
-    }
+    val width: Float,
+    val height: Float,
+    typeface: Typeface,
+    fontVariation: String?,
+    corridorPx: Float
+) {
+    val textSize = min(width, height) * 0.52f
+    val textY: Float
+    val bounds = RectF()
+    val corridor = Region()
 
-    // 1. Calculate total stroke distance
+    init {
+        val textPaint = letterPaint(typeface, fontVariation, textSize)
+        val fontMetrics = textPaint.fontMetrics
+        textY = height * 0.475f + (fontMetrics.descent - fontMetrics.ascent) / 2f - fontMetrics.descent
+
+        val glyphPath = AndroidPath()
+        textPaint.getTextPath(letterText, 0, letterText.length, width / 2f, textY, glyphPath)
+        glyphPath.computeBounds(bounds, true)
+
+        // Widen the outline of the letter to the corridor a finger may stay in
+        val strokePaint = Paint().apply {
+            style = Paint.Style.STROKE
+            strokeWidth = corridorPx
+        }
+        val tolerancePath = AndroidPath()
+        strokePaint.getFillPath(glyphPath, tolerancePath)
+        corridor.setPath(tolerancePath, Region(0, 0, width.toInt(), height.toInt()))
+    }
+}
+
+private fun letterPaint(typeface: Typeface, fontVariation: String?, size: Float) = Paint().apply {
+    textSize = size
+    textAlign = Paint.Align.CENTER
+    isAntiAlias = true
+    this.typeface = typeface
+    if (fontVariation != null) fontVariationSettings = fontVariation
+}
+
+private fun evaluateTracing(
+    shape: LetterShape,
+    allStrokes: List<List<Offset>>,
+    minLengthPx: Float
+): TracingResult {
     var totalLen = 0f
     val allPoints = mutableListOf<Offset>()
     for (stroke in allStrokes) {
@@ -93,80 +135,34 @@ private fun evaluateTracing(
         }
     }
 
-    if (totalLen < 180f || allPoints.size < 5) {
+    if (totalLen < minLengthPx || allPoints.size < 5) {
         return TracingResult.TOO_SHORT
     }
 
-    // 2. Build the Letter Glyph Path and Tolerance Region
-    val midLineY = canvasHeight * 0.475f
-    val textSizePx = min(canvasWidth, canvasHeight) * 0.52f
-
-    val textPaint = Paint().apply {
-        textSize = textSizePx
-        textAlign = Paint.Align.CENTER
-        typeface = Typeface.DEFAULT_BOLD
-        isAntiAlias = true
-    }
-
-    val fontMetrics = textPaint.fontMetrics
-    val textY = midLineY + (fontMetrics.descent - fontMetrics.ascent) / 2f - fontMetrics.descent
-    val textX = canvasWidth / 2f
-
-    val glyphPath = AndroidPath()
-    textPaint.getTextPath(letterText, 0, letterText.length, textX, textY, glyphPath)
-
-    val bounds = RectF()
-    glyphPath.computeBounds(bounds, true)
-
-    // Expand path with stroke width to create tolerance corridor around letter lines
-    val strokePaint = Paint().apply {
-        style = Paint.Style.STROKE
-        strokeWidth = 65f // Finger tolerance width
-    }
-    val tolerancePath = AndroidPath()
-    strokePaint.getFillPath(glyphPath, tolerancePath)
-
-    val clipRegion = Region(0, 0, canvasWidth.toInt(), canvasHeight.toInt())
-    val toleranceRegion = Region()
-    toleranceRegion.setPath(tolerancePath, clipRegion)
-
-    // 3. Count On-Target vs Off-Target points
-    var insideCount = 0
     var outsideCount = 0
-
     val numGridCols = 4
     val numGridRows = 4
     val touchedGrid = BooleanArray(numGridCols * numGridRows)
-
-    val boundsW = (bounds.width()).coerceAtLeast(1f)
-    val boundsH = (bounds.height()).coerceAtLeast(1f)
+    val boundsW = shape.bounds.width().coerceAtLeast(1f)
+    val boundsH = shape.bounds.height().coerceAtLeast(1f)
 
     for (p in allPoints) {
-        val ix = p.x.toInt()
-        val iy = p.y.toInt()
-        if (toleranceRegion.contains(ix, iy)) {
-            insideCount++
-            val col = (((p.x - bounds.left) / boundsW) * numGridCols).toInt().coerceIn(0, numGridCols - 1)
-            val row = (((p.y - bounds.top) / boundsH) * numGridRows).toInt().coerceIn(0, numGridRows - 1)
+        if (shape.corridor.contains(p.x.toInt(), p.y.toInt())) {
+            val col = (((p.x - shape.bounds.left) / boundsW) * numGridCols).toInt().coerceIn(0, numGridCols - 1)
+            val row = (((p.y - shape.bounds.top) / boundsH) * numGridRows).toInt().coerceIn(0, numGridRows - 1)
             touchedGrid[row * numGridCols + col] = true
         } else {
             outsideCount++
         }
     }
 
-    val totalPoints = insideCount + outsideCount
-    if (totalPoints == 0) return TracingResult.TOO_SHORT
-
-    val outsideRatio = outsideCount.toFloat() / totalPoints.toFloat()
-
     // Reject if more than 20% of drawing points land outside the letter tolerance corridor
-    if (outsideRatio > 0.20f) {
+    if (outsideCount.toFloat() / allPoints.size > 0.20f) {
         return TracingResult.TOO_MUCH_OUTSIDE
     }
 
     // Reject if less than 4 grid cells of the letter bounds were covered
-    val cellsTouched = touchedGrid.count { it }
-    if (cellsTouched < 4) {
+    if (touchedGrid.count { it } < 4) {
         return TracingResult.INCOMPLETE_COVERAGE
     }
 
@@ -190,6 +186,22 @@ fun TracingCanvas(
     var canvasSize by remember { mutableStateOf(Size.Zero) }
 
     val activeTemplate = showTemplate || hintVisible
+
+    // The same font the letter is shown in elsewhere: Tamil has a bundled one, other scripts use the phone's
+    val tamil = letterText.any { it in '\u0B80'..'\u0BFF' }
+    val typeface = remember(tamil) {
+        (if (tamil) ResourcesCompat.getFont(context, R.font.noto_sans_tamil) else null) ?: Typeface.DEFAULT_BOLD
+    }
+    val fontVariation = if (tamil) "'wght' 700" else null
+
+    // Sizes are in dp, so that tracing is as forgiving on a dense screen as on a coarse one
+    val density = LocalDensity.current
+    val corridorPx = with(density) { CORRIDOR.toPx() }
+    val minLengthPx = with(density) { MIN_STROKE_LENGTH.toPx() }
+    val shape = remember(letterText, canvasSize, typeface, corridorPx) {
+        if (canvasSize.width <= 0f || canvasSize.height <= 0f) null
+        else LetterShape(letterText, canvasSize.width, canvasSize.height, typeface, fontVariation, corridorPx)
+    }
 
     Column(
         modifier = modifier
@@ -284,16 +296,11 @@ fun TracingCanvas(
 
                     // 2. Draw Template Guide Outline (Native Canvas Text Glyph Outline)
                     if (activeTemplate) {
-                        val textSizePx = min(width, height) * 0.52f
-                        val textPaint = Paint().apply {
-                            textSize = textSizePx
+                        val textPaint = letterPaint(typeface, fontVariation, min(width, height) * 0.52f).apply {
                             color = android.graphics.Color.argb(120, 103, 80, 164)
-                            textAlign = Paint.Align.CENTER
                             style = Paint.Style.STROKE
-                            strokeWidth = 8f
-                            pathEffect = DashPathEffect(floatArrayOf(16f, 12f), 0f)
-                            isAntiAlias = true
-                            typeface = Typeface.DEFAULT_BOLD
+                            strokeWidth = 3.dp.toPx()
+                            pathEffect = DashPathEffect(floatArrayOf(6.dp.toPx(), 4.5.dp.toPx()), 0f)
                         }
 
                         val fontMetrics = textPaint.fontMetrics
@@ -319,7 +326,7 @@ fun TracingCanvas(
                                 path = path,
                                 color = if (isVerified) BoliSuccess else BoliPurple,
                                 style = Stroke(
-                                    width = 28f,
+                                    width = 10.dp.toPx(),
                                     cap = StrokeCap.Round,
                                     join = StrokeJoin.Round
                                 )
@@ -388,12 +395,7 @@ fun TracingCanvas(
                 label = stringResource(R.string.ui_check),
                 onClick = {
                     val allStrokes = userPaths + listOfNotNull(currentPath.takeIf { it.isNotEmpty() })
-                    val result = evaluateTracing(
-                        letterText = letterText,
-                        allStrokes = allStrokes,
-                        canvasWidth = canvasSize.width,
-                        canvasHeight = canvasSize.height
-                    )
+                    val result = shape?.let { evaluateTracing(it, allStrokes, minLengthPx) } ?: TracingResult.TOO_SHORT
 
                     when (result) {
                         TracingResult.SUCCESS -> {

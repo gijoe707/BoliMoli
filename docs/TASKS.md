@@ -327,10 +327,11 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
   - *Verify:* Paste `"..."` or spaces—button stays disabled and controller never crashes.
   - *Done 2027-01-01.*
 
-- [ ] **Fix `TracingCanvas` wrong typeface, raw-pixel thresholds & per-check allocations** (`feature/tracing/TracingCanvas.kt`)
+- [x] **Fix `TracingCanvas` wrong typeface, raw-pixel thresholds & per-check allocations** (`feature/tracing/TracingCanvas.kt`)
   - *Issue:* `evaluateTracing()` uses `Typeface.DEFAULT_BOLD` instead of the rendered Noto Sans Tamil typeface (`KidsTamil`), so the invisible tolerance corridor mismatches the visible glyph on OEM phones. Thresholds (`strokeWidth = 65f`, `totalLen < 180f`) are raw pixels—making grading ~2× stricter on 3.5x–4x DPI phones than on 2x phones. Allocates `Paint`/`Path`/`Region` on the UI thread per evaluation.
   - *Fix:* Resolve the actual displayed `Typeface` via `ResourcesCompat.getFont(...)`; convert corridor & min stroke length to `dp.toPx()` (e.g., `24.dp` corridor, `64.dp` min length); cache the `Region` inside `remember(letterText, width, height, typeface)`.
   - *Verify:* Test identical strokes on 2x and 3.5x emulator densities; verify corridor matches glyph shape.
+  - *Done 2027-01-01. To be compared on a 2x and a 3.5x screen. Found on the way: `templateStrokes` is never drawn, so the அ, ஆ, க stroke guides do not appear.*
 
 - [x] **Fix `AppAudioEngine` leaked timeout runnables & unsynchronized TTS queue** (`core/audio/AppAudioEngine.kt`)
   - *Issue:* `speakSequenceThen()` posts timeout runnables that are never cancelled when speech ends early or on `release()`. `release()` never calls `mainHandler.removeCallbacksAndMessages(null)`. `pendingSynthesis` is an unsynchronized `ArrayList`. `chantThen()` mutates global pitch/rate around `speakSequenceThen()` without checking `isReleased` or serializing concurrent calls.
