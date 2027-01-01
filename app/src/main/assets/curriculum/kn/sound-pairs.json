@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "languageId": "kn",
+  "reviewStatus": "draft",
+  "pairs": [
+    {"id": "kn:pair_1", "unitIds": ["kn:unit_c_1", "kn:unit_c_2"]},
+    {"id": "kn:pair_2", "unitIds": ["kn:unit_c_3", "kn:unit_c_4"]},
+    {"id": "kn:pair_3", "unitIds": ["kn:unit_c_11", "kn:unit_c_16"]},
+    {"id": "kn:pair_4", "unitIds": ["kn:unit_c_13", "kn:unit_c_18"]},
+    {"id": "kn:pair_5", "unitIds": ["kn:unit_c_20", "kn:unit_c_15"]},
+    {"id": "kn:pair_6", "unitIds": ["kn:unit_c_28", "kn:unit_c_34"]}
+  ]
+}

@@ -71,4 +71,8 @@
     <string name="ui_wear_glasses">চশমা</string>
     <string name="ui_wear_crown">মুকুট</string>
     <string name="ui_wear_locked">%1$dটি স্টিকার</string>
+    <string name="ui_menu_games">খেলা</string>
+    <string name="ui_games_listening">শোনার খেলা</string>
+    <string name="ui_game_tricky">কাছাকাছি ধ্বনি</string>
+    <string name="ui_game_tricky_hint">শোনো, তারপর যে অক্ষরটি শুনলে সেটি ছোঁও</string>
 </resources>

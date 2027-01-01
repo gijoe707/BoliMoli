@@ -71,4 +71,8 @@
     <string name="ui_wear_glasses">ચશ્મા</string>
     <string name="ui_wear_crown">મુગટ</string>
     <string name="ui_wear_locked">%1$d સ્ટિકર</string>
+    <string name="ui_menu_games">રમતો</string>
+    <string name="ui_games_listening">સાંભળવાની રમતો</string>
+    <string name="ui_game_tricky">મળતી આવતી ધ્વનિઓ</string>
+    <string name="ui_game_tricky_hint">સાંભળો, પછી સાંભળેલા અક્ષરને અડો</string>
 </resources>

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "languageId": "ta",
+  "reviewStatus": "draft",
+  "pairs": [
+    {"id": "ta:pair_1", "unitIds": ["ta:unit_mei_15", "ta:unit_mei_16", "ta:unit_mei_13"]},
+    {"id": "ta:pair_2", "unitIds": ["ta:unit_mei_17", "ta:unit_mei_12"]},
+    {"id": "ta:pair_3", "unitIds": ["ta:unit_mei_6", "ta:unit_mei_8", "ta:unit_mei_18"]}
+  ]
+}

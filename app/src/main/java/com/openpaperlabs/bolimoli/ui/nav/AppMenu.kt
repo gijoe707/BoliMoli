@@ -56,7 +56,7 @@ object AppMenu {
                 MenuDestination(AppScreen.TAMIL_READING_PRACTICE, MenuLabel.GROUPED_READING, R.string.ui_menu_grouped_reading),
                 MenuDestination(AppScreen.TEST_KNOWLEDGE, MenuLabel.QUIZ, R.string.ui_menu_quiz),
                 // No learning-language label of its own yet: packs name the Practice group
-                MenuDestination(AppScreen.VOICE_GAMES, MenuLabel.PRACTICE, R.string.ui_menu_voice)
+                MenuDestination(AppScreen.GAMES, MenuLabel.PRACTICE, R.string.ui_menu_games)
             )
         ),
         MenuSection(
@@ -88,7 +88,7 @@ object AppMenu {
             AppScreen.READ_ALOUD -> StopIcon.Stories
             AppScreen.SONGS -> StopIcon.Songs
             AppScreen.TALK -> StopIcon.Talk
-            AppScreen.VOICE_GAMES -> StopIcon.Talk
+            AppScreen.GAMES -> StopIcon.Talk
             AppScreen.TEST_KNOWLEDGE -> StopIcon.Quiz
             AppScreen.CUSTOM_READER -> StopIcon.OwnText
             AppScreen.PARENT_DASHBOARD -> StopIcon.ParentDashboard

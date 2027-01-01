@@ -108,7 +108,7 @@ fun LearningPathScreen(
     /** Null when the language has no songs or phrases: the stop is left out. */
     onOpenSongs: (() -> Unit)? = null,
     onOpenTalk: (() -> Unit)? = null,
-    onOpenVoiceGames: () -> Unit = {},
+    onOpenGames: () -> Unit = {},
     avatar: String? = null,
     wornItem: String = "",
     onWearItem: (String) -> Unit = {},
@@ -209,9 +209,9 @@ fun LearningPathScreen(
             }
             Spacer(Modifier.height(8.dp))
             KidsButton(
-                label = stringResource(R.string.ui_menu_voice),
-                onClick = onOpenVoiceGames,
-                modifier = Modifier.fillMaxWidth().testTag("map_voice_games")
+                label = stringResource(R.string.ui_menu_games),
+                onClick = onOpenGames,
+                modifier = Modifier.fillMaxWidth().testTag("map_games")
             )
             Spacer(Modifier.height(8.dp))
             WindingMap(lands)

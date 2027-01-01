@@ -71,4 +71,8 @@
     <string name="ui_wear_glasses">चश्मा</string>
     <string name="ui_wear_crown">ताज</string>
     <string name="ui_wear_locked">%1$d स्टिकर</string>
+    <string name="ui_menu_games">खेल</string>
+    <string name="ui_games_listening">सुनने के खेल</string>
+    <string name="ui_game_tricky">मिलती-जुलती ध्वनियाँ</string>
+    <string name="ui_game_tricky_hint">सुनो, फिर जो अक्षर सुना उसे छुओ</string>
 </resources>

@@ -64,7 +64,8 @@ object LanguageRegistry {
             lessonPlan = PackJsonParser.parseLessonPlanJson(read("$languageId/exercises.json")),
             labels = PackJsonParser.parseLabelsJson(read("$languageId/labels.json")),
             songs = readOrNull("$languageId/songs.json")?.let(PackJsonParser::parseSongsJson),
-            talk = loadTalk(languageId)
+            talk = loadTalk(languageId),
+            soundPairs = readOrNull("$languageId/sound-pairs.json")?.let(PackJsonParser::parseSoundPairsJson).orEmpty()
         )
         // The packs are part of the app and the unit tests check every one, so a release does not check them again
         if (BuildConfig.DEBUG) {
@@ -118,5 +119,7 @@ data class LoadedPack(
     val lessonWords: List<PackLessonWord> = emptyList(),
     val quizWords: List<PackQuizWord> = emptyList(),
     /** Tracing shapes by unit id. */
-    val strokes: Map<String, List<List<Pair<Float, Float>>>> = emptyMap()
+    val strokes: Map<String, List<List<Pair<Float, Float>>>> = emptyMap(),
+    /** Empty when the pack has no sound-pairs.json; the game is hidden then. */
+    val soundPairs: List<PackSoundPair> = emptyList()
 )

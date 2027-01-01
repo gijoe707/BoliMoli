@@ -552,8 +552,10 @@ Added 2026-12-31 to align the existing codebase with [language-pack-contract.md]
   - *Sub-tasks:*
     - [x] Add `docs/CONTRIBUTING_LANGUAGE_PACKS.md` with step-by-step PR guide, JSON examples, and native-review checklist.
       - *Written.*
-    - [ ] Support optional contributor-expandable files defined in [PREMIUM_FEATURES.md](PREMIUM_FEATURES.md) Section 4.1 (`stroke-guides.json`, `sound-pairs.json`, `story-templates.json`, `game-decks.json`, `tongue-twisters.json`, `riddles.json`, `bundles.json`, `voices.json`) with honest capability gating when absent.
-    - [ ] Extend unit tests in `app/src/test/.../content/` with `PremiumPackValidator` checking all 22 folders uniformly (including RTL checks, unique IDs, valid `concept` refs, and `shortfalls`).
+    - [~] Support optional contributor-expandable files defined in [PREMIUM_FEATURES.md](PREMIUM_FEATURES.md) Section 4.1 (`stroke-guides.json`, `sound-pairs.json`, `story-templates.json`, `game-decks.json`, `tongue-twisters.json`, `riddles.json`, `bundles.json`, `voices.json`) with honest capability gating when absent.
+      - *sound-pairs.json is read and present for 11 languages (draft), with a Tricky sounds game. The other files come with their features.*
+    - [x] Extend unit tests in `app/src/test/.../content/` with `PremiumPackValidator` checking all 22 folders uniformly (including RTL checks, unique IDs, valid `concept` refs, and `shortfalls`).
+      - *Added 2027-01-02: checks every optional file of all packs (version, language, review status, unique ids, known letters).*
 
 - [ ] **Reconcile Section 7 ("Settled Decisions") with [PREMIUM_FEATURES.md](PREMIUM_FEATURES.md)**
   - *Issue:* Section 7 still says *"No PIN and no parental gate. No ads, purchases, analytics, trackers or crash reporting"*, *"No INTERNET permission"*, and *"Confirm the app stays free"*.

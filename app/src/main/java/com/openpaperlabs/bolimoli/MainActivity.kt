@@ -74,7 +74,7 @@ enum class AppScreen {
     VOCABULARY_SPEECH,
     SONGS,              // a short song for each letter: hear it sung, then read it
     TALK,               // everyday phrases as people really say them
-    VOICE_GAMES,        // games played with the voice, which only listen for sound
+    GAMES,              // voice, listening and party games
     TEST_KNOWLEDGE,     // test speech + meaning based on 1 to 7+ letter word levels
     TAMIL_READING_PRACTICE,
     PARENT_DASHBOARD,   // parent/teacher analytics dashboard, profile management
@@ -251,7 +251,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                 screenForTimer == AppScreen.VOCABULARY_SPEECH ||
                 screenForTimer == AppScreen.SONGS ||
                 screenForTimer == AppScreen.TALK ||
-                screenForTimer == AppScreen.VOICE_GAMES ||
+                screenForTimer == AppScreen.GAMES ||
                 screenForTimer == AppScreen.TEST_KNOWLEDGE ||
                 screenForTimer == AppScreen.TAMIL_READING_PRACTICE
             ) {

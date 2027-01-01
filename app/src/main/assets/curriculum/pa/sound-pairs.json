@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "languageId": "pa",
+  "reviewStatus": "draft",
+  "pairs": [
+    {"id": "pa:pair_1", "unitIds": ["pa:c_a15", "pa:c_a16"]},
+    {"id": "pa:pair_2", "unitIds": ["pa:c_a1f", "pa:c_a24"]},
+    {"id": "pa:pair_3", "unitIds": ["pa:c_a21", "pa:c_a26"]},
+    {"id": "pa:pair_4", "unitIds": ["pa:c_a28", "pa:c_a23"]},
+    {"id": "pa:pair_5", "unitIds": ["pa:c_a1a", "pa:c_a1b"]},
+    {"id": "pa:pair_6", "unitIds": ["pa:c_a2a", "pa:c_a2b"]}
+  ]
+}

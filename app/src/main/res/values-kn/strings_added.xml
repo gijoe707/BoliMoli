@@ -71,4 +71,8 @@
     <string name="ui_wear_glasses">ಕನ್ನಡಕ</string>
     <string name="ui_wear_crown">ಕಿರೀಟ</string>
     <string name="ui_wear_locked">%1$d ಸ್ಟಿಕ್ಕರ್‌ಗಳು</string>
+    <string name="ui_menu_games">ಆಟಗಳು</string>
+    <string name="ui_games_listening">ಕೇಳುವ ಆಟಗಳು</string>
+    <string name="ui_game_tricky">ಹೋಲುವ ಶಬ್ದಗಳು</string>
+    <string name="ui_game_tricky_hint">ಕೇಳಿ, ನಂತರ ಕೇಳಿದ ಅಕ್ಷರವನ್ನು ಮುಟ್ಟಿ</string>
 </resources>

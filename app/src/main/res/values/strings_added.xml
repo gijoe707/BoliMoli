@@ -71,4 +71,8 @@
     <string name="ui_wear_glasses">Glasses</string>
     <string name="ui_wear_crown">Crown</string>
     <string name="ui_wear_locked">%1$d stickers</string>
+    <string name="ui_menu_games">Games</string>
+    <string name="ui_games_listening">Listening games</string>
+    <string name="ui_game_tricky">Tricky sounds</string>
+    <string name="ui_game_tricky_hint">Listen, then tap the letter you heard</string>
 </resources>

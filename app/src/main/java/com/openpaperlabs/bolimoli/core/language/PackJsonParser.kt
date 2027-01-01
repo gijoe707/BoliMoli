@@ -125,6 +125,9 @@ object PackJsonParser {
         return List(array.length()) { read(array.getJSONObject(it)) }
     }
 
+    fun parseSoundPairsJson(json: String): List<PackSoundPair> =
+        JSONObject(json).objects("pairs") { PackSoundPair(it.getString("id"), it.texts("unitIds")) }
+
     fun parseWordsJson(json: String): List<PackWord> {
         val root = JSONObject(json)
         val words = root.optJSONArray("words") ?: return emptyList()

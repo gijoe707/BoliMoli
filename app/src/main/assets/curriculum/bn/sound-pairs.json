@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "languageId": "bn",
+  "reviewStatus": "draft",
+  "pairs": [
+    {"id": "bn:pair_1", "unitIds": ["bn:c_995", "bn:c_996"]},
+    {"id": "bn:pair_2", "unitIds": ["bn:c_997", "bn:c_998"]},
+    {"id": "bn:pair_3", "unitIds": ["bn:c_99f", "bn:c_9a4"]},
+    {"id": "bn:pair_4", "unitIds": ["bn:c_9a1", "bn:c_9a6"]},
+    {"id": "bn:pair_5", "unitIds": ["bn:c_9a8", "bn:c_9a3"]},
+    {"id": "bn:pair_6", "unitIds": ["bn:c_99a", "bn:c_99b"]},
+    {"id": "bn:pair_7", "unitIds": ["bn:c_9aa", "bn:c_9ab"]},
+    {"id": "bn:pair_8", "unitIds": ["bn:c_9ac", "bn:c_9ad"]}
+  ]
+}

@@ -48,6 +48,9 @@ data class PackUnit(
     val apart: Boolean = false
 )
 
+/** Letters that are easy to hear as one another, from sound-pairs.json. */
+data class PackSoundPair(val id: String, val unitIds: List<String>)
+
 /** [text] says the meaning in the pack's own language. */
 data class PackLetterMeaning(val text: String, val english: String, val transliteration: String, val concept: String?)
 

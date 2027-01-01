@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "languageId": "hi",
+  "reviewStatus": "draft",
+  "pairs": [
+    {"id": "hi:pair_1", "unitIds": ["hi:unit_c_1", "hi:unit_c_2"]},
+    {"id": "hi:pair_2", "unitIds": ["hi:unit_c_3", "hi:unit_c_4"]},
+    {"id": "hi:pair_3", "unitIds": ["hi:unit_c_11", "hi:unit_c_16"]},
+    {"id": "hi:pair_4", "unitIds": ["hi:unit_c_13", "hi:unit_c_18"]},
+    {"id": "hi:pair_5", "unitIds": ["hi:unit_c_20", "hi:unit_c_15"]},
+    {"id": "hi:pair_6", "unitIds": ["hi:unit_c_6", "hi:unit_c_7"]},
+    {"id": "hi:pair_7", "unitIds": ["hi:unit_c_21", "hi:unit_c_22"]},
+    {"id": "hi:pair_8", "unitIds": ["hi:unit_c_23", "hi:unit_c_24"]},
+    {"id": "hi:pair_9", "unitIds": ["hi:unit_c_30", "hi:unit_c_32"]}
+  ]
+}

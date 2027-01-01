@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "languageId": "mr",
+  "reviewStatus": "draft",
+  "pairs": [
+    {"id": "mr:pair_1", "unitIds": ["mr:c_915", "mr:c_916"]},
+    {"id": "mr:pair_2", "unitIds": ["mr:c_917", "mr:c_918"]},
+    {"id": "mr:pair_3", "unitIds": ["mr:c_91f", "mr:c_924"]},
+    {"id": "mr:pair_4", "unitIds": ["mr:c_921", "mr:c_926"]},
+    {"id": "mr:pair_5", "unitIds": ["mr:c_928", "mr:c_923"]},
+    {"id": "mr:pair_6", "unitIds": ["mr:c_91a", "mr:c_91b"]},
+    {"id": "mr:pair_7", "unitIds": ["mr:c_92a", "mr:c_92b"]},
+    {"id": "mr:pair_8", "unitIds": ["mr:c_92c", "mr:c_92d"]},
+    {"id": "mr:pair_9", "unitIds": ["mr:c_936", "mr:c_938"]},
+    {"id": "mr:pair_10", "unitIds": ["mr:c_932", "mr:c_933"]}
+  ]
+}

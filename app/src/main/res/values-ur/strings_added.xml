@@ -71,4 +71,8 @@
     <string name="ui_wear_glasses">چشمہ</string>
     <string name="ui_wear_crown">تاج</string>
     <string name="ui_wear_locked">%1$d اسٹیکر</string>
+    <string name="ui_menu_games">کھیل</string>
+    <string name="ui_games_listening">سننے کے کھیل</string>
+    <string name="ui_game_tricky">ملتی جلتی آوازیں</string>
+    <string name="ui_game_tricky_hint">سنو، پھر سنا ہوا حرف چھوؤ</string>
 </resources>

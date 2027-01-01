@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "languageId": "gu",
+  "reviewStatus": "draft",
+  "pairs": [
+    {"id": "gu:pair_1", "unitIds": ["gu:c_a95", "gu:c_a96"]},
+    {"id": "gu:pair_2", "unitIds": ["gu:c_a97", "gu:c_a98"]},
+    {"id": "gu:pair_3", "unitIds": ["gu:c_a9f", "gu:c_aa4"]},
+    {"id": "gu:pair_4", "unitIds": ["gu:c_aa1", "gu:c_aa6"]},
+    {"id": "gu:pair_5", "unitIds": ["gu:c_aa8", "gu:c_aa3"]},
+    {"id": "gu:pair_6", "unitIds": ["gu:c_a9a", "gu:c_a9b"]},
+    {"id": "gu:pair_7", "unitIds": ["gu:c_aac", "gu:c_aad"]},
+    {"id": "gu:pair_8", "unitIds": ["gu:c_ab2", "gu:c_ab3"]}
+  ]
+}

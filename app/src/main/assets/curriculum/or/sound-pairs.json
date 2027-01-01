@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "languageId": "or",
+  "reviewStatus": "draft",
+  "pairs": [
+    {"id": "or:pair_1", "unitIds": ["or:c_b15", "or:c_b16"]},
+    {"id": "or:pair_2", "unitIds": ["or:c_b17", "or:c_b18"]},
+    {"id": "or:pair_3", "unitIds": ["or:c_b1f", "or:c_b24"]},
+    {"id": "or:pair_4", "unitIds": ["or:c_b21", "or:c_b26"]},
+    {"id": "or:pair_5", "unitIds": ["or:c_b28", "or:c_b23"]},
+    {"id": "or:pair_6", "unitIds": ["or:c_b32", "or:c_b33"]}
+  ]
+}

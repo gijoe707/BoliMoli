@@ -71,4 +71,8 @@
     <string name="ui_wear_glasses">కళ్లజోడు</string>
     <string name="ui_wear_crown">కిరీటం</string>
     <string name="ui_wear_locked">%1$d స్టిక్కర్లు</string>
+    <string name="ui_menu_games">ఆటలు</string>
+    <string name="ui_games_listening">వినే ఆటలు</string>
+    <string name="ui_game_tricky">దగ్గరగా ఉండే శబ్దాలు</string>
+    <string name="ui_game_tricky_hint">విని, విన్న అక్షరాన్ని తాకండి</string>
 </resources>

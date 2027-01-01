@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "languageId": "ml",
+  "reviewStatus": "draft",
+  "pairs": [
+    {"id": "ml:pair_1", "unitIds": ["ml:unit_c_1", "ml:unit_c_2"]},
+    {"id": "ml:pair_2", "unitIds": ["ml:unit_c_3", "ml:unit_c_4"]},
+    {"id": "ml:pair_3", "unitIds": ["ml:unit_c_11", "ml:unit_c_16"]},
+    {"id": "ml:pair_4", "unitIds": ["ml:unit_c_13", "ml:unit_c_18"]},
+    {"id": "ml:pair_5", "unitIds": ["ml:unit_c_20", "ml:unit_c_15"]},
+    {"id": "ml:pair_6", "unitIds": ["ml:unit_c_28", "ml:unit_c_34", "ml:unit_c_35"]},
+    {"id": "ml:pair_7", "unitIds": ["ml:unit_c_27", "ml:unit_c_36"]}
+  ]
+}

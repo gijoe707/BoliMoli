@@ -71,4 +71,8 @@
     <string name="ui_wear_glasses">கண்ணாடி</string>
     <string name="ui_wear_crown">கிரீடம்</string>
     <string name="ui_wear_locked">%1$d ஸ்டிக்கர்கள்</string>
+    <string name="ui_menu_games">விளையாட்டுகள்</string>
+    <string name="ui_games_listening">கேட்கும் விளையாட்டுகள்</string>
+    <string name="ui_game_tricky">ஒத்த ஒலிகள்</string>
+    <string name="ui_game_tricky_hint">கேளுங்கள், பிறகு கேட்ட எழுத்தைத் தொடுங்கள்</string>
 </resources>
