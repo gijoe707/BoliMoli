@@ -32,7 +32,10 @@ data class ProgressState(
     /** Seconds spent inside lessons and activities in every language, per epoch day. Only recent days are kept. */
     val secondsByEpochDay: Map<Long, Int> = emptyMap(),
     /** One goal per child, whichever language is practised. */
-    val dailyGoalMinutes: Int = DEFAULT_GOAL_MINUTES
+    val dailyGoalMinutes: Int = DEFAULT_GOAL_MINUTES,
+    /** Missed letters by unit id, and missed quiz words by their text, waiting to be practised again. */
+    val letterReviews: Map<String, Review> = emptyMap(),
+    val wordReviews: Map<String, Review> = emptyMap()
 ) {
     /** Total stars shown in the header: the sum of the best result of every lesson and activity. */
     val totalStars: Int get() = starsByUnit.values.sum() + activityStars
@@ -307,6 +310,10 @@ class ProgressStore(context: Context, private val profileId: String, private val
             genuineCompletedUnitIds = genuine,
             attemptsByUnit = loadCounts(KEY_ATTEMPTS),
             correctByUnit = loadCounts(KEY_CORRECT),
+            letterReviews = ReviewSchedule.decode(loadCounts(KEY_LETTER_REVIEWS)),
+            wordReviews = ReviewSchedule.decode(
+                ProgressLogic.decodeCounts(prefs.getString(KEY_WORD_REVIEWS, "") ?: "")
+            ),
             secondsByEpochDay =
                 if (oldFiles.isEmpty()) ProgressLogic.decodeSeconds(sharedPrefs.getString(KEY_SECONDS, "") ?: "")
                 else ProgressLogic.mergeSeconds(
@@ -336,6 +343,8 @@ class ProgressStore(context: Context, private val profileId: String, private val
             .putStringSet(KEY_COMPLETED_ACTIVITIES, state.completedActivityKeys.toMutableSet())
             .putString(KEY_ATTEMPTS, encodeCounts(state.attemptsByUnit))
             .putString(KEY_CORRECT, encodeCounts(state.correctByUnit))
+            .putString(KEY_LETTER_REVIEWS, encodeCounts(ReviewSchedule.encode(state.letterReviews)))
+            .putString(KEY_WORD_REVIEWS, ProgressLogic.encodeStars(ReviewSchedule.encode(state.wordReviews)))
             .apply()
         sharedPrefs.edit()
             .putInt(KEY_STREAK, state.streakDays)
@@ -360,6 +369,8 @@ class ProgressStore(context: Context, private val profileId: String, private val
         private const val KEY_SECONDS = "seconds_by_day"
         private const val KEY_GOAL = "daily_goal_minutes"
         private const val KEY_ATTEMPTS = "attempts_by_unit"
+        private const val KEY_LETTER_REVIEWS = "letter_reviews"
+        private const val KEY_WORD_REVIEWS = "word_reviews"
         private const val KEY_CORRECT = "correct_by_unit"
 
         private fun fileName(profileId: String, languageId: String) = "${LEGACY_PREFS_NAME}_${profileId}_$languageId"

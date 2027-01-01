@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.ui.theme.KidsButton
 import com.openpaperlabs.bolimoli.core.language.PackLabels
 import com.openpaperlabs.bolimoli.ui.nav.LocalPackLabels
 import androidx.compose.foundation.Canvas
@@ -104,6 +105,9 @@ fun LearningPathScreen(
     /** Null when the language has no songs or phrases: the stop is left out. */
     onOpenSongs: (() -> Unit)? = null,
     onOpenTalk: (() -> Unit)? = null,
+    /** Missed letters that are due again; [onReview] opens the first of them. */
+    reviewCount: Int = 0,
+    onReview: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val goalProgress = if (dailyGoalMinutes > 0) {
@@ -205,6 +209,14 @@ fun LearningPathScreen(
                         fill = if (isGoalHit) BoliSuccess else BoliPurple
                     )
                 }
+            }
+            if (reviewCount > 0) {
+                Spacer(Modifier.height(8.dp))
+                KidsButton(
+                    label = stringResource(R.string.ui_review_due, reviewCount),
+                    onClick = onReview,
+                    modifier = Modifier.fillMaxWidth().testTag("map_review")
+                )
             }
             Spacer(Modifier.height(8.dp))
             WindingMap(lands)

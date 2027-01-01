@@ -95,6 +95,10 @@ fun TestYourKnowledgeScreen(
     onActivityCompleted: (stars: Int, finished: Boolean) -> Unit = { _, _ -> },
     speechLocale: String,
     content: LanguageContent,
+    /** Words missed earlier that are due: they are asked first. */
+    wordsToReview: List<String> = emptyList(),
+    /** The first answer given to a word's meaning. */
+    onWordAnswered: (word: String, correct: Boolean) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -132,7 +136,7 @@ fun TestYourKnowledgeScreen(
     }
 
     // Dynamic Continuous Test Set (picking random words from each difficulty level 1 to 7)
-    var testWords by remember(content) { mutableStateOf(content.quizWords()) }
+    var testWords by remember(content) { mutableStateOf(content.quizWords(wordsToReview)) }
 
     var currentWordIndex by remember { mutableIntStateOf(0) }
     val currentWord = testWords.getOrNull(currentWordIndex)
@@ -602,6 +606,7 @@ fun TestYourKnowledgeScreen(
                                 letterFace = false,
                                 onClick = {
                                     if (!meaningPassed) {
+                                        if (selectedMeaningChoice == null) onWordAnswered(currentWord.text, isCorrect)
                                         selectedMeaningChoice = option
                                         if (isCorrect) {
                                             if (!meaningPassed) {

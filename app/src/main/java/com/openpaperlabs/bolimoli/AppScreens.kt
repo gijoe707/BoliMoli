@@ -14,6 +14,7 @@ import com.openpaperlabs.bolimoli.core.progress.ActivityKeys
 import com.openpaperlabs.bolimoli.core.progress.ItemProgress
 import com.openpaperlabs.bolimoli.core.progress.ProgressLogic
 import com.openpaperlabs.bolimoli.core.progress.ProgressState
+import com.openpaperlabs.bolimoli.core.progress.ReviewSchedule
 import com.openpaperlabs.bolimoli.feature.curriculum.ConsonantFamilyScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.ConsonantsScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.LanguageContent
@@ -101,7 +102,16 @@ fun AppScreenContent(
         }
 
         AppScreen.LEARNING_PATH -> {
+            // Letters of this language that still exist
+            val dueLetters = ReviewSchedule.due(progress.letterReviews, today)
+                .filter { content.curriculum.unit(it) != null }
             LearningPathScreen(
+                reviewCount = dueLetters.size,
+                onReview = {
+                    activeUnitId = dueLetters.firstOrNull()
+                    lessonReturnScreen = AppScreen.LEARNING_PATH
+                    if (activeUnitId != null) currentScreen = AppScreen.LESSON
+                },
                 currentStreak = streakDays,
                 minutesLearnedToday = minutesLearnedToday,
                 dailyGoalMinutes = dailyGoalMinutes,
@@ -221,13 +231,17 @@ fun AppScreenContent(
                         currentScreen = lessonReturnScreen
                     },
                     onLessonCompleted = { stars, usedSelfCheck, correct, wrong ->
+                        val today = ProgressLogic.today()
+                        val answered = ProgressLogic.recordAnswers(progress, unitId, correct, wrong)
                         commit(
                             ProgressLogic.recordLessonCompleted(
-                                state = ProgressLogic.recordAnswers(progress, unitId, correct, wrong),
+                                state = answered.copy(
+                                    letterReviews = ReviewSchedule.record(answered.letterReviews, unitId, wrong == 0, today)
+                                ),
                                 unitId = unitId,
                                 stars = stars,
                                 usedSelfCheck = usedSelfCheck,
-                                today = ProgressLogic.today()
+                                today = today
                             )
                         )
                     },
@@ -369,6 +383,14 @@ fun AppScreenContent(
                     },
                     speechLocale = content.pack.speech.ttsLocale,
                     content = content,
+                    wordsToReview = ReviewSchedule.due(progress.wordReviews, today),
+                    onWordAnswered = { word, correct ->
+                        commit(
+                            progress.copy(
+                                wordReviews = ReviewSchedule.record(progress.wordReviews, word, correct, ProgressLogic.today())
+                            )
+                        )
+                    },
                     modifier = Modifier.padding(innerPadding)
                 )
             }

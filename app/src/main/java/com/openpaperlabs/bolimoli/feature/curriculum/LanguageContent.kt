@@ -30,7 +30,11 @@ class LanguageContent(
     private val allQuizWords: List<DictionaryWord> by lazy { PackExerciseContent.quizWords(loaded) }
     val hasQuiz: Boolean get() = loaded.words.isNotEmpty() || loaded.quizWords.isNotEmpty()
 
-    fun quizWords(): List<DictionaryWord> = PackExerciseContent.testWords(allQuizWords)
+    /** A few words of every level, after up to five the child missed before. */
+    fun quizWords(toReview: List<String> = emptyList()): List<DictionaryWord> {
+        val again = toReview.mapNotNull { text -> allQuizWords.firstOrNull { it.text == text } }.take(REVIEW_WORDS)
+        return again + PackExerciseContent.testWords(allQuizWords).filterNot { it in again }
+    }
 
     /** [target] and up to three other words, no two with the same [meaning]. */
     fun quizChoices(target: DictionaryWord, meaning: (DictionaryWord) -> String): List<DictionaryWord> =
@@ -43,6 +47,7 @@ class LanguageContent(
 
     companion object {
         private const val QUIZ_CHOICES = 4
+        private const val REVIEW_WORDS = 5
 
         /** The last one loaded, so that turning the phone does not load it again. */
         @Volatile
