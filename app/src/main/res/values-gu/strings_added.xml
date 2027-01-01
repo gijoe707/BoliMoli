@@ -132,4 +132,11 @@
     <string name="ui_place_question">પ્રશ્ન %1$d / %2$d</string>
     <string name="ui_place_unsure">ખાતરી નથી</string>
     <string name="ui_place_result">હવે આ શીખી શકાય:</string>
+    <string name="ui_voice">પરિવારની શાબાશી</string>
+    <string name="ui_voice_hint">વખાણના થોડા શબ્દો રેકોર્ડ કરો. પાઠ પૂરો થાય ત્યારે એક વાગશે. તે આ ફોનમાં જ રહે છે.</string>
+    <string name="ui_voice_clip">શાબાશી %d</string>
+    <string name="ui_voice_record">રેકોર્ડ</string>
+    <string name="ui_voice_stop">રોકો</string>
+    <string name="ui_voice_play">સાંભળો</string>
+    <string name="ui_voice_delete">કાઢી નાખો</string>
 </resources>

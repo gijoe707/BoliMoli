@@ -132,4 +132,11 @@
     <string name="ui_place_question">Question %1$d of %2$d</string>
     <string name="ui_place_unsure">Not sure</string>
     <string name="ui_place_result">Ready to learn next:</string>
+    <string name="ui_voice">Family cheers</string>
+    <string name="ui_voice_hint">Record a few words of praise. One plays when a lesson is finished. They stay on this phone.</string>
+    <string name="ui_voice_clip">Cheer %d</string>
+    <string name="ui_voice_record">Record</string>
+    <string name="ui_voice_stop">Stop</string>
+    <string name="ui_voice_play">Play</string>
+    <string name="ui_voice_delete">Delete</string>
 </resources>

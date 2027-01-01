@@ -6,11 +6,15 @@
         <exclude domain="file" path="assetpacks/" />
         <!-- Recordings kept by the speech test: a child's voice stays on this phone -->
         <exclude domain="file" path="speech_test/" />
+        <!-- Cheers recorded by the family: voices stay on this phone -->
+        <exclude domain="file" path="family_voice/" />
     </cloud-backup>
     <device-transfer>
         <!-- Downloaded speech models: large, fetched again from Play -->
         <exclude domain="file" path="assetpacks/" />
         <!-- Recordings kept by the speech test: a child's voice stays on this phone -->
         <exclude domain="file" path="speech_test/" />
+        <!-- Cheers recorded by the family: voices stay on this phone -->
+        <exclude domain="file" path="family_voice/" />
     </device-transfer>
 </data-extraction-rules>

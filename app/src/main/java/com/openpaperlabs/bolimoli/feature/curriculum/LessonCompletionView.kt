@@ -1,5 +1,9 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import kotlinx.coroutines.delay
+import com.openpaperlabs.bolimoli.core.audio.FamilyVoice
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.DisposableEffect
 import com.openpaperlabs.bolimoli.ui.theme.popIn
 import androidx.compose.runtime.LaunchedEffect
 import com.openpaperlabs.bolimoli.core.audio.BoliSoundFx
@@ -45,7 +49,14 @@ fun LessonCompletionView(
     /** Today's practice and the streak, with this lesson already counted. */
     today: @Composable () -> Unit = {}
 ) {
-    LaunchedEffect(Unit) { BoliSoundFx.play(BoliSoundFx.Sound.FINISHED) }
+    val context = LocalContext.current
+    LaunchedEffect(Unit) {
+        BoliSoundFx.play(BoliSoundFx.Sound.FINISHED)
+        // After the chime, so the two do not talk over each other
+        delay(900)
+        FamilyVoice.cheer(context)
+    }
+    DisposableEffect(Unit) { onDispose { FamilyVoice.stopPlaying() } }
     Box(modifier = Modifier.fillMaxSize().kidsSky()) {
         KidsConfetti(Modifier.fillMaxSize())
         Column(

@@ -132,4 +132,11 @@
     <string name="ui_place_question">ಪ್ರಶ್ನೆ %1$d / %2$d</string>
     <string name="ui_place_unsure">ಖಚಿತವಿಲ್ಲ</string>
     <string name="ui_place_result">ಮುಂದೆ ಕಲಿಯಲು:</string>
+    <string name="ui_voice">ಮನೆಯವರ ಶಾಬಾಸ್</string>
+    <string name="ui_voice_hint">ಕೆಲವು ಮೆಚ್ಚುಗೆಯ ಮಾತುಗಳನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿ. ಪಾಠ ಮುಗಿದಾಗ ಒಂದು ಕೇಳಿಸುತ್ತದೆ. ಇವು ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ.</string>
+    <string name="ui_voice_clip">ಶಾಬಾಸ್ %d</string>
+    <string name="ui_voice_record">ರೆಕಾರ್ಡ್</string>
+    <string name="ui_voice_stop">ನಿಲ್ಲಿಸಿ</string>
+    <string name="ui_voice_play">ಕೇಳಿ</string>
+    <string name="ui_voice_delete">ಅಳಿಸಿ</string>
 </resources>

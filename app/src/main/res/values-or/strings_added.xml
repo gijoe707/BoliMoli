@@ -132,4 +132,11 @@
     <string name="ui_place_question">ପ୍ରଶ୍ନ %1$d / %2$d</string>
     <string name="ui_place_unsure">ନିଶ୍ଚିତ ନୁହେଁ</string>
     <string name="ui_place_result">ଏଥର ଶିଖିହେବ:</string>
+    <string name="ui_voice">ପରିବାରର ସାବାସୀ</string>
+    <string name="ui_voice_hint">ପ୍ରଶଂସାର କିଛି କଥା ରେକର୍ଡ କରନ୍ତୁ। ପାଠ ସରିଲେ ଗୋଟିଏ ବାଜିବ। ସେଗୁଡ଼ିକ ଏହି ଫୋନରେ ହିଁ ରହେ।</string>
+    <string name="ui_voice_clip">ସାବାସୀ %d</string>
+    <string name="ui_voice_record">ରେକର୍ଡ</string>
+    <string name="ui_voice_stop">ବନ୍ଦ କରନ୍ତୁ</string>
+    <string name="ui_voice_play">ଶୁଣନ୍ତୁ</string>
+    <string name="ui_voice_delete">ଲିଭାନ୍ତୁ</string>
 </resources>

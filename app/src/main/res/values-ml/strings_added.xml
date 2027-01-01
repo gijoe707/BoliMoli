@@ -132,4 +132,11 @@
     <string name="ui_place_question">ചോദ്യം %1$d / %2$d</string>
     <string name="ui_place_unsure">ഉറപ്പില്ല</string>
     <string name="ui_place_result">ഇനി പഠിക്കാം:</string>
+    <string name="ui_voice">വീട്ടുകാരുടെ അഭിനന്ദനം</string>
+    <string name="ui_voice_hint">കുറച്ച് പ്രശംസാ വാക്കുകൾ റെക്കോർഡ് ചെയ്യൂ. പാഠം തീരുമ്പോൾ ഒന്ന് കേൾക്കും. അവ ഈ ഫോണിൽ തന്നെ ഇരിക്കും.</string>
+    <string name="ui_voice_clip">അഭിനന്ദനം %d</string>
+    <string name="ui_voice_record">റെക്കോർഡ്</string>
+    <string name="ui_voice_stop">നിർത്തുക</string>
+    <string name="ui_voice_play">കേൾക്കുക</string>
+    <string name="ui_voice_delete">മായ്ക്കുക</string>
 </resources>

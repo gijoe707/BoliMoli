@@ -132,4 +132,11 @@
     <string name="ui_place_question">প্ৰশ্ন %1$d / %2$d</string>
     <string name="ui_place_unsure">নিশ্চিত নহয়</string>
     <string name="ui_place_result">এতিয়া শিকিব পাৰি:</string>
+    <string name="ui_voice">পৰিয়ালৰ প্ৰশংসা</string>
+    <string name="ui_voice_hint">প্ৰশংসাৰ কেইটামান কথা ৰেকৰ্ড কৰক। পাঠ শেষ হ\'লে এটা বাজিব। এইবোৰ এই ফোনতে থাকে।</string>
+    <string name="ui_voice_clip">প্ৰশংসা %d</string>
+    <string name="ui_voice_record">ৰেকৰ্ড</string>
+    <string name="ui_voice_stop">বন্ধ কৰক</string>
+    <string name="ui_voice_play">শুনক</string>
+    <string name="ui_voice_delete">মচক</string>
 </resources>

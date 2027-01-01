@@ -132,4 +132,11 @@
     <string name="ui_place_question">सवाल %1$d / %2$d</string>
     <string name="ui_place_unsure">पक्का नहीं</string>
     <string name="ui_place_result">अब ये सीख सकते हैं:</string>
+    <string name="ui_voice">परिवार की शाबाशी</string>
+    <string name="ui_voice_hint">तारीफ़ के कुछ शब्द रिकॉर्ड करें। पाठ पूरा होने पर उनमें से एक बजेगा। ये इसी फ़ोन में रहते हैं।</string>
+    <string name="ui_voice_clip">शाबाशी %d</string>
+    <string name="ui_voice_record">रिकॉर्ड करें</string>
+    <string name="ui_voice_stop">रोकें</string>
+    <string name="ui_voice_play">सुनें</string>
+    <string name="ui_voice_delete">मिटाएँ</string>
 </resources>

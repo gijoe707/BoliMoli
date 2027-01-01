@@ -132,4 +132,11 @@
     <string name="ui_place_question">ਸਵਾਲ %1$d / %2$d</string>
     <string name="ui_place_unsure">ਪੱਕਾ ਨਹੀਂ</string>
     <string name="ui_place_result">ਹੁਣ ਇਹ ਸਿੱਖ ਸਕਦੇ ਹੋ:</string>
+    <string name="ui_voice">ਪਰਿਵਾਰ ਦੀ ਸ਼ਾਬਾਸ਼</string>
+    <string name="ui_voice_hint">ਤਾਰੀਫ਼ ਦੇ ਕੁਝ ਸ਼ਬਦ ਰਿਕਾਰਡ ਕਰੋ। ਪਾਠ ਪੂਰਾ ਹੋਣ \'ਤੇ ਇੱਕ ਚੱਲੇਗਾ। ਇਹ ਇਸੇ ਫ਼ੋਨ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ।</string>
+    <string name="ui_voice_clip">ਸ਼ਾਬਾਸ਼ %d</string>
+    <string name="ui_voice_record">ਰਿਕਾਰਡ</string>
+    <string name="ui_voice_stop">ਰੋਕੋ</string>
+    <string name="ui_voice_play">ਸੁਣੋ</string>
+    <string name="ui_voice_delete">ਮਿਟਾਓ</string>
 </resources>

@@ -132,4 +132,11 @@
     <string name="ui_place_question">கேள்வி %1$d / %2$d</string>
     <string name="ui_place_unsure">தெரியவில்லை</string>
     <string name="ui_place_result">அடுத்து கற்கலாம்:</string>
+    <string name="ui_voice">குடும்பத்தின் பாராட்டு</string>
+    <string name="ui_voice_hint">சில பாராட்டுச் சொற்களைப் பதிவு செய்யுங்கள். பாடம் முடிந்ததும் ஒன்று ஒலிக்கும். அவை இந்தக் கைபேசியிலேயே இருக்கும்.</string>
+    <string name="ui_voice_clip">பாராட்டு %d</string>
+    <string name="ui_voice_record">பதிவு செய்</string>
+    <string name="ui_voice_stop">நிறுத்து</string>
+    <string name="ui_voice_play">கேள்</string>
+    <string name="ui_voice_delete">நீக்கு</string>
 </resources>
