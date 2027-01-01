@@ -58,6 +58,8 @@ fun LessonScreen(
     onNextLesson: (() -> Unit)? = null,
     /** null when the category has no other lesson. */
     onRandomLesson: (() -> Unit)? = null,
+    /** Shown on the finish page. */
+    today: @Composable () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -99,7 +101,8 @@ fun LessonScreen(
             starsGained = earnedStars,
             onNext = onNextLesson,
             onRandom = onRandomLesson,
-            onBackToPath = onCloseLesson
+            onBackToPath = onCloseLesson,
+            today = today
         )
         return
     }

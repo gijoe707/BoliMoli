@@ -19,6 +19,7 @@ import com.openpaperlabs.bolimoli.feature.curriculum.ConsonantFamilyScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.ConsonantsScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.LanguageContent
 import com.openpaperlabs.bolimoli.feature.curriculum.LearningPathScreen
+import com.openpaperlabs.bolimoli.feature.curriculum.TodayCard
 import com.openpaperlabs.bolimoli.feature.curriculum.LessonScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.ReadingPracticeScreen
 import com.openpaperlabs.bolimoli.feature.curriculum.TestYourKnowledgeScreen
@@ -247,6 +248,7 @@ fun AppScreenContent(
                     },
                     onNextLesson = if (nextUnitId != null) goNext else null,
                     onRandomLesson = if (hasOtherLessons) goRandom else null,
+                    today = { TodayCard(streakDays, minutesLearnedToday, dailyGoalMinutes) },
                     modifier = Modifier.padding(innerPadding)
                 )
             }

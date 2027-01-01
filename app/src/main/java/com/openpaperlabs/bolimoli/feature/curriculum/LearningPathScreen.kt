@@ -110,12 +110,6 @@ fun LearningPathScreen(
     onReview: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    val goalProgress = if (dailyGoalMinutes > 0) {
-        (minutesLearnedToday.toFloat() / dailyGoalMinutes.toFloat()).coerceIn(0f, 1f)
-    } else {
-        0f
-    }
-    val isGoalHit = minutesLearnedToday >= dailyGoalMinutes
     val marks = pathMarks(LocalPackLabels.current)
     val scriptFont = if (usesTamilFont) {
         com.openpaperlabs.bolimoli.ui.theme.KidsTamil
@@ -178,38 +172,12 @@ fun LearningPathScreen(
                 modifier = Modifier.fillMaxWidth().testTag("map_title")
             )
             Spacer(Modifier.height(12.dp))
-            KidsCard(modifier = Modifier.fillMaxWidth().testTag("map_today")) {
-                Column(Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = stringResource(if (isGoalHit) R.string.ui_daily_goal_met else R.string.ui_daily_goal),
-                            style = BoliText.heading,
-                            color = if (isGoalHit) BoliSuccessInk else BoliTextPrimaryLight,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                    Text(
-                        text = stringResource(R.string.ui_minutes_of_goal, minutesLearnedToday, dailyGoalMinutes),
-                        style = BoliText.caption
-                    )
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        FlameIcon(tint = StreakLip, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text(
-                            text = pluralStringResource(R.plurals.ui_streak_days, currentStreak, currentStreak),
-                            style = BoliText.caption
-                        )
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    KidsProgressTrack(
-                        progress = goalProgress,
-                        fill = if (isGoalHit) BoliSuccess else BoliPurple
-                    )
-                }
-            }
+            TodayCard(
+                currentStreak = currentStreak,
+                minutesLearnedToday = minutesLearnedToday,
+                dailyGoalMinutes = dailyGoalMinutes,
+                modifier = Modifier.testTag("map_today")
+            )
             if (reviewCount > 0) {
                 Spacer(Modifier.height(8.dp))
                 KidsButton(
