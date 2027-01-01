@@ -13,6 +13,7 @@ import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.curriculum.Curriculum
 import com.openpaperlabs.bolimoli.core.curriculum.MeaningLookup
 import com.openpaperlabs.bolimoli.core.language.PackLabels
+import com.openpaperlabs.bolimoli.core.language.SpeechMetadata
 import java.util.Locale
 
 // What every screen may need to know about the language being learned. MainActivity provides all of it.
@@ -27,6 +28,9 @@ val LocalCurriculum = staticCompositionLocalOf<Curriculum> { error("No language 
 
 /** Word meanings in the interface language. */
 val LocalMeanings = staticCompositionLocalOf { MeaningLookup.ENGLISH }
+
+/** The voice, recognizer locale and speech rules of the learning language. */
+val LocalSpeech = staticCompositionLocalOf<SpeechMetadata> { error("No language pack loaded") }
 
 /** False when the phone cannot speak the learning language. */
 val LocalHasVoice = staticCompositionLocalOf { true }

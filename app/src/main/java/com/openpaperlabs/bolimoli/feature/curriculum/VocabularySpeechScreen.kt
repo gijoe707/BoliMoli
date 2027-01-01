@@ -53,6 +53,7 @@ import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
 import com.openpaperlabs.bolimoli.ui.nav.NestedBackHandler
 import com.openpaperlabs.bolimoli.ui.nav.learningLine
+import com.openpaperlabs.bolimoli.ui.nav.LocalSpeech
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -561,7 +562,8 @@ fun VocabularySpeechScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val audioEngine = remember(speechLocale) { AppAudioEngine(context, speechLocale) }
+    val speech = LocalSpeech.current
+    val audioEngine = remember(speech) { AppAudioEngine(context, speech) }
     val guide = rememberGuideVoice(audioEngine)
     val praise = stringResource(R.string.ui_guide_praise)
     val categories = content.categories

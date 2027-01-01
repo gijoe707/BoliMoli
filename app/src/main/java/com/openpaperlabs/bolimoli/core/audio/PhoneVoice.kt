@@ -28,7 +28,9 @@ object PhoneVoice {
 
     /** Some engines accept a language and then speak another one. */
     private fun speaks(engine: TextToSpeech, wanted: Locale): Boolean {
-        val voice = runCatching { engine.voice?.locale }.getOrNull() ?: return true
+        val voice = runCatching { engine.voice?.locale }.getOrNull()
+            // No current voice to compare with: ask whether any installed voice is of the language
+            ?: return runCatching { engine.voices?.any { code(it.locale) == code(wanted) } }.getOrNull() != false
         return code(voice) == code(wanted)
     }
 
@@ -38,14 +40,26 @@ object PhoneVoice {
     fun ask(context: Context, localeTag: String, onAnswer: (Boolean) -> Unit): () -> Unit {
         var engine: TextToSpeech? = null
         var waiting = true
+        val main = android.os.Handler(android.os.Looper.getMainLooper())
+        // A speech service that never answers must not keep its connection for ever
+        val timeout = Runnable {
+            if (waiting) {
+                waiting = false
+                engine?.shutdown()
+                engine = null
+                answers[localeTag] = false
+                onAnswer(false)
+            }
+        }
         fun close() {
             waiting = false
+            main.removeCallbacks(timeout)
             engine?.shutdown()
             engine = null
         }
         engine = TextToSpeech(context.applicationContext) { status ->
             // The engine reports from its own thread, and may do so before the constructor has returned
-            android.os.Handler(android.os.Looper.getMainLooper()).post {
+            main.post {
                 val ready = engine
                 if (waiting) {
                     val found = status == TextToSpeech.SUCCESS && ready != null && select(ready, localeTag)
@@ -55,6 +69,9 @@ object PhoneVoice {
                 }
             }
         }
+        main.postDelayed(timeout, INIT_TIMEOUT_MS)
         return ::close
     }
+
+    private const val INIT_TIMEOUT_MS = 5_000L
 }

@@ -30,6 +30,10 @@ class SongSinger(
     var currentLine: Int by mutableIntStateOf(-1)
         private set
 
+    /** True after singing failed because the phone has no voice for the language. */
+    var noVoice: Boolean by mutableStateOf(false)
+        private set
+
     private val handler = Handler(Looper.getMainLooper())
     private var player: MediaPlayer? = null
 
@@ -38,12 +42,14 @@ class SongSinger(
 
     fun singAll() {
         stop()
+        noVoice = false
         if (playRecording()) return
         chant(sheet.singable)
     }
 
     fun singLine(line: Int) {
         stop()
+        noVoice = false
         if (line in sheet.singable) chant(listOf(line))
     }
 
@@ -82,6 +88,7 @@ class SongSinger(
                 handler.postDelayed({ chantFrom(mine, lines, at + 1) }, ChantTune.pauseAfter(beat))
             } else {
                 stop()
+                noVoice = true
             }
         }
     }
@@ -95,8 +102,16 @@ class SongSinger(
                 created.setDataSource(it.fileDescriptor, it.startOffset, it.length)
             }
             created.setOnCompletionListener { stop() }
-            created.prepare()
-            created.start()
+            created.setOnErrorListener { _, what, extra ->
+                Log.w(TAG, "playing $key failed ($what, $extra), chanting instead")
+                stop()
+                chant(sheet.singable)
+                true
+            }
+            val mine = session
+            created.setOnPreparedListener { if (mine == session) it.start() }
+            // Not prepare(): it would hold up the main thread
+            created.prepareAsync()
             player = created
             isSinging = true
             true

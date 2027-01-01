@@ -39,6 +39,7 @@ import com.openpaperlabs.bolimoli.feature.curriculum.rememberLanguagesReady
 import com.openpaperlabs.bolimoli.feature.curriculum.rememberMeanings
 import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
 import com.openpaperlabs.bolimoli.ui.nav.LocalHasVoice
+import com.openpaperlabs.bolimoli.ui.nav.LocalSpeech
 import com.openpaperlabs.bolimoli.ui.nav.LocalLearningDirection
 import com.openpaperlabs.bolimoli.ui.nav.LocalMeanings
 import com.openpaperlabs.bolimoli.ui.nav.LocalPackLabels
@@ -424,6 +425,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
             LocalCurriculum provides content.curriculum,
             LocalMeanings provides meanings,
             LocalHasVoice provides hasVoice,
+            LocalSpeech provides content.pack.speech,
             LocalLearningDirection provides
                 if (content.pack.direction == "rtl") LayoutDirection.Rtl else LayoutDirection.Ltr
         ) {

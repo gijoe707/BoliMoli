@@ -7,16 +7,21 @@ import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
+import com.openpaperlabs.bolimoli.core.language.SpeechMetadata
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 
 class AppAudioEngine(
     context: Context,
-    private val localeTag: String = "ta-IN",
-    private val loneConsonantCarrier: String? = "இ",
-    private val virama: String? = "\u0BCD"
+    private val localeTag: String,
+    private val loneConsonantCarrier: String?,
+    private val virama: String?
 ) : TextToSpeech.OnInitListener {
+
+    /** The voice and speech rules of a language pack. */
+    constructor(context: Context, speech: SpeechMetadata) :
+        this(context, speech.ttsLocale, speech.loneConsonantCarrier, speech.virama)
 
     private var tts: TextToSpeech? = TextToSpeech(context.applicationContext, this)
     private var isTtsReady = false
@@ -33,9 +38,17 @@ class AppAudioEngine(
     /** "Tell me when the speech has ended" callbacks of [speakSequenceThen], by utterance id. */
     private val speechCallbacks = ConcurrentHashMap<String, (Boolean) -> Unit>()
     private val speechCounter = AtomicInteger()
+
+    /** The safety timeouts of [speakSequenceThen], by utterance id. */
+    private val timeouts = ConcurrentHashMap<String, Runnable>()
     private val mainHandler = Handler(Looper.getMainLooper())
 
     override fun onInit(status: Int) {
+        // The engine may report from its own thread, and before the constructor has returned
+        mainHandler.post { if (!isReleased) ready(status) }
+    }
+
+    private fun ready(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
             // Without a voice for the language the engine stays "not ready", so nothing is ever said
             isTtsReady = tts?.let { PhoneVoice.select(it, localeTag) } ?: false
@@ -93,11 +106,15 @@ class AppAudioEngine(
      */
     fun chantThen(text: String, pitch: Float, rate: Float, onFinished: (Boolean) -> Unit) {
         val job = {
-            tts?.setPitch(pitch)
-            tts?.setSpeechRate(rate)
-            speakSequenceThen(listOf(text), 0L, onFinished)
-            tts?.setPitch(1f)
-            tts?.setSpeechRate(NORMAL_RATE)
+            if (isReleased) {
+                mainHandler.post { onFinished(false) }
+            } else {
+                tts?.setPitch(pitch)
+                tts?.setSpeechRate(rate)
+                speakSequenceThen(listOf(text), 0L, onFinished)
+                tts?.setPitch(1f)
+                tts?.setSpeechRate(NORMAL_RATE)
+            }
             Unit
         }
         if (isTtsReady || isSilent) job() else pendingSynthesis += job
@@ -140,10 +157,13 @@ class AppAudioEngine(
             return
         }
         val limit = (4_000L + clean.sumOf { it.length } * 350L + pauseMs * clean.size).coerceAtMost(30_000L)
-        mainHandler.postDelayed({ finishSpeech(lastId, false) }, limit)
+        val timeout = Runnable { finishSpeech(lastId, false) }
+        timeouts[lastId] = timeout
+        mainHandler.postDelayed(timeout, limit)
     }
 
     private fun finishSpeech(id: String, completed: Boolean) {
+        timeouts.remove(id)?.let { mainHandler.removeCallbacks(it) }
         val callback = speechCallbacks.remove(id) ?: return
         mainHandler.post { callback(completed) }
     }
@@ -219,6 +239,8 @@ class AppAudioEngine(
         tts?.stop()
         tts?.shutdown()
         tts = null
+        mainHandler.removeCallbacksAndMessages(null)
+        timeouts.clear()
         pendingSynthesis.clear()
         val callbacks = synthesisCallbacks.values.toList()
         synthesisCallbacks.clear()

@@ -31,6 +31,7 @@ import com.openpaperlabs.bolimoli.ui.nav.MenuLabel
 import com.openpaperlabs.bolimoli.ui.nav.learningLine
 import com.openpaperlabs.bolimoli.ui.theme.*
 import androidx.compose.material3.Text
+import com.openpaperlabs.bolimoli.ui.nav.LocalSpeech
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -103,7 +104,8 @@ fun TestYourKnowledgeScreen(
     fun meaningOf(word: DictionaryWord): String = meanings.of(word.concept, word.meaningEnglish)
 
     // Audio Engine
-    val audioEngine = remember(speechLocale) { AppAudioEngine(context, speechLocale) }
+    val speech = LocalSpeech.current
+    val audioEngine = remember(speech) { AppAudioEngine(context, speech) }
     val guide = rememberGuideVoice(audioEngine)
     val praise = stringResource(R.string.ui_guide_praise)
     DisposableEffect(Unit) {

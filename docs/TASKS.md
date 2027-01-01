@@ -328,25 +328,29 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
   - *Fix:* Resolve the actual displayed `Typeface` via `ResourcesCompat.getFont(...)`; convert corridor & min stroke length to `dp.toPx()` (e.g., `24.dp` corridor, `64.dp` min length); cache the `Region` inside `remember(letterText, width, height, typeface)`.
   - *Verify:* Test identical strokes on 2x and 3.5x emulator densities; verify corridor matches glyph shape.
 
-- [ ] **Fix `AppAudioEngine` leaked timeout runnables & unsynchronized TTS queue** (`core/audio/AppAudioEngine.kt`)
+- [x] **Fix `AppAudioEngine` leaked timeout runnables & unsynchronized TTS queue** (`core/audio/AppAudioEngine.kt`)
   - *Issue:* `speakSequenceThen()` posts timeout runnables that are never cancelled when speech ends early or on `release()`. `release()` never calls `mainHandler.removeCallbacksAndMessages(null)`. `pendingSynthesis` is an unsynchronized `ArrayList`. `chantThen()` mutates global pitch/rate around `speakSequenceThen()` without checking `isReleased` or serializing concurrent calls.
   - *Fix:* Store timeout `Runnable`s in a `ConcurrentHashMap<String, Runnable>` and remove them inside `finishSpeech()`; call `mainHandler.removeCallbacksAndMessages(null)` in `release()`; marshal `onInit`/`pendingSynthesis` strictly onto `mainHandler`; guard `chantThen()` with `isReleased`.
   - *Verify:* Run a 20-line story read-along + rapid exit; zero leaked callbacks or `ConcurrentModificationException`.
+  - *Done 2027-01-01. The speech constructor no longer has Tamil defaults.*
 
-- [ ] **Fix `PhoneVoice.ask()` missing timeout & `onInit` race** (`core/audio/PhoneVoice.kt`)
+- [x] **Fix `PhoneVoice.ask()` missing timeout & `onInit` race** (`core/audio/PhoneVoice.kt`)
   - *Issue:* `PhoneVoice.ask()` creates a `TextToSpeech` instance with no timeout—if an OEM TTS service never responds, the connection leaks forever. `engine = TextToSpeech(...) { ... }` relies on `Handler.post` for constructor ordering, and `select()` returns `true` blindly whenever `engine.voice` is `null`.
   - *Fix:* Add a 5-second timeout calling `close()` and `onAnswer(false)` if init hangs; verify `LANG_AVAILABLE` / `getVoices()` reliably when `engine.voice == null`; refresh voice availability cleanly on `Lifecycle.Event.ON_RESUME` after a parent installs a voice in Settings.
   - *Verify:* Simulate unresponsive TTS init; closes cleanly after timeout.
+  - *Done 2027-01-01. A voice installed in Settings is picked up on the next visit (the screen asks again on resume already, to be confirmed on a phone).*
 
-- [ ] **Add Audio Focus, error recovery & fade-out to `BackgroundMusicPlayer`** (`core/audio/BackgroundMusicPlayer.kt`)
+- [x] **Add Audio Focus, error recovery & fade-out to `BackgroundMusicPlayer`** (`core/audio/BackgroundMusicPlayer.kt`)
   - *Issue:* No `AudioFocusRequest` (music plays over phone calls/other apps), no `setOnErrorListener` (one HAL error permanently kills music for the session), and exiting Home hard-cuts audio.
   - *Fix:* Request `AUDIOFOCUS_GAIN` via `AudioFocusRequest.Builder`; attach `setOnErrorListener` to release/recreate safely; guard `start()`/`pause()` against `IllegalStateException`; add a smooth 350–500 ms fade-out.
   - *Verify:* Trigger call/media interruption and navigate away from Home—clean pause, resume, and fade.
+  - *Done 2027-01-01. Interruption by a call still to be tried on a phone.*
 
-- [ ] **Fix `SongSinger` blocking main-thread `prepare()` & silent voice failure** (`feature/songs/SongSinger.kt`)
+- [x] **Fix `SongSinger` blocking main-thread `prepare()` & silent voice failure** (`feature/songs/SongSinger.kt`)
   - *Issue:* `playRecording()` calls synchronous `created.prepare()` on the main thread with no `setOnErrorListener`. Missing voice causes singing to silently stop with no hint.
   - *Fix:* Switch to `prepareAsync()` with `setOnPreparedListener` + `setOnErrorListener` (falling back to chanting on error); expose a `playbackNotice` state when no voice is available.
   - *Verify:* Test with a bad `audioAssetKey` and with TTS disabled—smooth fallback and helpful notice.
+  - *Done 2027-01-01.*
 
 - [ ] **Harden `SpeechPacks` retry, threading, `confirm()` & composable IPC** (`core/speech/SpeechPacks.kt`, `feature/speech/SpeechSetting.kt`)
   - *Issue:* `asked` blocks `refresh()` permanently after transient offline/throttled failure. `states` (`SnapshotStateMap`) is mutated directly inside Play callbacks. `confirm()` lacks `try/catch` for `IllegalStateException`/`SendIntentException`, and `SpeechSetting`'s `confirm` launcher discards the result. `usesPhoneSpeech()` calls `SpeechPacks.modelDir()` (Play IPC) on **every recomposition** inside a composable body!

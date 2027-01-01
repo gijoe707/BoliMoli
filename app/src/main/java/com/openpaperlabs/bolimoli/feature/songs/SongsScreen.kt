@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.songs
 
+import com.openpaperlabs.bolimoli.ui.nav.LocalLearningLanguageId
+import com.openpaperlabs.bolimoli.ui.nav.languageName
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -203,6 +205,13 @@ private fun SingAlong(
             }
         }
         Spacer(Modifier.height(12.dp))
+        if (singer.noVoice) {
+            Text(
+                stringResource(R.string.ui_no_voice, languageName(LocalLearningLanguageId.current)),
+                style = BoliText.caption,
+                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
+            )
+        }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             KiliMascot(
                 mood = if (singer.isSinging) KiliMood.TALKING else KiliMood.IDLE,

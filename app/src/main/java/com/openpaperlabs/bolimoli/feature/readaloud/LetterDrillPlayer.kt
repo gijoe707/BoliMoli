@@ -51,6 +51,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import com.openpaperlabs.bolimoli.ui.nav.LocalSpeech
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -114,7 +115,8 @@ fun LetterDrillPlayer(
 
     val context = LocalContext.current
     val curriculum = LocalCurriculum.current
-    val audioEngine = remember(speechLocale) { AppAudioEngine(context, speechLocale) }
+    val speech = LocalSpeech.current
+    val audioEngine = remember(speech) { AppAudioEngine(context, speech) }
     val controller = remember(letters, speechLocale) {
         LetterDrillController(context, audioEngine, letters, curriculum, speechLocale)
     }
