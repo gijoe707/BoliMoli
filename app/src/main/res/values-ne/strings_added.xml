@@ -162,4 +162,5 @@
     <string name="ui_keep">परिवारका लागि सम्झना</string>
     <string name="ui_keep_hint">बच्चाले पढेको वा गाएको रेकर्ड गर्नुहोस् (डेढ मिनेटसम्म) र आफन्तलाई पठाउनुहोस्।</string>
     <string name="ui_keep_card">तपाईंका लागि पढेको</string>
+    <string name="ui_gate">ठूलाले भन्नुहोस्: %1$d × %2$d कति?</string>
 </resources>

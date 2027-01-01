@@ -162,4 +162,5 @@
     <string name="ui_keep">ପରିବାର ପାଇଁ ସ୍ମୃତି</string>
     <string name="ui_keep_hint">ପିଲା ପଢୁଥିବା ବା ଗାଉଥିବା ରେକର୍ଡ କରନ୍ତୁ (ଦେଢ଼ ମିନିଟ୍ ପର୍ଯ୍ୟନ୍ତ) ଓ ଆପଣାର ଲୋକଙ୍କୁ ପଠାନ୍ତୁ।</string>
     <string name="ui_keep_card">ଆପଣଙ୍କ ପାଇଁ ପଢ଼ା</string>
+    <string name="ui_gate">ବଡ଼ମାନେ କୁହନ୍ତୁ: %1$d × %2$d କେତେ?</string>
 </resources>

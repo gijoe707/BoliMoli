@@ -162,4 +162,5 @@
     <string name="ui_keep">পৰিয়ালৰ বাবে স্মৃতি</string>
     <string name="ui_keep_hint">শিশুৱে পঢ়া বা গোৱা ৰেকৰ্ড কৰক (ডেৰ মিনিটলৈ) আৰু আপোনজনলৈ পঠিয়াওক।</string>
     <string name="ui_keep_card">আপোনাৰ বাবে পঢ়া</string>
+    <string name="ui_gate">ডাঙৰে কওক: %1$d × %2$d কিমান?</string>
 </resources>

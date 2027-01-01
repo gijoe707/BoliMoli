@@ -162,4 +162,5 @@
     <string name="ui_keep">گھر والوں کے لیے یادگار</string>
     <string name="ui_keep_hint">بچے کو پڑھتے یا گاتے ریکارڈ کریں (ڈیڑھ منٹ تک) اور اپنوں کو بھیجیں۔</string>
     <string name="ui_keep_card">آپ کے لیے پڑھا</string>
+    <string name="ui_gate">بڑے بتائیں: %1$d × %2$d کتنا؟</string>
 </resources>

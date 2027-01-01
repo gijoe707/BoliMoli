@@ -47,6 +47,7 @@ fun KeepsakeCard(childName: String) {
     var recording by remember { mutableStateOf<FamilyVoice.Recording?>(null) }
     var changes by remember { mutableIntStateOf(0) }
     val saved = remember(changes) { file.exists() }
+    var checking by remember { mutableStateOf(false) }
 
     fun finish() {
         recording?.stop()
@@ -88,10 +89,7 @@ fun KeepsakeCard(childName: String) {
                 }
                 if (saved && recording == null) {
                     TextButton(onClick = { FamilyVoice.play(file) }) { Text(stringResource(R.string.ui_voice_play)) }
-                    TextButton(onClick = {
-                        val date = LocalDate.now().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG))
-                        Keepsake.share(context, file, childName, date)
-                    }) {
+                    TextButton(onClick = { checking = true }) {
                         Text(stringResource(R.string.ui_share))
                     }
                     TextButton(onClick = {
@@ -104,5 +102,16 @@ fun KeepsakeCard(childName: String) {
                 }
             }
         }
+    }
+
+    if (checking) {
+        GrownUpCheck(
+            onPassed = {
+                checking = false
+                val date = LocalDate.now().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG))
+                Keepsake.share(context, file, childName, date)
+            },
+            onDismiss = { checking = false }
+        )
     }
 }
