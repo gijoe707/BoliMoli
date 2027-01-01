@@ -13,7 +13,8 @@ data class LetterMasteryItem(
     val letter: String,
     val transliteration: String,
     val category: String, // "Uyir", "Mei", "Uyirmei"
-    val accuracyPercentage: Int,
+    /** Share of right answers; null when no answer has been recorded, as for progress saved before they were. */
+    val accuracyPercentage: Int?,
     val attemptsCount: Int,
     val status: MasteryStatus
 )
@@ -32,7 +33,9 @@ data class DailyUsageStat(
 fun buildMasteryGrid(
     units: List<PhonicsUnit>,
     completedUnitIds: Set<String>,
-    starsByUnit: Map<String, Int> = emptyMap()
+    starsByUnit: Map<String, Int> = emptyMap(),
+    attemptsByUnit: Map<String, Int> = emptyMap(),
+    correctByUnit: Map<String, Int> = emptyMap()
 ): List<LetterMasteryItem> =
     units.map { unit ->
         val stars = starsByUnit[unit.id]
@@ -42,16 +45,8 @@ fun buildMasteryGrid(
             stars == 1 -> MasteryStatus.NEEDS_PRACTICE
             else -> MasteryStatus.NOT_STARTED
         }
-        val accuracy = when (status) {
-            MasteryStatus.MASTERED -> 95
-            MasteryStatus.NEEDS_PRACTICE -> 40
-            MasteryStatus.NOT_STARTED -> 0
-        }
-        val attempts = when (status) {
-            MasteryStatus.MASTERED -> 3
-            MasteryStatus.NEEDS_PRACTICE -> 2
-            MasteryStatus.NOT_STARTED -> 0
-        }
+        val attempts = attemptsByUnit[unit.id] ?: 0
+        val accuracy = if (attempts > 0) (correctByUnit[unit.id] ?: 0) * 100 / attempts else null
         LetterMasteryItem(
             unitId = unit.id,
             letter = unit.text,

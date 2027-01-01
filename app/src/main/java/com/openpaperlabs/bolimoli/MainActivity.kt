@@ -643,10 +643,10 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                         onCloseLesson = {
                             currentScreen = lessonReturnScreen
                         },
-                        onLessonCompleted = { stars, usedSelfCheck ->
+                        onLessonCompleted = { stars, usedSelfCheck, correct, wrong ->
                             commit(
                                 ProgressLogic.recordLessonCompleted(
-                                    state = progress,
+                                    state = ProgressLogic.recordAnswers(progress, unitId, correct, wrong),
                                     unitId = unitId,
                                     stars = stars,
                                     usedSelfCheck = usedSelfCheck,
@@ -823,6 +823,8 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                     },
                     completedUnitIds = completedUnitIds,
                     starsByUnit = progress.starsByUnit,
+                    attemptsByUnit = progress.attemptsByUnit,
+                    correctByUnit = progress.correctByUnit,
                     minutesLearnedToday = minutesLearnedToday,
                     dailyGoalMinutes = dailyGoalMinutes,
                     onDailyGoalChange = { commit(progress.copy(dailyGoalMinutes = it)) },

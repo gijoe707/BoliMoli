@@ -2,4 +2,5 @@
 <!-- Texts added after the first release. Translations are drafts until a native speaker has checked them. -->
 <resources>
     <string name="ui_text_shortened">কেৱল প্ৰথম %1$d টা আখৰ ৰখা হ’ল।</string>
+    <string name="ui_share_failed">এই ফোনত প্ৰতিবেদনখন শ্বেয়াৰ কৰিব পৰা কোনো এপ নাই।</string>
 </resources>

@@ -169,7 +169,8 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 - [~] Learning path: finished stops turn green and the first unfinished one bounces. **Decide** whether a locked path is still wanted; free jumping stays either way
 - [ ] Tap a word in a story or in your own text to see its meaning. Reading resumes afterwards, and unknown words show a gentle card
 - [ ] Spaced repetition: keep the letters and words a child misses and bring them back (Room)
-- [ ] Real accuracy per letter. The parent page uses fixed values now
+- [x] Real accuracy per letter. The parent page uses fixed values now
+  - *Done 2027-01-01 (see section 9).*
 - [ ] Guided tracing shapes. Only அ, ஆ and க have them; stroke order needs a native check
 - [ ] Fuller lessons: say-and-act, blend, find the sound, recall; more exercise types (build a word, missing letter, match picture)
 - [ ] "Listen first, then you read" for stories; comprehension questions
@@ -371,17 +372,19 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
   - *Fix:* Route caught exceptions through `SpeechLog` (zero PII/audio in release) and surface user-friendly recovery hints ("Try again" or "I said it!").
   - *Done 2027-01-01.*
 
-- [ ] **Fix `ParentDashboardScreen` share edge cases & missing language name** (`feature/parent/ParentDashboardScreen.kt`)
+- [x] **Fix `ParentDashboardScreen` share edge cases & missing language name** (`feature/parent/ParentDashboardScreen.kt`)
   - *Issue:* `reportText` omits the learning language name. `context.startActivity(Intent.createChooser(...))` lacks `try/catch (ActivityNotFoundException)`. `ParentLanguageChoice` uses `options.first()` without empty-list safety.
   - *Fix:* Include the learning language name in `reportText`; wrap `startActivity` in `runCatching` with a fallback snackbar/toast; guard `val selected = options.firstOrNull { ... } ?: options.firstOrNull() ?: return`.
+  - *Done 2027-01-01.*
 
 - [ ] **Enable R8 shrinking *and* fix blanket wildcard keep rule + hardcoded keystore** (`app/build.gradle.kts`, `app/src/main/keepRules/rules.keep`)
   - *Issue:* Release builds omit `isMinifyEnabled = true` and `isShrinkResources = true`. **Even if enabled**, `app/src/main/keepRules/rules.keep` contains `-keep class com.openpaperlabs.bolimoli.** { *; }`, which completely defeats shrinking & optimization! The upload keystore path is hardcoded to `C:/Users/Reuben/AndroidStudioProjects/KeyStore/jks`.
   - *Fix:* Replace the wildcard rule with targeted keeps only for `com.k2fsa.sherpa.onnx.**`, `org.json.**`, and Play Asset Delivery JNI/reflection entry points; enable `isMinifyEnabled = true` + `isShrinkResources = true`; read keystore path from `providers.gradleProperty("BOLIMOLI_STORE_FILE")`. Test the full minified release bundle on a real phone.
 
-- [ ] **Replace hardcoded mastery accuracy & attempts** (`feature/parent/ParentAnalyticsModels.kt`)
+- [x] **Replace hardcoded mastery accuracy & attempts** (`feature/parent/ParentAnalyticsModels.kt`)
   - *Issue:* `buildMasteryGrid()` returns fixed `95% / 40% / 0%` accuracy and `3 / 2 / 0` attempts.
   - *Fix:* Persist real `attemptsByUnit` and `correctByUnit` in `ProgressState`/`ProgressStore`; display "Mastered" without fake percentages for legacy saves that predate counter tracking.
+  - *Done 2027-01-01: answers are counted per letter from now on; older progress shows no percentage.*
 
 - [ ] **Cache & observe reduced-motion across `KidsEnter` AND `KiliMascot`** (`ui/theme/KidsUi.kt`, `feature/mascot/KiliMascot.kt`)
   - *Issue:* `boliMotionEnabled()` calls `Settings.Global.getFloat(...)` on every recomposition with no `remember`/`ContentObserver`. `KidsEnter` and `KiliMascot` (`phase` + `eyeOpen` infinite loops) ignore reduced-motion entirely!

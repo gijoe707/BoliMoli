@@ -2,4 +2,5 @@
 <!-- Texts added after the first release. Translations are drafts until a native speaker has checked them. -->
 <resources>
     <string name="ui_text_shortened">మొదటి %1$d అక్షరాలు మాత్రమే ఉంచబడ్డాయి.</string>
+    <string name="ui_share_failed">ఈ ఫోన్‌లో నివేదికను పంచగల యాప్ ఏదీ లేదు.</string>
 </resources>

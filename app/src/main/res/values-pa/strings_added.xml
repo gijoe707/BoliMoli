@@ -2,4 +2,5 @@
 <!-- Texts added after the first release. Translations are drafts until a native speaker has checked them. -->
 <resources>
     <string name="ui_text_shortened">ਸਿਰਫ਼ ਪਹਿਲੇ %1$d ਅੱਖਰ ਰੱਖੇ ਗਏ।</string>
+    <string name="ui_share_failed">ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਰਿਪੋਰਟ ਸਾਂਝੀ ਕਰਨ ਵਾਲੀ ਕੋਈ ਐਪ ਨਹੀਂ ਹੈ।</string>
 </resources>

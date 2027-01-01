@@ -2,4 +2,5 @@
 <!-- Texts added after the first release. Translations are drafts until a native speaker has checked them. -->
 <resources>
     <string name="ui_text_shortened">ആദ്യത്തെ %1$d അക്ഷരങ്ങൾ മാത്രം സൂക്ഷിച്ചു.</string>
+    <string name="ui_share_failed">ഈ ഫോണിൽ റിപ്പോർട്ട് പങ്കിടാൻ കഴിയുന്ന ആപ്പ് ഇല്ല.</string>
 </resources>

@@ -26,6 +26,9 @@ data class ProgressState(
     val completedActivityKeys: Set<String> = emptySet(),
     /** Lessons finished without the self-check button. Kept for old saves; nothing shown to the child uses it. */
     val genuineCompletedUnitIds: Set<String> = emptySet(),
+    /** Questions answered in each letter's lessons, and how many of those answers were right. */
+    val attemptsByUnit: Map<String, Int> = emptyMap(),
+    val correctByUnit: Map<String, Int> = emptyMap(),
     /** Seconds spent inside lessons and activities in every language, per epoch day. Only recent days are kept. */
     val secondsByEpochDay: Map<Long, Int> = emptyMap(),
     /** One goal per child, whichever language is practised. */
@@ -105,6 +108,15 @@ object ProgressLogic {
             completedUnitIds = touched.completedUnitIds + unitId,
             genuineCompletedUnitIds =
                 if (usedSelfCheck) touched.genuineCompletedUnitIds else touched.genuineCompletedUnitIds + unitId
+        )
+    }
+
+    /** Adds the answers of one lesson visit to a letter's record. */
+    fun recordAnswers(state: ProgressState, unitId: String, correct: Int, wrong: Int): ProgressState {
+        if (correct + wrong <= 0) return state
+        return state.copy(
+            attemptsByUnit = state.attemptsByUnit + (unitId to (state.attemptsByUnit[unitId] ?: 0) + correct + wrong),
+            correctByUnit = state.correctByUnit + (unitId to (state.correctByUnit[unitId] ?: 0) + correct)
         )
     }
 
@@ -233,12 +245,16 @@ object ProgressLogic {
         map.entries.joinToString(",") { "${escape(it.key)}:${it.value}" }
 
     fun decodeStars(text: String): Map<String, Int> =
+        decodeCounts(text).mapValues { (_, stars) -> stars.coerceIn(0, 3) }
+
+    /** Counts are saved the way stars are, without the limit of three. */
+    fun decodeCounts(text: String): Map<String, Int> =
         text.split(",")
             .mapNotNull { part ->
                 val pieces = part.split(":")
                 val unitId = pieces.getOrNull(0)?.takeIf { it.isNotBlank() }?.let(::unescape)
                 val stars = pieces.getOrNull(1)?.toIntOrNull()
-                if (unitId != null && stars != null) unitId to stars.coerceIn(0, 3) else null
+                if (unitId != null && stars != null) unitId to stars else null
             }
             .toMap()
 }
@@ -289,6 +305,8 @@ class ProgressStore(context: Context, private val profileId: String, private val
                 activity
             ),
             genuineCompletedUnitIds = genuine,
+            attemptsByUnit = loadCounts(KEY_ATTEMPTS),
+            correctByUnit = loadCounts(KEY_CORRECT),
             secondsByEpochDay =
                 if (oldFiles.isEmpty()) ProgressLogic.decodeSeconds(sharedPrefs.getString(KEY_SECONDS, "") ?: "")
                 else ProgressLogic.mergeSeconds(
@@ -302,6 +320,13 @@ class ProgressStore(context: Context, private val profileId: String, private val
         )
     }
 
+    private fun loadCounts(key: String): Map<String, Int> =
+        ProgressLogic.decodeCounts(prefs.getString(key, "") ?: "")
+            .mapKeys { (id, _) -> ProgressIds.restoreUnitId(id, languageId) }
+
+    private fun encodeCounts(counts: Map<String, Int>): String =
+        ProgressLogic.encodeStars(counts.mapKeys { (id, _) -> ProgressIds.strip(id, languageId) })
+
     fun save(state: ProgressState) {
         prefs.edit()
             .putString(KEY_STARS, ProgressLogic.encodeStars(state.starsByUnit.mapKeys { (id, _) -> ProgressIds.strip(id, languageId) }))
@@ -309,6 +334,8 @@ class ProgressStore(context: Context, private val profileId: String, private val
             .putStringSet(KEY_COMPLETED, state.completedUnitIds.map { ProgressIds.strip(it, languageId) }.toMutableSet())
             .putStringSet(KEY_GENUINE, state.genuineCompletedUnitIds.map { ProgressIds.strip(it, languageId) }.toMutableSet())
             .putStringSet(KEY_COMPLETED_ACTIVITIES, state.completedActivityKeys.toMutableSet())
+            .putString(KEY_ATTEMPTS, encodeCounts(state.attemptsByUnit))
+            .putString(KEY_CORRECT, encodeCounts(state.correctByUnit))
             .apply()
         sharedPrefs.edit()
             .putInt(KEY_STREAK, state.streakDays)
@@ -332,6 +359,8 @@ class ProgressStore(context: Context, private val profileId: String, private val
         private const val KEY_COMPLETED_ACTIVITIES = "completed_activity_keys"
         private const val KEY_SECONDS = "seconds_by_day"
         private const val KEY_GOAL = "daily_goal_minutes"
+        private const val KEY_ATTEMPTS = "attempts_by_unit"
+        private const val KEY_CORRECT = "correct_by_unit"
 
         private fun fileName(profileId: String, languageId: String) = "${LEGACY_PREFS_NAME}_${profileId}_$languageId"
 

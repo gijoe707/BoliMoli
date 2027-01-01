@@ -2,4 +2,5 @@
 <!-- Texts added after the first release. Translations are drafts until a native speaker has checked them. -->
 <resources>
     <string name="ui_text_shortened">শুধু প্রথম %1$d টি অক্ষর রাখা হয়েছে।</string>
+    <string name="ui_share_failed">এই ফোনের কোনো অ্যাপ রিপোর্টটি শেয়ার করতে পারছে না।</string>
 </resources>

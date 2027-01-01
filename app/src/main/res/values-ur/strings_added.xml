@@ -2,4 +2,5 @@
 <!-- Texts added after the first release. Translations are drafts until a native speaker has checked them. -->
 <resources>
     <string name="ui_text_shortened">صرف پہلے %1$d حروف رکھے گئے۔</string>
+    <string name="ui_share_failed">اس فون پر رپورٹ شیئر کرنے والی کوئی ایپ نہیں ہے۔</string>
 </resources>

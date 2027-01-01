@@ -2,4 +2,5 @@
 <!-- Texts added after the first release. Translations are drafts until a native speaker has checked them. -->
 <resources>
     <string name="ui_text_shortened">କେବଳ ପ୍ରଥମ %1$d ଅକ୍ଷର ରଖାଗଲା।</string>
+    <string name="ui_share_failed">ଏହି ଫୋନରେ ରିପୋର୍ଟ ସେୟାର କରିପାରୁଥିବା କୌଣସି ଆପ୍ ନାହିଁ।</string>
 </resources>

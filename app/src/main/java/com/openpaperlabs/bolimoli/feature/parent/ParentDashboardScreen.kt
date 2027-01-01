@@ -28,6 +28,7 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliTrack
 import com.openpaperlabs.bolimoli.ui.theme.BoliUyirmeiText
 import android.content.Intent
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -104,6 +105,8 @@ fun ParentDashboardScreen(
     onOpenLesson: (String) -> Unit,
     completedUnitIds: Set<String>,
     starsByUnit: Map<String, Int> = emptyMap(),
+    attemptsByUnit: Map<String, Int> = emptyMap(),
+    correctByUnit: Map<String, Int> = emptyMap(),
     minutesLearnedToday: Int,
     dailyGoalMinutes: Int,
     onDailyGoalChange: (Int) -> Unit,
@@ -129,8 +132,8 @@ fun ParentDashboardScreen(
     val units = LocalCurriculum.current.units
 
     // Generate mastery grid dynamically based on actual completedUnitIds and starsByUnit
-    val allMasteryGrid = remember(units, completedUnitIds, starsByUnit) {
-        buildMasteryGrid(units, completedUnitIds, starsByUnit)
+    val allMasteryGrid = remember(units, completedUnitIds, starsByUnit, attemptsByUnit, correctByUnit) {
+        buildMasteryGrid(units, completedUnitIds, starsByUnit, attemptsByUnit, correctByUnit)
     }
 
     val weakSounds = remember(allMasteryGrid) {
@@ -139,7 +142,7 @@ fun ParentDashboardScreen(
 
     val totalMastered = units.count { it.id in completedUnitIds }
     val totalUnits = units.size
-    // Real completion of the course (the app does not track per-answer accuracy yet)
+    // Real completion of the course
     val completionPercent = if (totalUnits == 0) 0 else (totalMastered * 100) / totalUnits
 
     var heatMapFilter by remember { mutableStateOf(MasteryFilter.NEEDS_PRACTICE) }
@@ -730,6 +733,9 @@ fun ParentDashboardScreen(
                                                     fontWeight = FontWeight.Bold,
                                                     color = textClr
                                                 )
+                                                item.accuracyPercentage?.let {
+                                                    Text(text = "$it%", fontSize = 10.sp, color = textClr)
+                                                }
                                             }
                                         }
                                     }
@@ -824,8 +830,10 @@ fun ParentDashboardScreen(
     // Export Progress Report Dialog
     if (showReportExportDialog) {
         val shareChooser = stringResource(R.string.ui_share_chooser)
+        val shareFailed = stringResource(R.string.ui_share_failed)
         val reportText = """
             ${stringResource(R.string.ui_report_title)}
+            ${languageName(LocalLearningLanguageId.current)}
             ${stringResource(R.string.ui_report_student)}: $profileName
             ${stringResource(R.string.ui_report_streak)}: $streakLabel
             ${stringResource(R.string.ui_report_letters)}: $totalMastered / $totalUnits
@@ -846,7 +854,8 @@ fun ParentDashboardScreen(
                         putExtra(Intent.EXTRA_TEXT, reportText)
                         type = "text/plain"
                     }
-                    context.startActivity(Intent.createChooser(sendIntent, shareChooser))
+                    runCatching { context.startActivity(Intent.createChooser(sendIntent, shareChooser)) }
+                        .onFailure { Toast.makeText(context, shareFailed, Toast.LENGTH_LONG).show() }
                     showReportExportDialog = false
                 }) {
                     ParentLines(
@@ -887,7 +896,7 @@ private fun ParentLanguageChoice(
     onSelect: (String) -> Unit
 ) {
     var choosing by remember { mutableStateOf(false) }
-    val selected = options.firstOrNull { it.tag == selectedTag } ?: options.first()
+    val selected = options.firstOrNull { it.tag == selectedTag } ?: options.firstOrNull() ?: return
 
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(

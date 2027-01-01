@@ -2,4 +2,5 @@
 <!-- Texts added after the first release. Translations are drafts until a native speaker has checked them. -->
 <resources>
     <string name="ui_text_shortened">केवल पहले %1$d अक्षर रखे गए।</string>
+    <string name="ui_share_failed">इस फ़ोन का कोई ऐप रिपोर्ट साझा नहीं कर सकता।</string>
 </resources>

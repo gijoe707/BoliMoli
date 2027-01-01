@@ -2,4 +2,5 @@
 <!-- Texts added after the first release. Translations are drafts until a native speaker has checked them. -->
 <resources>
     <string name="ui_text_shortened">ફક્ત પહેલા %1$d અક્ષરો રાખવામાં આવ્યા.</string>
+    <string name="ui_share_failed">આ ફોનમાં રિપોર્ટ શેર કરી શકે તેવી કોઈ ઍપ નથી.</string>
 </resources>

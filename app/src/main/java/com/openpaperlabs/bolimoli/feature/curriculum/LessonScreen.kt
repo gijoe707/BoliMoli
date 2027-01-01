@@ -124,7 +124,7 @@ fun LessonScreen(
     speechVirama: String? = "\u0BCD",
     onCloseLesson: () -> Unit,
     /** Called once, as soon as the last exercise is finished, so the result is saved even if the child leaves from the menu. */
-    onLessonCompleted: (starsEarned: Int, usedSelfCheck: Boolean) -> Unit,
+    onLessonCompleted: (starsEarned: Int, usedSelfCheck: Boolean, correct: Int, wrong: Int) -> Unit,
     /** null when this is the last lesson of its category. */
     onNextLesson: (() -> Unit)? = null,
     /** null when the category has no other lesson. */
@@ -159,12 +159,13 @@ fun LessonScreen(
     var selectedOptionId by remember { mutableStateOf<String?>(null) }
     var isCorrectFeedback by remember { mutableStateOf<Boolean?>(null) }
     var wrongAnswers by remember { mutableIntStateOf(0) }
+    var correctAnswers by remember { mutableIntStateOf(0) }
     var usedSelfCheckInLesson by remember { mutableStateOf(false) }
 
     if (exercises.isEmpty() || currentIndex >= exercises.size) {
         // Lesson Completion Screen
         val earnedStars = ProgressLogic.starsFor(wrongAnswers, usedSelfCheckInLesson)
-        LaunchedEffect(Unit) { onLessonCompleted(earnedStars, usedSelfCheckInLesson) }
+        LaunchedEffect(Unit) { onLessonCompleted(earnedStars, usedSelfCheckInLesson, correctAnswers, wrongAnswers) }
         LessonCompletionView(
             starsGained = earnedStars,
             onNext = onNextLesson,
@@ -245,6 +246,7 @@ fun LessonScreen(
                             selectedOptionId = option.id
                             isCorrectFeedback = option.isCorrect
                             if (option.isCorrect) {
+                                correctAnswers++
                                 audioEngine.speakText(option.text)
                             } else {
                                 wrongAnswers++

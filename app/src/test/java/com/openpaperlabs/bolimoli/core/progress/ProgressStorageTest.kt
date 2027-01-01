@@ -31,4 +31,12 @@ class ProgressStorageTest {
         assertEquals(100, fixed.lastActiveEpochDay)
         assertEquals(5, ProgressLogic.touchActive(fixed, 101).streakDays)
     }
+
+    @Test
+    fun `answers add up over lessons and are not capped like stars`() {
+        val twice = ProgressLogic.recordAnswers(ProgressLogic.recordAnswers(ProgressState(), "a", 3, 1), "a", 4, 0)
+        assertEquals(8, twice.attemptsByUnit["a"])
+        assertEquals(7, twice.correctByUnit["a"])
+        assertEquals(twice.attemptsByUnit, ProgressLogic.decodeCounts(ProgressLogic.encodeStars(twice.attemptsByUnit)))
+    }
 }

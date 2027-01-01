@@ -2,4 +2,5 @@
 <!-- Texts added after the first release. Translations are drafts until a native speaker has checked them. -->
 <resources>
     <string name="ui_text_shortened">முதல் %1$d எழுத்துகள் மட்டுமே வைக்கப்பட்டன.</string>
+    <string name="ui_share_failed">இந்தத் தொலைபேசியில் அறிக்கையைப் பகிரக்கூடிய செயலி இல்லை.</string>
 </resources>

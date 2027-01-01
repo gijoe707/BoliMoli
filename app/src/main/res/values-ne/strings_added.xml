@@ -2,4 +2,5 @@
 <!-- Texts added after the first release. Translations are drafts until a native speaker has checked them. -->
 <resources>
     <string name="ui_text_shortened">पहिलो %1$d अक्षर मात्र राखियो।</string>
+    <string name="ui_share_failed">यो फोनमा प्रतिवेदन साझा गर्न सक्ने कुनै एप छैन।</string>
 </resources>

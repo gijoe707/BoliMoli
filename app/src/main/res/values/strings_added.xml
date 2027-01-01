@@ -2,4 +2,5 @@
 <!-- Texts added after the first release. Translations are drafts until a native speaker has checked them. -->
 <resources>
     <string name="ui_text_shortened">Only the first %1$d characters were kept.</string>
+    <string name="ui_share_failed">No app on this phone can share the report.</string>
 </resources>
