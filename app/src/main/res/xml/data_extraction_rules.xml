@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What goes into a cloud backup or a move to a new phone. Progress and profiles do; caches never do. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- Downloaded speech models: large, fetched again from Play -->
+        <exclude domain="file" path="assetpacks/" />
+        <!-- Recordings kept by the speech test: a child's voice stays on this phone -->
+        <exclude domain="file" path="speech_test/" />
+    </cloud-backup>
+    <device-transfer>
+        <!-- Downloaded speech models: large, fetched again from Play -->
+        <exclude domain="file" path="assetpacks/" />
+        <!-- Recordings kept by the speech test: a child's voice stays on this phone -->
+        <exclude domain="file" path="speech_test/" />
+    </device-transfer>
+</data-extraction-rules>

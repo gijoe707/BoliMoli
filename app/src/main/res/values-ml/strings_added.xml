@@ -3,4 +3,7 @@
 <resources>
     <string name="ui_text_shortened">ആദ്യത്തെ %1$d അക്ഷരങ്ങൾ മാത്രം സൂക്ഷിച്ചു.</string>
     <string name="ui_share_failed">ഈ ഫോണിൽ റിപ്പോർട്ട് പങ്കിടാൻ കഴിയുന്ന ആപ്പ് ഇല്ല.</string>
+    <string name="ui_lic_speech">ഓഫ്‌ലൈൻ സ്പീച്ച്</string>
+    <string name="ui_lic_words">വാക്കുകളുടെ പട്ടികകൾ</string>
+    <string name="ui_lic_libraries">Android, Kotlin ലൈബ്രറികൾ</string>
 </resources>

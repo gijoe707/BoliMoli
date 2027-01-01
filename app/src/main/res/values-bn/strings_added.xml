@@ -3,4 +3,7 @@
 <resources>
     <string name="ui_text_shortened">শুধু প্রথম %1$d টি অক্ষর রাখা হয়েছে।</string>
     <string name="ui_share_failed">এই ফোনের কোনো অ্যাপ রিপোর্টটি শেয়ার করতে পারছে না।</string>
+    <string name="ui_lic_speech">অফলাইন স্পিচ</string>
+    <string name="ui_lic_words">শব্দ তালিকা</string>
+    <string name="ui_lic_libraries">Android ও Kotlin লাইব্রেরি</string>
 </resources>

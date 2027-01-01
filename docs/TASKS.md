@@ -398,9 +398,10 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
   - *Fix:* Precompute merged cloud `Path`s once inside `drawWithCache` and move all sky/sun/sparkle colors into named `Color.kt` tokens.
   - *Clouds are shaped once per size; colours are named in Color.kt.*
 
-- [ ] **Complete `LicensesScreen` open-source notices & fix hardcoded English subtitles** (`feature/licenses/LicensesScreen.kt`)
+- [x] **Complete `LicensesScreen` open-source notices & fix hardcoded English subtitles** (`feature/licenses/LicensesScreen.kt`)
   - *Issue:* `APP_LICENSES` omits AndroidX / Jetpack Compose / Material / Kotlin / `org.json` / Play Asset Delivery licenses, uses hardcoded English subtitles, and renders stock M3 `CardDefaults`.
   - *Fix:* Add a full OSS notices asset (e.g., via Gradle license plugin like `aboutlibraries` or curated Apache 2.0/MIT text file) and style cards with the unified BoliMoli surface system.
+  - *Added an Apache 2.0 entry for the Android and Kotlin libraries; org.json is now a test-only dependency. Subtitles hold only names, and worded titles are translated.*
 
 - [ ] **Review `allowBackup="true"` & split oversized files** (`app/src/main/AndroidManifest.xml`)
   - *Issue:* `allowBackup="true"` has no explicit `dataExtractionRules`/`fullBackupContent`. Largest files are hard to review/maintain: `LessonScreen.kt` (**1,314 lines**), `ParentDashboardScreen.kt` (923 lines), `KidsUi.kt` (922 lines), `MainActivity.kt` (868 lines). `LearningPathScreen.kt` carries `@Suppress("UNUSED_PARAMETER")` dead callbacks.

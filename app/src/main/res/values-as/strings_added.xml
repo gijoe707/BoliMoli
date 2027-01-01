@@ -3,4 +3,7 @@
 <resources>
     <string name="ui_text_shortened">কেৱল প্ৰথম %1$d টা আখৰ ৰখা হ’ল।</string>
     <string name="ui_share_failed">এই ফোনত প্ৰতিবেদনখন শ্বেয়াৰ কৰিব পৰা কোনো এপ নাই।</string>
+    <string name="ui_lic_speech">অফলাইন স্পিচ</string>
+    <string name="ui_lic_words">শব্দ তালিকা</string>
+    <string name="ui_lic_libraries">Android আৰু Kotlin লাইব্ৰেৰী</string>
 </resources>

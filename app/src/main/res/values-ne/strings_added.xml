@@ -3,4 +3,7 @@
 <resources>
     <string name="ui_text_shortened">पहिलो %1$d अक्षर मात्र राखियो।</string>
     <string name="ui_share_failed">यो फोनमा प्रतिवेदन साझा गर्न सक्ने कुनै एप छैन।</string>
+    <string name="ui_lic_speech">अफलाइन स्पिच</string>
+    <string name="ui_lic_words">शब्द सूचीहरू</string>
+    <string name="ui_lic_libraries">Android र Kotlin लाइब्रेरीहरू</string>
 </resources>

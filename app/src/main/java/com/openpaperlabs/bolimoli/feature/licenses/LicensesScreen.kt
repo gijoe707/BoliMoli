@@ -3,6 +3,7 @@ package com.openpaperlabs.bolimoli.feature.licenses
 import androidx.compose.ui.res.stringResource
 import com.openpaperlabs.bolimoli.ui.theme.BoliBackgroundLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
+import com.openpaperlabs.bolimoli.ui.theme.KidsCard
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
 import androidx.compose.foundation.background
@@ -17,13 +18,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,19 +32,24 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openpaperlabs.bolimoli.R
 
-/** One entry on the licenses page. [rawResId] is the license text file in res/raw. */
+/**
+ * One entry on the licenses page. [rawResId] is the license text file in res/raw.
+ * [title] is a proper name; an entry described in words has [titleRes] instead, so it is translated.
+ * [subtitle] holds only names, which read the same in every language.
+ */
 data class LicenseItem(
     val id: String,
-    val title: String,
     val subtitle: String,
-    val rawResId: Int
+    val rawResId: Int,
+    val title: String = "",
+    val titleRes: Int? = null,
+    val subtitlePrefixRes: Int? = null
 )
 
 /** Add new licenses here; the first one is shown first. */
@@ -54,38 +57,45 @@ val APP_LICENSES: List<LicenseItem> = listOf(
     LicenseItem(
         id = "music",
         title = "Happy Commercial (Piano)",
-        subtitle = "Background music · MaxKoMusic · CC BY-SA 3.0",
+        subtitle = "MaxKoMusic · CC BY-SA 3.0",
+        subtitlePrefixRes = R.string.ui_background_music,
         rawResId = R.raw.music_license
     ),
     LicenseItem(
         id = "nunito",
         title = "Nunito",
-        subtitle = "Latin UI type · SIL Open Font License",
+        subtitle = "SIL Open Font License",
         rawResId = R.raw.ofl_nunito
     ),
     LicenseItem(
         id = "noto-sans-tamil",
         title = "Noto Sans Tamil",
-        subtitle = "Learning letters · SIL Open Font License",
+        subtitle = "SIL Open Font License",
         rawResId = R.raw.ofl_noto_sans_tamil
     ),
     LicenseItem(
         id = "baloo-thambi-2",
         title = "Baloo Thambi 2",
-        subtitle = "Tamil display type · SIL Open Font License",
+        subtitle = "SIL Open Font License",
         rawResId = R.raw.ofl_baloo_thambi_2
     ),
     LicenseItem(
         id = "speech",
-        title = "Offline speech",
+        titleRes = R.string.ui_lic_speech,
         subtitle = "AI4Bharat IndicConformer · sherpa-onnx · ONNX Runtime",
         rawResId = R.raw.speech_licenses
     ),
     LicenseItem(
         id = "word-lists",
-        title = "Word lists",
-        subtitle = "Wikipedia contributors · CC BY-SA 4.0",
+        titleRes = R.string.ui_lic_words,
+        subtitle = "Wikipedia · CC BY-SA 4.0",
         rawResId = R.raw.wordlist_license
+    ),
+    LicenseItem(
+        id = "libraries",
+        titleRes = R.string.ui_lic_libraries,
+        subtitle = "AndroidX · Jetpack Compose · Kotlin · Apache 2.0",
+        rawResId = R.raw.android_libraries_license
     )
 )
 
@@ -137,15 +147,12 @@ private fun LicenseCard(license: LicenseItem) {
         }
     }
 
-    Card(
+    KidsCard(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { expanded = !expanded },
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+            .clickable { expanded = !expanded }
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -153,14 +160,16 @@ private fun LicenseCard(license: LicenseItem) {
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = license.title,
+                        text = license.titleRes?.let { stringResource(it) } ?: license.title,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
                         color = BoliTextPrimaryLight
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = license.subtitle,
+                        text = license.subtitlePrefixRes
+                            ?.let { stringResource(it) + " · " + license.subtitle }
+                            ?: license.subtitle,
                         fontSize = 13.sp,
                         color = BoliTextSecondaryLight
                     )
