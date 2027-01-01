@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -85,7 +86,7 @@ fun PlacementCard(
             dismissButton = {
                 TextButton(onClick = { running = false }) { Text(stringResource(R.string.ui_close)) }
             },
-            title = { Text(stringResource(R.string.ui_place_question, answers.size + 1, sample.size)) },
+            title = { Text(stringResource(R.string.ui_place_question, answers.size + 1, sample.size), style = BoliText.heading) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     OutlinedButton(onClick = { audio.speakText(asked.text) }) {

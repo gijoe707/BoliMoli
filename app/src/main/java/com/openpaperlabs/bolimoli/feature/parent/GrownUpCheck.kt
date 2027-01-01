@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliText
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -22,7 +23,7 @@ fun GrownUpCheck(onPassed: () -> Unit, onDismiss: () -> Unit) {
     var answer by remember { mutableStateOf("") }
     BoliDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.ui_gate, first, second)) },
+        title = { Text(stringResource(R.string.ui_gate, first, second), style = BoliText.heading) },
         text = {
             OutlinedTextField(
                 value = answer,

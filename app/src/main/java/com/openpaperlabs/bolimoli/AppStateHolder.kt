@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli
 
+import com.openpaperlabs.bolimoli.core.audio.FamilyVoice
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -121,6 +122,8 @@ class AppStateHolder(val profileStore: ProfileStore, private val context: Contex
     fun deleteAllData() {
         profileStore.loadProfiles().forEach { profileStore.deleteProfile(it.id) }
         ProgressStore.deleteLegacy(context)
+        FamilyVoice.deleteAll(context)
+        profileStore.saveTogetherGoal(0)
         profiles = profileStore.loadProfiles()
         activeProfileId = null
         activeUnitId = null

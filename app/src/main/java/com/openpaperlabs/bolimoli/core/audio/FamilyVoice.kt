@@ -11,6 +11,7 @@ import java.io.File
 object FamilyVoice {
     const val SLOTS = 3
     private const val FOLDER = "family_voice"
+    private const val KEEPSAKES = "keepsakes"
     private const val MAX_MILLIS = 8_000
     private const val TAG = "FamilyVoice"
 
@@ -19,7 +20,23 @@ object FamilyVoice {
     fun clip(context: Context, slot: Int): File = File(File(context.filesDir, FOLDER), "cheer$slot.m4a")
 
     /** A child's reading, kept to be sent to someone in the family. */
-    fun keepsake(context: Context): File = File(File(context.filesDir, "keepsakes"), "reading.m4a")
+    fun keepsake(context: Context, profileId: String): File =
+        File(File(context.filesDir, KEEPSAKES), "$profileId.m4a")
+
+    fun deleteKeepsake(context: Context, profileId: String) {
+        stopPlaying()
+        keepsake(context, profileId).delete()
+        // The copy made for sharing
+        File(context.cacheDir, "printables/reading.m4a").delete()
+        File(context.cacheDir, "printables/reading.png").delete()
+    }
+
+    /** Every recording the app holds, for "delete all data". */
+    fun deleteAll(context: Context) {
+        stopPlaying()
+        listOf(FOLDER, KEEPSAKES, "speech_test").forEach { File(context.filesDir, it).deleteRecursively() }
+        File(context.cacheDir, "printables").deleteRecursively()
+    }
 
     /** A recording under way. The old clip of the slot is replaced only when this one is kept. */
     class Recording internal constructor(private val recorder: MediaRecorder, private val part: File, private val done: File) {

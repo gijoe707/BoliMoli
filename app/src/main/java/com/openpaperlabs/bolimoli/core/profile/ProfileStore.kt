@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.core.profile
 
+import com.openpaperlabs.bolimoli.core.audio.FamilyVoice
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
@@ -56,6 +57,7 @@ class ProfileStore(context: Context) {
         val remaining = loadProfiles().filterNot { it.id == id }
         prefs.edit().putString(KEY_PROFILES, ProfileLogic.encode(remaining)).apply()
         ProgressStore.delete(appContext, id)
+        FamilyVoice.deleteKeepsake(appContext, id)
     }
 
     /** Parent setting, shared by every profile. Falls back to the pre-profiles setting on first run. */

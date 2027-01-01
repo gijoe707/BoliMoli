@@ -215,7 +215,9 @@ internal fun LetterHousieGame(content: LanguageContent) {
 /** Pass the phone, saying a word, before the beat stops. Nobody is put out. */
 @Composable
 internal fun HotPotatoGame(content: LanguageContent) {
-    var category by remember { mutableStateOf(content.categories.random()) }
+    // "Say a word of this kind" makes no sense for opposites
+    val kinds = remember(content) { content.categories.filter { it.id != "opposites" } }
+    var category by remember { mutableStateOf(kinds.random()) }
     var round by remember { mutableIntStateOf(0) }
     var running by remember { mutableStateOf(false) }
     var beat by remember { mutableIntStateOf(0) }
@@ -245,7 +247,7 @@ internal fun HotPotatoGame(content: LanguageContent) {
     }
     if (!running) {
         KidsButton(label = stringResource(R.string.ui_game_start), onClick = {
-            if (round > 0) category = content.categories.random()
+            if (round > 0) category = kinds.random()
             round++
             running = true
         })

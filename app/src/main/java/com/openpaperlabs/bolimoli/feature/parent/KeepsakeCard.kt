@@ -41,12 +41,12 @@ private const val LONGEST_MILLIS = 90_000
 /** Records the child reading or singing, to send to a grandparent. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun KeepsakeCard(childName: String) {
+fun KeepsakeCard(profileId: String, childName: String) {
     val context = LocalContext.current
-    val file = remember { FamilyVoice.keepsake(context) }
+    val file = remember(profileId) { FamilyVoice.keepsake(context, profileId) }
     var recording by remember { mutableStateOf<FamilyVoice.Recording?>(null) }
     var changes by remember { mutableIntStateOf(0) }
-    val saved = remember(changes) { file.exists() }
+    val saved = remember(file, changes) { file.exists() }
     var checking by remember { mutableStateOf(false) }
 
     fun finish() {

@@ -216,7 +216,7 @@ fun ParentDashboardScreen(
 
                 FamilyVoiceCard()
 
-                KeepsakeCard(profileName)
+                activeProfileId?.let { KeepsakeCard(it, profileName) }
 
                 BedtimeCard()
 
