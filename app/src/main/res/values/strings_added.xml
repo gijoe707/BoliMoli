@@ -18,4 +18,5 @@
     <string name="ui_delete_data_ask">Delete every child\'s name, stars and progress from this phone? This cannot be undone.</string>
     <string name="ui_privacy_title">What this app keeps</string>
     <string name="ui_privacy_body">BoliMoli keeps each child\'s name, picture, language, stars and progress on this phone. Your phone\'s backup may copy them. The app cannot use the internet, and has no accounts, ads or tracking. It does not save your voice. For some languages the phone\'s own speech service listens, and that service may send sound to its maker.</string>
+    <string name="ui_no_meaning">We don\'t know this word yet.</string>
 </resources>

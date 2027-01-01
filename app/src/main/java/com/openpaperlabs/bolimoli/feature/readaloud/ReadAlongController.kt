@@ -325,6 +325,8 @@ class ReadAlongController(
     /** The child tapped a word: open breakdown dialog based on attempt count (letters -> syllables -> full word). */
     fun onWordTapped(index: Int) {
         if (released || index !in words.indices) return
+        // The story goes on by itself when the child closes the word
+        resumeAfterWord = readingState == ReadingState.READING
         pauseReading()
         noteHelp()
         val word = words[index]
@@ -340,7 +342,13 @@ class ReadAlongController(
 
     fun closeBreakdownDialog() {
         activeBreakdownWord = null
+        if (resumeAfterWord) {
+            resumeAfterWord = false
+            resumeReading()
+        }
     }
+
+    private var resumeAfterWord = false
 
     fun setBreakdownMode(mode: BreakdownMode) {
         val current = activeBreakdownWord ?: return

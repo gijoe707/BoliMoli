@@ -321,6 +321,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
             LocalPackLabels provides content.labels,
             LocalCurriculum provides content.curriculum,
             LocalMeanings provides meanings,
+            com.openpaperlabs.bolimoli.ui.nav.LocalDictionary provides content.dictionary,
             LocalHasVoice provides hasVoice,
             LocalSpeech provides content.pack.speech,
             LocalLearningDirection provides

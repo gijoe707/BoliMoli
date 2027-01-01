@@ -4,6 +4,7 @@ import com.openpaperlabs.bolimoli.core.curriculum.Curriculum
 import com.openpaperlabs.bolimoli.core.curriculum.DictionaryWord
 import com.openpaperlabs.bolimoli.core.curriculum.MeaningLookup
 import com.openpaperlabs.bolimoli.core.curriculum.PackCurriculum
+import com.openpaperlabs.bolimoli.core.curriculum.WordLookup
 import com.openpaperlabs.bolimoli.core.curriculum.ReadingPracticePack
 import com.openpaperlabs.bolimoli.core.curriculum.ReadingPracticeRepository
 import com.openpaperlabs.bolimoli.core.language.LanguageIds
@@ -23,6 +24,8 @@ class LanguageContent(
     val pack get() = loaded.pack
     val labels get() = loaded.labels
     val isTamil: Boolean get() = id == LanguageIds.TAMIL
+
+    val dictionary: WordLookup by lazy { WordLookup.of(loaded) }
 
     private val allQuizWords: List<DictionaryWord> by lazy { PackExerciseContent.quizWords(loaded) }
     val hasQuiz: Boolean get() = loaded.words.isNotEmpty() || loaded.quizWords.isNotEmpty()

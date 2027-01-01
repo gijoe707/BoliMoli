@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.curriculum.Curriculum
 import com.openpaperlabs.bolimoli.core.curriculum.MeaningLookup
+import com.openpaperlabs.bolimoli.core.curriculum.WordLookup
 import com.openpaperlabs.bolimoli.core.language.PackLabels
 import com.openpaperlabs.bolimoli.core.language.SpeechMetadata
 import java.util.Locale
@@ -28,6 +29,9 @@ val LocalCurriculum = staticCompositionLocalOf<Curriculum> { error("No language 
 
 /** Word meanings in the interface language. */
 val LocalMeanings = staticCompositionLocalOf { MeaningLookup.ENGLISH }
+
+/** The words of the learning language that have a meaning to show. */
+val LocalDictionary = staticCompositionLocalOf { WordLookup.EMPTY }
 
 /** The voice, recognizer locale and speech rules of the learning language. */
 val LocalSpeech = staticCompositionLocalOf<SpeechMetadata> { error("No language pack loaded") }

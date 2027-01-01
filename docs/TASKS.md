@@ -173,7 +173,8 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 
 ### Learning
 - [~] Learning path: finished stops turn green and the first unfinished one bounces. **Decide** whether a locked path is still wanted; free jumping stays either way
-- [ ] Tap a word in a story or in your own text to see its meaning. Reading resumes afterwards, and unknown words show a gentle card
+- [x] Tap a word in a story or in your own text to see its meaning. Reading resumes afterwards, and unknown words show a gentle card
+  - *The word dialog shows the meaning, or says the word is not known yet; the story resumes on close. Only words as a pack lists them are found, so words with endings show the second message.*
 - [ ] Spaced repetition: keep the letters and words a child misses and bring them back (Room)
 - [x] Real accuracy per letter. The parent page uses fixed values now
   - *Done 2027-01-01 (see section 9).*

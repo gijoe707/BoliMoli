@@ -1,5 +1,8 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.ui.nav.InterfaceDirection
+import com.openpaperlabs.bolimoli.ui.nav.LocalMeanings
+import com.openpaperlabs.bolimoli.ui.nav.LocalDictionary
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Check
 import com.openpaperlabs.bolimoli.ui.theme.boliMotionEnabled
@@ -501,6 +504,24 @@ private fun WordBreakdownDialog(
                         icon = Icons.Default.Close,
                         contentDescription = stringResource(R.string.ui_close),
                         onClick = onDismiss
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                val known = LocalDictionary.current.find(state.word)
+                val meanings = LocalMeanings.current
+                InterfaceDirection {
+                    Text(
+                        text = if (known != null) {
+                            stringResource(R.string.ui_meaning, meanings.of(known.concept, known.english))
+                        } else {
+                            stringResource(R.string.ui_no_meaning)
+                        },
+                        fontSize = 18.sp,
+                        fontWeight = if (known != null) FontWeight.Bold else FontWeight.Normal,
+                        color = if (known != null) BoliPurpleDark else BoliTextSecondaryLight,
+                        modifier = Modifier.fillMaxWidth()
                     )
                 }
 
