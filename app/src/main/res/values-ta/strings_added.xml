@@ -43,4 +43,9 @@
     <string name="ui_avatar_dolphin">ஓங்கில்</string>
     <string name="ui_pack_size">%2$d MB-இல் %1$d MB</string>
     <string name="ui_add_voice">குரலைச் சேர்க்கத் தட்டுங்கள்</string>
+    <string name="ui_prompt_blend">ஒலிகளைச் சேருங்கள்: %1$s</string>
+    <string name="ui_prompt_build">சொல்லை உருவாக்க எழுத்துகளை வரிசையாகத் தொடுங்கள்</string>
+    <string name="ui_prompt_recall">நினைவிருக்கிறதா? கேட்கும் எழுத்தைத் தொடுங்கள்</string>
+    <string name="ui_prompt_clap">சொல்லைச் சொல்லி, ஒவ்வொரு பகுதிக்கும் ஒரு முறை கை தட்டுங்கள்</string>
+    <string name="ui_i_did_it">நான் செய்தேன்!</string>
 </resources>

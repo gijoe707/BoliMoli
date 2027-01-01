@@ -7,7 +7,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PuzzleStepTest {
-    private val puzzles = setOf(ExerciseType.MISSING_LETTER, ExerciseType.FIND_SOUND, ExerciseType.MATCH_PICTURE)
+    private val puzzles = setOf(
+        ExerciseType.MISSING_LETTER, ExerciseType.FIND_SOUND, ExerciseType.MATCH_PICTURE,
+        ExerciseType.BLEND, ExerciseType.BUILD_WORD, ExerciseType.RECALL, ExerciseType.SAY_AND_ACT
+    )
 
     @Test
     fun aWordIsMaskedOnlyWhereTheLetterStandsAlone() {
@@ -21,7 +24,14 @@ class PuzzleStepTest {
         val tamil = TestPacks.app("ta").curriculum
         val steps = tamil.units.flatMap { tamil.exercisesFor(it.id) }.filter { it.type in puzzles }
         assertTrue(steps.map { it.type }.toSet() == puzzles)
-        steps.forEach { step -> assertEquals(step.id, 1, step.options.count { it.isCorrect }) }
+        steps.filter { it.options.isNotEmpty() }
+            .forEach { step -> assertEquals(step.id, 1, step.options.count { it.isCorrect }) }
+        // A word to build has all its letters, and not already in order
+        steps.filter { it.type == ExerciseType.BUILD_WORD }.forEach { step ->
+            val parts = LessonBuilder.graphemes(step.targetWord!!.text)
+            assertEquals(step.id, parts.sorted(), step.parts.sorted())
+            assertTrue(step.id, parts.distinct().size == 1 || parts != step.parts)
+        }
         assertTrue(tamil.units.all { unit -> tamil.exercisesFor(unit.id).count { it.type in puzzles } <= 1 })
     }
 }

@@ -43,4 +43,9 @@
     <string name="ui_avatar_dolphin">শিহু</string>
     <string name="ui_pack_size">%2$d MB-ৰ %1$d MB</string>
     <string name="ui_add_voice">মাতটো যোগ কৰিবলৈ টিপক</string>
+    <string name="ui_prompt_blend">ধ্বনিবোৰ যোগ কৰা: %1$s</string>
+    <string name="ui_prompt_build">শব্দটো সাজিবলৈ আখৰবোৰ ক্ৰমে ছোৱা</string>
+    <string name="ui_prompt_recall">মনত আছেনে? শুনা আখৰটো ছোৱা</string>
+    <string name="ui_prompt_clap">শব্দটো কোৱা আৰু প্ৰতিটো অংশত এবাৰ তালি বজোৱা</string>
+    <string name="ui_i_did_it">মই কৰিলোঁ!</string>
 </resources>

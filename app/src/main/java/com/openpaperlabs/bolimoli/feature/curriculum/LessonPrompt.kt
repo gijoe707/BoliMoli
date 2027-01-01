@@ -29,6 +29,13 @@ internal fun lessonPrompt(context: android.content.Context, exercise: LessonExer
         }.orEmpty()
         ExerciseType.FIND_SOUND -> context.getString(R.string.ui_prompt_first_sound)
         ExerciseType.MATCH_PICTURE -> context.getString(R.string.ui_prompt_picture)
+        ExerciseType.BLEND -> context.getString(R.string.ui_prompt_blend, exercise.parts.joinToString(" + "))
+        ExerciseType.BUILD_WORD -> exercise.targetWord?.let { word ->
+            val meaning = meanings.of(word.concept, word.wordEnglish)
+            context.getString(R.string.ui_prompt_build) + if (meaning.isBlank()) "" else " ($meaning)"
+        }.orEmpty()
+        ExerciseType.RECALL -> context.getString(R.string.ui_prompt_recall)
+        ExerciseType.SAY_AND_ACT -> context.getString(R.string.ui_prompt_clap)
         else -> exercise.promptText
     }
 }

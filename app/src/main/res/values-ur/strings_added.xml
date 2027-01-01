@@ -43,4 +43,9 @@
     <string name="ui_avatar_dolphin">ڈولفن</string>
     <string name="ui_pack_size">%2$d MB میں سے %1$d MB</string>
     <string name="ui_add_voice">آواز شامل کرنے کے لیے ٹیپ کریں</string>
+    <string name="ui_prompt_blend">آوازیں جوڑو: %1$s</string>
+    <string name="ui_prompt_build">لفظ بنانے کے لیے حروف کو ترتیب سے چھوؤ</string>
+    <string name="ui_prompt_recall">یاد ہے؟ جو حرف سنائی دے اسے چھوؤ</string>
+    <string name="ui_prompt_clap">لفظ بولو اور ہر حصے پر ایک تالی بجاؤ</string>
+    <string name="ui_i_did_it">میں نے کر لیا!</string>
 </resources>

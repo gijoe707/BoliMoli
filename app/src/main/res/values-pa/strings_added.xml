@@ -43,4 +43,9 @@
     <string name="ui_avatar_dolphin">ਡਾਲਫਿਨ</string>
     <string name="ui_pack_size">%2$d MB ਵਿੱਚੋਂ %1$d MB</string>
     <string name="ui_add_voice">ਆਵਾਜ਼ ਜੋੜਨ ਲਈ ਟੈਪ ਕਰੋ</string>
+    <string name="ui_prompt_blend">ਧੁਨੀਆਂ ਜੋੜੋ: %1$s</string>
+    <string name="ui_prompt_build">ਸ਼ਬਦ ਬਣਾਉਣ ਲਈ ਅੱਖਰਾਂ ਨੂੰ ਤਰਤੀਬ ਨਾਲ ਛੂਹੋ</string>
+    <string name="ui_prompt_recall">ਯਾਦ ਹੈ? ਜੋ ਅੱਖਰ ਸੁਣਦਾ ਹੈ ਉਸਨੂੰ ਛੂਹੋ</string>
+    <string name="ui_prompt_clap">ਸ਼ਬਦ ਬੋਲੋ ਅਤੇ ਹਰ ਹਿੱਸੇ ਲਈ ਇੱਕ ਤਾੜੀ ਮਾਰੋ</string>
+    <string name="ui_i_did_it">ਮੈਂ ਕਰ ਲਿਆ!</string>
 </resources>

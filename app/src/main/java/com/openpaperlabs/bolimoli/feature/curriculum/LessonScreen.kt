@@ -186,7 +186,9 @@ fun LessonScreen(
                 ExerciseType.CUSTOM_CHOICE,
                 ExerciseType.MISSING_LETTER,
                 ExerciseType.FIND_SOUND,
-                ExerciseType.MATCH_PICTURE -> {
+                ExerciseType.MATCH_PICTURE,
+                ExerciseType.BLEND,
+                ExerciseType.RECALL -> {
                     ListenAndTapView(
                         exercise = currentExercise,
                         selectedOptionId = selectedOptionId,
@@ -197,12 +199,42 @@ fun LessonScreen(
                         onSelectOption = { option ->
                             selectedOptionId = option.id
                             isCorrectFeedback = option.isCorrect
+                            // Recall is about an earlier letter, so it is not counted against this one
+                            val counts = currentExercise.type != ExerciseType.RECALL
                             if (option.isCorrect) {
-                                correctAnswers++
+                                if (counts) correctAnswers++
                                 audioEngine.speakText(option.text)
-                            } else {
+                            } else if (counts) {
                                 wrongAnswers++
                             }
+                        }
+                    )
+                }
+
+                ExerciseType.BUILD_WORD -> {
+                    androidx.compose.runtime.key(currentExercise.id) {
+                        BuildWordView(
+                            exercise = currentExercise,
+                            onPlaySound = { currentExercise.say?.let { audioEngine.speakText(it) } },
+                            onWrong = { wrongAnswers++ },
+                            onBuilt = {
+                                correctAnswers++
+                                BoliSoundFx.play(BoliSoundFx.Sound.CORRECT)
+                                currentExercise.say?.let { audioEngine.speakText(it) }
+                                isCorrectFeedback = true
+                            }
+                        )
+                    }
+                }
+
+                ExerciseType.SAY_AND_ACT -> {
+                    SayAndActView(
+                        exercise = currentExercise,
+                        done = isCorrectFeedback == true,
+                        onPlaySound = { currentExercise.say?.let { audioEngine.speakText(it) } },
+                        onDone = {
+                            BoliSoundFx.play(BoliSoundFx.Sound.CORRECT)
+                            isCorrectFeedback = true
                         }
                     )
                 }

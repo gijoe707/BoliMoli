@@ -20,6 +20,7 @@ object LessonBuilder {
     private const val LETTER_CHOICES = 3
     private const val WORD_CHOICES = 4
     private const val BLANK = "_"
+    private const val MAX_PARTS = 5
 
     /**
      * precursor sound -> listening -> word -> guided tracing -> freehand -> speech
@@ -99,8 +100,16 @@ object LessonBuilder {
             )
         }
         // Further practice with a real word. A lesson gets one of them, unless the pack names them in its flow
-        fun puzzle(step: String, type: ExerciseType, word: StartingSoundWord, options: List<ExerciseOption>) {
-            if (options.size < 2) return
+        fun puzzle(
+            step: String,
+            type: ExerciseType,
+            word: StartingSoundWord?,
+            options: List<ExerciseOption> = emptyList(),
+            parts: List<String> = emptyList(),
+            say: String? = word?.text?.takeIf { hasVoice }
+        ) {
+            val needsChoice = type != ExerciseType.BUILD_WORD && type != ExerciseType.SAY_AND_ACT
+            if (needsChoice && options.size < 2) return
             made[step] = listOf(
                 LessonExercise(
                     id = "ex_${unit.id}_$step",
@@ -108,7 +117,8 @@ object LessonBuilder {
                     targetUnit = unit,
                     options = options,
                     targetWord = word,
-                    say = word.text.takeIf { hasVoice }
+                    say = say,
+                    parts = parts
                 )
             )
         }
@@ -124,7 +134,26 @@ object LessonBuilder {
         candidates.firstOrNull { it.illustration.isNotBlank() }?.let { word ->
             puzzle("match_picture", ExerciseType.MATCH_PICTURE, word, pictureOptions(unit, word, words))
         }
-        val puzzles = listOf("missing_letter", "find_sound", "match_picture").mapNotNull { made[it] }
+        // A word short enough to take apart
+        val short = candidates.filter { ' ' !in it.text && graphemes(it.text).size in 2..MAX_PARTS }
+        short.firstOrNull()?.let { word ->
+            val parts = graphemes(word.text)
+            // Read out part by part, so the play button does not give the word away
+            puzzle(
+                "blend", ExerciseType.BLEND, word, wordChoices(unit, word, words), parts,
+                parts.joinToString(", ").takeIf { hasVoice }
+            )
+            puzzle("say_act", ExerciseType.SAY_AND_ACT, word, parts = parts)
+        }
+        (short.firstOrNull { it.illustration.isNotBlank() } ?: short.lastOrNull())?.let { word ->
+            puzzle("build_word", ExerciseType.BUILD_WORD, word, parts = shuffled(graphemes(word.text)))
+        }
+        val earlier = pool.getOrNull(pool.indexOfFirst { it.id == unit.id } - 1)
+        if (hasVoice && earlier != null) {
+            puzzle("recall", ExerciseType.RECALL, null, letterOptions(earlier, pool), say = earlier.text)
+        }
+
+        val puzzles = PackLessonPlan.PUZZLES.mapNotNull { made[it] }
         if (puzzles.isNotEmpty()) made["puzzle"] = puzzles[(unit.id.hashCode() and Int.MAX_VALUE) % puzzles.size]
 
         flow.forEach { step -> list += made[step].orEmpty() }
@@ -133,6 +162,15 @@ object LessonBuilder {
 
     /** [word] with the first place where [letter] stands alone blanked, or null if there is none or nothing is left. */
     fun maskLetter(word: String, letter: String): String? {
+        val parts = graphemes(word).toMutableList()
+        val at = parts.indexOf(letter)
+        if (at < 0 || parts.size < 2) return null
+        parts[at] = BLANK
+        return parts.joinToString("")
+    }
+
+    /** The letters of [word] as a reader sees them: a consonant and its vowel sign stay together. */
+    fun graphemes(word: String): List<String> {
         val breaks = BreakIterator.getCharacterInstance()
         breaks.setText(word)
         val parts = mutableListOf<String>()
@@ -143,10 +181,26 @@ object LessonBuilder {
             start = end
             end = breaks.next()
         }
-        val at = parts.indexOf(letter)
-        if (at < 0 || parts.size < 2) return null
-        parts[at] = BLANK
-        return parts.joinToString("")
+        return parts
+    }
+
+    /** The parts out of order, the same way every time. Unchanged only if they are all alike. */
+    private fun shuffled(parts: List<String>): List<String> =
+        (1 until parts.size).map { rotate(parts.reversed(), it) }.firstOrNull { it != parts } ?: parts.reversed()
+
+    private fun wordChoices(
+        unit: PhonicsUnit,
+        target: StartingSoundWord,
+        words: List<StartingSoundWord>
+    ): List<ExerciseOption> {
+        val others = words
+            .filter { it.text != target.text && ' ' !in it.text }
+            .distinctBy { it.text }
+            .take(WORD_CHOICES - 1)
+        val all = (listOf(target) + others).mapIndexed { n, word ->
+            ExerciseOption("blend_${unit.id}_$n", word.text, "", isCorrect = n == 0)
+        }
+        return rotate(all, abs(unit.text.hashCode() % all.size))
     }
 
     private fun pictureOptions(

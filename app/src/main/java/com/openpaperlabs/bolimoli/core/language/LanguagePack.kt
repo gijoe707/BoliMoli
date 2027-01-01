@@ -129,7 +129,9 @@ data class PackLessonPlan(
         )
 
         /** Steps a pack may name in a flow that are not there otherwise: \"puzzle\" picks one of them. */
-        val PUZZLES = listOf("missing_letter", "find_sound", "match_picture")
+        val PUZZLES = listOf(
+            "missing_letter", "find_sound", "match_picture", "blend", "build_word", "recall", "say_act"
+        )
     }
 }
 

@@ -62,6 +62,10 @@ enum class ExerciseType {
     MISSING_LETTER,             // A word with this letter blanked -> pick the letter
     FIND_SOUND,                 // Hear a word -> pick the letter it starts with
     MATCH_PICTURE,              // See a picture -> pick its word
+    BLEND,                      // A word's parts side by side -> pick the word they make
+    BUILD_WORD,                 // Tap shuffled letters in order to make a word
+    RECALL,                     // Hear an earlier letter again -> pick it
+    SAY_AND_ACT,                // Say a word and clap once for each part
     WORD_VOCABULARY_SPEECH_TEST  // Vocabulary word speech test (e.g. அம்மா, ஆடு, கப்பல்)
 }
 
@@ -92,7 +96,9 @@ data class LessonExercise(
     /** The word step asks which word contains the letter, because no word starts with it. */
     val asksContains: Boolean = false,
     /** What the play button of a pack's own step reads aloud; null reads the letter. */
-    val say: String? = null
+    val say: String? = null,
+    /** The pieces of [targetWord], in the order the step shows them. */
+    val parts: List<String> = emptyList()
 )
 
 data class LetterGroup(

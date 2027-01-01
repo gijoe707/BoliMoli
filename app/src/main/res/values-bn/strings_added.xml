@@ -43,4 +43,9 @@
     <string name="ui_avatar_dolphin">ডলফিন</string>
     <string name="ui_pack_size">%2$d MB-এর মধ্যে %1$d MB</string>
     <string name="ui_add_voice">ভয়েস যোগ করতে ট্যাপ করুন</string>
+    <string name="ui_prompt_blend">ধ্বনিগুলো জোড়ো: %1$s</string>
+    <string name="ui_prompt_build">শব্দটি তৈরি করতে অক্ষরগুলো পরপর ছোঁও</string>
+    <string name="ui_prompt_recall">মনে আছে? যে অক্ষরটি শুনছ সেটি ছোঁও</string>
+    <string name="ui_prompt_clap">শব্দটি বলো আর প্রতিটি অংশে একবার তালি দাও</string>
+    <string name="ui_i_did_it">আমি করেছি!</string>
 </resources>
