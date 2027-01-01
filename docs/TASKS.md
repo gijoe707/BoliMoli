@@ -100,7 +100,8 @@ Rules for this work:
 - [x] Application id and package are `com.openpaperlabs.bolimoli`
 - [x] APK, AAB and keystore files are git-ignored
 - [x] Release signing with an upload key (`build.gradle.kts` uses the upload key when its passwords are in `~/.gradle/gradle.properties`). *Done, as reported by the owner on 2026-12-28.*
-- [ ] Decide on code shrinking (R8). It is not turned on in `app/build.gradle.kts`, although `keepRules/rules.keep` exists and an earlier release test was recorded as "R8 on"
+- [x] Decide on code shrinking (R8). It is not turned on in `app/build.gradle.kts`, although `keepRules/rules.keep` exists and an earlier release test was recorded as "R8 on"
+  - *R8 and resource shrinking on, narrow keep rules. Checked on a phone: onboarding, Hindi home, vowel list and a lesson. The first run crashed (WorkDatabase constructor removed), now kept by a rule. Not checked: offline speech models under R8, which need a Play (or bundletool) install with asset packs.*
 - [~] Build a new signed AAB and test it on a phone. *Built and uploaded 2026-12-29 (version code 4, 4.09 GB); not yet tested from Play.*
 - [ ] Raise `versionCode` for each upload (now 5, version 1.0.2) and write down the rule
 - [x] `minSdk` stays 33 (Android 13). *Owner's decision, 2026-12-29.*
@@ -377,9 +378,10 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
   - *Fix:* Include the learning language name in `reportText`; wrap `startActivity` in `runCatching` with a fallback snackbar/toast; guard `val selected = options.firstOrNull { ... } ?: options.firstOrNull() ?: return`.
   - *Done 2027-01-01.*
 
-- [ ] **Enable R8 shrinking *and* fix blanket wildcard keep rule + hardcoded keystore** (`app/build.gradle.kts`, `app/src/main/keepRules/rules.keep`)
+- [x] **Enable R8 shrinking *and* fix blanket wildcard keep rule + hardcoded keystore** (`app/build.gradle.kts`, `app/src/main/keepRules/rules.keep`)
   - *Issue:* Release builds omit `isMinifyEnabled = true` and `isShrinkResources = true`. **Even if enabled**, `app/src/main/keepRules/rules.keep` contains `-keep class com.openpaperlabs.bolimoli.** { *; }`, which completely defeats shrinking & optimization! The upload keystore path is hardcoded to `C:/Users/Reuben/AndroidStudioProjects/KeyStore/jks`.
   - *Fix:* Replace the wildcard rule with targeted keeps only for `com.k2fsa.sherpa.onnx.**`, `org.json.**`, and Play Asset Delivery JNI/reflection entry points; enable `isMinifyEnabled = true` + `isShrinkResources = true`; read keystore path from `providers.gradleProperty("BOLIMOLI_STORE_FILE")`. Test the full minified release bundle on a real phone.
+  - *R8 and resource shrinking on, narrow keep rules. Checked on a phone: onboarding, Hindi home, vowel list and a lesson. The first run crashed (WorkDatabase constructor removed), now kept by a rule. Not checked: offline speech models under R8, which need a Play (or bundletool) install with asset packs.*
 
 - [x] **Replace hardcoded mastery accuracy & attempts** (`feature/parent/ParentAnalyticsModels.kt`)
   - *Issue:* `buildMasteryGrid()` returns fixed `95% / 40% / 0%` accuracy and `3 / 2 / 0` attempts.

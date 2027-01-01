@@ -1,9 +1,11 @@
-# Add project specific R8 rules here.
-# AGP will combine all keep rule files in src/main/keepRules to pass to R8
-#
-# For more details, see
-#   https://d.android.com/r/tools/r8/keep-rules
+# R8 rules. AGP combines every file in src/main/keepRules.
+# The libraries (Compose, AndroidX, Play Asset Delivery) bring their own rules; only what they cannot know is here.
 
-# Keep all app classes, models, UI composables, and logic from being stripped or obfuscated
--keep class com.openpaperlabs.bolimoli.** { *; }
--keepclassmembers class com.openpaperlabs.bolimoli.** { *; }
+# sherpa-onnx: the native code reads the fields of the config classes and creates result classes by name
+-keep class com.k2fsa.sherpa.onnx.** { *; }
+
+# Line numbers, so a crash report from Play can still be read
+-keepattributes SourceFile,LineNumberTable
+
+# WorkManager (pulled in by a library) creates its Room database by reflection
+-keep class * extends androidx.room.RoomDatabase { <init>(); }

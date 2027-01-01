@@ -9,6 +9,9 @@ plugins {
 // -PspeechTest builds a separate app that keeps what the offline speech model hears, to judge it on real voices
 val speechTest = project.hasProperty("speechTest")
 
+// -PsideBySide installs next to the app from Play, so a phone can be tried without losing its saved progress
+val sideBySide = project.hasProperty("sideBySide")
+
 // The upload key's passwords and the Play key file are set in ~/.gradle/gradle.properties, never in the repository
 val storePass = providers.gradleProperty("BOLIMOLI_STORE_PASSWORD").orNull?.takeIf { it.isNotBlank() }
 
@@ -26,7 +29,12 @@ android {
         versionName = "1.0.2"
 
         if (speechTest) applicationIdSuffix = ".offline"
-        manifestPlaceholders["appLabel"] = if (speechTest) "BoliMoli offline test" else "@string/app_name"
+        if (sideBySide) applicationIdSuffix = ".dev"
+        manifestPlaceholders["appLabel"] = when {
+            speechTest -> "BoliMoli offline test"
+            sideBySide -> "BoliMoli dev"
+            else -> "@string/app_name"
+        }
         buildConfigField("boolean", "SAVE_SPEECH", speechTest.toString())
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -56,7 +64,8 @@ android {
     // Without the passwords a release is signed with the debug key, which Play rejects
     signingConfigs {
         if (storePass != null) create("upload") {
-            storeFile = file("C:/Users/Reuben/AndroidStudioProjects/KeyStore/jks")
+            storeFile = providers.gradleProperty("BOLIMOLI_STORE_FILE").orNull?.let(::file)
+                ?: rootDir.resolveSibling("KeyStore/jks")
             storePassword = storePass
             keyAlias = "key0"
             keyPassword = providers.gradleProperty("BOLIMOLI_KEY_PASSWORD").orNull
@@ -66,7 +75,10 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName(if (storePass != null) "upload" else "debug")
-            // Standard release configuration
+            // Shrink and optimise; what must stay is listed in src/main/keepRules
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
     compileOptions {
