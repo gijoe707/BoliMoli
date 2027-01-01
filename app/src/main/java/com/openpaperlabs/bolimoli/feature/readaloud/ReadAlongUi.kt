@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.ui.theme.boliMotionEnabled
 import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
 import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
 import androidx.compose.ui.res.stringResource
@@ -811,8 +812,9 @@ private fun ReadAlongWordChip(
     // 0 -> 1 while the burst plays; 1 means "not playing".
     var burst by remember { mutableFloatStateOf(1f) }
     var celebrated by remember { mutableStateOf(false) }
+    val motion = boliMotionEnabled()
     LaunchedEffect(status) {
-        if (status == WordStatus.CORRECT && !celebrated) {
+        if (motion && status == WordStatus.CORRECT && !celebrated) {
             celebrated = true
             burst = 0f
             val start = withFrameNanos { it }

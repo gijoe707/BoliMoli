@@ -31,16 +31,16 @@ enum class SkyVariant { Day, Sunrise, Dusk, Quiz, Plain, Parent }
 @Composable
 fun SkyScene(variant: SkyVariant, modifier: Modifier = Modifier) {
     val top = when (variant) {
-        SkyVariant.Sunrise -> Color(0xFFFFD7A8)
-        SkyVariant.Dusk -> Color(0xFFD9C8FF)
-        SkyVariant.Quiz -> Color(0xFFB7E6E2)
+        SkyVariant.Sunrise -> SkySunriseTop
+        SkyVariant.Dusk -> SkyDuskTop
+        SkyVariant.Quiz -> SkyQuizTop
         SkyVariant.Parent -> BoliParentCanvas
         SkyVariant.Plain -> SkyMid
         SkyVariant.Day -> SkyTop
     }
     val mid = when (variant) {
-        SkyVariant.Sunrise -> Color(0xFFFFE8C6)
-        SkyVariant.Dusk -> Color(0xFFE4D4FF)
+        SkyVariant.Sunrise -> SkySunriseMid
+        SkyVariant.Dusk -> SkyDuskMid
         SkyVariant.Quiz -> SkyMid
         SkyVariant.Parent -> BoliParentCanvas
         else -> SkyMid
@@ -56,9 +56,9 @@ fun SkyScene(variant: SkyVariant, modifier: Modifier = Modifier) {
             .drawWithCache {
                 val gradient = Brush.verticalGradient(listOf(top, mid, bottom))
                 val sun = when (variant) {
-                    SkyVariant.Sunrise -> Color(0xFFFFC83D)
-                    SkyVariant.Dusk -> Color(0xFFFFB7D5)
-                    else -> Color(0xFFFFE89A)
+                    SkyVariant.Sunrise -> SunSunrise
+                    SkyVariant.Dusk -> SunDusk
+                    else -> SunDay
                 }
                 val w = size.width
                 val h = size.height
@@ -70,16 +70,21 @@ fun SkyScene(variant: SkyVariant, modifier: Modifier = Modifier) {
                 )
                 val farRidge = ridge(w, h, h * 0.83f, 34.dp.toPx())
                 val nearMeadow = ridge(w, h, h * 0.91f, -22.dp.toPx())
+                // Joining the puffs is costly, so the clouds are shaped once per size
+                val unit = 1.dp.toPx()
+                val clouds = listOf(
+                    cloud(Offset(w * 0.06f, h * 0.09f), unit),
+                    cloud(Offset(w * 0.66f, h * 0.34f), unit * 0.75f),
+                    cloud(Offset(w * -0.04f, h * 0.55f), unit * 0.85f),
+                    cloud(Offset(w * 0.58f, h * 0.70f), unit * 1.1f)
+                )
                 onDrawBehind {
                     drawRect(gradient)
                     if (!showScenery) return@onDrawBehind
                     drawCircle(glow, radius = 110.dp.toPx(), center = sunCenter)
                     drawCircle(lerp(sun, Color.White, 0.35f), radius = 30.dp.toPx(), center = sunCenter)
 
-                    cloud(Offset(w * 0.06f, h * 0.09f), 1.0f)
-                    cloud(Offset(w * 0.66f, h * 0.34f), 0.75f)
-                    cloud(Offset(w * -0.04f, h * 0.55f), 0.85f)
-                    cloud(Offset(w * 0.58f, h * 0.70f), 1.1f)
+                    clouds.forEach { drawPath(it, CloudWhite) }
 
                     drawPath(farRidge, lerp(HillDark, bottom, 0.35f))
                     palm(Offset(w * 0.07f, h * 0.90f), 108.dp.toPx(), lean = 16.dp.toPx())
@@ -101,8 +106,7 @@ private fun ridge(w: Float, h: Float, baseline: Float, swell: Float): Path = Pat
 }
 
 /** One path, so the translucent puffs do not show darker overlaps. */
-private fun DrawScope.cloud(at: Offset, scale: Float) {
-    val u = 1.dp.toPx() * scale
+private fun cloud(at: Offset, u: Float): Path {
     val base = Path().apply {
         addRoundRect(RoundRect(at.x, at.y + 14 * u, at.x + 92 * u, at.y + 40 * u, CornerRadius(13 * u)))
     }
@@ -110,7 +114,7 @@ private fun DrawScope.cloud(at: Offset, scale: Float) {
     val big = Path().apply { addOval(Rect(at + Offset(56 * u, 14 * u), 14 * u)) }
     val puffs = Path().apply { op(small, big, androidx.compose.ui.graphics.PathOperation.Union) }
     val shape = Path().apply { op(base, puffs, androidx.compose.ui.graphics.PathOperation.Union) }
-    drawPath(shape, CloudWhite)
+    return shape
 }
 
 private fun DrawScope.palm(foot: Offset, height: Float, lean: Float) {

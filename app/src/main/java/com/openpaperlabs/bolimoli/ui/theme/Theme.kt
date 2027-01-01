@@ -67,6 +67,8 @@ fun BoliMoliTheme(
         colorScheme = colorScheme,
         typography = Typography
     ) {
-        CompositionLocalProvider(LocalContentColor provides colorScheme.onBackground, content = content)
+        CompositionLocalProvider(LocalContentColor provides colorScheme.onBackground) {
+            ProvideMotionSetting(content)
+        }
     }
 }

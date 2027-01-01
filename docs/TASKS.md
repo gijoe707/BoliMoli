@@ -388,13 +388,15 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
   - *Fix:* Persist real `attemptsByUnit` and `correctByUnit` in `ProgressState`/`ProgressStore`; display "Mastered" without fake percentages for legacy saves that predate counter tracking.
   - *Done 2027-01-01: answers are counted per letter from now on; older progress shows no percentage.*
 
-- [ ] **Cache & observe reduced-motion across `KidsEnter` AND `KiliMascot`** (`ui/theme/KidsUi.kt`, `feature/mascot/KiliMascot.kt`)
+- [x] **Cache & observe reduced-motion across `KidsEnter` AND `KiliMascot`** (`ui/theme/KidsUi.kt`, `feature/mascot/KiliMascot.kt`)
   - *Issue:* `boliMotionEnabled()` calls `Settings.Global.getFloat(...)` on every recomposition with no `remember`/`ContentObserver`. `KidsEnter` and `KiliMascot` (`phase` + `eyeOpen` infinite loops) ignore reduced-motion entirely!
   - *Fix:* Provide a `LocalMotionEnabled` CompositionLocal backed by a `ContentObserver` on `ANIMATOR_DURATION_SCALE`; gate `KidsEnter`, `kidsBob`, confetti, and `KiliMascot` loops (showing crisp static poses when disabled). Also pause `KiliMascot` loops when app is not `STARTED`.
+  - *One setting observer for the whole app; entrance, confetti, mascot and read-along burst stay still when animations are off. Compose already stops the frame clock for a stopped window, so no extra pause. Not yet seen on a device with animations off.*
 
-- [ ] **Cache merged cloud `Path` objects & tokenize inline colors in `SkyScene` and `KiliMascot`** (`ui/theme/SkyScene.kt`, `feature/mascot/KiliMascot.kt`)
+- [x] **Cache merged cloud `Path` objects & tokenize inline colors in `SkyScene` and `KiliMascot`** (`ui/theme/SkyScene.kt`, `feature/mascot/KiliMascot.kt`)
   - *Issue:* `SkyScene.cloud()` executes `PathOperation.Union` twice per cloud inside `onDrawBehind` on every redraw. Both `SkyScene` and `KiliMascot` keep inline hex color literals outside `Color.kt`.
   - *Fix:* Precompute merged cloud `Path`s once inside `drawWithCache` and move all sky/sun/sparkle colors into named `Color.kt` tokens.
+  - *Clouds are shaped once per size; colours are named in Color.kt.*
 
 - [ ] **Complete `LicensesScreen` open-source notices & fix hardcoded English subtitles** (`feature/licenses/LicensesScreen.kt`)
   - *Issue:* `APP_LICENSES` omits AndroidX / Jetpack Compose / Material / Kotlin / `org.json` / Play Asset Delivery licenses, uses hardcoded English subtitles, and renders stock M3 `CardDefaults`.

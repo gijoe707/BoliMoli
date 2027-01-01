@@ -65,6 +65,30 @@ import com.openpaperlabs.bolimoli.ui.theme.BoliStarInk
 import com.openpaperlabs.bolimoli.ui.theme.BoliSuccessInk
 import com.openpaperlabs.bolimoli.ui.theme.KidsCard
 import com.openpaperlabs.bolimoli.ui.theme.StageLip
+import com.openpaperlabs.bolimoli.ui.theme.KiliIndigo
+import com.openpaperlabs.bolimoli.ui.theme.KiliSparkleYellow
+import com.openpaperlabs.bolimoli.ui.theme.KiliSparkleCoral
+import com.openpaperlabs.bolimoli.ui.theme.KiliSparkleBlue
+import com.openpaperlabs.bolimoli.ui.theme.KiliSparklePink
+import com.openpaperlabs.bolimoli.ui.theme.KiliGreenLine
+import com.openpaperlabs.bolimoli.ui.theme.KiliSparkleViolet
+import com.openpaperlabs.bolimoli.ui.theme.KiliSparkleTeal
+import com.openpaperlabs.bolimoli.ui.theme.KiliWingLight
+import com.openpaperlabs.bolimoli.ui.theme.KiliWingDark
+import com.openpaperlabs.bolimoli.ui.theme.KiliFeatherLight
+import com.openpaperlabs.bolimoli.ui.theme.KiliFeather
+import com.openpaperlabs.bolimoli.ui.theme.KiliFeatherShade
+import com.openpaperlabs.bolimoli.ui.theme.KiliBelly
+import com.openpaperlabs.bolimoli.ui.theme.KiliCrest
+import com.openpaperlabs.bolimoli.ui.theme.KiliCheek
+import com.openpaperlabs.bolimoli.ui.theme.KiliBeakLight
+import com.openpaperlabs.bolimoli.ui.theme.KiliBeakDark
+import com.openpaperlabs.bolimoli.ui.theme.KiliMouth
+import com.openpaperlabs.bolimoli.ui.theme.KiliBookCover
+import com.openpaperlabs.bolimoli.ui.theme.KiliBookShade
+import com.openpaperlabs.bolimoli.ui.theme.KiliPageShade
+import com.openpaperlabs.bolimoli.ui.theme.KiliPageLine
+import com.openpaperlabs.bolimoli.ui.theme.boliMotionEnabled
 import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.abs
@@ -84,10 +108,9 @@ private const val ART_TOP = 100f
 private const val ART_W = 130f
 private const val ART_H = 150f
 
-private val INDIGO = Color(0xFF3B2F8F)
 private val SPARKLES = listOf(
-    Color(0xFFFFD25E), Color(0xFFF26B5B), Color(0xFF3A86D9), Color(0xFFE85D9E), Color(0xFF2E9E5B),
-    Color(0xFF8A5BD0), Color(0xFF1FA6A0)
+    KiliSparkleYellow, KiliSparkleCoral, KiliSparkleBlue, KiliSparklePink, KiliGreenLine,
+    KiliSparkleViolet, KiliSparkleTeal
 )
 
 /**
@@ -108,8 +131,13 @@ fun KiliMascot(
 ) {
     // 0..1, repeating while she is talking or cheering; resting at 0 when idle
     val phase = remember { Animatable(0f) }
-    LaunchedEffect(mood) {
-        if (mood == KiliMood.IDLE) {
+    // Still poses when animations are off. Without this an endless loop would finish each lap at once.
+    val motion = boliMotionEnabled()
+    LaunchedEffect(mood, motion) {
+        if (!motion) {
+            // Half way through a cheer she is on the book, wings raised, confetti around her
+            phase.snapTo(if (mood == KiliMood.CHEER) 0.5f else 0f)
+        } else if (mood == KiliMood.IDLE) {
             phase.snapTo(0f)
         } else {
             val duration = if (mood == KiliMood.TALKING) 900 else 1000
@@ -122,8 +150,9 @@ fun KiliMascot(
 
     // 1 = eyes open, 0 = closed
     val eyeOpen = remember { Animatable(1f) }
-    LaunchedEffect(Unit) {
-        while (true) {
+    LaunchedEffect(motion) {
+        eyeOpen.snapTo(1f)
+        while (motion) {
             delay(2600L + Random.nextLong(0L, 2200L))
             eyeOpen.animateTo(0f, tween(70))
             eyeOpen.animateTo(1f, tween(100))
@@ -132,7 +161,7 @@ fun KiliMascot(
 
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
-    val squeeze by animateFloatAsState(if (pressed) 0.92f else 1f, label = "kiliPress")
+    val squeeze by animateFloatAsState(if (pressed && motion) 0.92f else 1f, label = "kiliPress")
 
     val touch = if (onClick != null) {
         Modifier.clickable(interactionSource = interaction, indication = null, onClick = onClick)
@@ -168,11 +197,11 @@ private fun DrawScope.drawKili(mood: KiliMood, phase: Float, eyeOpen: Float) {
             val alpha = 0.3f + 0.7f * ((sin((phase * 3f - i * 0.33f) * twoPi) + 1f) / 2f)
             val stroke = Stroke(width = 4f, cap = StrokeCap.Round)
             drawArc(
-                color = INDIGO.copy(alpha = alpha), startAngle = -40f, sweepAngle = 80f, useCenter = false,
+                color = KiliIndigo.copy(alpha = alpha), startAngle = -40f, sweepAngle = 80f, useCenter = false,
                 topLeft = Offset(212f - r, 166f - r), size = Size(2f * r, 2f * r), style = stroke
             )
             drawArc(
-                color = INDIGO.copy(alpha = alpha), startAngle = 140f, sweepAngle = 80f, useCenter = false,
+                color = KiliIndigo.copy(alpha = alpha), startAngle = 140f, sweepAngle = 80f, useCenter = false,
                 topLeft = Offset(168f - r, 166f - r), size = Size(2f * r, 2f * r), style = stroke
             )
         }
@@ -186,7 +215,7 @@ private fun DrawScope.drawKili(mood: KiliMood, phase: Float, eyeOpen: Float) {
     translate(0f, jump) {
         // wings
         val wing = Brush.verticalGradient(
-            colors = listOf(Color(0xFF3FAE5D), Color(0xFF1B7336)), startY = 182f, endY = 218f
+            colors = listOf(KiliWingLight, KiliWingDark), startY = 182f, endY = 218f
         )
         rotate(flap, Offset(166f, 184f)) {
             drawOval(brush = wing, topLeft = Offset(151f, 182f), size = Size(18f, 36f))
@@ -198,12 +227,12 @@ private fun DrawScope.drawKili(mood: KiliMood, phase: Float, eyeOpen: Float) {
         // body and belly
         drawOval(
             brush = Brush.radialGradient(
-                0f to Color(0xFFA4F2B6), 0.55f to Color(0xFF46C26B), 1f to Color(0xFF26864A),
+                0f to KiliFeatherLight, 0.55f to KiliFeather, 1f to KiliFeatherShade,
                 center = Offset(182f, 184f), radius = 43f
             ),
             topLeft = Offset(164f, 167f), size = Size(52f, 56f)
         )
-        drawOval(color = Color(0xFFB8EBA0), topLeft = Offset(175f, 182f), size = Size(30f, 36f))
+        drawOval(color = KiliBelly, topLeft = Offset(175f, 182f), size = Size(30f, 36f))
 
         translate(0f, headBob) {
             // crest
@@ -213,12 +242,12 @@ private fun DrawScope.drawKili(mood: KiliMood, phase: Float, eyeOpen: Float) {
                 quadraticBezierTo(196f, 122f, 200f, 135f)
                 close()
             }
-            drawPath(crest, Color(0xFF2A9448))
+            drawPath(crest, KiliCrest)
 
             // head with a soft highlight
             drawCircle(
                 brush = Brush.radialGradient(
-                    0f to Color(0xFFA4F2B6), 0.55f to Color(0xFF46C26B), 1f to Color(0xFF26864A),
+                    0f to KiliFeatherLight, 0.55f to KiliFeather, 1f to KiliFeatherShade,
                     center = Offset(181.6f, 148.8f), radius = 44.8f
                 ),
                 radius = 28f, center = Offset(190f, 160f)
@@ -230,15 +259,15 @@ private fun DrawScope.drawKili(mood: KiliMood, phase: Float, eyeOpen: Float) {
             drawOval(Color.White, Offset(167f, 150f - ry), Size(14f, 2f * ry))
             drawOval(Color.White, Offset(199f, 150f - ry), Size(14f, 2f * ry))
             if (eyeOpen > 0.45f) {
-                drawCircle(INDIGO, 3.5f, Offset(175f, 151f))
-                drawCircle(INDIGO, 3.5f, Offset(205f, 151f))
+                drawCircle(KiliIndigo, 3.5f, Offset(175f, 151f))
+                drawCircle(KiliIndigo, 3.5f, Offset(205f, 151f))
                 drawCircle(Color.White, 1.2f, Offset(176f, 149.5f))
                 drawCircle(Color.White, 1.2f, Offset(206f, 149.5f))
             }
 
             // cheeks
-            drawCircle(Color(0xFFF7A8B8), 4f, Offset(168f, 166f))
-            drawCircle(Color(0xFFF7A8B8), 4f, Offset(212f, 166f))
+            drawCircle(KiliCheek, 4f, Offset(168f, 166f))
+            drawCircle(KiliCheek, 4f, Offset(212f, 166f))
 
             // beak: the tip drops a little and a dark mouth shows while it is open
             val tipY = 180f + 2.5f * beakOpen
@@ -251,11 +280,11 @@ private fun DrawScope.drawKili(mood: KiliMood, phase: Float, eyeOpen: Float) {
             }
             drawPath(
                 beak,
-                Brush.verticalGradient(listOf(Color(0xFFFF9482), Color(0xFFD2432F)), startY = 154f, endY = tipY)
+                Brush.verticalGradient(listOf(KiliBeakLight, KiliBeakDark), startY = 154f, endY = tipY)
             )
             if (beakOpen > 0.15f) {
                 drawOval(
-                    Color(0xFF7A1F14),
+                    KiliMouth,
                     Offset(190f - 4.5f * beakOpen, 166f),
                     Size(9f * beakOpen, 6f * beakOpen)
                 )
@@ -289,7 +318,7 @@ private fun DrawScope.drawBook() {
         lineTo(234f, 214f)
         close()
     }
-    drawPath(cover, Brush.verticalGradient(listOf(Color(0xFF5E50C8), Color(0xFF271D6B)), startY = 214f, endY = 244f))
+    drawPath(cover, Brush.verticalGradient(listOf(KiliBookCover, KiliBookShade), startY = 214f, endY = 244f))
 
     val left = Path().apply {
         moveTo(190f, 212f)
@@ -298,7 +327,7 @@ private fun DrawScope.drawBook() {
         cubicTo(164f, 228f, 178f, 229f, 190f, 235f)
         close()
     }
-    drawPath(left, Brush.horizontalGradient(listOf(Color.White, Color(0xFFD5CFEE)), startX = 150f, endX = 190f))
+    drawPath(left, Brush.horizontalGradient(listOf(Color.White, KiliPageShade), startX = 150f, endX = 190f))
 
     val right = Path().apply {
         moveTo(190f, 212f)
@@ -307,16 +336,16 @@ private fun DrawScope.drawBook() {
         cubicTo(216f, 228f, 202f, 229f, 190f, 235f)
         close()
     }
-    drawPath(right, Brush.horizontalGradient(listOf(Color.White, Color(0xFFD5CFEE)), startX = 230f, endX = 190f))
+    drawPath(right, Brush.horizontalGradient(listOf(Color.White, KiliPageShade), startX = 230f, endX = 190f))
 
     // a soft shadow where she sits
-    drawOval(Color(0xFF271D6B).copy(alpha = 0.18f), Offset(164f, 208f), Size(52f, 8f))
+    drawOval(KiliBookShade.copy(alpha = 0.18f), Offset(164f, 208f), Size(52f, 8f))
 
-    val lines = Color(0xFFB9B3E6)
+    val lines = KiliPageLine
     drawLine(lines, Offset(157f, 218f), Offset(182f, 218f), 3.5f, StrokeCap.Round)
     drawLine(lines, Offset(157f, 225f), Offset(182f, 225f), 3.5f, StrokeCap.Round)
     drawLine(lines, Offset(198f, 218f), Offset(223f, 218f), 3.5f, StrokeCap.Round)
-    drawLine(Color(0xFF2E9E5B), Offset(198f, 225f), Offset(223f, 225f), 3.5f, StrokeCap.Round)
+    drawLine(KiliGreenLine, Offset(198f, 225f), Offset(223f, 225f), 3.5f, StrokeCap.Round)
 }
 
 /**

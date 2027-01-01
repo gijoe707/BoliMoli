@@ -62,9 +62,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
-import android.provider.Settings
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
@@ -79,21 +77,14 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import kotlinx.coroutines.delay
 
 @Composable
-fun boliMotionEnabled(): Boolean {
-    val context = LocalContext.current
-    val scale = Settings.Global.getFloat(
-        context.contentResolver,
-        Settings.Global.ANIMATOR_DURATION_SCALE,
-        1f
-    )
-    return scale > 0f
-}
+fun boliMotionEnabled(): Boolean = LocalMotionEnabled.current
 
 @Composable
 fun Modifier.kidsSky(): Modifier {
@@ -103,13 +94,18 @@ fun Modifier.kidsSky(): Modifier {
 
 @Composable
 fun KidsEnter(content: @Composable () -> Unit) {
-    var visible by remember { mutableStateOf(false) }
+    val motion = boliMotionEnabled()
+    var visible by remember { mutableStateOf(!motion) }
     LaunchedEffect(Unit) { visible = true }
     val density = LocalDensity.current
     val slidePx = with(density) { 12.dp.roundToPx() }
     AnimatedVisibility(
         visible = visible,
-        enter = fadeIn(tween(280)) + slideInVertically(tween(280)) { slidePx }
+        enter = if (motion) {
+            fadeIn(tween(280)) + slideInVertically(tween(280)) { slidePx }
+        } else {
+            EnterTransition.None
+        }
     ) {
         content()
     }
@@ -809,6 +805,7 @@ private fun ScoreStar(filled: Boolean, onDark: Boolean, modifier: Modifier = Mod
 /** Dots that fall once from the top of the space to the bottom and are gone at the end. Lay it behind the content. */
 @Composable
 fun KidsConfetti(modifier: Modifier = Modifier) {
+    if (!boliMotionEnabled()) return
     val drops = remember { List(12) { it } }
     BoxWithConstraints(modifier) {
         val width = constraints.maxWidth.toFloat().coerceAtLeast(1f)
