@@ -194,7 +194,8 @@ object LessonBuilder {
         words: List<StartingSoundWord>
     ): List<ExerciseOption> {
         val others = words
-            .filter { it.text != target.text && ' ' !in it.text }
+            // A single letter among the choices would give itself away
+            .filter { it.text != target.text && ' ' !in it.text && graphemes(it.text).size > 1 }
             .distinctBy { it.text }
             .take(WORD_CHOICES - 1)
         val all = (listOf(target) + others).mapIndexed { n, word ->
