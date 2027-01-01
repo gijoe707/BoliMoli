@@ -193,7 +193,8 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 - [x] After two misses, say the word and move on. Check what reading does today
   - *Reading kept the child on the word for ever. Now the app says it after the second miss and moves on; the word stays yellow.*
 - [ ] Recorded native-speaker audio for letters, words and songs. No recordings exist yet
-- [ ] Voice games in the five lands: wake the animal, hold a note, echo Kili, join letters
+- [x] Voice games in the five lands: wake the animal, hold a note, echo Kili, join letters
+  - *Added 2027-01-02: four games (wake the animal, hold the sound, echo Kili, join the sounds) on the home page and menu. They listen for sound only and never mark an answer wrong. One screen, not one per land.*
 - [x] Move Tamil letters, words and stories from Kotlin to JSON like the other 21 languages
   - *See section 10.*
 

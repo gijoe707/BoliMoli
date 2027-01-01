@@ -48,4 +48,19 @@
     <string name="ui_prompt_recall">याद छ? सुनिने अक्षर छोऊ</string>
     <string name="ui_prompt_clap">शब्द भन र हरेक भागमा एक पटक ताली बजाऊ</string>
     <string name="ui_i_did_it">मैले गरेँ!</string>
+    <string name="ui_menu_voice">आवाजका खेल</string>
+    <string name="ui_game_wake">जनावरलाई उठाऊ</string>
+    <string name="ui_game_hold">ध्वनि थामिराख</string>
+    <string name="ui_game_echo">किलीपछि भन</string>
+    <string name="ui_game_join">ध्वनिहरू जोड</string>
+    <string name="ui_game_wake_hint">उसलाई उठाउन आवाज निकाल</string>
+    <string name="ui_game_hold_hint">भन र आवाज लामो तान</string>
+    <string name="ui_game_echo_hint">किलीको सुन, अनि भन</string>
+    <string name="ui_game_join_hint">भागहरू एउटै शब्द बनाएर भन</string>
+    <string name="ui_game_start">सुरु गर</string>
+    <string name="ui_game_listening">म सुन्दै छु…</string>
+    <string name="ui_game_other">अरू खेल</string>
+    <string name="ui_game_asleep">झ्झ्झ… ऊ सुतेको छ</string>
+    <string name="ui_game_awake">ऊ उठ्यो!</string>
+    <string name="ui_game_no_mic">माइक्रोफोन चलाउन सकिएन। “मैले गरेँ!” छोऊ</string>
 </resources>

@@ -48,4 +48,19 @@
     <string name="ui_prompt_recall">یاد ہے؟ جو حرف سنائی دے اسے چھوؤ</string>
     <string name="ui_prompt_clap">لفظ بولو اور ہر حصے پر ایک تالی بجاؤ</string>
     <string name="ui_i_did_it">میں نے کر لیا!</string>
+    <string name="ui_menu_voice">آواز کے کھیل</string>
+    <string name="ui_game_wake">جانور کو جگاؤ</string>
+    <string name="ui_game_hold">آواز کو تھامو</string>
+    <string name="ui_game_echo">کِلی کے بعد بولو</string>
+    <string name="ui_game_join">آوازیں جوڑو</string>
+    <string name="ui_game_wake_hint">اسے جگانے کے لیے آوازیں نکالو</string>
+    <string name="ui_game_hold_hint">بولو اور آواز کو لمبا کرو</string>
+    <string name="ui_game_echo_hint">کِلی کو سنو، پھر بولو</string>
+    <string name="ui_game_join_hint">حصوں کو ایک لفظ بنا کر بولو</string>
+    <string name="ui_game_start">شروع کرو</string>
+    <string name="ui_game_listening">میں سن رہی ہوں…</string>
+    <string name="ui_game_other">دوسرے کھیل</string>
+    <string name="ui_game_asleep">ززز… وہ سو رہا ہے</string>
+    <string name="ui_game_awake">وہ جاگ گیا!</string>
+    <string name="ui_game_no_mic">مائیکروفون استعمال نہیں ہو سکتا۔ “میں نے کر لیا!” چھوؤ</string>
 </resources>

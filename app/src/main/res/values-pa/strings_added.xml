@@ -48,4 +48,19 @@
     <string name="ui_prompt_recall">ਯਾਦ ਹੈ? ਜੋ ਅੱਖਰ ਸੁਣਦਾ ਹੈ ਉਸਨੂੰ ਛੂਹੋ</string>
     <string name="ui_prompt_clap">ਸ਼ਬਦ ਬੋਲੋ ਅਤੇ ਹਰ ਹਿੱਸੇ ਲਈ ਇੱਕ ਤਾੜੀ ਮਾਰੋ</string>
     <string name="ui_i_did_it">ਮੈਂ ਕਰ ਲਿਆ!</string>
+    <string name="ui_menu_voice">ਆਵਾਜ਼ ਦੀਆਂ ਖੇਡਾਂ</string>
+    <string name="ui_game_wake">ਜਾਨਵਰ ਨੂੰ ਜਗਾਓ</string>
+    <string name="ui_game_hold">ਧੁਨੀ ਨੂੰ ਫੜੀ ਰੱਖੋ</string>
+    <string name="ui_game_echo">ਕਿਲੀ ਪਿੱਛੇ ਬੋਲੋ</string>
+    <string name="ui_game_join">ਧੁਨੀਆਂ ਜੋੜੋ</string>
+    <string name="ui_game_wake_hint">ਉਸਨੂੰ ਜਗਾਉਣ ਲਈ ਆਵਾਜ਼ਾਂ ਕੱਢੋ</string>
+    <string name="ui_game_hold_hint">ਬੋਲੋ ਅਤੇ ਆਵਾਜ਼ ਲੰਮੀ ਕਰੋ</string>
+    <string name="ui_game_echo_hint">ਕਿਲੀ ਨੂੰ ਸੁਣੋ, ਫਿਰ ਬੋਲੋ</string>
+    <string name="ui_game_join_hint">ਹਿੱਸਿਆਂ ਨੂੰ ਇੱਕ ਸ਼ਬਦ ਵਾਂਗ ਬੋਲੋ</string>
+    <string name="ui_game_start">ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="ui_game_listening">ਮੈਂ ਸੁਣ ਰਹੀ ਹਾਂ…</string>
+    <string name="ui_game_other">ਹੋਰ ਖੇਡਾਂ</string>
+    <string name="ui_game_asleep">ਜ਼ੱਜ਼ੱ… ਉਹ ਸੁੱਤਾ ਹੈ</string>
+    <string name="ui_game_awake">ਉਹ ਜਾਗ ਪਿਆ!</string>
+    <string name="ui_game_no_mic">ਮਾਈਕ੍ਰੋਫੋਨ ਨਹੀਂ ਵਰਤਿਆ ਜਾ ਸਕਦਾ। “ਮੈਂ ਕਰ ਲਿਆ!” ਛੂਹੋ</string>
 </resources>

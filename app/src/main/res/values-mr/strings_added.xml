@@ -48,4 +48,19 @@
     <string name="ui_prompt_recall">आठवतंय का? ऐकू येणाऱ्या अक्षराला स्पर्श करा</string>
     <string name="ui_prompt_clap">शब्द म्हणा आणि प्रत्येक भागासाठी एक टाळी वाजवा</string>
     <string name="ui_i_did_it">मी केलं!</string>
+    <string name="ui_menu_voice">आवाजाचे खेळ</string>
+    <string name="ui_game_wake">प्राण्याला जागं करा</string>
+    <string name="ui_game_hold">ध्वनी धरून ठेवा</string>
+    <string name="ui_game_echo">किलीच्या मागे म्हणा</string>
+    <string name="ui_game_join">ध्वनी जोडा</string>
+    <string name="ui_game_wake_hint">त्याला जागं करायला आवाज करा</string>
+    <string name="ui_game_hold_hint">म्हणा आणि आवाज लांबवा</string>
+    <string name="ui_game_echo_hint">किलीचं ऐका, मग म्हणा</string>
+    <string name="ui_game_join_hint">भाग एकच शब्द म्हणून म्हणा</string>
+    <string name="ui_game_start">सुरू करा</string>
+    <string name="ui_game_listening">मी ऐकत आहे…</string>
+    <string name="ui_game_other">इतर खेळ</string>
+    <string name="ui_game_asleep">झ्झ्झ… तो झोपला आहे</string>
+    <string name="ui_game_awake">तो जागा झाला!</string>
+    <string name="ui_game_no_mic">मायक्रोफोन वापरता येत नाही. “मी केलं!” ला स्पर्श करा</string>
 </resources>

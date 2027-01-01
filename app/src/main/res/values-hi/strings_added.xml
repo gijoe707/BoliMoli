@@ -48,4 +48,19 @@
     <string name="ui_prompt_recall">याद है? जो अक्षर सुनाई दे, उसे छुओ</string>
     <string name="ui_prompt_clap">शब्द बोलो और हर हिस्से पर एक ताली बजाओ</string>
     <string name="ui_i_did_it">मैंने कर लिया!</string>
+    <string name="ui_menu_voice">आवाज़ के खेल</string>
+    <string name="ui_game_wake">जानवर को जगाओ</string>
+    <string name="ui_game_hold">ध्वनि को थामो</string>
+    <string name="ui_game_echo">किली के पीछे बोलो</string>
+    <string name="ui_game_join">ध्वनियाँ जोड़ो</string>
+    <string name="ui_game_wake_hint">उसे जगाने के लिए आवाज़ें निकालो</string>
+    <string name="ui_game_hold_hint">बोलो और आवाज़ को लंबा खींचो</string>
+    <string name="ui_game_echo_hint">किली को सुनो, फिर बोलो</string>
+    <string name="ui_game_join_hint">हिस्सों को एक शब्द बनाकर बोलो</string>
+    <string name="ui_game_start">शुरू करो</string>
+    <string name="ui_game_listening">मैं सुन रही हूँ…</string>
+    <string name="ui_game_other">और खेल</string>
+    <string name="ui_game_asleep">ज़्ज़्ज़… वह सो रहा है</string>
+    <string name="ui_game_awake">वह जाग गया!</string>
+    <string name="ui_game_no_mic">माइक्रोफ़ोन नहीं चल सकता। “मैंने कर लिया!” छुओ</string>
 </resources>

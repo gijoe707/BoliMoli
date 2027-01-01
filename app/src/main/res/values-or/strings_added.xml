@@ -48,4 +48,19 @@
     <string name="ui_prompt_recall">ମନେ ଅଛି? ଶୁଣୁଥିବା ଅକ୍ଷରକୁ ଛୁଅଁ</string>
     <string name="ui_prompt_clap">ଶବ୍ଦଟି କୁହ ଏବଂ ପ୍ରତି ଭାଗ ପାଇଁ ଥରେ ତାଳି ମାର</string>
     <string name="ui_i_did_it">ମୁଁ କରିଦେଲି!</string>
+    <string name="ui_menu_voice">ସ୍ୱର ଖେଳ</string>
+    <string name="ui_game_wake">ପ୍ରାଣୀକୁ ଉଠାଅ</string>
+    <string name="ui_game_hold">ଧ୍ୱନିକୁ ଧରି ରଖ</string>
+    <string name="ui_game_echo">କିଲି ପରେ କୁହ</string>
+    <string name="ui_game_join">ଧ୍ୱନି ଯୋଡ଼</string>
+    <string name="ui_game_wake_hint">ତାକୁ ଉଠାଇବା ପାଇଁ ଶବ୍ଦ କର</string>
+    <string name="ui_game_hold_hint">କୁହ ଏବଂ ଧ୍ୱନିକୁ ଲମ୍ବା କର</string>
+    <string name="ui_game_echo_hint">କିଲିକୁ ଶୁଣ, ତାପରେ କୁହ</string>
+    <string name="ui_game_join_hint">ଭାଗଗୁଡ଼ିକୁ ଗୋଟିଏ ଶବ୍ଦ କରି କୁହ</string>
+    <string name="ui_game_start">ଆରମ୍ଭ କର</string>
+    <string name="ui_game_listening">ମୁଁ ଶୁଣୁଛି…</string>
+    <string name="ui_game_other">ଅନ୍ୟ ଖେଳ</string>
+    <string name="ui_game_asleep">ଜ୍ଜ୍ଜ… ସେ ଶୋଇଛି</string>
+    <string name="ui_game_awake">ସେ ଉଠିପଡ଼ିଲା!</string>
+    <string name="ui_game_no_mic">ମାଇକ୍ରୋଫୋନ ବ୍ୟବହାର କରିହେଉନାହିଁ। “ମୁଁ କରିଦେଲି!” ଛୁଅଁ</string>
 </resources>

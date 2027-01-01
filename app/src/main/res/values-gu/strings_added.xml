@@ -48,4 +48,19 @@
     <string name="ui_prompt_recall">યાદ છે? જે અક્ષર સંભળાય તેને અડો</string>
     <string name="ui_prompt_clap">શબ્દ બોલો અને દરેક ભાગ પર એક તાળી પાડો</string>
     <string name="ui_i_did_it">મેં કરી લીધું!</string>
+    <string name="ui_menu_voice">અવાજની રમતો</string>
+    <string name="ui_game_wake">પ્રાણીને જગાડો</string>
+    <string name="ui_game_hold">ધ્વનિ પકડી રાખો</string>
+    <string name="ui_game_echo">કિલીની પાછળ બોલો</string>
+    <string name="ui_game_join">ધ્વનિઓ જોડો</string>
+    <string name="ui_game_wake_hint">તેને જગાડવા અવાજ કરો</string>
+    <string name="ui_game_hold_hint">બોલો અને અવાજ લાંબો ખેંચો</string>
+    <string name="ui_game_echo_hint">કિલીને સાંભળો, પછી બોલો</string>
+    <string name="ui_game_join_hint">ભાગોને એક શબ્દ તરીકે બોલો</string>
+    <string name="ui_game_start">શરૂ કરો</string>
+    <string name="ui_game_listening">હું સાંભળું છું…</string>
+    <string name="ui_game_other">બીજી રમતો</string>
+    <string name="ui_game_asleep">ઝ્ઝ્ઝ… તે સૂતું છે</string>
+    <string name="ui_game_awake">તે જાગી ગયું!</string>
+    <string name="ui_game_no_mic">માઇક્રોફોન વાપરી શકાતો નથી. “મેં કરી લીધું!” અડો</string>
 </resources>

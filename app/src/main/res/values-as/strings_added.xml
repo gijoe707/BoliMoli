@@ -48,4 +48,19 @@
     <string name="ui_prompt_recall">মনত আছেনে? শুনা আখৰটো ছোৱা</string>
     <string name="ui_prompt_clap">শব্দটো কোৱা আৰু প্ৰতিটো অংশত এবাৰ তালি বজোৱা</string>
     <string name="ui_i_did_it">মই কৰিলোঁ!</string>
+    <string name="ui_menu_voice">কণ্ঠৰ খেল</string>
+    <string name="ui_game_wake">জন্তুটোক জগোৱা</string>
+    <string name="ui_game_hold">ধ্বনিটো ধৰি ৰাখা</string>
+    <string name="ui_game_echo">কিলিৰ পিছত কোৱা</string>
+    <string name="ui_game_join">ধ্বনি যোগ কৰা</string>
+    <string name="ui_game_wake_hint">তাক জগাবলৈ শব্দ কৰা</string>
+    <string name="ui_game_hold_hint">কোৱা আৰু ধ্বনিটো দীঘলকৈ টানা</string>
+    <string name="ui_game_echo_hint">কিলিৰ কথা শুনা, তাৰ পিছত কোৱা</string>
+    <string name="ui_game_join_hint">অংশবোৰ এটা শব্দ হিচাপে কোৱা</string>
+    <string name="ui_game_start">আৰম্ভ কৰা</string>
+    <string name="ui_game_listening">মই শুনি আছোঁ…</string>
+    <string name="ui_game_other">আন খেল</string>
+    <string name="ui_game_asleep">জ্জ্জ… সি শুই আছে</string>
+    <string name="ui_game_awake">সি সাৰ পালে!</string>
+    <string name="ui_game_no_mic">মাইক্ৰ\'ফোন ব্যৱহাৰ কৰিব নোৱাৰি। “মই কৰিলোঁ!” ছোৱা</string>
 </resources>

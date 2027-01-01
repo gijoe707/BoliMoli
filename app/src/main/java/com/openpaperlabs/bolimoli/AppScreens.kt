@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli
 
+import com.openpaperlabs.bolimoli.feature.games.VoiceGamesScreen
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -162,6 +163,7 @@ fun AppScreenContent(
                 onOpenTalk = if (AppScreen.TALK in hiddenScreens) null else {
                     { currentScreen = AppScreen.TALK }
                 },
+                onOpenVoiceGames = { currentScreen = AppScreen.VOICE_GAMES },
                 modifier = Modifier.padding(innerPadding)
             )
         }
@@ -369,6 +371,10 @@ fun AppScreenContent(
                     modifier = Modifier.padding(innerPadding)
                 )
             }
+        }
+
+        AppScreen.VOICE_GAMES -> key(activeLearningLanguageId) {
+            VoiceGamesScreen(content.curriculum, content.pack.speech, Modifier.padding(innerPadding))
         }
 
         AppScreen.TEST_KNOWLEDGE -> {

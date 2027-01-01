@@ -48,4 +48,19 @@
     <string name="ui_prompt_recall">గుర్తుందా? వినిపించే అక్షరాన్ని తాకండి</string>
     <string name="ui_prompt_clap">పదం పలికి, ప్రతి భాగానికి ఒకసారి చప్పట్లు కొట్టండి</string>
     <string name="ui_i_did_it">నేను చేశాను!</string>
+    <string name="ui_menu_voice">స్వర ఆటలు</string>
+    <string name="ui_game_wake">జంతువును లేపండి</string>
+    <string name="ui_game_hold">శబ్దాన్ని పట్టి ఉంచండి</string>
+    <string name="ui_game_echo">కిలీ తర్వాత పలకండి</string>
+    <string name="ui_game_join">శబ్దాలను కలపండి</string>
+    <string name="ui_game_wake_hint">దాన్ని లేపడానికి శబ్దాలు చేయండి</string>
+    <string name="ui_game_hold_hint">పలికి, శబ్దాన్ని సాగదీయండి</string>
+    <string name="ui_game_echo_hint">కిలీ మాట విని, తర్వాత పలకండి</string>
+    <string name="ui_game_join_hint">భాగాలను ఒకే పదంగా పలకండి</string>
+    <string name="ui_game_start">మొదలుపెట్టండి</string>
+    <string name="ui_game_listening">నేను వింటున్నాను…</string>
+    <string name="ui_game_other">ఇతర ఆటలు</string>
+    <string name="ui_game_asleep">జ్జ్జ్… అది నిద్రపోతోంది</string>
+    <string name="ui_game_awake">అది లేచింది!</string>
+    <string name="ui_game_no_mic">మైక్రోఫోన్ వాడలేకపోతున్నాం. “నేను చేశాను!” తాకండి</string>
 </resources>

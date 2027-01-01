@@ -108,6 +108,7 @@ fun LearningPathScreen(
     /** Null when the language has no songs or phrases: the stop is left out. */
     onOpenSongs: (() -> Unit)? = null,
     onOpenTalk: (() -> Unit)? = null,
+    onOpenVoiceGames: () -> Unit = {},
     /** Missed letters that are due again; [onReview] opens the first of them. */
     reviewCount: Int = 0,
     onReview: () -> Unit = {},
@@ -203,6 +204,12 @@ fun LearningPathScreen(
             if (showStickers) {
                 StickerDialog(stickers, chestReady, chestOpened, onOpenChest, onDismiss = { showStickers = false })
             }
+            Spacer(Modifier.height(8.dp))
+            KidsButton(
+                label = stringResource(R.string.ui_menu_voice),
+                onClick = onOpenVoiceGames,
+                modifier = Modifier.fillMaxWidth().testTag("map_voice_games")
+            )
             Spacer(Modifier.height(8.dp))
             WindingMap(lands)
             Spacer(Modifier.height(24.dp))

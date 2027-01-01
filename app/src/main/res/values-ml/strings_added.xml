@@ -48,4 +48,19 @@
     <string name="ui_prompt_recall">ഓർമ്മയുണ്ടോ? കേൾക്കുന്ന അക്ഷരം തൊടൂ</string>
     <string name="ui_prompt_clap">വാക്ക് പറയൂ, ഓരോ ഭാഗത്തിനും ഒരു കൈയടിക്കൂ</string>
     <string name="ui_i_did_it">ഞാൻ ചെയ്തു!</string>
+    <string name="ui_menu_voice">ശബ്ദക്കളികൾ</string>
+    <string name="ui_game_wake">മൃഗത്തെ ഉണർത്തൂ</string>
+    <string name="ui_game_hold">ശബ്ദം പിടിച്ചുനിർത്തൂ</string>
+    <string name="ui_game_echo">കിളിക്കു ശേഷം പറയൂ</string>
+    <string name="ui_game_join">ശബ്ദങ്ങൾ ചേർക്കൂ</string>
+    <string name="ui_game_wake_hint">അതിനെ ഉണർത്താൻ ശബ്ദമുണ്ടാക്കൂ</string>
+    <string name="ui_game_hold_hint">പറയൂ, ശബ്ദം നീട്ടൂ</string>
+    <string name="ui_game_echo_hint">കിളി പറയുന്നത് കേൾക്കൂ, എന്നിട്ട് പറയൂ</string>
+    <string name="ui_game_join_hint">ഭാഗങ്ങൾ ഒറ്റ വാക്കായി പറയൂ</string>
+    <string name="ui_game_start">തുടങ്ങൂ</string>
+    <string name="ui_game_listening">ഞാൻ കേൾക്കുന്നു…</string>
+    <string name="ui_game_other">മറ്റു കളികൾ</string>
+    <string name="ui_game_asleep">സ്സ്സ്… അത് ഉറങ്ങുകയാണ്</string>
+    <string name="ui_game_awake">അത് ഉണർന്നു!</string>
+    <string name="ui_game_no_mic">മൈക്രോഫോൺ ഉപയോഗിക്കാനാവുന്നില്ല. “ഞാൻ ചെയ്തു!” തൊടൂ</string>
 </resources>
