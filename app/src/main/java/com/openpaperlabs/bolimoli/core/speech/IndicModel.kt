@@ -50,6 +50,13 @@ object IndicModel {
         }
     }
 
+    /** Frees the model, whichever language it is; it is loaded again when next needed. */
+    @Synchronized
+    fun release() {
+        loaded?.second?.release()
+        loaded = null
+    }
+
     @Synchronized
     private fun recognizer(model: String, tokens: String): OfflineRecognizer {
         loaded?.let { (path, recognizer) ->
@@ -63,7 +70,7 @@ object IndicModel {
             modelConfig = OfflineModelConfig(
                 nemo = OfflineNemoEncDecCtcModelConfig(model = model),
                 tokens = tokens,
-                numThreads = 4
+                numThreads = Runtime.getRuntime().availableProcessors().coerceIn(2, 4)
             )
         )
         return OfflineRecognizer(config = config).also { loaded = model to it }

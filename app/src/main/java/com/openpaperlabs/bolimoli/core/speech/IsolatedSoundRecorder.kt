@@ -41,33 +41,46 @@ class IsolatedSoundRecorder(
 
     private val mainHandler = Handler(Looper.getMainLooper())
 
-    @Volatile private var cancelled = false
+    /** Changes with every start and cancel; a recording thread of an earlier generation delivers nothing. */
+    @Volatile private var generation = 0
     @Volatile private var thread: Thread? = null
+    @Volatile private var threadGeneration = -1
+    @Volatile private var activeRecord: AudioRecord? = null
 
-    val isRecording: Boolean get() = thread?.isAlive == true
+    val isRecording: Boolean get() = thread?.isAlive == true && threadGeneration == generation
 
     /** Starts recording. [onSpeechStarted] fires (main thread) when the child's voice is first detected. */
     fun start(onSpeechStarted: () -> Unit = {}, onOutcome: (Outcome) -> Unit) {
         if (isRecording) return
-        cancelled = false
+        val mine = ++generation
+        val previous = thread
         val t = Thread({
-            val outcome = record(onSpeechStarted)   // microphone is released when this returns
+            // A cancelled recording may still hold the microphone for a moment
+            previous?.join(RELEASE_WAIT_MS)
+            val outcome = record(mine, onSpeechStarted)   // microphone is released when this returns
             if (outcome != null) {
-                mainHandler.post { if (!cancelled) onOutcome(outcome) }
+                mainHandler.post { if (mine == generation) onOutcome(outcome) }
             }
         }, "IsolatedSoundRecorder")
         thread = t
+        threadGeneration = mine
         t.start()
     }
 
     /** Stops recording without delivering an outcome. */
     fun cancel() {
-        cancelled = true
+        generation++
+        try {
+            activeRecord?.stop() // unblocks a read in progress
+        } catch (e: IllegalStateException) {
+            Log.d(TAG, "microphone was already closed", e)
+        }
     }
 
     /** Returns null when cancelled. */
     @SuppressLint("MissingPermission")
-    private fun record(onSpeechStarted: () -> Unit): Outcome? {
+    private fun record(mine: Int, onSpeechStarted: () -> Unit): Outcome? {
+        if (mine != generation) return null
         val minBuffer = AudioRecord.getMinBufferSize(
             SoundFingerprint.SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT
         )
@@ -86,6 +99,7 @@ class IsolatedSoundRecorder(
                 return Outcome.Failed("Could not open the microphone (is another app using it?).")
             }
             audioRecord.startRecording()
+            activeRecord = audioRecord
 
             val chunk = ShortArray(CHUNK)
             val all = FloatArray(maxSamples)
@@ -96,9 +110,9 @@ class IsolatedSoundRecorder(
             var speechStart = -1
             var lastLoud = -1
 
-            while (!cancelled && total + CHUNK <= maxSamples) {
+            while (mine == generation && total + CHUNK <= maxSamples) {
                 val read = audioRecord.read(chunk, 0, CHUNK)
-                if (read <= 0) return Outcome.Failed("Microphone stopped unexpectedly.")
+                if (read <= 0) return if (mine != generation) null else Outcome.Failed("Microphone stopped unexpectedly.")
 
                 var sumSq = 0f
                 for (i in 0 until read) {
@@ -122,7 +136,7 @@ class IsolatedSoundRecorder(
                 if (rms >= threshold) {
                     if (speechStart < 0) {
                         speechStart = total - read
-                        mainHandler.post { if (!cancelled) onSpeechStarted() }
+                        mainHandler.post { if (mine == generation) onSpeechStarted() }
                     }
                     lastLoud = total
                 }
@@ -132,7 +146,7 @@ class IsolatedSoundRecorder(
                 if (speechStart < 0 && total >= NO_SPEECH_TIMEOUT) break
             }
 
-            if (cancelled) return null
+            if (mine != generation) return null
             if (speechStart < 0) return Outcome.NoSpeech
 
             val from = max(0, speechStart - PRE_ROLL)
@@ -144,17 +158,19 @@ class IsolatedSoundRecorder(
             Log.e(TAG, "recording failed", e)
             return Outcome.Failed(e.message ?: "Recording failed.")
         } finally {
+            if (activeRecord === audioRecord) activeRecord = null
             try {
                 audioRecord?.stop()
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                Log.d(TAG, "stopping the microphone failed", e)
             }
             audioRecord?.release()
-            thread = null
         }
     }
 
     private companion object {
         const val TAG = "SoundRecorder"
+        const val RELEASE_WAIT_MS = 500L
         const val RATE = SoundFingerprint.SAMPLE_RATE
         const val CHUNK = RATE / 50                   // 20 ms
         const val NOISE_CHUNKS = 10                   // first 200 ms = background-noise estimate

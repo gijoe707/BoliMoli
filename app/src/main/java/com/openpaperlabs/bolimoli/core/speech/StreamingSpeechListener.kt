@@ -71,23 +71,12 @@ class StreamingSpeechListener(
     /** Silence after which the recognizer treats an utterance as finished. Short for single letters. */
     @Volatile var silenceMs: Long = 2500L
 
-    private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+    // Other sound is held back while listening. The phone's stream volumes are never changed: muting them can
+    // leave alarms and notifications silent if the app is closed, and undoes what a parent has silenced.
+    private val focus = ListeningFocus(context)
 
-    private fun muteSystemBeeps() {
-        try {
-            audioManager?.adjustStreamVolume(AudioManager.STREAM_SYSTEM, AudioManager.ADJUST_MUTE, 0)
-            audioManager?.adjustStreamVolume(AudioManager.STREAM_NOTIFICATION, AudioManager.ADJUST_MUTE, 0)
-            audioManager?.adjustStreamVolume(AudioManager.STREAM_ALARM, AudioManager.ADJUST_MUTE, 0)
-        } catch (_: Exception) {}
-    }
-
-    private fun restoreSystemBeeps() {
-        try {
-            audioManager?.adjustStreamVolume(AudioManager.STREAM_SYSTEM, AudioManager.ADJUST_UNMUTE, 0)
-            audioManager?.adjustStreamVolume(AudioManager.STREAM_NOTIFICATION, AudioManager.ADJUST_UNMUTE, 0)
-            audioManager?.adjustStreamVolume(AudioManager.STREAM_ALARM, AudioManager.ADJUST_UNMUTE, 0)
-        } catch (_: Exception) {}
-    }
+    /** Recordings in a row that ended at once with nothing: a busy or faulty microphone. */
+    private var emptyRecordings = 0
 
     /** Start listening and keep listening until [stop]. */
     fun start() {
@@ -96,7 +85,8 @@ class StreamingSpeechListener(
         paused = false
         failures = 0
         quickEnds = 0
-        muteSystemBeeps()
+        emptyRecordings = 0
+        focus.take()
         scheduleRestart(0L)
     }
 
@@ -106,7 +96,7 @@ class StreamingSpeechListener(
         paused = false
         cancelRestart()
         releaseRecognizer()
-        restoreSystemBeeps()
+        focus.drop()
     }
 
     /** Close the microphone for a moment (the app is about to speak). No-op unless [start]ed. */
@@ -115,6 +105,7 @@ class StreamingSpeechListener(
         paused = true
         cancelRestart()
         releaseRecognizer()
+        focus.drop() // the app is about to speak
     }
 
     /** Open the microphone again after [pause], with a fresh transcript. */
@@ -123,7 +114,8 @@ class StreamingSpeechListener(
         paused = false
         failures = 0
         quickEnds = 0
-        muteSystemBeeps()
+        emptyRecordings = 0
+        focus.take()
         scheduleRestart(RESUME_DELAY_MS)
     }
 
@@ -159,7 +151,6 @@ class StreamingSpeechListener(
         val rec = recognizer ?: createRecognizer() ?: return
         sessionStartedAt = SystemClock.elapsedRealtime()
         callbacks.onTranscriptStarted()
-        muteSystemBeeps()
         try {
             rec.startListening(buildIntent())
         } catch (e: Exception) {
@@ -175,11 +166,13 @@ class StreamingSpeechListener(
             maxSpeechMs = MODEL_MAX_SPEECH_MS
         )
         recorder = rec
+        val startedAt = SystemClock.elapsedRealtime()
         rec.start { outcome ->
             if (session != generation || destroyed || !wanted || paused) return@start
             when (outcome) {
                 is IsolatedSoundRecorder.Outcome.Captured -> {
                     failures = 0
+                    emptyRecordings = 0
                     // Listen on while the model works, so that what is read meanwhile is not lost
                     recordSegment(model, session)
                     val expected = biasingStrings.singleOrNull() ?: "-"
@@ -193,7 +186,15 @@ class StreamingSpeechListener(
                         }
                     }
                 }
-                IsolatedSoundRecorder.Outcome.NoSpeech -> recordSegment(model, session)
+                IsolatedSoundRecorder.Outcome.NoSpeech -> {
+                    val lasted = SystemClock.elapsedRealtime() - startedAt
+                    emptyRecordings = if (lasted < QUICK_END_MS) emptyRecordings + 1 else 0
+                    when {
+                        emptyRecordings == 0 -> recordSegment(model, session)
+                        emptyRecordings >= MAX_QUICK_ENDS -> giveUp(context.getString(R.string.ui_mic_unavailable))
+                        else -> scheduleRestart(ListeningBackoff.delayMs(emptyRecordings))
+                    }
+                }
                 is IsolatedSoundRecorder.Outcome.Failed -> retryOrGiveUp(context.getString(R.string.ui_mic_unavailable))
             }
         }
@@ -224,7 +225,6 @@ class StreamingSpeechListener(
         recorder = null
         val rec = recognizer ?: return
         recognizer = null
-        muteSystemBeeps()
         try {
             rec.cancel()
         } catch (_: Exception) {
@@ -240,7 +240,7 @@ class StreamingSpeechListener(
         paused = false
         cancelRestart()
         releaseRecognizer()
-        restoreSystemBeeps()
+        focus.drop()
         callbacks.onUnavailable(message)
     }
 

@@ -258,10 +258,11 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
 
 ### A. Critical Stability, Correctness & Bug Fixes (Existing Features)
 
-- [ ] **CRITICAL — Stop muting `STREAM_ALARM` & force-unmuting user volume** (`core/speech/StreamingSpeechListener.kt`)
+- [x] **CRITICAL — Stop muting `STREAM_ALARM` & force-unmuting user volume** (`core/speech/StreamingSpeechListener.kt`)
   - *Issue:* `muteSystemBeeps()` calls `adjustStreamVolume(AudioManager.STREAM_ALARM, ADJUST_MUTE, 0)` along with `STREAM_NOTIFICATION` and `STREAM_SYSTEM`. If the app crashes, is swiped away, or sits paused while reading, the parent's **wake-up alarm and notifications stay muted**. Worse, `restoreSystemBeeps()` calls `ADJUST_UNMUTE` unconditionally—overriding a phone the parent intentionally silenced. `pause()` also never restores volume.
   - *Fix:* **Never touch `STREAM_ALARM` or `STREAM_NOTIFICATION`.** Remove `adjustStreamVolume` mutation on alarms completely; use `AudioFocusRequest` (ducking/transient exclusive) while listening, and if a specific beep suppression is truly needed on an OEM device, only suppress `STREAM_SYSTEM` after recording its prior mute state (restoring on `pause()`, `stop()`, `onStop()`, and process recovery).
   - *Verify:* Mute phone notifications manually, start and pause/kill Read Aloud mid-session, set an alarm—alarm & user mute settings are never altered.
+  - *Done 2027-01-01: no stream volume is changed; audio focus is held while listening. Still to check on a phone: whether the recognizer beeps are now audible.*
 
 - [ ] **Fix `ProgressStore` delimiter corruption, 22-file main-thread cold load, zombie XMLs & backward-clock streak bug** (`core/progress/ProgressStore.kt`)
   - *Issue:* (1) `encodeStars()`/`decodeStars()` split on raw `,` and `:` with no escaping—any ID or `ownTextKey` containing `,` or `:` silently drops/corrupts progress. (2) On a fresh profile (before `KEY_GOAL` is saved), `load()` synchronously opens all **22** per-language `SharedPreferences` files on the main thread during Compose composition. (3) `delete()` calls `.clear().apply()` instead of `deleteSharedPreferences()`, leaving 23 zombie empty XML files per deleted child. (4) `touchActive()` checks `today - lastActiveEpochDay <= 1` without checking `>= 0`—if the device clock moves backward by 1 day, the streak artificially increments! (5) `save()` writes two separate prefs files non-atomically.
@@ -283,20 +284,23 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
   - *Fix:* In `check()`, never downgrade `SpeechModel.Installed` (or `Downloading`) to `Missing` on a transient check; cancel `close` and call `destroy(probe)` immediately inside `ask()`'s callback; trigger `request()` with a short connection timeout fallback (e.g., 5 s) in `Download.start()`.
   - *Verify:* Unit-test state transitions (`Installed` stays `Installed` on transient false); verify `probe` is destroyed immediately in logcat.
 
-- [ ] **Fix `IsolatedSoundRecorder` generation race & blocking cancel** (`core/speech/IsolatedSoundRecorder.kt`)
+- [x] **Fix `IsolatedSoundRecorder` generation race & blocking cancel** (`core/speech/IsolatedSoundRecorder.kt`)
   - *Issue:* `cancel()` sets `cancelled = true` without interrupting `audioRecord.read()` or incrementing a generation ID. Calling `cancel()` followed immediately by `start()` silently drops the new recording (because `thread?.isAlive` is still true), or if `cancelled` is flipped back to `false`, a stale `onSpeechStarted`/`onOutcome` from the cancelled thread fires for the new attempt!
   - *Fix:* Add an `@Volatile private var generation = 0` captured per recording thread and checked before every callback; keep a `@Volatile private var activeRecord: AudioRecord?` so `cancel()` immediately calls `stop()` to unblock `read()`; queue or allow clean restart once the prior thread releases the mic.
   - *Verify:* Rapidly tap cancel/restart 10 times during listening—zero dropped starts and zero stale callbacks.
+  - *Done 2027-01-01. Rapid cancel and restart still to be tried on a phone.*
 
-- [ ] **Fix `StreamingSpeechListener` zero-delay `NoSpeech` spin loop & unguarded async ordering** (`core/speech/StreamingSpeechListener.kt`)
+- [x] **Fix `StreamingSpeechListener` zero-delay `NoSpeech` spin loop & unguarded async ordering** (`core/speech/StreamingSpeechListener.kt`)
   - *Issue:* In `recordSegment()`, `Outcome.NoSpeech` immediately calls `recordSegment(model, session)` again with **zero delay**—a faulty or busy mic spins creating `AudioRecord` instances continuously. Also, `ModelSpeech.transcribe()` failing on one segment calls `giveUp()` even while the next recording segment is already active.
   - *Fix:* Add a short backoff delay (e.g., 250 ms, escalating on consecutive instant `NoSpeech` results with a cap before fallback) and cancel the active segment cleanly on `giveUp()`; track a `segmentId` to discard stale out-of-order transcriptions.
   - *Verify:* Test with a muted/mocked mic returning immediate `NoSpeech`; CPU stays idle and listener backs off gracefully.
+  - *Done 2027-01-01, with a unit test for the backoff.*
 
-- [ ] **Fix `IndicModel` 660 MB resident memory, hardcoded thread count & `warmUp`/`delete` race** (`core/speech/IndicModel.kt`, `core/speech/ModelSpeech.kt`)
+- [x] **Fix `IndicModel` 660 MB resident memory, hardcoded thread count & `warmUp`/`delete` race** (`core/speech/IndicModel.kt`, `core/speech/ModelSpeech.kt`)
   - *Issue:* Once loaded, `IndicModel.loaded` holds a ~660 MB native ONNX recognizer in RAM **forever** (even when leaving reading screens or entering background)—risking LMK kills on 3–4 GB phones. `numThreads = 4` is hardcoded even on efficiency-core/low-end chips. Calling `SpeechPacks.delete()` while `ModelSpeech.warmUp()` is queued can attempt to load deleted model files. `ModelSpeech.worker` has an unbounded queue of `FloatArray` PCM buffers, and `keep()` writes unbounded WAVs in test builds.
   - *Fix:* Unload `IndicModel` on `ComponentCallbacks2.onTrimMemory(TRIM_MEMORY_UI_HIDDEN / RUNNING_LOW)` and after leaving reading screens for an idle period; size `numThreads = Runtime.getRuntime().availableProcessors().coerceIn(2, 4)`; serialize `delete()`/`unload()` cleanly with `ModelSpeech`'s worker (and catch missing-file `IllegalStateException` gracefully); bound `ModelSpeech`'s executor queue (drop oldest / latest-wins generation ID) and cap `keep()` at e.g. 100 WAVs.
   - *Verify:* Open reading with an offline pack, switch to Home/background, confirm memory drops via Android Studio Profiler. Spam-tap speak 15 times—flat memory.
+  - *Done 2027-01-01: freed when the app is hidden or idle for 3 minutes. Memory drop still to be measured on a phone.*
 
 - [ ] **Fix `ReadAlongTracker.markCurrentRead()` leaving tracker stuck blocked** (`feature/readaloud/ReadAlongTracker.kt`)
   - *Issue:* When a child misses a word (`isBlocked = true`) and taps "I said it!", `markCurrentRead()` advances `position` and `consumed`, but **never resets `isBlocked = false`**. In segmented/continuous mode without a brand-new transcript event, subsequent spoken words stay ignored. Also `scoreWord()` re-folds `keys` and `writtenForms` repeatedly on every partial transcript.
