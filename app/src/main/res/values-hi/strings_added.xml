@@ -120,4 +120,5 @@
     <string name="ui_plan_letters">इन अक्षरों का अभ्यास करें:</string>
     <string name="ui_plan_words">ये शब्द फिर से बोलें: %1$s</string>
     <string name="ui_plan_story">फिर साथ में एक कहानी पढ़ें।</string>
+    <string name="ui_sound_hints">कहानी के शब्दों के नीचे उच्चारण दिखाएँ</string>
 </resources>

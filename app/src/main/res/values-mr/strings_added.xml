@@ -120,4 +120,5 @@
     <string name="ui_plan_letters">या अक्षरांचा सराव करा:</string>
     <string name="ui_plan_words">हे शब्द पुन्हा म्हणा: %1$s</string>
     <string name="ui_plan_story">मग एकत्र एक गोष्ट वाचा.</string>
+    <string name="ui_sound_hints">गोष्टीतील शब्दांखाली उच्चार दाखवा</string>
 </resources>

@@ -120,4 +120,5 @@
     <string name="ui_plan_letters">ಈ ಅಕ್ಷರಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ:</string>
     <string name="ui_plan_words">ಈ ಪದಗಳನ್ನು ಮತ್ತೆ ಹೇಳಿ: %1$s</string>
     <string name="ui_plan_story">ನಂತರ ಒಟ್ಟಿಗೆ ಒಂದು ಕಥೆ ಓದಿ.</string>
+    <string name="ui_sound_hints">ಕಥೆಯ ಪದಗಳ ಕೆಳಗೆ ಉಚ್ಚಾರ ತೋರಿಸಿ</string>
 </resources>

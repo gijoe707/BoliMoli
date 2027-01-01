@@ -79,6 +79,7 @@ fun SettingsScreen(
             Toggle(R.string.ui_animations, AppSettings.animations, AppSettings::chooseAnimations)
             Toggle(R.string.ui_haptics, AppSettings.haptics, AppSettings::chooseHaptics)
             Toggle(R.string.ui_listen_first, AppSettings.listenFirst, AppSettings::chooseListenFirst)
+            Toggle(R.string.ui_sound_hints, AppSettings.soundHints, AppSettings::chooseSoundHints)
         }
 
         Section {

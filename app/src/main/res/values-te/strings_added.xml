@@ -120,4 +120,5 @@
     <string name="ui_plan_letters">ఈ అక్షరాలను సాధన చేయండి:</string>
     <string name="ui_plan_words">ఈ పదాలను మళ్ళీ పలకండి: %1$s</string>
     <string name="ui_plan_story">తర్వాత కలిసి ఒక కథ చదవండి.</string>
+    <string name="ui_sound_hints">కథలోని పదాల కింద ఉచ్చారణ చూపు</string>
 </resources>

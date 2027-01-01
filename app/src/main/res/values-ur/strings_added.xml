@@ -120,4 +120,5 @@
     <string name="ui_plan_letters">ان حروف کی مشق کریں:</string>
     <string name="ui_plan_words">یہ الفاظ دوبارہ بولیں: %1$s</string>
     <string name="ui_plan_story">پھر ساتھ مل کر ایک کہانی پڑھیں۔</string>
+    <string name="ui_sound_hints">کہانی کے الفاظ کے نیچے تلفظ دکھائیں</string>
 </resources>

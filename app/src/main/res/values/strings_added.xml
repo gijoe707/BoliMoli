@@ -120,4 +120,5 @@
     <string name="ui_plan_letters">Practise these letters:</string>
     <string name="ui_plan_words">Say these words again: %1$s</string>
     <string name="ui_plan_story">Then read one story together.</string>
+    <string name="ui_sound_hints">Show sounds under story words</string>
 </resources>

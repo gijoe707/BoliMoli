@@ -11,6 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.curriculum.Curriculum
+import com.openpaperlabs.bolimoli.core.curriculum.ReadingHints
 import com.openpaperlabs.bolimoli.core.curriculum.MeaningLookup
 import com.openpaperlabs.bolimoli.core.curriculum.WordLookup
 import com.openpaperlabs.bolimoli.core.language.PackLabels
@@ -26,6 +27,7 @@ val LocalLearningLanguageId = staticCompositionLocalOf { "ta" }
 val LocalPackLabels = staticCompositionLocalOf<PackLabels> { error("No language pack loaded") }
 
 val LocalCurriculum = staticCompositionLocalOf<Curriculum> { error("No language pack loaded") }
+val LocalReadingHints = staticCompositionLocalOf { ReadingHints.NONE }
 
 /** Word meanings in the interface language. */
 val LocalMeanings = staticCompositionLocalOf { MeaningLookup.ENGLISH }

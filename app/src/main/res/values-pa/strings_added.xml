@@ -120,4 +120,5 @@
     <string name="ui_plan_letters">ਇਨ੍ਹਾਂ ਅੱਖਰਾਂ ਦਾ ਅਭਿਆਸ ਕਰੋ:</string>
     <string name="ui_plan_words">ਇਹ ਸ਼ਬਦ ਫਿਰ ਬੋਲੋ: %1$s</string>
     <string name="ui_plan_story">ਫਿਰ ਇਕੱਠੇ ਇੱਕ ਕਹਾਣੀ ਪੜ੍ਹੋ।</string>
+    <string name="ui_sound_hints">ਕਹਾਣੀ ਦੇ ਸ਼ਬਦਾਂ ਹੇਠ ਉਚਾਰਨ ਦਿਖਾਓ</string>
 </resources>

@@ -16,6 +16,7 @@ object AppSettings {
     private const val ANIMATIONS = "animations"
     private const val HAPTICS = "haptics"
     private const val LISTEN_FIRST = "listen_first"
+    private const val SOUND_HINTS = "sound_hints"
 
     var speed by mutableStateOf(SpeechSpeed.NORMAL)
         private set
@@ -27,6 +28,9 @@ object AppSettings {
         private set
     /** A story page is read to the child before they read it. */
     var listenFirst by mutableStateOf(true)
+        private set
+    /** Latin letters under story words, for the letters not yet learned. */
+    var soundHints by mutableStateOf(false)
         private set
 
     private var appContext: Context? = null
@@ -40,6 +44,7 @@ object AppSettings {
         animations = prefs.getBoolean(ANIMATIONS, true)
         haptics = prefs.getBoolean(HAPTICS, true)
         listenFirst = prefs.getBoolean(LISTEN_FIRST, true)
+        soundHints = prefs.getBoolean(SOUND_HINTS, false)
     }
 
     private fun edit() = appContext?.getSharedPreferences(PREFS, Context.MODE_PRIVATE)?.edit()
@@ -62,6 +67,11 @@ object AppSettings {
     fun chooseHaptics(on: Boolean) {
         haptics = on
         edit()?.putBoolean(HAPTICS, on)?.apply()
+    }
+
+    fun chooseSoundHints(on: Boolean) {
+        soundHints = on
+        edit()?.putBoolean(SOUND_HINTS, on)?.apply()
     }
 
     fun chooseListenFirst(on: Boolean) {

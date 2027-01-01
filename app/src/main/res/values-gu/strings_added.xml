@@ -120,4 +120,5 @@
     <string name="ui_plan_letters">આ અક્ષરોનો મહાવરો કરો:</string>
     <string name="ui_plan_words">આ શબ્દો ફરી બોલો: %1$s</string>
     <string name="ui_plan_story">પછી સાથે એક વાર્તા વાંચો.</string>
+    <string name="ui_sound_hints">વાર્તાના શબ્દો નીચે ઉચ્ચાર બતાવો</string>
 </resources>

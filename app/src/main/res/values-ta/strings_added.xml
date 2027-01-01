@@ -120,4 +120,5 @@
     <string name="ui_plan_letters">இந்த எழுத்துகளைப் பயிலுங்கள்:</string>
     <string name="ui_plan_words">இந்தச் சொற்களை மீண்டும் சொல்லுங்கள்: %1$s</string>
     <string name="ui_plan_story">பிறகு சேர்ந்து ஒரு கதை படியுங்கள்.</string>
+    <string name="ui_sound_hints">கதைச் சொற்களின் கீழ் ஒலிப்பைக் காட்டு</string>
 </resources>

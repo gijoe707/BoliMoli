@@ -120,4 +120,5 @@
     <string name="ui_plan_letters">এই আখৰবোৰ অনুশীলন কৰক:</string>
     <string name="ui_plan_words">এই শব্দবোৰ আকৌ কওক: %1$s</string>
     <string name="ui_plan_story">তাৰ পিছত একেলগে এটা সাধু পঢ়ক।</string>
+    <string name="ui_sound_hints">সাধুৰ শব্দৰ তলত উচ্চাৰণ দেখুৱাওক</string>
 </resources>

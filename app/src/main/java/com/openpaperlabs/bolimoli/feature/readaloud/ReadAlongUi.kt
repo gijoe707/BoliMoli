@@ -96,6 +96,7 @@ import androidx.lifecycle.LifecycleOwner
 import com.openpaperlabs.bolimoli.core.audio.AppAudioEngine
 import com.openpaperlabs.bolimoli.core.settings.AppSettings
 import com.openpaperlabs.bolimoli.ui.nav.LocalHasVoice
+import com.openpaperlabs.bolimoli.ui.nav.LocalReadingHints
 import com.openpaperlabs.bolimoli.core.text.TamilSyllableSegmenter
 import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
 import com.openpaperlabs.bolimoli.feature.mascot.KiliCheer
@@ -235,6 +236,7 @@ fun ReadAlongPlayer(
     LaunchedEffect(controller, shownSentence / SENTENCES_PER_PAGE) { controller.stopReading() }
 
     val hasVoice = LocalHasVoice.current
+    val hints = LocalReadingHints.current
     LaunchedEffect(controller, shownSentence / SENTENCES_PER_PAGE) {
         if (!listenFirst || !AppSettings.listenFirst || !hasVoice) return@LaunchedEffect
         val from = shownSentence / SENTENCES_PER_PAGE * SENTENCES_PER_PAGE
@@ -366,7 +368,8 @@ fun ReadAlongPlayer(
                                                 isNext = global == controller.position,
                                                 isDemo = global == controller.demoWord,
                                                 fontSize = wordFontSize,
-                                                onClick = { controller.onWordTapped(global) }
+                                                onClick = { controller.onWordTapped(global) },
+                                                hint = if (AppSettings.soundHints) hints.of(word) else null
                                             )
                                         }
                                     }
@@ -860,7 +863,8 @@ private fun ReadAlongWordChip(
     isNext: Boolean,
     isDemo: Boolean,
     fontSize: TextUnit,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    hint: String? = null
 ) {
     // 0 -> 1 while the burst plays; 1 means "not playing".
     var burst by remember { mutableFloatStateOf(1f) }
@@ -918,6 +922,7 @@ private fun ReadAlongWordChip(
                 WordStatus.WRONG -> Icons.Filled.Refresh
                 else -> null
             }
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Row(
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -931,6 +936,10 @@ private fun ReadAlongWordChip(
                 if (mark != null) {
                     Icon(mark, contentDescription = null, tint = textColor, modifier = Modifier.padding(start = 2.dp).size(14.dp))
                 }
+            }
+            if (hint != null) {
+                Text(hint, fontSize = 14.sp, color = textColor, modifier = Modifier.padding(horizontal = 8.dp))
+            }
             }
         }
         PartyBurst(progress = burst, modifier = Modifier.matchParentSize())

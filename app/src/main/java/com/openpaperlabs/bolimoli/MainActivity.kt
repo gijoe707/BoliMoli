@@ -50,6 +50,8 @@ import com.openpaperlabs.bolimoli.feature.curriculum.rememberMeanings
 import com.openpaperlabs.bolimoli.ui.nav.AppDrawerContent
 import com.openpaperlabs.bolimoli.ui.nav.AppTopBar
 import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
+import com.openpaperlabs.bolimoli.ui.nav.LocalReadingHints
+import com.openpaperlabs.bolimoli.core.curriculum.ReadingHints
 import com.openpaperlabs.bolimoli.ui.nav.LocalHasVoice
 import com.openpaperlabs.bolimoli.ui.nav.LocalLearningDirection
 import com.openpaperlabs.bolimoli.ui.nav.LocalMeanings
@@ -219,6 +221,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
     val minutesLearnedToday = ProgressLogic.minutesToday(progress, today)
     val weeklyMinutes = ProgressLogic.weeklyMinutes(progress, today)
     val completedUnitIds = progress.completedUnitIds
+    val readingHints = remember(content.curriculum, completedUnitIds) { ReadingHints(content.curriculum.units, completedUnitIds) }
     // What each stop of the home path contains in the current language
     val stopProgress = remember(progress, content) {
         PathProgress.stops(
@@ -332,6 +335,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
             com.openpaperlabs.bolimoli.ui.nav.LocalLearningLanguageId provides activeLearningLanguageId,
             LocalPackLabels provides content.labels,
             LocalCurriculum provides content.curriculum,
+            LocalReadingHints provides readingHints,
             LocalMeanings provides meanings,
             com.openpaperlabs.bolimoli.ui.nav.LocalDictionary provides content.dictionary,
             LocalHasVoice provides hasVoice,
