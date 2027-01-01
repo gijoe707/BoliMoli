@@ -130,7 +130,7 @@ private fun LanguageCard(name: String, ownName: String, selected: Boolean, offli
     Surface(
         shape = RoundedCornerShape(18.dp),
         color = if (selected) colors.primaryContainer else colors.surfaceContainerLow,
-        border = if (selected) BorderStroke(2.dp, colors.primary) else null,
+        border = if (selected) BorderStroke(2.dp, colors.primary) else BorderStroke(1.dp, colors.outlineVariant),
         modifier = Modifier.fillMaxWidth().selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
     ) {
         Row(

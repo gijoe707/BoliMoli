@@ -454,11 +454,11 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
 - [~] **Elevate `LanguagePickerDialog` into a flagship multi-script sheet** (`ui/nav/LanguagePicker.kt`)
   - *Issue:* Currently a stock `AlertDialog` with plain `RadioButton`s and Tamil font forced on all 22 languages.
   - *Fix:* Redesign as a rounded modal bottom sheet with instant search/filter across native & English names, small "Offline ready" badge pills for installed speech packs, script-appropriate fonts, RTL alignment for Urdu/Kashmiri/Sindhi, and crisp selected check cards.
-  - *Searchable bottom sheet with check cards and an 'Offline ready' pill, app typeface instead of the Tamil one. Unit-tested; not yet seen on a phone. Right-to-left alignment of names not checked.*
+  - *Searchable bottom sheet with check cards and an 'Offline ready' pill, app typeface instead of the Tamil one. Unit-tested; list and search seen on a phone. Right-to-left alignment of names not checked.*
 
 - [~] **Upgrade `SkyScene` depth & subtle ambient life** (`ui/theme/SkyScene.kt`)
   - *Fix:* Add 3-plane atmospheric hill perspective fading toward horizon haze, warm radial sun halo, gently drifting clouds (gated by `LocalMotionEnabled.current`), and delicate land-themed foreground foliage/lanterns.
-  - *Haze ridge and slow drifting clouds (still when motion is off). Builds and installs; not yet seen on a phone. Foreground foliage and lanterns not done.*
+  - *Haze ridge and slow drifting clouds (still when motion is off). Seen on a phone. Foreground foliage and lanterns not done.*
 
 - [ ] **Cohesive bespoke illustrations & icon set**
   - *Fix:* Replace remaining emojis and mismatched Material icons with a single-style rounded duotone vector family (consistent 2 dp stroke caps and palette). Design warm illustrated empty states (no practice yet, no stories finished, offline download waiting) and custom land emblem badges on `LearningPathScreen`.
