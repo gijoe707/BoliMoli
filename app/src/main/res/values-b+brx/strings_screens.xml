@@ -106,7 +106,7 @@
     <string name="ui_start_reading">फरायनो जागाय</string>
     <string name="ui_sound_review">हाखा रिंसारथि फोरों</string>
     <string name="ui_distinct_letters">नोंथांनि लिरनायाव %1$d गुबुन गुबुन हाखा</string>
-    <string name="ui_skip_read">नागारना फराय ➔</string>
+    <string name="ui_skip_read">नागारना फराय</string>
     <string name="ui_speech_test">मोनसे मोनसेयै बुं</string>
     <string name="ui_letters_grid">हाखानि फारिलाइ</string>
     <string name="ui_letter_n_of">हाखा %1$d / %2$d</string>
@@ -167,7 +167,7 @@
     <string name="ui_level">थाखो %1$d</string>
     <string name="ui_level_letters">थाखो %1$d (%2$d हाखानि सोदोब)</string>
     <string name="ui_test_complete">आनजाद फोजोबबाय!</string>
-    <string name="ui_test_done_body">नोंथाङा गासै थाखोखौ फोरोंबाय। मोननाय हाथर: %1$d ⭐️</string>
+    <string name="ui_test_done_body">नोंथाङा गासै थाखोखौ फोरोंबाय। मोननाय हाथर: %1$d</string>
     <string name="ui_new_test">गोदान आनजाद</string>
     <string name="ui_translit">हाखा सोलायनाय: /%1$s/</string>
     <string name="ui_quiz_say">1. उचार</string>
@@ -175,7 +175,7 @@
     <string name="ui_accepted">उचारा गेबें!</string>
     <string name="ui_tap_mic">रायनो माइक नारसि</string>
     <string name="ui_choose_meaning">\'%1$s\' नि ओंथि सायख\':</string>
-    <string name="ui_next_word">उननि सोदोब ➔</string>
+    <string name="ui_next_word">उननि सोदोब</string>
     <string name="ui_finish_test">आनजाद फोजोब</string>
     <string name="ui_trace_me">आंनि सायाव लिर</string>
     <string name="ui_trace_over">गोबाव हांखोनि सायाव लिर</string>

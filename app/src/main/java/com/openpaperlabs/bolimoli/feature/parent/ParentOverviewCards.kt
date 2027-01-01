@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.ui.theme.StreakLip
+import com.openpaperlabs.bolimoli.ui.theme.FlameIcon
 import com.openpaperlabs.bolimoli.ui.nav.LocalLearningLanguageId
 import com.openpaperlabs.bolimoli.ui.nav.learningLanguageOptions
 import com.openpaperlabs.bolimoli.ui.nav.languageName
@@ -107,7 +109,7 @@ fun ProfileBanner(
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("🔥", fontSize = 16.sp)
+                    FlameIcon(tint = StreakLip, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         text = streakLabel,

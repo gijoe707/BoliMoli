@@ -207,13 +207,15 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 
 ### Look and accessibility
 - [~] Text styles: many screens still set their own text size
-- [ ] Drawer, dialogs and language picker in the app's own style
+- [~] Drawer, dialogs and language picker in the app's own style
+  - *Drawer, menus and dialogs now take the app's surface colours from the theme. Their layout is unchanged; not seen on a phone.*
 - [ ] Section ribbons on the letter pages
 - [x] Icon next to green and yellow words, so colour is not the only sign
   - *A tick on green words, a retry arrow on yellow ones.*
 - [x] Kili and confetti should follow the phone's reduced-motion setting
   - *Also covers the entrance animation and read-along burst.*
-- [ ] Replace the remaining emoji used as icons
+- [~] Replace the remaining emoji used as icons
+  - *The streak flame and the arrow and star inside button texts are gone. Still emoji: category, story and avatar pictures and the star on small chips; they need drawn art.*
 - [x] Sound effects for correct, try again and finished; they follow the mute setting
   - *Computed tones, no recordings. They follow the home page mute and a switch in Settings. Not yet heard on a phone.*
 - [ ] Draw Boli and Moli; choose their animals and confirm Kili's role

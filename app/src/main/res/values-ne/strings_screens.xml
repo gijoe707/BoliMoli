@@ -106,7 +106,7 @@
     <string name="ui_start_reading">पढ्न सुरु गर्नुहोस्</string>
     <string name="ui_sound_review">अक्षर ध्वनि अभ्यास</string>
     <string name="ui_distinct_letters">तपाईंको पाठमा %1$d फरक अक्षर</string>
-    <string name="ui_skip_read">छोडेर पढ्नुहोस् ➔</string>
+    <string name="ui_skip_read">छोडेर पढ्नुहोस्</string>
     <string name="ui_speech_test">एक-एक गरी भन्नुहोस्</string>
     <string name="ui_letters_grid">अक्षर तालिका</string>
     <string name="ui_letter_n_of">अक्षर %1$d / %2$d</string>
@@ -167,7 +167,7 @@
     <string name="ui_level">तह %1$d</string>
     <string name="ui_level_letters">तह %1$d (%2$d अक्षरको शब्द)</string>
     <string name="ui_test_complete">परीक्षा सकियो!</string>
-    <string name="ui_test_done_body">तपाईंले सबै तह अभ्यास गर्नुभयो। पाएका तारा: %1$d ⭐️</string>
+    <string name="ui_test_done_body">तपाईंले सबै तह अभ्यास गर्नुभयो। पाएका तारा: %1$d</string>
     <string name="ui_new_test">नयाँ परीक्षा</string>
     <string name="ui_translit">लिप्यन्तरण: /%1$s/</string>
     <string name="ui_quiz_say">1. उच्चारण</string>
@@ -175,7 +175,7 @@
     <string name="ui_accepted">उच्चारण ठीक छ!</string>
     <string name="ui_tap_mic">बोल्न माइक छुनुहोस्</string>
     <string name="ui_choose_meaning">\'%1$s\' को अर्थ छान्नुहोस्:</string>
-    <string name="ui_next_word">अर्को शब्द ➔</string>
+    <string name="ui_next_word">अर्को शब्द</string>
     <string name="ui_finish_test">परीक्षा सक्नुहोस्</string>
     <string name="ui_trace_me">ममाथि कोर्नुहोस्</string>
     <string name="ui_trace_over">थोप्ले रेखामाथि कोर्नुहोस्</string>

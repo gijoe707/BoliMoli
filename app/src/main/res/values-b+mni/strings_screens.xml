@@ -106,7 +106,7 @@
     <string name="ui_start_reading">ꯄꯥꯕ ꯍꯧꯕ</string>
     <string name="ui_sound_review">ꯃꯌꯦꯛ ꯈꯣꯟꯖꯦꯜ ꯊꯧꯔꯥꯡ</string>
     <string name="ui_distinct_letters">ꯅꯍꯥꯛꯀꯤ ꯏꯕꯗ ꯇꯣꯉꯥꯟ ꯇꯣꯉꯥꯟꯕ ꯃꯌꯦꯛ %1$d</string>
-    <string name="ui_skip_read">ꯂꯥꯟꯊꯣꯛꯇꯨꯅ ꯄꯥꯕ ➔</string>
+    <string name="ui_skip_read">ꯂꯥꯟꯊꯣꯛꯇꯨꯅ ꯄꯥꯕ</string>
     <string name="ui_speech_test">ꯑꯃꯃꯝ ꯍꯥꯏꯕ</string>
     <string name="ui_letters_grid">ꯃꯌꯦꯛ ꯄꯔꯤꯡ</string>
     <string name="ui_letter_n_of">ꯃꯌꯦꯛ %1$d / %2$d</string>
@@ -167,7 +167,7 @@
     <string name="ui_level">ꯊꯥꯛ %1$d</string>
     <string name="ui_level_letters">ꯊꯥꯛ %1$d (ꯃꯌꯦꯛ %2$d ꯒꯤ ꯋꯥꯍꯩ)</string>
     <string name="ui_test_complete">ꯆꯥꯡꯌꯦꯡ ꯂꯣꯏꯔꯦ!</string>
-    <string name="ui_test_done_body">ꯅꯍꯥꯛꯅ ꯊꯥꯛ ꯄꯨꯝꯅꯃꯛ ꯊꯧꯔꯥꯡ ꯇꯧꯔꯦ꯫ ꯐꯪꯂꯕ ꯊꯥꯎꯅꯥꯏ: %1$d ⭐️</string>
+    <string name="ui_test_done_body">ꯅꯍꯥꯛꯅ ꯊꯥꯛ ꯄꯨꯝꯅꯃꯛ ꯊꯧꯔꯥꯡ ꯇꯧꯔꯦ꯫ ꯐꯪꯂꯕ ꯊꯥꯎꯅꯥꯏ: %1$d</string>
     <string name="ui_new_test">ꯑꯅꯧꯕ ꯆꯥꯡꯌꯦꯡ</string>
     <string name="ui_translit">ꯃꯌꯦꯛ ꯑꯣꯟꯕ: /%1$s/</string>
     <string name="ui_quiz_say">1. ꯉꯥꯡꯕ</string>
@@ -175,7 +175,7 @@
     <string name="ui_accepted">ꯉꯥꯡꯕ ꯆꯨꯝꯂꯦ!</string>
     <string name="ui_tap_mic">ꯉꯥꯡꯅꯕ ꯃꯥꯏꯛ ꯁꯣꯛꯄꯤꯌꯨ</string>
     <string name="ui_choose_meaning">\'%1$s\' ꯒꯤ ꯋꯥꯍꯟꯊꯣꯛ ꯈꯟꯕꯤꯌꯨ:</string>
-    <string name="ui_next_word">ꯃꯊꯪꯒꯤ ꯋꯥꯍꯩ ➔</string>
+    <string name="ui_next_word">ꯃꯊꯪꯒꯤ ꯋꯥꯍꯩ</string>
     <string name="ui_finish_test">ꯆꯥꯡꯌꯦꯡ ꯂꯣꯏꯁꯤꯟꯕ</string>
     <string name="ui_trace_me">ꯑꯩꯒꯤ ꯃꯊꯛꯇ ꯏꯕꯤꯌꯨ</string>
     <string name="ui_trace_over">ꯀꯛꯊꯠꯂꯕ ꯂꯩꯏꯒꯤ ꯃꯊꯛꯇ ꯏꯕꯤꯌꯨ</string>

@@ -25,6 +25,12 @@ private val LightColorScheme = lightColorScheme(
     surface = BoliSurfaceLight,
     onSurface = BoliTextPrimaryLight,
     surfaceVariant = BoliChipIdle,
+    // The drawer, menus and dialogs: Material's own greys would not match the app
+    surfaceContainerLowest = BoliSurfaceLight,
+    surfaceContainerLow = SkyBottom,
+    surfaceContainer = BoliSurfaceLight,
+    surfaceContainerHigh = BoliSurfaceLight,
+    surfaceContainerHighest = BoliChipIdle,
     onSurfaceVariant = BoliTextSecondaryLight,
     outline = BoliFieldBorder,
     error = BoliError,

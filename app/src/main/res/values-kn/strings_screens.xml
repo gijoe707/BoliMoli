@@ -106,7 +106,7 @@
     <string name="ui_start_reading">ಓದಲು ಶುರುಮಾಡು</string>
     <string name="ui_sound_review">ಅಕ್ಷರ ಧ್ವನಿ ಅಭ್ಯಾಸ</string>
     <string name="ui_distinct_letters">ನಿಮ್ಮ ಬರಹದಲ್ಲಿ %1$d ಬೇರೆ ಬೇರೆ ಅಕ್ಷರಗಳು</string>
-    <string name="ui_skip_read">ಬಿಟ್ಟು ಓದು ➔</string>
+    <string name="ui_skip_read">ಬಿಟ್ಟು ಓದು</string>
     <string name="ui_speech_test">ಒಂದೊಂದಾಗಿ ಹೇಳಿ</string>
     <string name="ui_letters_grid">ಅಕ್ಷರಗಳ ಪಟ್ಟಿ</string>
     <string name="ui_letter_n_of">ಅಕ್ಷರ %1$d / %2$d</string>
@@ -167,7 +167,7 @@
     <string name="ui_level">ಹಂತ %1$d</string>
     <string name="ui_level_letters">ಹಂತ %1$d (%2$d ಅಕ್ಷರದ ಪದ)</string>
     <string name="ui_test_complete">ಪರೀಕ್ಷೆ ಮುಗಿಯಿತು!</string>
-    <string name="ui_test_done_body">ನೀವು ಎಲ್ಲಾ ಹಂತಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿದಿರಿ. ಸಿಕ್ಕ ನಕ್ಷತ್ರಗಳು: %1$d ⭐️</string>
+    <string name="ui_test_done_body">ನೀವು ಎಲ್ಲಾ ಹಂತಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿದಿರಿ. ಸಿಕ್ಕ ನಕ್ಷತ್ರಗಳು: %1$d</string>
     <string name="ui_new_test">ಹೊಸ ಪರೀಕ್ಷೆ</string>
     <string name="ui_translit">ಲಿಪ್ಯಂತರ: /%1$s/</string>
     <string name="ui_quiz_say">1. ಉಚ್ಚಾರ</string>
@@ -175,7 +175,7 @@
     <string name="ui_accepted">ಉಚ್ಚಾರ ಸರಿ!</string>
     <string name="ui_tap_mic">ಮಾತನಾಡಲು ಮೈಕ್ ಮುಟ್ಟಿ</string>
     <string name="ui_choose_meaning">\'%1$s\' ಪದದ ಅರ್ಥ ಆರಿಸಿ:</string>
-    <string name="ui_next_word">ಮುಂದಿನ ಪದ ➔</string>
+    <string name="ui_next_word">ಮುಂದಿನ ಪದ</string>
     <string name="ui_finish_test">ಪರೀಕ್ಷೆ ಮುಗಿಸು</string>
     <string name="ui_trace_me">ನನ್ನ ಮೇಲೆ ತಿದ್ದಿ</string>
     <string name="ui_trace_over">ಚುಕ್ಕೆ ಗೆರೆ ಮೇಲೆ ತಿದ್ದಿ</string>

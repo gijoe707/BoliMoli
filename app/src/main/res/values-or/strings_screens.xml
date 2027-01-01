@@ -106,7 +106,7 @@
     <string name="ui_start_reading">ପଢ଼ିବା ଆରମ୍ଭ କର</string>
     <string name="ui_sound_review">ଅକ୍ଷର ଧ୍ୱନି ଅଭ୍ୟାସ</string>
     <string name="ui_distinct_letters">ତୁମ ଲେଖାରେ %1$dଟି ଅଲଗା ଅକ୍ଷର</string>
-    <string name="ui_skip_read">ଛାଡ଼ି ପଢ଼ ➔</string>
+    <string name="ui_skip_read">ଛାଡ଼ି ପଢ଼</string>
     <string name="ui_speech_test">ଗୋଟି ଗୋଟି କରି କୁହ</string>
     <string name="ui_letters_grid">ଅକ୍ଷର ସାରଣୀ</string>
     <string name="ui_letter_n_of">ଅକ୍ଷର %1$d / %2$d</string>
@@ -167,7 +167,7 @@
     <string name="ui_level">ସ୍ତର %1$d</string>
     <string name="ui_level_letters">ସ୍ତର %1$d (%2$d ଅକ୍ଷରର ଶବ୍ଦ)</string>
     <string name="ui_test_complete">ପରୀକ୍ଷା ସମାପ୍ତ!</string>
-    <string name="ui_test_done_body">ତୁମେ ସବୁ ସ୍ତର ଅଭ୍ୟାସ କଲ। ମିଳିଥିବା ତାରା: %1$d ⭐️</string>
+    <string name="ui_test_done_body">ତୁମେ ସବୁ ସ୍ତର ଅଭ୍ୟାସ କଲ। ମିଳିଥିବା ତାରା: %1$d</string>
     <string name="ui_new_test">ନୂଆ ପରୀକ୍ଷା</string>
     <string name="ui_translit">ଲିପ୍ୟନ୍ତର: /%1$s/</string>
     <string name="ui_quiz_say">1. ଉଚ୍ଚାରଣ</string>
@@ -175,7 +175,7 @@
     <string name="ui_accepted">ଉଚ୍ଚାରଣ ଠିକ୍!</string>
     <string name="ui_tap_mic">କହିବାକୁ ମାଇକ୍ ଛୁଅଁ</string>
     <string name="ui_choose_meaning">\'%1$s\' ର ଅର୍ଥ ବାଛ:</string>
-    <string name="ui_next_word">ପରବର୍ତ୍ତୀ ଶବ୍ଦ ➔</string>
+    <string name="ui_next_word">ପରବର୍ତ୍ତୀ ଶବ୍ଦ</string>
     <string name="ui_finish_test">ପରୀକ୍ଷା ଶେଷ କର</string>
     <string name="ui_trace_me">ମୋ ଉପରେ ମଡ଼ାଅ</string>
     <string name="ui_trace_over">କଟା ଗାର ଉପରେ ମଡ଼ାଅ</string>

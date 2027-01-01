@@ -106,7 +106,7 @@
     <string name="ui_start_reading">വായന തുടങ്ങുക</string>
     <string name="ui_sound_review">അക്ഷര ഒലി പരിശീലനം</string>
     <string name="ui_distinct_letters">നിങ്ങളുടെ എഴുത്തിൽ %1$d വ്യത്യസ്ത അക്ഷരങ്ങൾ</string>
-    <string name="ui_skip_read">ഒഴിവാക്കി വായിക്കുക ➔</string>
+    <string name="ui_skip_read">ഒഴിവാക്കി വായിക്കുക</string>
     <string name="ui_speech_test">ഓരോന്നായി പറയുക</string>
     <string name="ui_letters_grid">അക്ഷരപ്പട്ടിക</string>
     <string name="ui_letter_n_of">അക്ഷരം %1$d / %2$d</string>
@@ -167,7 +167,7 @@
     <string name="ui_level">നില %1$d</string>
     <string name="ui_level_letters">നില %1$d (%2$d അക്ഷര വാക്ക്)</string>
     <string name="ui_test_complete">പരീക്ഷ കഴിഞ്ഞു!</string>
-    <string name="ui_test_done_body">എല്ലാ നിലകളും പരിശീലിച്ചു. കിട്ടിയ നക്ഷത്രങ്ങൾ: %1$d ⭐️</string>
+    <string name="ui_test_done_body">എല്ലാ നിലകളും പരിശീലിച്ചു. കിട്ടിയ നക്ഷത്രങ്ങൾ: %1$d</string>
     <string name="ui_new_test">പുതിയ പരീക്ഷ</string>
     <string name="ui_translit">ലിപ്യന്തരണം: /%1$s/</string>
     <string name="ui_quiz_say">1. ഉച്ചാരണം</string>
@@ -175,7 +175,7 @@
     <string name="ui_accepted">ഉച്ചാരണം ശരിയാണ്!</string>
     <string name="ui_tap_mic">സംസാരിക്കാൻ മൈക്ക് തൊടുക</string>
     <string name="ui_choose_meaning">\'%1$s\' എന്നതിന്റെ അർത്ഥം തിരഞ്ഞെടുക്കുക:</string>
-    <string name="ui_next_word">അടുത്ത വാക്ക് ➔</string>
+    <string name="ui_next_word">അടുത്ത വാക്ക്</string>
     <string name="ui_finish_test">പരീക്ഷ തീർക്കുക</string>
     <string name="ui_trace_me">എന്റെ മുകളിലൂടെ എഴുതുക</string>
     <string name="ui_trace_over">കുത്തുവരയ്ക്കു മുകളിലൂടെ എഴുതുക</string>

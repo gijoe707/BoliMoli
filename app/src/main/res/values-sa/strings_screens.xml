@@ -106,7 +106,7 @@
     <string name="ui_start_reading">पठनम् आरभताम्</string>
     <string name="ui_sound_review">अक्षरध्वनेः अभ्यासः</string>
     <string name="ui_distinct_letters">भवतः पाठे %1$d भिन्नानि अक्षराणि</string>
-    <string name="ui_skip_read">त्यक्त्वा पठतु ➔</string>
+    <string name="ui_skip_read">त्यक्त्वा पठतु</string>
     <string name="ui_speech_test">एकैकं वदतु</string>
     <string name="ui_letters_grid">अक्षरसारणी</string>
     <string name="ui_letter_n_of">अक्षरम् %1$d / %2$d</string>
@@ -167,7 +167,7 @@
     <string name="ui_level">स्तरः %1$d</string>
     <string name="ui_level_letters">स्तरः %1$d (%2$d अक्षराणां शब्दः)</string>
     <string name="ui_test_complete">परीक्षा समाप्ता!</string>
-    <string name="ui_test_done_body">भवता सर्वे स्तराः अभ्यस्ताः। प्राप्ताः ताराः: %1$d ⭐️</string>
+    <string name="ui_test_done_body">भवता सर्वे स्तराः अभ्यस्ताः। प्राप्ताः ताराः: %1$d</string>
     <string name="ui_new_test">नूतना परीक्षा</string>
     <string name="ui_translit">लिप्यन्तरणम्: /%1$s/</string>
     <string name="ui_quiz_say">1. उच्चारणम्</string>
@@ -175,7 +175,7 @@
     <string name="ui_accepted">उच्चारणं स्वीकृतम्!</string>
     <string name="ui_tap_mic">वक्तुं ध्वनिग्राहकं स्पृशतु</string>
     <string name="ui_choose_meaning">\'%1$s\' इत्यस्य अर्थं चिनोतु:</string>
-    <string name="ui_next_word">अग्रिमः शब्दः ➔</string>
+    <string name="ui_next_word">अग्रिमः शब्दः</string>
     <string name="ui_finish_test">परीक्षां समापयतु</string>
     <string name="ui_trace_me">मम उपरि लिखतु</string>
     <string name="ui_trace_over">खण्डितरेखायाः उपरि लिखतु</string>

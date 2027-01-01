@@ -106,7 +106,7 @@
     <string name="ui_start_reading">చదవడం మొదలుపెట్టు</string>
     <string name="ui_sound_review">అక్షర శబ్దాల సాధన</string>
     <string name="ui_distinct_letters">మీ రాతలో %1$d వేర్వేరు అక్షరాలు</string>
-    <string name="ui_skip_read">వదిలేసి చదువు ➔</string>
+    <string name="ui_skip_read">వదిలేసి చదువు</string>
     <string name="ui_speech_test">ఒక్కొక్కటిగా పలకండి</string>
     <string name="ui_letters_grid">అక్షరాల పట్టిక</string>
     <string name="ui_letter_n_of">అక్షరం %1$d / %2$d</string>
@@ -167,7 +167,7 @@
     <string name="ui_level">స్థాయి %1$d</string>
     <string name="ui_level_letters">స్థాయి %1$d (%2$d అక్షరాల పదం)</string>
     <string name="ui_test_complete">పరీక్ష పూర్తయింది!</string>
-    <string name="ui_test_done_body">మీరు అన్ని స్థాయిలు సాధన చేశారు. వచ్చిన నక్షత్రాలు: %1$d ⭐️</string>
+    <string name="ui_test_done_body">మీరు అన్ని స్థాయిలు సాధన చేశారు. వచ్చిన నక్షత్రాలు: %1$d</string>
     <string name="ui_new_test">కొత్త పరీక్ష</string>
     <string name="ui_translit">ఉచ్చారణ రాత: /%1$s/</string>
     <string name="ui_quiz_say">1. పలకడం</string>
@@ -175,7 +175,7 @@
     <string name="ui_accepted">పలికింది సరే!</string>
     <string name="ui_tap_mic">మాట్లాడటానికి మైక్ తాకండి</string>
     <string name="ui_choose_meaning">\'%1$s\' అర్థం ఎంచుకోండి:</string>
-    <string name="ui_next_word">తర్వాతి పదం ➔</string>
+    <string name="ui_next_word">తర్వాతి పదం</string>
     <string name="ui_finish_test">పరీక్ష ముగించు</string>
     <string name="ui_trace_me">నా మీద దిద్దండి</string>
     <string name="ui_trace_over">చుక్కల గీత మీద దిద్దండి</string>

@@ -106,7 +106,7 @@
     <string name="ui_start_reading">پڑھنا شروع کریں</string>
     <string name="ui_sound_review">حروف کی آواز کی مشق</string>
     <string name="ui_distinct_letters">آپ کے متن میں %1$d الگ الگ حروف</string>
-    <string name="ui_skip_read">چھوڑیں اور پڑھیں ➔</string>
+    <string name="ui_skip_read">چھوڑیں اور پڑھیں</string>
     <string name="ui_speech_test">ایک ایک کر کے بولیں</string>
     <string name="ui_letters_grid">حروف کا جدول</string>
     <string name="ui_letter_n_of">حرف %1$d / %2$d</string>
@@ -167,7 +167,7 @@
     <string name="ui_level">درجہ %1$d</string>
     <string name="ui_level_letters">درجہ %1$d (%2$d حرفی لفظ)</string>
     <string name="ui_test_complete">امتحان مکمل!</string>
-    <string name="ui_test_done_body">آپ نے تمام درجوں کی مشق کی۔ ملے ستارے: %1$d ⭐️</string>
+    <string name="ui_test_done_body">آپ نے تمام درجوں کی مشق کی۔ ملے ستارے: %1$d</string>
     <string name="ui_new_test">نیا امتحان</string>
     <string name="ui_translit">نقلِ حرفی: /%1$s/</string>
     <string name="ui_quiz_say">1. تلفظ</string>
@@ -175,7 +175,7 @@
     <string name="ui_accepted">تلفظ درست ہے!</string>
     <string name="ui_tap_mic">بولنے کے لیے مائیک چھوئیں</string>
     <string name="ui_choose_meaning">\'%1$s\' کے معنی چنیں:</string>
-    <string name="ui_next_word">اگلا لفظ ➔</string>
+    <string name="ui_next_word">اگلا لفظ</string>
     <string name="ui_finish_test">امتحان ختم کریں</string>
     <string name="ui_trace_me">میرے اوپر بنائیں</string>
     <string name="ui_trace_over">نقطوں والی لکیر کے اوپر بنائیں</string>

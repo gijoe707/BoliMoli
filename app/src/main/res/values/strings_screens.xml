@@ -106,7 +106,7 @@
     <string name="ui_start_reading">Start reading</string>
     <string name="ui_sound_review">Letter Sound Review</string>
     <string name="ui_distinct_letters">%1$d distinct letters in your text</string>
-    <string name="ui_skip_read">Skip &amp; Read ➔</string>
+    <string name="ui_skip_read">Skip &amp; Read</string>
     <string name="ui_speech_test">Speech Test 1-by-1</string>
     <string name="ui_letters_grid">Letters Grid</string>
     <string name="ui_letter_n_of">Letter %1$d of %2$d</string>
@@ -167,7 +167,7 @@
     <string name="ui_level">Level %1$d</string>
     <string name="ui_level_letters">Level %1$d (%2$d Letter Word)</string>
     <string name="ui_test_complete">Test complete!</string>
-    <string name="ui_test_done_body">You practised all available levels. Stars earned: %1$d ⭐️</string>
+    <string name="ui_test_done_body">You practised all available levels. Stars earned: %1$d</string>
     <string name="ui_new_test">New Random Test</string>
     <string name="ui_translit">Transliteration: /%1$s/</string>
     <string name="ui_quiz_say">1. Pronunciation</string>
@@ -175,7 +175,7 @@
     <string name="ui_accepted">Pronunciation accepted!</string>
     <string name="ui_tap_mic">Tap the mic to speak</string>
     <string name="ui_choose_meaning">Choose the meaning of \'%1$s\':</string>
-    <string name="ui_next_word">Next Word ➔</string>
+    <string name="ui_next_word">Next Word</string>
     <string name="ui_finish_test">Finish Test</string>
     <string name="ui_trace_me">Trace me</string>
     <string name="ui_trace_over">Trace over the dashed guide outline</string>

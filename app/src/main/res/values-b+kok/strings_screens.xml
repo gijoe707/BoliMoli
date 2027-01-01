@@ -106,7 +106,7 @@
     <string name="ui_start_reading">वाचप सुरू करात</string>
     <string name="ui_sound_review">अक्षर आवाज सराव</string>
     <string name="ui_distinct_letters">तुमच्या मजकुरांत %1$d वेगवेगळीं अक्षरां</string>
-    <string name="ui_skip_read">सोडून वाचात ➔</string>
+    <string name="ui_skip_read">सोडून वाचात</string>
     <string name="ui_speech_test">एकेक करून सांगात</string>
     <string name="ui_letters_grid">अक्षरांचो तक्तो</string>
     <string name="ui_letter_n_of">अक्षर %1$d / %2$d</string>
@@ -167,7 +167,7 @@
     <string name="ui_level">पांवडो %1$d</string>
     <string name="ui_level_letters">पांवडो %1$d (%2$d अक्षरांचो शब्द)</string>
     <string name="ui_test_complete">चाचणी सोंपली!</string>
-    <string name="ui_test_done_body">तुमी सगळ्या पांवड्यांचो सराव केलो. मेळिल्ले तारे: %1$d ⭐️</string>
+    <string name="ui_test_done_body">तुमी सगळ्या पांवड्यांचो सराव केलो. मेळिल्ले तारे: %1$d</string>
     <string name="ui_new_test">नवी चाचणी</string>
     <string name="ui_translit">लिप्यंतर: /%1$s/</string>
     <string name="ui_quiz_say">1. उच्चार</string>
@@ -175,7 +175,7 @@
     <string name="ui_accepted">उच्चार मान्य!</string>
     <string name="ui_tap_mic">उलोवपाक मायकाक हात लायात</string>
     <string name="ui_choose_meaning">\'%1$s\' चो अर्थ वेंचात:</string>
-    <string name="ui_next_word">फुडलो शब्द ➔</string>
+    <string name="ui_next_word">फुडलो शब्द</string>
     <string name="ui_finish_test">चाचणी सोंपयात</string>
     <string name="ui_trace_me">म्हजेवयल्यान काडात</string>
     <string name="ui_trace_over">तुटक रेगेवयल्यान काडात</string>

@@ -106,7 +106,7 @@
     <string name="ui_start_reading">படிக்கத் தொடங்கு</string>
     <string name="ui_sound_review">எழுத்து ஒலிப் பயிற்சி</string>
     <string name="ui_distinct_letters">உங்கள் உரையில் %1$d வெவ்வேறு எழுத்துகள்</string>
-    <string name="ui_skip_read">தவிர்த்துப் படி ➔</string>
+    <string name="ui_skip_read">தவிர்த்துப் படி</string>
     <string name="ui_speech_test">ஒவ்வொன்றாகச் சொல்</string>
     <string name="ui_letters_grid">எழுத்துக் கட்டம்</string>
     <string name="ui_letter_n_of">எழுத்து %1$d / %2$d</string>
@@ -167,7 +167,7 @@
     <string name="ui_level">நிலை %1$d</string>
     <string name="ui_level_letters">நிலை %1$d (%2$d எழுத்துச் சொல்)</string>
     <string name="ui_test_complete">சோதனை முடிந்தது!</string>
-    <string name="ui_test_done_body">எல்லா நிலைகளிலும் பயிற்சி செய்தீர்கள். பெற்ற நட்சத்திரங்கள்: %1$d ⭐️</string>
+    <string name="ui_test_done_body">எல்லா நிலைகளிலும் பயிற்சி செய்தீர்கள். பெற்ற நட்சத்திரங்கள்: %1$d</string>
     <string name="ui_new_test">புதிய சோதனை</string>
     <string name="ui_translit">ஒலிபெயர்ப்பு: /%1$s/</string>
     <string name="ui_quiz_say">1. உச்சரிப்பு</string>
@@ -175,7 +175,7 @@
     <string name="ui_accepted">உச்சரிப்பு ஏற்கப்பட்டது!</string>
     <string name="ui_tap_mic">பேச மைக்கைத் தொடுங்கள்</string>
     <string name="ui_choose_meaning">\'%1$s\' என்பதன் பொருளைத் தேர்ந்தெடுங்கள்:</string>
-    <string name="ui_next_word">அடுத்த சொல் ➔</string>
+    <string name="ui_next_word">அடுத்த சொல்</string>
     <string name="ui_finish_test">சோதனையை முடி</string>
     <string name="ui_trace_me">என் மேல் வரையுங்கள்</string>
     <string name="ui_trace_over">புள்ளிக் கோட்டின் மேல் வரையுங்கள்</string>
