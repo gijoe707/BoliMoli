@@ -42,4 +42,5 @@
     <string name="ui_avatar_parrot">ভাটৌ</string>
     <string name="ui_avatar_dolphin">শিহু</string>
     <string name="ui_pack_size">%2$d MB-ৰ %1$d MB</string>
+    <string name="ui_add_voice">মাতটো যোগ কৰিবলৈ টিপক</string>
 </resources>

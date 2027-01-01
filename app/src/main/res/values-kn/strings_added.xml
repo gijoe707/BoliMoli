@@ -42,4 +42,5 @@
     <string name="ui_avatar_parrot">ಗಿಳಿ</string>
     <string name="ui_avatar_dolphin">ಡಾಲ್ಫಿನ್</string>
     <string name="ui_pack_size">%2$d MB ನಲ್ಲಿ %1$d MB</string>
+    <string name="ui_add_voice">ಧ್ವನಿ ಸೇರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
 </resources>

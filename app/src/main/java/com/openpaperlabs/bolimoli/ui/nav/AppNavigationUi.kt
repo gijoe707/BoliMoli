@@ -1,5 +1,10 @@
 package com.openpaperlabs.bolimoli.ui.nav
 
+import android.content.Intent
+import android.speech.tts.TextToSpeech
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextDecoration
 import com.openpaperlabs.bolimoli.ui.theme.AvatarBadge
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.background
@@ -471,17 +476,34 @@ private fun MenuRow(
     )
 }
 
-/** One line under the top bar when the phone has no voice for the learning language. */
+/** Shown when the phone has no voice for the learning language. Tapping it opens the phone's voice download. */
 @Composable
 fun NoVoiceNote(languageName: String, modifier: Modifier = Modifier) {
-    Text(
-        text = stringResource(R.string.ui_no_voice, languageName),
-        style = BoliText.caption,
-        color = TryAgainInk,
+    val context = LocalContext.current
+    Column(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 4.dp)
             .background(TryAgainContainer, RoundedCornerShape(12.dp))
-            .padding(horizontal = 12.dp, vertical = 6.dp)
-    )
+            .clickable(role = Role.Button) { openVoiceInstall(context) }
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(stringResource(R.string.ui_no_voice, languageName), style = BoliText.caption, color = TryAgainInk)
+        Text(
+            stringResource(R.string.ui_add_voice),
+            style = BoliText.caption,
+            fontWeight = FontWeight.Bold,
+            textDecoration = TextDecoration.Underline,
+            color = TryAgainInk
+        )
+    }
+}
+
+/** The speech engine's own download screen, or the phone's speech settings where it has none. */
+private fun openVoiceInstall(context: Context) {
+    listOf(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA, "com.android.settings.TTS_SETTINGS").any { action ->
+        runCatching { context.startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+    }
 }

@@ -42,4 +42,5 @@
     <string name="ui_avatar_parrot">টিয়া</string>
     <string name="ui_avatar_dolphin">ডলফিন</string>
     <string name="ui_pack_size">%2$d MB-এর মধ্যে %1$d MB</string>
+    <string name="ui_add_voice">ভয়েস যোগ করতে ট্যাপ করুন</string>
 </resources>

@@ -127,7 +127,8 @@ Rules for this work:
 ### First run and errors
 - [x] Microphone permission: onboarding explains it before the system prompt and offers "Not now"; a refusal shows a message and "I said it!" still works
 - [x] Offline speech data: onboarding and the Parent page always show "Download speech data", which forces a new request even if the phone says the data is installed or a download is stuck
-- [~] Missing voice: the app shows a note, leaves out the listening step and never uses another language's voice. It does not yet help the parent install the voice
+- [x] Missing voice: the app shows a note, leaves out the listening step and never uses another language's voice. It does not yet help the parent install the voice
+  - *2027-01-02: the note now opens the phone's voice download (or speech settings). Not tried on a phone that lacks a voice.*
 - [x] Missing speech recognition: tell the parent and point to "I said it!"
   - *Every listener shows ui_speech_unavailable, which points to the I said it! button. Checked in code only.*
 

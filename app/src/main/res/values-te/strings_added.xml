@@ -42,4 +42,5 @@
     <string name="ui_avatar_parrot">చిలుక</string>
     <string name="ui_avatar_dolphin">డాల్ఫిన్</string>
     <string name="ui_pack_size">%2$d MB లో %1$d MB</string>
+    <string name="ui_add_voice">వాయిస్ జోడించడానికి నొక్కండి</string>
 </resources>

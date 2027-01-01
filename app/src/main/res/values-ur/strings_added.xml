@@ -42,4 +42,5 @@
     <string name="ui_avatar_parrot">طوطا</string>
     <string name="ui_avatar_dolphin">ڈولفن</string>
     <string name="ui_pack_size">%2$d MB میں سے %1$d MB</string>
+    <string name="ui_add_voice">آواز شامل کرنے کے لیے ٹیپ کریں</string>
 </resources>
