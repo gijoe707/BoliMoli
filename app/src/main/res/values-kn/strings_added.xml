@@ -25,4 +25,6 @@
     <string name="ui_chest_hint">ಪೆಟ್ಟಿಗೆ ತೆರೆಯಲು ಈ ವಾರ %d ದಿನ ಅಭ್ಯಾಸ ಮಾಡಿ.</string>
     <string name="ui_chest_open">ಪೆಟ್ಟಿಗೆ ತೆರೆಯಿರಿ</string>
     <string name="ui_chest_done">ಈ ವಾರದ ಪೆಟ್ಟಿಗೆ ತೆರೆದಿದೆ.</string>
+    <string name="ui_story_questions">ಕಥೆಯ ಬಗ್ಗೆ</string>
+    <string name="ui_listen_first">ಓದುವ ಮೊದಲು ಕಥೆಯ ಪುಟವನ್ನು ಕೇಳಿ</string>
 </resources>

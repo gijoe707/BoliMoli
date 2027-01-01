@@ -16,7 +16,8 @@ data class ReadAloudStory(
     val description: String,
     val sentences: List<ReadAloudSentence>,
     /** Not yet checked by a native speaker. */
-    val isDraft: Boolean = false
+    val isDraft: Boolean = false,
+    val questions: List<com.openpaperlabs.bolimoli.core.language.PackQuestion> = emptyList()
 )
 
 enum class BreakdownMode {

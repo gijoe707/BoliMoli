@@ -201,6 +201,8 @@ fun ReadAloudScreen(
                 initialStats = readingStats,
                 onStatsChanged = onReadingStatsChange,
                 onStarsEarned = { stars -> onStoryCompleted(selectedStory!!.id, stars) },
+                questions = selectedStory!!.questions,
+                listenFirst = true,
                 onOpenLesson = onOpenLesson,
                 initialPosition = readingPosition,
                 onPositionChanged = onReadingPositionChange,

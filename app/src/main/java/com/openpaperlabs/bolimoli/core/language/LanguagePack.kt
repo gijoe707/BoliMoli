@@ -101,8 +101,13 @@ data class PackStory(
     val icon: String? = null,
     val description: String = "",
     val reviewStatus: String = "draft",
-    val sentences: List<PackSentence> = emptyList()
+    val sentences: List<PackSentence> = emptyList(),
+    /** Asked after the story has been read. */
+    val questions: List<PackQuestion> = emptyList()
 )
+
+/** [answer] is the index of the right one among [options]. */
+data class PackQuestion(val question: String, val options: List<String>, val answer: Int)
 
 data class PackSentence(val id: String, val text: String, val words: List<String>, val english: String)
 

@@ -25,4 +25,6 @@
     <string name="ui_chest_hint">বাক্স খুলতে এই সপ্তাহে %d দিন অনুশীলন করো।</string>
     <string name="ui_chest_open">বাক্স খোলো</string>
     <string name="ui_chest_done">এই সপ্তাহের বাক্স খোলা হয়েছে।</string>
+    <string name="ui_story_questions">গল্পটি নিয়ে</string>
+    <string name="ui_listen_first">পড়ার আগে গল্পের পাতাটি শোনো</string>
 </resources>

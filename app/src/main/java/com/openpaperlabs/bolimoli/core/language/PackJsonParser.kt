@@ -171,7 +171,10 @@ object PackJsonParser {
                 icon = story.text("icon"),
                 description = story.optString("description"),
                 reviewStatus = story.text("reviewStatus") ?: fileStatus,
-                sentences = sentences
+                sentences = sentences,
+                questions = story.objects("questions") {
+                    PackQuestion(it.getString("question"), it.texts("options"), it.getInt("answer"))
+                }
             )
         }
     }

@@ -48,6 +48,11 @@ object PackValidator {
         }
         loaded.stories.forEach { story ->
             if (story.grade !in setOf("1", "2", "3")) errors += "Grade ${story.grade} of ${story.id}"
+            story.questions.forEach {
+                if (it.question.isBlank() || it.options.size < 2 || it.answer !in it.options.indices) {
+                    errors += "Question of ${story.id}"
+                }
+            }
         }
         val lessonWords = loaded.lessonWords.map { it.text }.toSet()
         loaded.units.forEach { unit ->

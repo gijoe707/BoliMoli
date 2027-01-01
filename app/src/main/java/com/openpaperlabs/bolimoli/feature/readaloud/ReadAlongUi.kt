@@ -94,6 +94,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import com.openpaperlabs.bolimoli.core.audio.AppAudioEngine
+import com.openpaperlabs.bolimoli.core.settings.AppSettings
+import com.openpaperlabs.bolimoli.ui.nav.LocalHasVoice
 import com.openpaperlabs.bolimoli.core.text.TamilSyllableSegmenter
 import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
 import com.openpaperlabs.bolimoli.feature.mascot.KiliCheer
@@ -108,6 +110,7 @@ import com.openpaperlabs.bolimoli.ui.theme.TryAgainInk
 /** The previous sentence stays on screen this long, so the burst around its last word can finish. */
 private const val SENTENCE_SWITCH_DELAY_MS = 1000L
 private const val COMPLETION_DELAY_MS = 1100L
+private const val LISTEN_FIRST_DELAY_MS = 600L
 private const val BURST_DURATION_MS = 800f
 
 private val GREEN_TEXT = BoliSuccessInk
@@ -147,6 +150,10 @@ fun ReadAlongPlayer(
     onStatsChanged: ((ReadingStats) -> Unit)? = null,
     /** Set for stories: called with the stars earned when the last word is read. */
     onStarsEarned: ((Int) -> Unit)? = null,
+    /** Stories: asked between the last word and the completion card. */
+    questions: List<com.openpaperlabs.bolimoli.core.language.PackQuestion> = emptyList(),
+    /** Stories: a new page is read to the child first, unless switched off in the settings. */
+    listenFirst: Boolean = false,
     /** Songs: how strictly each word is judged, and other spellings of the lyrics (see [ReadAlongTracker]). */
     grading: List<WordGrading> = emptyList(),
     writtenForms: Map<String, List<String>> = emptyMap(),
@@ -225,6 +232,20 @@ fun ReadAlongPlayer(
     // A reading belongs to the sentences on screen.
     LaunchedEffect(controller, shownSentence / SENTENCES_PER_PAGE) { controller.stopReading() }
 
+    val hasVoice = LocalHasVoice.current
+    LaunchedEffect(controller, shownSentence / SENTENCES_PER_PAGE) {
+        if (!listenFirst || !AppSettings.listenFirst || !hasVoice) return@LaunchedEffect
+        val from = shownSentence / SENTENCES_PER_PAGE * SENTENCES_PER_PAGE
+        val to = minOf(from + SENTENCES_PER_PAGE - 1, sentences.lastIndex)
+        // Only a page the child has not started on
+        if (controller.position > controller.startIndexOf(from)) return@LaunchedEffect
+        delay(LISTEN_FIRST_DELAY_MS)
+        if (controller.readingState == ReadingState.IDLE && controller.micState == MicState.OFF) {
+            controller.readSentencesAloud(from, to)
+        }
+    }
+
+    var asking by remember(controller) { mutableStateOf(questions.isNotEmpty()) }
     val scored = onStarsEarned != null
     val latestOnStarsEarned by rememberUpdatedState(onStarsEarned)
     var showCompletion by remember(controller) { mutableStateOf(false) }
@@ -237,6 +258,11 @@ fun ReadAlongPlayer(
         }
     }
 
+    if (showCompletion && asking) {
+        StoryQuestions(questions, onDone = { asking = false }, modifier = modifier)
+        return
+    }
+
     if (showCompletion) {
         CompletionCard(
             stats = if (scored) controller.stats() else null,
@@ -244,6 +270,7 @@ fun ReadAlongPlayer(
             onReadAgain = {
                 controller.reset()
                 shownSentence = 0
+                asking = questions.isNotEmpty()
                 showCompletion = false
             },
             onFinished = onFinished,

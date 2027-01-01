@@ -25,4 +25,6 @@
     <string name="ui_chest_hint">పెట్టె తెరవడానికి ఈ వారం %d రోజులు సాధన చేయండి.</string>
     <string name="ui_chest_open">పెట్టె తెరవండి</string>
     <string name="ui_chest_done">ఈ వారం పెట్టె తెరిచారు.</string>
+    <string name="ui_story_questions">కథ గురించి</string>
+    <string name="ui_listen_first">చదవడానికి ముందు కథ పేజీని వినండి</string>
 </resources>

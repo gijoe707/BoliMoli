@@ -179,9 +179,11 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
   - *Missed letters and quiz words come back after 1, 3, 7 and 21 days: a practise-again button on the home page, and due words asked first in the quiz. Kept in the existing per-child storage, not Room. Words missed in stories are not tracked.*
 - [x] Real accuracy per letter. The parent page uses fixed values now
   - *Done 2027-01-01 (see section 9).*
-- [ ] Guided tracing shapes. Only அ, ஆ and க have them; stroke order needs a native check
+- [~] Guided tracing shapes. Only அ, ஆ and க have them; stroke order needs a native check
+  - *Blocked: the three shapes in stroke-guides.json are rough coordinates that do not follow the letters, so they stay undrawn until a native reviewer gives the shapes and stroke order.*
 - [ ] Fuller lessons: say-and-act, blend, find the sound, recall; more exercise types (build a word, missing letter, match picture)
-- [ ] "Listen first, then you read" for stories; comprehension questions
+- [x] "Listen first, then you read" for stories; comprehension questions
+  - *Done: each story page is read to the child first (a setting turns it off), and stories can carry questions. Questions are drafts for 6 Tamil and 5 Hindi stories and need a native check; the other languages have none. Not seen on a phone.*
 - [ ] Keyword, picture and short action for every letter
 - [ ] Voice prompts for instructions, for children who cannot read yet
 - [x] After two misses, say the word and move on. Check what reading does today

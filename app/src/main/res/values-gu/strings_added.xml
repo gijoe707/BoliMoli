@@ -25,4 +25,6 @@
     <string name="ui_chest_hint">પેટી ખોલવા આ અઠવાડિયે %d દિવસ અભ્યાસ કરો.</string>
     <string name="ui_chest_open">પેટી ખોલો</string>
     <string name="ui_chest_done">આ અઠવાડિયાની પેટી ખૂલી ગઈ છે.</string>
+    <string name="ui_story_questions">વાર્તા વિશે</string>
+    <string name="ui_listen_first">વાંચતાં પહેલાં વાર્તાનું પાનું સાંભળો</string>
 </resources>

@@ -51,3 +51,11 @@ To add a word, copy a line of `words.json`, give it a new id and change the text
 - [ ] Stories read naturally aloud
 - [ ] Menu words are the ones a child would understand
 - [ ] Anything that should not be there is listed
+
+## Questions after a story
+
+A story in `stories.json` may carry `questions`, asked after it has been read. `answer` counts from 0.
+
+```json
+"questions": [{"question": "बिल्ली क्या पीती है?", "options": ["पानी", "दूध", "चाय"], "answer": 1}]
+```

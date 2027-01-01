@@ -109,7 +109,8 @@ object PackExerciseContent {
                 iconEmoji = story.icon ?: "📖",
                 description = story.description,
                 sentences = sentences,
-                isDraft = story.reviewStatus != "reviewed"
+                isDraft = story.reviewStatus != "reviewed",
+                questions = story.questions
             )
         }.filter { it.sentences.isNotEmpty() }
 }

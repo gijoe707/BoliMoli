@@ -25,4 +25,6 @@
     <string name="ui_chest_hint">ପେଡ଼ି ଖୋଲିବା ପାଇଁ ଏହି ସପ୍ତାହରେ %d ଦିନ ଅଭ୍ୟାସ କର।</string>
     <string name="ui_chest_open">ପେଡ଼ି ଖୋଲ</string>
     <string name="ui_chest_done">ଏହି ସପ୍ତାହର ପେଡ଼ି ଖୋଲା ହୋଇସାରିଛି।</string>
+    <string name="ui_story_questions">ଗପ ବିଷୟରେ</string>
+    <string name="ui_listen_first">ପଢ଼ିବା ପୂର୍ବରୁ ଗପର ପୃଷ୍ଠା ଶୁଣ</string>
 </resources>

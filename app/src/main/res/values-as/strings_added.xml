@@ -25,4 +25,6 @@
     <string name="ui_chest_hint">পেটেৰা খুলিবলৈ এই সপ্তাহত %d দিন অনুশীলন কৰক।</string>
     <string name="ui_chest_open">পেটেৰা খোলক</string>
     <string name="ui_chest_done">এই সপ্তাহৰ পেটেৰা খোলা হৈছে।</string>
+    <string name="ui_story_questions">সাধুটোৰ বিষয়ে</string>
+    <string name="ui_listen_first">পঢ়াৰ আগতে সাধুৰ পৃষ্ঠাটো শুনক</string>
 </resources>

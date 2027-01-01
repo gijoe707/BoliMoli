@@ -25,4 +25,6 @@
     <string name="ui_chest_hint">बाकस खोल्न यो हप्ता %d दिन अभ्यास गर।</string>
     <string name="ui_chest_open">बाकस खोल</string>
     <string name="ui_chest_done">यो हप्ताको बाकस खुलिसक्यो।</string>
+    <string name="ui_story_questions">कथाको बारेमा</string>
+    <string name="ui_listen_first">पढ्नुअघि कथाको पाना सुन</string>
 </resources>

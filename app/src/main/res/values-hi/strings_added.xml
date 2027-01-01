@@ -25,4 +25,6 @@
     <string name="ui_chest_hint">पिटारा खोलने के लिए इस हफ़्ते %d दिन अभ्यास करो।</string>
     <string name="ui_chest_open">पिटारा खोलो</string>
     <string name="ui_chest_done">इस हफ़्ते का पिटारा खुल चुका है।</string>
+    <string name="ui_story_questions">कहानी के बारे में</string>
+    <string name="ui_listen_first">पढ़ने से पहले कहानी का पन्ना सुनो</string>
 </resources>
