@@ -33,4 +33,12 @@
     <string name="ui_search_language">ഭാഷ തിരയുക</string>
     <string name="ui_offline_ready">ഓഫ്‌ലൈനിൽ തയ്യാർ</string>
     <string name="ui_no_language_found">ഭാഷയൊന്നും കണ്ടെത്തിയില്ല</string>
+    <string name="ui_avatar_lion">സിംഹം</string>
+    <string name="ui_avatar_tiger">കടുവ</string>
+    <string name="ui_avatar_panda">പാണ്ട</string>
+    <string name="ui_avatar_fox">കുറുക്കൻ</string>
+    <string name="ui_avatar_rabbit">മുയൽ</string>
+    <string name="ui_avatar_elephant">ആന</string>
+    <string name="ui_avatar_parrot">തത്ത</string>
+    <string name="ui_avatar_dolphin">ഡോൾഫിൻ</string>
 </resources>

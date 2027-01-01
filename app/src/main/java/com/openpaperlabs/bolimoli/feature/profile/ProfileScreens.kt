@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.profile
 
+import com.openpaperlabs.bolimoli.ui.theme.AvatarBadge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -169,7 +170,7 @@ private fun ProfileCard(
                         .background(BoliPurpleContainer),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(profile.avatar, fontSize = 44.sp)
+                    AvatarBadge(profile.avatar, 88.dp)
                 }
             }
             Spacer(modifier = Modifier.height(8.dp))
@@ -292,7 +293,7 @@ fun AvatarPicker(selected: String, onSelect: (String) -> Unit) {
                         onClick = { onSelect(emoji) },
                         contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
                     ) {
-                        Text(emoji, fontSize = 28.sp)
+                        AvatarBadge(emoji, 48.dp)
                     }
                 }
             }

@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.ui.theme.AvatarBadge
 import com.openpaperlabs.bolimoli.ui.theme.StreakLip
 import com.openpaperlabs.bolimoli.ui.theme.FlameIcon
 import com.openpaperlabs.bolimoli.ui.nav.LocalLearningLanguageId
@@ -80,7 +81,7 @@ fun ProfileBanner(
                     color = BoliPurpleContainer
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Text(activeProfile?.avatar ?: "👶", fontSize = 28.sp)
+                        AvatarBadge(activeProfile?.avatar ?: "👶", 48.dp)
                     }
                 }
                 Spacer(modifier = Modifier.width(12.dp))

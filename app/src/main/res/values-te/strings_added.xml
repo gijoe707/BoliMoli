@@ -33,4 +33,12 @@
     <string name="ui_search_language">భాషను వెతకండి</string>
     <string name="ui_offline_ready">ఆఫ్‌లైన్‌లో సిద్ధం</string>
     <string name="ui_no_language_found">ఏ భాషా దొరకలేదు</string>
+    <string name="ui_avatar_lion">సింహం</string>
+    <string name="ui_avatar_tiger">పులి</string>
+    <string name="ui_avatar_panda">పాండా</string>
+    <string name="ui_avatar_fox">నక్క</string>
+    <string name="ui_avatar_rabbit">కుందేలు</string>
+    <string name="ui_avatar_elephant">ఏనుగు</string>
+    <string name="ui_avatar_parrot">చిలుక</string>
+    <string name="ui_avatar_dolphin">డాల్ఫిన్</string>
 </resources>

@@ -33,4 +33,12 @@
     <string name="ui_search_language">زبان تلاش کریں</string>
     <string name="ui_offline_ready">آف لائن تیار</string>
     <string name="ui_no_language_found">کوئی زبان نہیں ملی</string>
+    <string name="ui_avatar_lion">شیر</string>
+    <string name="ui_avatar_tiger">چیتا</string>
+    <string name="ui_avatar_panda">پانڈا</string>
+    <string name="ui_avatar_fox">لومڑی</string>
+    <string name="ui_avatar_rabbit">خرگوش</string>
+    <string name="ui_avatar_elephant">ہاتھی</string>
+    <string name="ui_avatar_parrot">طوطا</string>
+    <string name="ui_avatar_dolphin">ڈولفن</string>
 </resources>

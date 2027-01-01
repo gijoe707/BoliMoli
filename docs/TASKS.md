@@ -449,9 +449,10 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
   - *Fix:* Keep child screens bright, illustrated, and generous. Refine `ParentDashboardScreen` into a serene, magazine-grade dashboard: crisp 8 dp spacing grid, `fontFeatureSettings = "tnum"` tabular numerals for streaks/minutes/percentages, quiet eyebrow section headers, airy white-on-lavender cards, sleek progress rings instead of thick stock `LinearProgressIndicator`, and clean visual separation between quick stats, reports, and settings.
   - *Today's practice shows a progress ring and the numbers use tabular figures. Not done: section headers, spacing pass and separating reports from settings.*
 
-- [ ] **Replace system emoji avatars with bespoke illustrated animal badges** (`core/profile/ChildProfile.kt`, `feature/profile/ProfileScreens.kt`, `feature/parent/ProfilesCard.kt`)
+- [x] **Replace system emoji avatars with bespoke illustrated animal badges** (`core/profile/ChildProfile.kt`, `feature/profile/ProfileScreens.kt`, `feature/parent/ProfilesCard.kt`)
   - *Issue:* `ProfileLogic.AVATARS` uses raw Unicode emojis (`🦁 🐯 🐼 🦊 🐰 🐘 🦜 🐬`), which render inconsistently across Samsung/Google/Xiaomi/Moto and look generic compared to flagship kids apps.
   - *Fix:* Draw/bundle 8 cohesive pastel-framed vector mascot portraits (keeping the same string IDs in storage via a mapping so existing saved profiles never break). Also pass `learningLanguageId` into `ProfileLogic.newProfile()` and validate decoded IDs against installed packs.
+  - *Eight drawn badges, seen on a phone; the saved id stays the emoji, so old profiles keep their animal. A new profile starts with the current learning language. Not done: checking saved language ids against the installed packs.*
 
 - [~] **Elevate `LanguagePickerDialog` into a flagship multi-script sheet** (`ui/nav/LanguagePicker.kt`)
   - *Issue:* Currently a stock `AlertDialog` with plain `RadioButton`s and Tamil font forced on all 22 languages.

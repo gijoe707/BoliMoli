@@ -18,8 +18,8 @@ class ProfileStore(context: Context) {
     fun loadProfiles(): List<ChildProfile> =
         ProfileLogic.decode(prefs.getString(KEY_PROFILES, "") ?: "")
 
-    fun createProfile(name: String, avatar: String): ChildProfile {
-        val profile = ProfileLogic.newProfile(name, avatar)
+    fun createProfile(name: String, avatar: String, learningLanguageId: String = "ta"): ChildProfile {
+        val profile = ProfileLogic.newProfile(name, avatar, learningLanguageId)
         val existing = loadProfiles()
         // Progress saved before profiles existed goes to the very first profile, once.
         if (existing.isEmpty() && !prefs.getBoolean(KEY_LEGACY_ADOPTED, false)) {

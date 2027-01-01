@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.ui.nav
 
+import com.openpaperlabs.bolimoli.ui.theme.AvatarBadge
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.openpaperlabs.bolimoli.ui.theme.TryAgainInk
@@ -327,12 +329,14 @@ fun AppDrawerContent(
             )
 
             if (profileName != null) {
-                Text(
-                    text = "${profileAvatar.orEmpty()} $profileName".trim(),
-                    fontSize = 14.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 28.dp, end = 28.dp, bottom = 8.dp)
-                )
+                Row(
+                    modifier = Modifier.padding(start = 28.dp, end = 28.dp, bottom = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    profileAvatar?.let { AvatarBadge(it, 32.dp) }
+                    Text(profileName, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 MenuRow(
                     icon = StopIcon.LearningLanguage,
                     title = stringResource(R.string.ui_learning_language),

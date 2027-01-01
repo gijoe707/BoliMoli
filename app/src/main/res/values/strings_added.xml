@@ -33,4 +33,12 @@
     <string name="ui_search_language">Search languages</string>
     <string name="ui_offline_ready">Offline ready</string>
     <string name="ui_no_language_found">No language found</string>
+    <string name="ui_avatar_lion">Lion</string>
+    <string name="ui_avatar_tiger">Tiger</string>
+    <string name="ui_avatar_panda">Panda</string>
+    <string name="ui_avatar_fox">Fox</string>
+    <string name="ui_avatar_rabbit">Rabbit</string>
+    <string name="ui_avatar_elephant">Elephant</string>
+    <string name="ui_avatar_parrot">Parrot</string>
+    <string name="ui_avatar_dolphin">Dolphin</string>
 </resources>

@@ -76,7 +76,9 @@ class AppStateHolder(val profileStore: ProfileStore, private val context: Contex
     }
 
     fun createProfile(name: String, avatar: String) {
-        profileStore.createProfile(name, avatar)
+        // A sibling added later usually learns what the family is learning now
+        val language = profiles.firstOrNull { it.id == activeProfileId }?.learningLanguageId ?: "ta"
+        profileStore.createProfile(name, avatar, language)
         profiles = profileStore.loadProfiles()
     }
 

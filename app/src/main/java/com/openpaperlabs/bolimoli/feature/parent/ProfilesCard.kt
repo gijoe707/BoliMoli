@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.ui.theme.AvatarBadge
 import com.openpaperlabs.bolimoli.ui.theme.BoliChipIdle
 import com.openpaperlabs.bolimoli.ui.theme.BoliError
 import com.openpaperlabs.bolimoli.ui.theme.BoliNeutralTile
@@ -108,7 +109,7 @@ fun ProfilesCard(
                                 color = BoliPurpleContainer
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
-                                    Text(profile.avatar, fontSize = 24.sp)
+                                    AvatarBadge(profile.avatar, 40.dp)
                                 }
                             }
                             Spacer(modifier = Modifier.width(12.dp))

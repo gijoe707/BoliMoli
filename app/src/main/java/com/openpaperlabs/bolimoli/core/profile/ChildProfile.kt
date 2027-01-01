@@ -33,8 +33,8 @@ object ProfileLogic {
         return if (taken) NameError.DUPLICATE else null
     }
 
-    fun newProfile(name: String, avatar: String): ChildProfile =
-        ChildProfile(id = UUID.randomUUID().toString(), name = name.trim(), avatar = avatar, learningLanguageId = "ta")
+    fun newProfile(name: String, avatar: String, learningLanguageId: String = "ta"): ChildProfile =
+        ChildProfile(id = UUID.randomUUID().toString(), name = name.trim(), avatar = avatar, learningLanguageId = learningLanguageId)
 
     /** At launch the app skips the picker only when there is exactly one profile to pick. */
     fun autoSelectId(profiles: List<ChildProfile>): String? = profiles.singleOrNull()?.id
