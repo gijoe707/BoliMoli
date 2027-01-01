@@ -159,4 +159,7 @@
     <string name="ui_bridge">دوسری زبان میں دیکھیں</string>
     <string name="ui_bridge_in">%s میں</string>
     <string name="ui_bridge_none">اس زبان میں ابھی یہ لفظ نہیں</string>
+    <string name="ui_keep">گھر والوں کے لیے یادگار</string>
+    <string name="ui_keep_hint">بچے کو پڑھتے یا گاتے ریکارڈ کریں (ڈیڑھ منٹ تک) اور اپنوں کو بھیجیں۔</string>
+    <string name="ui_keep_card">آپ کے لیے پڑھا</string>
 </resources>

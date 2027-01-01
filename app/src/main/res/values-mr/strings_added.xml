@@ -159,4 +159,7 @@
     <string name="ui_bridge">दुसऱ्या भाषेत पाहा</string>
     <string name="ui_bridge_in">%s भाषेत</string>
     <string name="ui_bridge_none">त्या भाषेत हा शब्द अजून नाही</string>
+    <string name="ui_keep">घरच्यांसाठी आठवण</string>
+    <string name="ui_keep_hint">मूल वाचताना किंवा गाताना रेकॉर्ड करा (दीड मिनिटापर्यंत) आणि आप्तांना पाठवा.</string>
+    <string name="ui_keep_card">तुमच्यासाठी वाचले</string>
 </resources>

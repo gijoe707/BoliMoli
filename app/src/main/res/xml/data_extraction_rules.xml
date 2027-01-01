@@ -8,6 +8,7 @@
         <exclude domain="file" path="speech_test/" />
         <!-- Cheers recorded by the family: voices stay on this phone -->
         <exclude domain="file" path="family_voice/" />
+        <exclude domain="file" path="keepsakes/" />
     </cloud-backup>
     <device-transfer>
         <!-- Downloaded speech models: large, fetched again from Play -->
@@ -16,5 +17,6 @@
         <exclude domain="file" path="speech_test/" />
         <!-- Cheers recorded by the family: voices stay on this phone -->
         <exclude domain="file" path="family_voice/" />
+        <exclude domain="file" path="keepsakes/" />
     </device-transfer>
 </data-extraction-rules>

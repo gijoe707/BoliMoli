@@ -159,4 +159,7 @@
     <string name="ui_bridge">আন ভাষাত চাওক</string>
     <string name="ui_bridge_in">%s ভাষাত</string>
     <string name="ui_bridge_none">সেই ভাষাত এতিয়াও এই শব্দ নাই</string>
+    <string name="ui_keep">পৰিয়ালৰ বাবে স্মৃতি</string>
+    <string name="ui_keep_hint">শিশুৱে পঢ়া বা গোৱা ৰেকৰ্ড কৰক (ডেৰ মিনিটলৈ) আৰু আপোনজনলৈ পঠিয়াওক।</string>
+    <string name="ui_keep_card">আপোনাৰ বাবে পঢ়া</string>
 </resources>

@@ -216,6 +216,8 @@ fun ParentDashboardScreen(
 
                 FamilyVoiceCard()
 
+                KeepsakeCard(profileName)
+
                 BedtimeCard()
 
                 KidsButton(

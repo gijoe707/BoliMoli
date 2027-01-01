@@ -159,4 +159,7 @@
     <string name="ui_bridge">See it in another language</string>
     <string name="ui_bridge_in">In %s</string>
     <string name="ui_bridge_none">That language has no word for this yet</string>
+    <string name="ui_keep">Keepsake for family</string>
+    <string name="ui_keep_hint">Record your child reading or singing, up to a minute and a half, and send it to someone you love.</string>
+    <string name="ui_keep_card">reading for you</string>
 </resources>
