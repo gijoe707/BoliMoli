@@ -466,8 +466,9 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
 - [ ] **Cohesive bespoke illustrations & icon set**
   - *Fix:* Replace remaining emojis and mismatched Material icons with a single-style rounded duotone vector family (consistent 2 dp stroke caps and palette). Design warm illustrated empty states (no practice yet, no stories finished, offline download waiting) and custom land emblem badges on `LearningPathScreen`.
 
-- [ ] **Purposeful micro-interactions & tactile audio signature**
+- [~] **Purposeful micro-interactions & tactile audio signature**
   - *Fix:* Add crisp spring-animated transitions between lesson steps, soft tile pop-in on letter grids, animated star fill with gentle sparkle, and optional soft marimba/kalimba SFX (soft tap, warm rising chime on success, gentle woodblock on retry, joyful chord on lesson finish)—routed through one `BoliSoundFx` helper respecting the mute setting.
+  - *Lesson steps slide in and finish stars pop one after another (off when motion is off); sound effects existed. Not done: letter tile pop-in and sparkle. Not seen on a phone.*
 
 - [~] **Graceful loading & download progress polish** (`feature/curriculum/LanguageLoading.kt`, `feature/speech/SpeechSetting.kt`)
   - *Fix:* Replace plain sky/spinner waits and abrupt `LinearProgressIndicator` updates with soft pulsing skeleton cards, animated progress ring/bar (`animateFloatAsState`), MB downloaded/remaining readout, and clear Cancel/Retry pills.

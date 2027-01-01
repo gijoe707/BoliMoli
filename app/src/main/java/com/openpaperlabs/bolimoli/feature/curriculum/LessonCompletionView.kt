@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.ui.theme.popIn
 import androidx.compose.runtime.LaunchedEffect
 import com.openpaperlabs.bolimoli.core.audio.BoliSoundFx
 import androidx.compose.ui.res.stringResource
@@ -69,7 +70,7 @@ fun LessonCompletionView(
 
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 repeat(3) { index ->
-                    KidsStarCoin(filled = index < starsGained)
+                    KidsStarCoin(filled = index < starsGained, modifier = Modifier.popIn(200L * index))
                 }
             }
             Spacer(modifier = Modifier.height(8.dp))

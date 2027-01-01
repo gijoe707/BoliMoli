@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.ui.theme.slideInOn
 import com.openpaperlabs.bolimoli.core.audio.BoliSoundFx
 import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
 import com.openpaperlabs.bolimoli.ui.nav.LocalHasVoice
@@ -163,6 +164,7 @@ fun LessonScreen(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
+                .slideInOn(currentIndex)
         ) {
             when (currentExercise.type) {
                 ExerciseType.PRECURSOR_HEAR_SOUND -> {
