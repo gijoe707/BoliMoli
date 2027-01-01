@@ -209,7 +209,8 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 - [~] Text styles: many screens still set their own text size
 - [~] Drawer, dialogs and language picker in the app's own style
   - *Drawer, menus and dialogs now take the app's surface colours from the theme. Their layout is unchanged; not seen on a phone.*
-- [ ] Section ribbons on the letter pages
+- [x] Section ribbons on the letter pages
+  - *Section titles on the letter pages sit on a ribbon. Not seen on a phone.*
 - [x] Icon next to green and yellow words, so colour is not the only sign
   - *A tick on green words, a retry arrow on yellow ones.*
 - [x] Kili and confetti should follow the phone's reduced-motion setting

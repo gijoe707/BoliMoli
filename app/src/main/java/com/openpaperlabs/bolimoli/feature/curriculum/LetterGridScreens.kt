@@ -1,5 +1,8 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurpleContainer
+import androidx.compose.material3.Surface
+import androidx.compose.foundation.shape.GenericShape
 import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
 import com.openpaperlabs.bolimoli.ui.nav.InterfaceDirection
 import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
@@ -229,10 +232,14 @@ private fun GridPage(
 @Composable
 private fun SectionLabel(title: String, subtitle: String) {
     Column(modifier = Modifier.padding(top = 6.dp)) {
-        Text(
-            text = title,
-            style = BoliText.tamilTitle
-        )
+        // The title on a ribbon, so that a new group of letters is seen while scrolling
+        Surface(shape = RibbonShape, color = BoliPurpleContainer) {
+            Text(
+                text = title,
+                style = BoliText.tamilTitle,
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp)
+            )
+        }
         InterfaceDirection {
             Text(
                 text = subtitle,
@@ -240,6 +247,17 @@ private fun SectionLabel(title: String, subtitle: String) {
             )
         }
     }
+}
+
+/** A band with a notch cut into each end. It looks the same from either side, so it needs no right-to-left form. */
+private val RibbonShape = GenericShape { size, _ ->
+    val notch = size.height / 4f
+    lineTo(size.width, 0f)
+    lineTo(size.width - notch, size.height / 2f)
+    lineTo(size.width, size.height)
+    lineTo(0f, size.height)
+    lineTo(notch, size.height / 2f)
+    close()
 }
 
 @Composable
