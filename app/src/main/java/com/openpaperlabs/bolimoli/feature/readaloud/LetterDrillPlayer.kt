@@ -102,7 +102,7 @@ fun LetterDrillPlayer(
     modifier: Modifier = Modifier,
     finishLabel: String? = null,
     finishSubtitle: String? = null,
-    speechLocale: String = "ta-IN",
+    speechLocale: String,
     /** Called with the stars earned when the last letter is read. */
     onStarsEarned: ((Int) -> Unit)? = null
 ) {

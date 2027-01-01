@@ -77,7 +77,7 @@ private const val WORDS_PER_ROW = 6
 fun TamilReadingPracticeScreen(
     pack: TamilReadingPracticePack,
     usesTamilFont: Boolean = true,
-    speechLocale: String = "ta-IN",
+    speechLocale: String,
     modifier: Modifier = Modifier,
     progress: ProgressState = ProgressState(),
     onStarsEarned: (key: String, stars: Int) -> Unit = { _, _ -> }

@@ -79,7 +79,6 @@ import com.openpaperlabs.bolimoli.core.speech.SpeechState
 import com.openpaperlabs.bolimoli.core.text.TamilLetterType
 import com.openpaperlabs.bolimoli.core.text.LetterSplitter
 import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
-import com.openpaperlabs.bolimoli.core.text.TamilTransliteration
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
 
 enum class ReviewMode {
@@ -131,9 +130,7 @@ fun LetterSoundReviewDialog(
     val passedLetters = remember { mutableStateListOf<String>() }
 
     val currentLetter = distinctLetters[currentIndex.coerceIn(0, distinctLetters.lastIndex)]
-    val currentTransliteration = remember(currentLetter) {
-        TamilTransliteration.transliterateGrapheme(currentLetter)
-    }
+    val currentTransliteration = remember(currentLetter, curriculum) { curriculum.transliterationOf(currentLetter) }
 
     var isListening by remember { mutableStateOf(false) }
     var speechStatusText by remember { mutableStateOf(context.getString(R.string.ui_tap_mic_say, currentLetter)) }
@@ -539,7 +536,7 @@ fun LetterSoundReviewDialog(
                             ) {
                                 itemsIndexed(distinctLetters) { idx, letter ->
                                     val isPassed = passedLetters.contains(letter)
-                                    val translit = remember(letter) { TamilTransliteration.transliterateGrapheme(letter) }
+                                    val translit = remember(letter, curriculum) { curriculum.transliterationOf(letter) }
 
                                     Card(
                                         modifier = Modifier

@@ -66,7 +66,7 @@ fun ReadAloudScreen(
     stories: List<ReadAloudStory>,
     /** The stories have a title and a summary for the interface language (only the built-in Tamil ones do). */
     hasEnglishText: Boolean,
-    speechLocale: String = "ta-IN",
+    speechLocale: String,
     progress: ProgressState = ProgressState(),
     /** The story the saved position and stats belong to. */
     resumeStoryId: String? = null,

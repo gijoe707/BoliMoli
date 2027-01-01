@@ -112,7 +112,7 @@ fun VocabularySpeechScreen(
     onActivityCompleted: (categoryId: String, stars: Int) -> Unit = { _, _ -> },
     onWordSpoken: (categoryId: String, word: String, heardByMicrophone: Boolean) -> Unit = { _, _, _ -> },
     progress: ProgressState = ProgressState(),
-    speechLocale: String = "ta-IN",
+    speechLocale: String,
     content: LanguageContent,
     modifier: Modifier = Modifier
 ) {

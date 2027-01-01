@@ -47,9 +47,9 @@ import com.openpaperlabs.bolimoli.feature.tracing.TracingCanvas
 @Composable
 fun LessonScreen(
     unitId: String,
-    speechLocale: String = "ta-IN",
-    speechCarrier: String? = "இ",
-    speechVirama: String? = "\u0BCD",
+    speechLocale: String,
+    speechCarrier: String?,
+    speechVirama: String?,
     onCloseLesson: () -> Unit,
     /** Called once, as soon as the last exercise is finished, so the result is saved even if the child leaves from the menu. */
     onLessonCompleted: (starsEarned: Int, usedSelfCheck: Boolean, correct: Int, wrong: Int) -> Unit,

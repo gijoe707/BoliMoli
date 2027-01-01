@@ -5,6 +5,7 @@ import com.openpaperlabs.bolimoli.core.language.PackLessonWord
 import com.openpaperlabs.bolimoli.core.language.PackWord
 import com.openpaperlabs.bolimoli.core.text.LetterSplitter
 import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
+import com.openpaperlabs.bolimoli.core.text.TamilTransliteration
 import java.text.Normalizer
 
 /** The letters and lessons of a language pack. */
@@ -90,6 +91,13 @@ class PackCurriculum(private val pack: LoadedPack) : Curriculum {
             hasVoice = hasVoice
         )
     }
+
+    /** Tamil's table also knows the letters that have no lesson, such as ஜ. */
+    override fun transliterationOf(letter: String): String =
+        if (tamil) TamilTransliteration.transliterateGrapheme(letter)
+        else unitIdForLetter(letter)?.let(byId::get)
+            ?.takeIf { Normalizer.normalize(it.text, Normalizer.Form.NFC) == Normalizer.normalize(letter, Normalizer.Form.NFC) }
+            ?.transliteration.orEmpty()
 
     override fun unitIdForLetter(letter: String): String? {
         val wanted = Normalizer.normalize(letter.trim(), Normalizer.Form.NFC)

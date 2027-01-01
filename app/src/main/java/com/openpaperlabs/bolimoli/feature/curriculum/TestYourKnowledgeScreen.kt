@@ -93,7 +93,7 @@ fun TestYourKnowledgeScreen(
     onBack: () -> Unit,
     /** [finished] is false for the score saved after each word, true once the whole test is done. */
     onActivityCompleted: (stars: Int, finished: Boolean) -> Unit = { _, _ -> },
-    speechLocale: String = "ta-IN",
+    speechLocale: String,
     content: LanguageContent,
     modifier: Modifier = Modifier
 ) {

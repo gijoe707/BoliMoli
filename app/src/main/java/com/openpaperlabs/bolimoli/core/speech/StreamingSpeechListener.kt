@@ -30,7 +30,7 @@ import android.util.Log
 class StreamingSpeechListener(
     private val context: Context,
     private val callbacks: Callbacks,
-    private val localeTag: String = "ta-IN"
+    private val localeTag: String
 ) {
     interface Callbacks {
         /** A new transcript begins (new session, or new segment): words of earlier transcripts are not repeated. */

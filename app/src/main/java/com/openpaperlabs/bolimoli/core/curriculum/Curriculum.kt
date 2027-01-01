@@ -19,6 +19,13 @@ interface Curriculum {
 
     fun unit(unitId: String): PhonicsUnit? = units.firstOrNull { it.id == unitId }
 
+    /** A letter's sound in Latin letters, or "" where the pack does not say. */
+    fun transliterationOf(letter: String): String
+
+    /** The sound of a word given as its letters, or "" when any of them is unknown. */
+    fun transliterationOf(letters: List<String>): String =
+        letters.map { transliterationOf(it) }.takeIf { all -> all.none { it.isBlank() } }?.joinToString("").orEmpty()
+
     /** The lesson that teaches a letter as it stands in a text, or null. */
     fun unitIdForLetter(letter: String): String?
 

@@ -68,7 +68,7 @@ fun CustomTextReaderScreen(
     onReadingTextChange: (String?) -> Unit = {},
     readingPosition: Int = 0,
     onReadingPositionChange: (Int) -> Unit = {},
-    speechLocale: String = "ta-IN",
+    speechLocale: String,
     readingStats: ReadingStats = ReadingStats(),
     onReadingStatsChange: (ReadingStats) -> Unit = {},
     progress: ProgressState = ProgressState(),

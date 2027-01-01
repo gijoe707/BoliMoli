@@ -52,7 +52,7 @@ class LetterDrillController(
     private val audio: AppAudioEngine,
     val letters: List<String>,
     curriculum: Curriculum,
-    localeTag: String = "ta-IN"
+    localeTag: String
 ) : StreamingSpeechListener.Callbacks {
 
     /** The curriculum unit of every letter. A letter without a lesson, such as a rare joined one, is heard as it stands. */

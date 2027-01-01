@@ -41,7 +41,7 @@ sealed interface SpeechState {
 class SpeechRecognizerEngine(
     private val context: Context,
     private val isolatedSound: Boolean = false,
-    private val localeTag: String = "ta-IN",
+    private val localeTag: String,
     private val biasingStrings: List<String> = emptyList(),
     private val onStateChanged: (SpeechState) -> Unit
 ) : RecognitionListener {

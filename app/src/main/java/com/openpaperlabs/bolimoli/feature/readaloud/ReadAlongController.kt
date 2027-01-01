@@ -48,7 +48,7 @@ class ReadAlongController(
     private val onPositionChanged: ((Int) -> Unit)? = null,
     /** Reading drill (made-up letter combinations): words are judged without their pulli and the recognizer is biased. */
     private val drillMode: Boolean = false,
-    localeTag: String = "ta-IN",
+    localeTag: String,
     initialStats: ReadingStats = ReadingStats(),
     private val onStatsChanged: ((ReadingStats) -> Unit)? = null,
     /** Songs: see [ReadAlongTracker]. */

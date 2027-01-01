@@ -91,7 +91,6 @@ import androidx.lifecycle.LifecycleOwner
 import com.openpaperlabs.bolimoli.core.audio.AppAudioEngine
 import com.openpaperlabs.bolimoli.core.text.TamilSyllableSegmenter
 import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
-import com.openpaperlabs.bolimoli.core.text.TamilTransliteration
 import com.openpaperlabs.bolimoli.feature.mascot.KiliCheer
 import com.openpaperlabs.bolimoli.feature.mascot.KiliHelperRow
 import kotlinx.coroutines.delay
@@ -138,7 +137,7 @@ fun ReadAlongPlayer(
     onPositionChanged: ((Int) -> Unit)? = null,
     /** Reading drill: made-up words (see [ReadAlongController]). */
     drillMode: Boolean = false,
-    speechLocale: String = "ta-IN",
+    speechLocale: String,
     initialStats: ReadingStats = ReadingStats(),
     onStatsChanged: ((ReadingStats) -> Unit)? = null,
     /** Set for stories: called with the stars earned when the last word is read. */
@@ -463,7 +462,7 @@ private fun WordBreakdownDialog(
     val curriculum = LocalCurriculum.current
     val graphemes = remember(state.word) { TamilTextSegmenter.segmentGraphemes(state.word) }
     val syllables = remember(state.word) { TamilSyllableSegmenter.segmentSyllables(state.word) }
-    val transliteration = remember(graphemes) { TamilTransliteration.transliterateWord(graphemes) }
+    val transliteration = remember(graphemes, curriculum) { curriculum.transliterationOf(graphemes.map { it.text }) }
 
     Dialog(onDismissRequest = onDismiss) {
         KidsStage(
