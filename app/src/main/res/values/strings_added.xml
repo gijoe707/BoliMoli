@@ -30,4 +30,7 @@
     <string name="ui_prompt_missing">Which letter is missing? %s</string>
     <string name="ui_prompt_first_sound">Which letter does the word start with?</string>
     <string name="ui_prompt_picture">Which word matches the picture?</string>
+    <string name="ui_search_language">Search languages</string>
+    <string name="ui_offline_ready">Offline ready</string>
+    <string name="ui_no_language_found">No language found</string>
 </resources>

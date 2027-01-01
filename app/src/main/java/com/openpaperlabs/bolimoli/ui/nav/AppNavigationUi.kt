@@ -400,7 +400,8 @@ fun AppDrawerContent(
             onSelect = {
                 showLearningLanguageDialog = false
                 onLearningLanguageChange(it)
-            }
+            },
+            showOffline = true
         )
     }
 

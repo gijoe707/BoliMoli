@@ -140,7 +140,8 @@ fun ParentLanguageCards(
                 title = stringResource(R.string.ui_learning_language),
                 selectedTag = LocalLearningLanguageId.current,
                 options = remember { learningLanguageOptions() },
-                onSelect = onLearningLanguageChange
+                onSelect = onLearningLanguageChange,
+                showOffline = true
             )
             val speechLocale = LanguageRegistry.get(LocalLearningLanguageId.current).speech.sttLocale
             SpeechSetting(speechLocale)

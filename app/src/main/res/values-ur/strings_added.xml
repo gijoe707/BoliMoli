@@ -30,4 +30,7 @@
     <string name="ui_prompt_missing">کون سا حرف غائب ہے؟ %s</string>
     <string name="ui_prompt_first_sound">لفظ کس حرف سے شروع ہوتا ہے؟</string>
     <string name="ui_prompt_picture">تصویر سے کون سا لفظ ملتا ہے؟</string>
+    <string name="ui_search_language">زبان تلاش کریں</string>
+    <string name="ui_offline_ready">آف لائن تیار</string>
+    <string name="ui_no_language_found">کوئی زبان نہیں ملی</string>
 </resources>

@@ -451,9 +451,10 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
   - *Issue:* `ProfileLogic.AVATARS` uses raw Unicode emojis (`🦁 🐯 🐼 🦊 🐰 🐘 🦜 🐬`), which render inconsistently across Samsung/Google/Xiaomi/Moto and look generic compared to flagship kids apps.
   - *Fix:* Draw/bundle 8 cohesive pastel-framed vector mascot portraits (keeping the same string IDs in storage via a mapping so existing saved profiles never break). Also pass `learningLanguageId` into `ProfileLogic.newProfile()` and validate decoded IDs against installed packs.
 
-- [ ] **Elevate `LanguagePickerDialog` into a flagship multi-script sheet** (`ui/nav/LanguagePicker.kt`)
+- [~] **Elevate `LanguagePickerDialog` into a flagship multi-script sheet** (`ui/nav/LanguagePicker.kt`)
   - *Issue:* Currently a stock `AlertDialog` with plain `RadioButton`s and Tamil font forced on all 22 languages.
   - *Fix:* Redesign as a rounded modal bottom sheet with instant search/filter across native & English names, small "Offline ready" badge pills for installed speech packs, script-appropriate fonts, RTL alignment for Urdu/Kashmiri/Sindhi, and crisp selected check cards.
+  - *Searchable bottom sheet with check cards and an 'Offline ready' pill, app typeface instead of the Tamil one. Unit-tested; not yet seen on a phone. Right-to-left alignment of names not checked.*
 
 - [ ] **Upgrade `SkyScene` depth & subtle ambient life** (`ui/theme/SkyScene.kt`)
   - *Fix:* Add 3-plane atmospheric hill perspective fading toward horizon haze, warm radial sun halo, gently drifting clouds (gated by `LocalMotionEnabled.current`), and delicate land-themed foreground foliage/lanterns.

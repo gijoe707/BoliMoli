@@ -30,4 +30,7 @@
     <string name="ui_prompt_missing">ఏ అక్షరం లేదు? %s</string>
     <string name="ui_prompt_first_sound">పదం ఏ అక్షరంతో మొదలవుతుంది?</string>
     <string name="ui_prompt_picture">బొమ్మకు సరిపోయే పదం ఏది?</string>
+    <string name="ui_search_language">భాషను వెతకండి</string>
+    <string name="ui_offline_ready">ఆఫ్‌లైన్‌లో సిద్ధం</string>
+    <string name="ui_no_language_found">ఏ భాషా దొరకలేదు</string>
 </resources>

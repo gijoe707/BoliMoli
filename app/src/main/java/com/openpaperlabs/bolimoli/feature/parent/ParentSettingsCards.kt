@@ -168,7 +168,8 @@ internal fun ParentLanguageChoice(
     title: String,
     selectedTag: String,
     options: List<InterfaceLanguageOption>,
-    onSelect: (String) -> Unit
+    onSelect: (String) -> Unit,
+    showOffline: Boolean = false
 ) {
     var choosing by remember { mutableStateOf(false) }
     val selected = options.firstOrNull { it.tag == selectedTag } ?: options.firstOrNull() ?: return
@@ -201,7 +202,8 @@ internal fun ParentLanguageChoice(
             onSelect = {
                 choosing = false
                 onSelect(it)
-            }
+            },
+            showOffline = showOffline
         )
     }
 }

@@ -30,4 +30,7 @@
     <string name="ui_prompt_missing">कुन अक्षर हरायो? %s</string>
     <string name="ui_prompt_first_sound">शब्द कुन अक्षरबाट सुरु हुन्छ?</string>
     <string name="ui_prompt_picture">चित्रसँग कुन शब्द मिल्छ?</string>
+    <string name="ui_search_language">भाषा खोज्नुहोस्</string>
+    <string name="ui_offline_ready">अफलाइन तयार</string>
+    <string name="ui_no_language_found">कुनै भाषा भेटिएन</string>
 </resources>

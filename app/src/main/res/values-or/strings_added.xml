@@ -30,4 +30,7 @@
     <string name="ui_prompt_missing">କେଉଁ ଅକ୍ଷରଟି ନାହିଁ? %s</string>
     <string name="ui_prompt_first_sound">ଶବ୍ଦଟି କେଉଁ ଅକ୍ଷରରୁ ଆରମ୍ଭ ହୁଏ?</string>
     <string name="ui_prompt_picture">ଚିତ୍ର ସହିତ କେଉଁ ଶବ୍ଦ ମିଳୁଛି?</string>
+    <string name="ui_search_language">ଭାଷା ଖୋଜନ୍ତୁ</string>
+    <string name="ui_offline_ready">ଅଫଲାଇନ୍ ପ୍ରସ୍ତୁତ</string>
+    <string name="ui_no_language_found">କୌଣସି ଭାଷା ମିଳିଲା ନାହିଁ</string>
 </resources>
