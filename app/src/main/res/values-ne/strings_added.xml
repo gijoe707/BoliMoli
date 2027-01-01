@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts added after the first release. Translations are drafts until a native speaker has checked them. -->
+<resources>
+    <string name="ui_text_shortened">पहिलो %1$d अक्षर मात्र राखियो।</string>
+</resources>

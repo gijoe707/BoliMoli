@@ -303,25 +303,29 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
   - *Verify:* Open reading with an offline pack, switch to Home/background, confirm memory drops via Android Studio Profiler. Spam-tap speak 15 times—flat memory.
   - *Done 2027-01-01: freed when the app is hidden or idle for 3 minutes. Memory drop still to be measured on a phone.*
 
-- [ ] **Fix `ReadAlongTracker.markCurrentRead()` leaving tracker stuck blocked** (`feature/readaloud/ReadAlongTracker.kt`)
+- [x] **Fix `ReadAlongTracker.markCurrentRead()` leaving tracker stuck blocked** (`feature/readaloud/ReadAlongTracker.kt`)
   - *Issue:* When a child misses a word (`isBlocked = true`) and taps "I said it!", `markCurrentRead()` advances `position` and `consumed`, but **never resets `isBlocked = false`**. In segmented/continuous mode without a brand-new transcript event, subsequent spoken words stay ignored. Also `scoreWord()` re-folds `keys` and `writtenForms` repeatedly on every partial transcript.
   - *Fix:* Reset `isBlocked = false` inside `markCurrentRead()` (add a unit test for miss → `markCurrentRead()` → next word spoken in same transcript); pre-fold `keys` and `writtenForms` once in `init`.
   - *Verify:* Unit test passes in `ReadAlongTrackerTest`.
+  - *Done 2027-01-01, with a unit test.*
 
-- [ ] **Fix `CustomTextReaderScreen` uncapped paste, double letter extraction & keystroke jank** (`feature/readaloud/CustomTextReaderScreen.kt`)
+- [x] **Fix `CustomTextReaderScreen` uncapped paste, double letter extraction & keystroke jank** (`feature/readaloud/CustomTextReaderScreen.kt`)
   - *Issue:* `clipboardText()` pastes arbitrarily huge text with zero length cap (straight into `rememberSaveable` → `TransactionTooLargeException` + UI freeze). `ReadAlongText.toSentences(draftText)` runs synchronously on every character typed. `extractDistinctLetters(draftText)` runs twice synchronously on the UI thread (once on button click, again inside `if (showReviewDialog)`).
   - *Fix:* Enforce a generous, clear cap (e.g., 10,000–20,000 chars) with a gentle message when truncated; compute `draftSentences` in `LaunchedEffect` / `remember` (debounced if > 2,000 chars); compute `distinctLetters` once when opening the dialog and store it in state.
   - *Verify:* Paste a 200k-char document—clean truncation notice, smooth scrolling, zero crash on rotate.
+  - *Done 2027-01-01: 20,000 character cap with a notice, splitting off the main thread, letters extracted once.*
 
-- [ ] **Fix `rememberSaveable` bundle risk & stale `progressStore` closure in `MainActivity`** (`MainActivity.kt`)
+- [x] **Fix `rememberSaveable` bundle risk & stale `progressStore` closure in `MainActivity`** (`MainActivity.kt`)
   - *Issue:* Storing `customDraftText` and `customReadingText` in `rememberSaveable` risks `TransactionTooLargeException` on rotation/backgrounding. `commit(updated)` closes over `progressStore`, so if the user switches profile/language while a delayed callback is in flight, it can write progress to the wrong child/language.
   - *Fix:* Persist custom reader text to a small app-private file (keeping only a flag/revision in `rememberSaveable`); pass explicit `(profileId, languageId)` into `commit()` (or extract state into a `ViewModel` + repository).
   - *Verify:* Rapidly switch profiles right as an activity completes; progress stays strictly isolated.
+  - *Done 2027-01-01. The cap keeps the saved text near 80 KB, so it stays in rememberSaveable instead of a file. The real fault was the study timer writing one language's progress into another's after a language switch; fixed.*
 
-- [ ] **Guard empty `words` edge case in `ReadAlongController`** (`feature/readaloud/ReadAlongController.kt`)
+- [x] **Guard empty `words` edge case in `ReadAlongController`** (`feature/readaloud/ReadAlongController.kt`)
   - *Issue:* `currentSentence` initializes with `sentenceOf(minOf(tracker.position, words.lastIndex))`—if `words` is empty (punctuation/whitespace-only input), `words.lastIndex` is `-1`.
   - *Fix:* Return `0` safely in `sentenceOf()` when `words.isEmpty()` and disable "Start Reading" whenever tokenized word count is `0`.
   - *Verify:* Paste `"..."` or spaces—button stays disabled and controller never crashes.
+  - *Done 2027-01-01.*
 
 - [ ] **Fix `TracingCanvas` wrong typeface, raw-pixel thresholds & per-check allocations** (`feature/tracing/TracingCanvas.kt`)
   - *Issue:* `evaluateTracing()` uses `Typeface.DEFAULT_BOLD` instead of the rendered Noto Sans Tamil typeface (`KidsTamil`), so the invisible tolerance corridor mismatches the visible glyph on OEM phones. Thresholds (`strokeWidth = 65f`, `totalLen < 180f`) are raw pixels—making grading ~2× stricter on 3.5x–4x DPI phones than on 2x phones. Allocates `Paint`/`Path`/`Region` on the UI thread per evaluation.

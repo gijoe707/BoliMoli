@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts added after the first release. Translations are drafts until a native speaker has checked them. -->
+<resources>
+    <string name="ui_text_shortened">మొదటి %1$d అక్షరాలు మాత్రమే ఉంచబడ్డాయి.</string>
+</resources>

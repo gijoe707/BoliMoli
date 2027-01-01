@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts added after the first release. Translations are drafts until a native speaker has checked them. -->
+<resources>
+    <string name="ui_text_shortened">முதல் %1$d எழுத்துகள் மட்டுமே வைக்கப்பட்டன.</string>
+</resources>

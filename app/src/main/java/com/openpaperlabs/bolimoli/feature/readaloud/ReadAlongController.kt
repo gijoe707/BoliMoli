@@ -284,6 +284,7 @@ class ReadAlongController(
     }
 
     private fun sentenceOf(word: Int): Int {
+        if (words.isEmpty()) return 0
         var s = starts.lastIndex
         while (s > 0 && starts[s] > word) s--
         return s

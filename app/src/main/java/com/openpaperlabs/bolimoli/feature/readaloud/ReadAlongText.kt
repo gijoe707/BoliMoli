@@ -23,6 +23,17 @@ object ReadAlongText {
     private val SOFT_BREAK_END = Regex("[,;:،؛]$")
     private val WHITESPACE = Regex("\\s+")
 
+    /** The longest text that can be pasted. Far more than a child reads at once; a whole book would stall the screen. */
+    const val MAX_TEXT_CHARS = 20_000
+
+    /** [text] cut to [MAX_TEXT_CHARS], at the last space before the limit where there is one nearby. */
+    fun limit(text: String): String {
+        if (text.length <= MAX_TEXT_CHARS) return text
+        var end = text.lastIndexOf(' ', MAX_TEXT_CHARS).takeIf { it > MAX_TEXT_CHARS - 100 } ?: MAX_TEXT_CHARS
+        if (Character.isHighSurrogate(text[end - 1])) end--
+        return text.substring(0, end)
+    }
+
     fun toSentences(text: String): List<ReadAloudSentence> {
         val out = ArrayList<ReadAloudSentence>()
         for (line in text.lines()) {

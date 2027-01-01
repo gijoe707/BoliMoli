@@ -77,6 +77,7 @@ import com.openpaperlabs.bolimoli.core.audio.AppAudioEngine
 import com.openpaperlabs.bolimoli.core.speech.SpeechRecognizerEngine
 import com.openpaperlabs.bolimoli.core.speech.SpeechState
 import com.openpaperlabs.bolimoli.core.text.TamilLetterType
+import com.openpaperlabs.bolimoli.core.text.LetterSplitter
 import com.openpaperlabs.bolimoli.core.text.TamilTextSegmenter
 import com.openpaperlabs.bolimoli.core.text.TamilTransliteration
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
@@ -91,11 +92,15 @@ enum class ReviewMode {
  */
 fun extractDistinctLetters(text: String): List<String> {
     if (text.isBlank()) return emptyList()
-    val graphemes = TamilTextSegmenter.segmentGraphemes(text)
-    return graphemes
-        .filter { it.text.isNotBlank() && (it.type != TamilLetterType.OTHER || isOwnLetter(it.text)) }
-        .map { it.text.trim() }
-        .distinct()
+    val tamil = text.any { it in '\u0B80'..'\u0BFF' }
+    val letters = if (tamil) {
+        TamilTextSegmenter.segmentGraphemes(text)
+            .filter { it.type != TamilLetterType.OTHER || isOwnLetter(it.text) }
+            .map { it.text }
+    } else {
+        LetterSplitter.split(text).filter(::isOwnLetter)
+    }
+    return letters.map { it.trim() }.filter { it.isNotEmpty() }.distinct()
 }
 
 private fun isOwnLetter(text: String): Boolean =

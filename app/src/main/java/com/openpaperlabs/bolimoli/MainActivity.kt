@@ -26,7 +26,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -337,12 +336,11 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
     }
 
     // Real time spent in lessons: counted from opening a lesson until leaving it
-    // The timer's onDispose runs long after it was set up, so it must read the LATEST progress,
-    // otherwise it would overwrite stars saved in the meantime with an old copy.
-    val latestProgress by rememberUpdatedState(progress)
+    // The timer's onDispose runs long after it was set up. Its `progress` is the state of the child and language the
+    // time was spent with, at its latest value, so it neither overwrites newer stars nor lands in another's file.
     val screenForTimer = currentScreen
     val unitForTimer = activeUnitId // Next / Random switch lessons without leaving the lesson screen
-    DisposableEffect(screenForTimer, unitForTimer) {
+    DisposableEffect(screenForTimer, unitForTimer, progressStore) {
         val startedAt = SystemClock.elapsedRealtime()
         onDispose {
             if (screenForTimer == AppScreen.LESSON ||
@@ -355,7 +353,7 @@ fun TamilPhonicsApp(backgroundMusic: BackgroundMusicPlayer? = null) {
                 screenForTimer == AppScreen.TAMIL_READING_PRACTICE
             ) {
                 val seconds = ((SystemClock.elapsedRealtime() - startedAt) / 1000).toInt()
-                commit(ProgressLogic.addStudySeconds(latestProgress, seconds, ProgressLogic.today()))
+                commit(ProgressLogic.addStudySeconds(progress, seconds, ProgressLogic.today()))
             }
         }
     }

@@ -98,6 +98,7 @@ class ReadAlongTracker(
         val index = position
         status[index] = WordStatus.CORRECT
         position = index + 1
+        isBlocked = false // the wrong word is dealt with; listen to what comes after it
         skipUnreadable()
         // Whatever is already in the running transcript belongs to the words before this one.
         consumed = maxOf(consumed, seenTokens)
@@ -279,16 +280,20 @@ class ReadAlongTracker(
      * middle of the word ([wordDone] false) only identical letters fit; afterwards close is good enough.
      */
     private fun score(spoken: String, target: String, wordDone: Boolean): Float {
-        var s = WordMatching.fold(WordMatching.key(spoken))
-        var t = WordMatching.fold(WordMatching.key(target))
-        if (ignorePulli) {
-            s = WordMatching.withoutPulli(s)
-            t = WordMatching.withoutPulli(t)
-        }
+        val s = prepared(spoken)
+        val t = prepared(target)
         if (s.isEmpty() || t.isEmpty()) return -1f
         if (!wordDone) return if (s == t) 1f else -1f
         val similarity = WordMatching.similarity(s, t)
         return if (similarity >= tolerance) similarity else -1f
+    }
+
+    /** Words as they are compared. Kept, because every partial transcript compares the same words again. */
+    private val preparedWords = HashMap<String, String>()
+
+    private fun prepared(word: String): String = preparedWords.getOrPut(word) {
+        val folded = WordMatching.fold(WordMatching.key(word))
+        if (ignorePulli) WordMatching.withoutPulli(folded) else folded
     }
 
     /** First readable word at or after [from]; [size] when there is none. */

@@ -35,6 +35,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -71,9 +75,20 @@ fun CustomTextReaderScreen(
     onTextCompleted: (key: String, stars: Int) -> Unit = { _, _ -> }
 ) {
     val context = LocalContext.current
-    var showReviewDialog by remember { mutableStateOf(false) }
+    // The letters of the text, worked out once when reading is about to start; null while no dialog is open
+    var reviewLetters by remember { mutableStateOf<List<String>?>(null) }
+    var shortened by remember { mutableStateOf(false) }
+    fun changeDraft(text: String) {
+        shortened = text.length > ReadAlongText.MAX_TEXT_CHARS
+        onDraftTextChange(ReadAlongText.limit(text))
+    }
 
-    val draftSentences = remember(draftText) { ReadAlongText.toSentences(draftText) }
+    // Splitting a long text on every keystroke would make typing stutter
+    var draftSentences by remember { mutableStateOf(emptyList<ReadAloudSentence>()) }
+    LaunchedEffect(draftText) {
+        if (draftText.length > LONG_TEXT_CHARS) delay(TYPING_PAUSE_MS)
+        draftSentences = withContext(Dispatchers.Default) { ReadAlongText.toSentences(draftText) }
+    }
     val readingSentences = remember(readingText) {
         readingText?.let { ReadAlongText.toSentences(it) } ?: emptyList()
     }
@@ -165,7 +180,7 @@ fun CustomTextReaderScreen(
 
                 OutlinedTextField(
                     value = draftText,
-                    onValueChange = onDraftTextChange,
+                    onValueChange = ::changeDraft,
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 220.dp),
@@ -176,6 +191,14 @@ fun CustomTextReaderScreen(
                     colors = kidsFieldColors()
                 )
 
+                if (shortened) {
+                    Text(
+                        text = stringResource(R.string.ui_text_shortened, ReadAlongText.MAX_TEXT_CHARS),
+                        color = BoliTextSecondaryLight,
+                        fontSize = 14.sp
+                    )
+                }
+
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Row(
@@ -184,7 +207,7 @@ fun CustomTextReaderScreen(
                 ) {
                     KidsButton(
                         label = stringResource(R.string.ui_paste),
-                        onClick = { clipboardText(context)?.let { onDraftTextChange(it) } },
+                        onClick = { clipboardText(context)?.let { changeDraft(it) } },
                         modifier = Modifier.weight(1f),
                         container = Color.White,
                         lip = StageLip,
@@ -192,7 +215,7 @@ fun CustomTextReaderScreen(
                     )
                     KidsButton(
                         label = stringResource(R.string.ui_clear),
-                        onClick = { onDraftTextChange("") },
+                        onClick = { changeDraft("") },
                         enabled = draftText.isNotEmpty(),
                         modifier = Modifier.weight(1f),
                         container = Color.White,
@@ -235,7 +258,7 @@ fun CustomTextReaderScreen(
                     onClick = {
                         val distinct = extractDistinctLetters(draftText)
                         if (distinct.isNotEmpty()) {
-                            showReviewDialog = true
+                            reviewLetters = distinct
                         } else {
                             restartScore()
                             onReadingTextChange(draftText)
@@ -248,23 +271,25 @@ fun CustomTextReaderScreen(
         }
     }
 
-    if (showReviewDialog) {
-        val distinct = remember(draftText) { extractDistinctLetters(draftText) }
+    reviewLetters?.let { distinct ->
         LetterSoundReviewDialog(
             distinctLetters = distinct,
             speechLocale = speechLocale,
             onStartReading = {
-                showReviewDialog = false
+                reviewLetters = null
                 restartScore()
                 onReadingTextChange(draftText)
             },
             onOpenLesson = onOpenLesson,
             onDismiss = {
-                showReviewDialog = false
+                reviewLetters = null
             }
         )
     }
 }
+
+private const val LONG_TEXT_CHARS = 2_000
+private const val TYPING_PAUSE_MS = 300L
 
 /** The text currently on the clipboard, or null. */
 private fun clipboardText(context: Context): String? {

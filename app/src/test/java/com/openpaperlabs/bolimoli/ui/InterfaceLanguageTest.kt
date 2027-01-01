@@ -14,6 +14,15 @@ class InterfaceLanguageTest {
         .map { it.name.removePrefix("values").removePrefix("-") }.filter { it.isNotEmpty() }
     private val placeholder = Regex("%(?:\\d\\$)?[ds]")
 
+    /**
+     * Languages that show the newest texts (strings_added.xml) in English until someone who writes them has
+     * translated those. Listed rather than guessed at; see docs/review/interface-pending.md.
+     */
+    private val awaitingTranslation = setOf("sa", "b+kok", "b+mai", "b+sat", "b+brx", "b+doi", "ks", "b+mni", "sd")
+
+    private fun newStrings() = File(main, "res/values/strings_added.xml").takeIf { it.exists() }
+        ?.let { file -> entry.findAll(file.readText()).map { it.groupValues[1] }.toSet() }.orEmpty()
+
     private fun strings(folder: String): Map<String, String> =
         File(main, "res/$folder").listFiles { f -> f.name.startsWith("strings") }.orEmpty()
             .flatMap { entry.findAll(it.readText()).toList() }
@@ -27,7 +36,8 @@ class InterfaceLanguageTest {
             .map { it.groupValues[1] }.filter { it != "en" }.toSet()
         assertEquals(offered, languages.map { it.removePrefix("b+") }.toSet())
         for (language in languages) {
-            assertEquals(language, emptySet<String>(), english.keys - strings("values-$language").keys)
+            val excused = if (language in awaitingTranslation) newStrings() else emptySet()
+            assertEquals(language, emptySet<String>(), english.keys - strings("values-$language").keys - excused)
         }
     }
 
