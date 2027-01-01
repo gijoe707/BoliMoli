@@ -41,4 +41,5 @@
     <string name="ui_avatar_elephant">હાથી</string>
     <string name="ui_avatar_parrot">પોપટ</string>
     <string name="ui_avatar_dolphin">ડોલ્ફિન</string>
+    <string name="ui_pack_size">%2$d MB માંથી %1$d MB</string>
 </resources>

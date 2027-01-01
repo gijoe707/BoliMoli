@@ -41,4 +41,5 @@
     <string name="ui_avatar_elephant">Elephant</string>
     <string name="ui_avatar_parrot">Parrot</string>
     <string name="ui_avatar_dolphin">Dolphin</string>
+    <string name="ui_pack_size">%1$d of %2$d MB</string>
 </resources>

@@ -15,7 +15,10 @@ class PackStateTest {
 
     @Test
     fun aLanguageThatIsNotDownloadedAlwaysHasTheDownloadButton() {
-        notDownloaded.forEach { assertEquals("$it", PackButton.Download, packButton(it, canRun = true)) }
+        notDownloaded.forEach {
+            val expected = if (it is PackState.Failed) PackButton.Retry else PackButton.Download
+            assertEquals("$it", expected, packButton(it, canRun = true))
+        }
     }
 
     @Test
@@ -23,7 +26,8 @@ class PackStateTest {
         assertEquals(PackButton.Delete, packButton(PackState.Installed, canRun = true))
         assertEquals(PackButton.Delete, packButton(PackState.Installed, canRun = false))
         assertEquals(PackButton.Allow, packButton(PackState.NeedsConfirmation, canRun = true))
-        assertNull(packButton(PackState.Downloading(10), canRun = true))
+        assertEquals(PackButton.Cancel, packButton(PackState.Downloading(10), canRun = true))
+        assertEquals(PackButton.Retry, packButton(PackState.Failed(false), canRun = true))
         notDownloaded.forEach { assertNull("$it", packButton(it, canRun = false)) }
     }
 

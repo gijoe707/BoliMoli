@@ -1,6 +1,8 @@
 package com.openpaperlabs.bolimoli.feature.speech
 
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.layout.height
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -84,11 +86,17 @@ private fun PackSetting(localeTag: String, modifier: Modifier = Modifier) {
         }
         Text(text = message, style = BoliText.body, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         if (state is PackState.Downloading) {
-            LinearProgressIndicator({ state.percent / 100f }, Modifier.fillMaxWidth(), color = BoliPurple)
+            val progress by animateFloatAsState(state.percent / 100f, label = "download")
+            LinearProgressIndicator({ progress }, Modifier.fillMaxWidth().height(8.dp), color = BoliPurple)
+            if (state.doneMb != null && state.totalMb != null) {
+                Text(stringResource(R.string.ui_pack_size, state.doneMb, state.totalMb), style = BoliText.caption)
+            }
         }
         val button: Pair<Int, () -> Unit>? = when (packButton(state, canRun)) {
             PackButton.Delete -> R.string.ui_pack_delete to { askDelete = true }
             PackButton.Download -> R.string.ui_pack_download to { SpeechPacks.download(context, language) }
+            PackButton.Retry -> R.string.ui_retry to { SpeechPacks.download(context, language) }
+            PackButton.Cancel -> R.string.ui_cancel to { SpeechPacks.cancel(context, language) }
             PackButton.Allow -> R.string.ui_pack_allow to { SpeechPacks.confirm(context, confirm) }
             null -> null
         }

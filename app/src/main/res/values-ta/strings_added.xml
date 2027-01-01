@@ -41,4 +41,5 @@
     <string name="ui_avatar_elephant">யானை</string>
     <string name="ui_avatar_parrot">கிளி</string>
     <string name="ui_avatar_dolphin">ஓங்கில்</string>
+    <string name="ui_pack_size">%2$d MB-இல் %1$d MB</string>
 </resources>

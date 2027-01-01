@@ -32,6 +32,7 @@ object SpeechPacks {
     val LANGUAGES: List<String> get() = LanguageRegistry.installed.keys.toList()
 
     /** The model takes over 500 MB while it runs. */
+    private const val MB = 1_000_000L
     private const val MIN_MEMORY = 2_800_000_000L
 
     private val states = mutableStateMapOf<String, PackState>()
@@ -122,6 +123,11 @@ object SpeechPacks {
         else -> PackState.Failed(noSpace = code == AssetPackErrorCode.INSUFFICIENT_STORAGE)
     }
 
+    /** Stops a download. Play then reports the pack as canceled, which offers it again. */
+    fun cancel(context: Context, language: String) {
+        manager(context).cancel(listOf(name(language)))
+    }
+
     /** Asks the parent to agree to the download Play is holding back. */
     fun confirm(context: Context, launcher: ActivityResultLauncher<IntentSenderRequest>) {
         try {
@@ -148,7 +154,12 @@ object SpeechPacks {
             AssetPackStatus.PENDING,
             AssetPackStatus.DOWNLOADING,
             AssetPackStatus.TRANSFERRING ->
-                PackState.Downloading(if (total > 0) (pack.bytesDownloaded() * 100 / total).toInt() else 0)
+                if (total > 0) {
+                    val done = pack.bytesDownloaded()
+                    PackState.Downloading((done * 100 / total).toInt(), (done / MB).toInt(), (total / MB).toInt())
+                } else {
+                    PackState.Downloading(0)
+                }
             AssetPackStatus.WAITING_FOR_WIFI,
             AssetPackStatus.REQUIRES_USER_CONFIRMATION -> PackState.NeedsConfirmation
             AssetPackStatus.FAILED -> failure(pack.errorCode())

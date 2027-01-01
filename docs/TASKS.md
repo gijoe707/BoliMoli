@@ -469,8 +469,9 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
 - [ ] **Purposeful micro-interactions & tactile audio signature**
   - *Fix:* Add crisp spring-animated transitions between lesson steps, soft tile pop-in on letter grids, animated star fill with gentle sparkle, and optional soft marimba/kalimba SFX (soft tap, warm rising chime on success, gentle woodblock on retry, joyful chord on lesson finish)—routed through one `BoliSoundFx` helper respecting the mute setting.
 
-- [ ] **Graceful loading & download progress polish** (`feature/curriculum/LanguageLoading.kt`, `feature/speech/SpeechSetting.kt`)
+- [~] **Graceful loading & download progress polish** (`feature/curriculum/LanguageLoading.kt`, `feature/speech/SpeechSetting.kt`)
   - *Fix:* Replace plain sky/spinner waits and abrupt `LinearProgressIndicator` updates with soft pulsing skeleton cards, animated progress ring/bar (`animateFloatAsState`), MB downloaded/remaining readout, and clear Cancel/Retry pills.
+  - *Download shows an animated bar, MB done and total, Cancel, and Try again after a failure. Skeleton loading cards not done. The download itself cannot be tried on a sideloaded build.*
 
 - [~] **Check `LearningPathScreen` coordinate alignment across aspect ratios** (`feature/curriculum/LearningPathScreen.kt`)
   - *Issue:* `onGloballyPositioned` + `positionInRoot()` inside animated/scrollable containers can momentarily misalign the winding road path relative to stops during entrance animations, split-screen, or rotation.
