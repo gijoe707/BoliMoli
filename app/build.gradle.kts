@@ -25,6 +25,8 @@ android {
         applicationId = "com.openpaperlabs.bolimoli"
         minSdk = 33
         targetSdk = 37
+        // Add 1 for every bundle uploaded to any Play track, even one that is never released; Play rejects a reused
+        // number. versionName is what people read: raise the last part for fixes, the middle part for new features.
         versionCode = 5
         versionName = "1.0.2"
 

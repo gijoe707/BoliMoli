@@ -103,9 +103,11 @@ Rules for this work:
 - [x] Decide on code shrinking (R8). It is not turned on in `app/build.gradle.kts`, although `keepRules/rules.keep` exists and an earlier release test was recorded as "R8 on"
   - *R8 and resource shrinking on, narrow keep rules. Checked on a phone: onboarding, Hindi home, vowel list and a lesson. The first run crashed (WorkDatabase constructor removed), now kept by a rule. Not checked: offline speech models under R8, which need a Play (or bundletool) install with asset packs.*
 - [~] Build a new signed AAB and test it on a phone. *Built and uploaded 2026-12-29 (version code 4, 4.09 GB); not yet tested from Play.*
-- [ ] Raise `versionCode` for each upload (now 5, version 1.0.2) and write down the rule
+- [x] Raise `versionCode` for each upload (now 5, version 1.0.2) and write down the rule
+  - *The rule is a comment beside it in app/build.gradle.kts; raise the number at upload time.*
 - [x] `minSdk` stays 33 (Android 13). *Owner's decision, 2026-12-29.*
-- [ ] Review `allowBackup="true"` for children's profile data
+- [x] Review `allowBackup="true"` for children's profile data
+  - *Kept on, so progress survives a new phone. Speech models and test recordings are excluded.*
 
 ### Store page
 - [x] App name BoliMoli, launcher icon
@@ -118,14 +120,16 @@ Rules for this work:
 - [x] Data safety form, and target audience and Families declarations. *Done, as reported by the owner on 2026-12-28.*
 - [x] Publishing without a parental gate. *Done, as reported by the owner on 2026-12-28.*
 - [x] Music licence: the background track is under the open CC BY-SA 3.0 licence and is credited on the Licences screen. *Done, as reported by the owner on 2026-12-28.*
-- [ ] Check that the Licences screen lists every library and asset
+- [x] Check that the Licences screen lists every library and asset
+  - *Libraries added; music, fonts, speech and word lists were already there.*
 - [x] Developer account "OpenPaper Labs". *Done, as reported by the owner on 2026-12-28.*
 
 ### First run and errors
 - [x] Microphone permission: onboarding explains it before the system prompt and offers "Not now"; a refusal shows a message and "I said it!" still works
 - [x] Offline speech data: onboarding and the Parent page always show "Download speech data", which forces a new request even if the phone says the data is installed or a download is stuck
 - [~] Missing voice: the app shows a note, leaves out the listening step and never uses another language's voice. It does not yet help the parent install the voice
-- [ ] Missing speech recognition: tell the parent and point to "I said it!"
+- [x] Missing speech recognition: tell the parent and point to "I said it!"
+  - *Every listener shows ui_speech_unavailable, which points to the I said it! button. Checked in code only.*
 
 ### Final checks
 - [x] Unit tests pass
@@ -187,14 +191,15 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 - [ ] Settings page: speech speed, sounds, animations, haptics, offline mode, delete data
 - [ ] Rewards: streak and daily goal on the finish page, stickers, avatar items, weekly chest. No purchases
 - [ ] Privacy page showing what is stored
-- [ ] Name the learning language in the shared report
+- [x] Name the learning language in the shared report
 
 ### Look and accessibility
 - [~] Text styles: many screens still set their own text size
 - [ ] Drawer, dialogs and language picker in the app's own style
 - [ ] Section ribbons on the letter pages
 - [ ] Icon next to green and yellow words, so colour is not the only sign
-- [ ] Kili and confetti should follow the phone's reduced-motion setting
+- [x] Kili and confetti should follow the phone's reduced-motion setting
+  - *Also covers the entrance animation and read-along burst.*
 - [ ] Replace the remaining emoji used as icons
 - [ ] Sound effects for correct, try again and finished; they follow the mute setting
 - [ ] Draw Boli and Moli; choose their animals and confirm Kili's role
@@ -403,9 +408,10 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
   - *Fix:* Add a full OSS notices asset (e.g., via Gradle license plugin like `aboutlibraries` or curated Apache 2.0/MIT text file) and style cards with the unified BoliMoli surface system.
   - *Added an Apache 2.0 entry for the Android and Kotlin libraries; org.json is now a test-only dependency. Subtitles hold only names, and worded titles are translated.*
 
-- [ ] **Review `allowBackup="true"` & split oversized files** (`app/src/main/AndroidManifest.xml`)
+- [x] **Review `allowBackup="true"` & split oversized files** (`app/src/main/AndroidManifest.xml`)
   - *Issue:* `allowBackup="true"` has no explicit `dataExtractionRules`/`fullBackupContent`. Largest files are hard to review/maintain: `LessonScreen.kt` (**1,314 lines**), `ParentDashboardScreen.kt` (923 lines), `KidsUi.kt` (922 lines), `MainActivity.kt` (868 lines). `LearningPathScreen.kt` carries `@Suppress("UNUSED_PARAMETER")` dead callbacks.
   - *Fix:* Add backup rules excluding `speech_test/` and temp caches; remove unused Home callbacks; split `LessonScreen.kt` by step type (Intro, Trace, Speak, Quiz, Finish), `KidsUi.kt` into `BoliButtons`/`BoliCards`/`BoliMotion`/`BoliBadges`, `ParentDashboardScreen.kt` into focused card composables, and `MainActivity.kt` state into an `AppStateHolder`/`ViewModel`.
+  - *Backup rules exclude speech models and kept recordings; dead Home callbacks removed; LessonScreen, KidsUi, ParentDashboardScreen and MainActivity split (state now in AppStateHolder). Compiles and unit tests pass; the split screens still need a walk-through on a device.*
 
 ### B. "Posh & Expensive" Visual Craft & Design Elevation
 
