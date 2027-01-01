@@ -33,11 +33,10 @@ object LessonBuilder {
         hasVoice: Boolean = true
     ): List<LessonExercise> {
         val list = mutableListOf<LessonExercise>()
-        val sound = unit.soundLabel
+        // The lesson screen writes each step's task line, in the interface language
         fun add(
             step: String,
             type: ExerciseType,
-            prompt: String,
             options: List<ExerciseOption> = emptyList(),
             containsLetter: Boolean = false
         ) {
@@ -45,57 +44,34 @@ object LessonBuilder {
                 id = "ex_${unit.id}_$step",
                 type = type,
                 targetUnit = unit,
-                promptText = prompt,
                 options = options,
                 asksContains = containsLetter
             )
         }
 
-        add("precursor", ExerciseType.PRECURSOR_HEAR_SOUND, "Precursor Sound: Listen to the isolated letter sound $sound")
+        add("precursor", ExerciseType.PRECURSOR_HEAR_SOUND)
 
         val letters = letterOptions(unit, pool)
-        if (hasVoice && letters.size > 1) {
-            add(
-                "listening", ExerciseType.LISTENING_SKILL_TEST,
-                "Skill 1 (Listening): Listen to the sound and pick the letter you hear", letters
-            )
-        }
+        if (hasVoice && letters.size > 1) add("listening", ExerciseType.LISTENING_SKILL_TEST, letters)
 
         val target = unit.startingWords.firstOrNull()
         if (target != null) {
             val containsLetter = !matcher.startsWith(target.wordTamil, unit)
             val options = wordOptions(unit, target, containsLetter, words, matcher)
-            if (options.size > 1) {
-                add(
-                    "reading", ExerciseType.READING_SKILL_TEST,
-                    if (containsLetter) "Skill 2 (Word Association): Which word has the letter '${unit.text}' in it?"
-                    else "Skill 2 (Word Association): Which word starts with the letter '${unit.text}'?",
-                    options, containsLetter
-                )
-            }
+            if (options.size > 1) add("reading", ExerciseType.READING_SKILL_TEST, options, containsLetter)
         }
 
-        add(
-            "writing_guided", ExerciseType.WRITING_SKILL_TEST,
-            "Skill 3 (Guided Tracing): Trace the letter '${unit.text}' along the template outline"
-        )
+        add("writing_guided", ExerciseType.WRITING_SKILL_TEST)
         list[list.lastIndex] = list.last().copy(templateStrokes = strokes)
-        add(
-            "writing_freehand", ExerciseType.FREEHAND_WRITING_TEST,
-            "Skill 4 (Freehand Practice): Write '${unit.text}' on your own without a template!"
-        )
-        add(
-            "speech", ExerciseType.SPEECH_PRECURSOR_TEST,
-            "Skill 5 (Speech): Say the letter sound $sound, or one of the example words"
-        )
+        add("writing_freehand", ExerciseType.FREEHAND_WRITING_TEST)
+        add("speech", ExerciseType.SPEECH_PRECURSOR_TEST)
 
         unit.singleLetterWord?.let { single ->
             list += LessonExercise(
                 id = "ex_${unit.id}_single_meaning",
                 type = ExerciseType.SINGLE_LETTER_MEANING_TEST,
                 targetUnit = unit,
-                singleLetterWord = single,
-                promptText = "Single-Letter Word Meaning (ஓரெழுத்து ஒருமொழி): '${single.letter}' means ${single.meaningEnglish} (${single.meaningTamil})"
+                singleLetterWord = single
             )
         }
         return list

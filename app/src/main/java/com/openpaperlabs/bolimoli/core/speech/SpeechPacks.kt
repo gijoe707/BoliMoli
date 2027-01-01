@@ -15,6 +15,7 @@ import com.google.android.play.core.assetpacks.AssetPackState
 import com.google.android.play.core.assetpacks.AssetPackStateUpdateListener
 import com.google.android.play.core.assetpacks.model.AssetPackErrorCode
 import com.google.android.play.core.assetpacks.model.AssetPackStatus
+import com.openpaperlabs.bolimoli.core.language.LanguageRegistry
 import java.io.File
 
 /**
@@ -24,10 +25,11 @@ import java.io.File
 object SpeechPacks {
     private const val TAG = "SpeechPacks"
 
-    /** Every language taught. Sindhi, Manipuri and Kashmiri did badly in tests, and many are unmeasured. */
-    val LANGUAGES = listOf(
-        "ta", "hi", "te", "kn", "ml", "bn", "mr", "gu", "pa", "or", "as", "ne", "ur", "sa", "kok", "mai", "sat", "brx", "doi", "ks", "mni", "sd"
-    )
+    /**
+     * Every language taught, as listed in curriculum/index.json. Sindhi, Manipuri and Kashmiri did badly in
+     * tests, and many are unmeasured.
+     */
+    val LANGUAGES: List<String> get() = LanguageRegistry.installed.keys.toList()
 
     /** The model takes over 500 MB while it runs. */
     private const val MIN_MEMORY = 2_800_000_000L

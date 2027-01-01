@@ -122,7 +122,9 @@ dependencies {
 }
 
 // A release without every speech pack would leave languages with nothing to download
-val speechLanguages = "ta hi te kn ml bn mr gu pa or as ne ur sa kok mai sat brx doi ks mni sd".split(" ")
+// The languages come from the same list the app reads
+val speechLanguages = (groovy.json.JsonSlurper()
+    .parse(file("src/main/assets/curriculum/index.json")) as Map<*, *>)["languages"] as List<*>
 val checkSpeechPacks by tasks.registering {
     val folder = rootDir.resolve("speech-packs")
     val languages = speechLanguages

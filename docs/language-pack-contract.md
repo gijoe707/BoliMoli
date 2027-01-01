@@ -197,10 +197,6 @@ Every text the app shows or speaks in the learning language. All keys are requir
 
 References to the shared exercise templates only. Copy the file from another pack; it is the same for every language.
 
-## `groups.json` and `prompts.json`
-
-The five first languages have them. The app does not read them, and a new pack does not need them.
-
 ## Tamil
 
 Tamil's letters, vocabulary, quiz words and stories are in Kotlin: `CurriculumRepository`, `VOCABULARY_CATEGORIES`, `TamilDictionaryRepository` and `STORIES_LIBRARY`. Its reading practice, labels and `pack.json` are read from the pack. A `VocabularyItem` has an optional `grade`.

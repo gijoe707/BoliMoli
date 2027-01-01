@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.core.language
 
+import com.openpaperlabs.bolimoli.BuildConfig
+
 /** Reads a file of the curriculum folder, e.g. "index.json" or "hi/words.json". The app reads its assets. */
 fun interface PackSource {
     fun read(path: String): String
@@ -35,6 +37,8 @@ object LanguageRegistry {
                 .also { require(it.id == id) { "The pack in folder $id has the id ${it.id}" } }
         }
         source = packs
+        words.clear()
+        talk.clear()
         installed = loaded
     }
 
@@ -56,18 +60,41 @@ object LanguageRegistry {
             songs = readOrNull("$languageId/songs.json")?.let(PackJsonParser::parseSongsJson),
             talk = loadTalk(languageId)
         )
-        val errors = PackValidator.validate(loaded)
-        require(errors.isEmpty()) { "Invalid $languageId pack: ${errors.joinToString()}" }
+        // The packs are part of the app and the unit tests check every one, so a release does not check them again
+        if (BuildConfig.DEBUG) {
+            val errors = PackValidator.validate(loaded)
+            require(errors.isEmpty()) { "Invalid $languageId pack: ${errors.joinToString()}" }
+        }
         return loaded
     }
 
     /** Only the word list, for showing meanings in another language. */
-    fun loadWords(languageId: String): List<PackWord> =
+    fun loadWords(languageId: String): List<PackWord> = words.get(languageId) {
         PackJsonParser.parseWordsJson(read("$languageId/words.json"))
+    }
 
     /** Null when the pack has no phrases. */
-    fun loadTalk(languageId: String): PackTalk? =
-        readOrNull("$languageId/phrases.json")?.let(PackJsonParser::parsePhrasesJson)
+    fun loadTalk(languageId: String): PackTalk? = talk.get(languageId) {
+        Optional(readOrNull("$languageId/phrases.json")?.let(PackJsonParser::parsePhrasesJson))
+    }.value
+
+    private val words = RecentCache<List<PackWord>>()
+    private val talk = RecentCache<Optional<PackTalk>>()
+
+    private class Optional<T>(val value: T?)
+
+    /** The last few languages asked for, so that going back and forth does not read their files again. */
+    private class RecentCache<V : Any> {
+        private val entries = object : LinkedHashMap<String, V>(4, 0.75f, true) {
+            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, V>?) = size > 3
+        }
+
+        @Synchronized
+        fun get(key: String, load: () -> V): V = entries[key] ?: load().also { entries[key] = it }
+
+        @Synchronized
+        fun clear() = entries.clear()
+    }
 }
 
 data class LoadedPack(

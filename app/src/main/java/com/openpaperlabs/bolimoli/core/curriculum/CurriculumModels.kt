@@ -81,7 +81,8 @@ data class LessonExercise(
     val id: String,
     val type: ExerciseType,
     val targetUnit: PhonicsUnit,
-    val promptText: String,
+    /** Filled in by the lesson screen, see lessonPrompt. */
+    val promptText: String = "",
     val options: List<ExerciseOption> = emptyList(),
     val templateStrokes: List<List<NormalizedPoint>> = emptyList(),
     val targetWord: StartingSoundWord? = null,

@@ -474,10 +474,11 @@ Added 2026-12-31 to align the existing codebase with [language-pack-contract.md]
     Wire `LoadedPack.activities` / `lessonFlow` into `AppMenu`, `LearningPathScreen`, and `LessonBuilder`.
   - *Verify:* Reordering a step or adding a custom exercise in a sample test pack JSON changes the generated lesson with zero Kotlin edits.
 
-- [ ] **Remove hardcoded English & Tamil prompt strings from `LessonBuilder.kt`** (`core/curriculum/LessonBuilder.kt`)
+- [x] **Remove hardcoded English & Tamil prompt strings from `LessonBuilder.kt`** (`core/curriculum/LessonBuilder.kt`)
   - *Issue:* Lines 54–96 hardcode English instructional prompts (`"Precursor Sound: ..."`, `"Skill 1 (Listening): ..."`, etc.) and literally embed Tamil `"Single-Letter Word Meaning (ஓரெழுத்து ஒருமொழி)"` directly in shared Kotlin logic used by all 22 languages! `PackCurriculum.kt` also omits `strokes` when calling `LessonBuilder.build(...)`.
   - *Fix:* Replace hardcoded prompt strings with typed prompt keys (`PromptKey`) resolved from localized `strings.xml` / `labels.json` in the interface & learning language (matching the rule that Kili instructs in the interface language and models words in the learning language). Wire optional `stroke-guides.json` into `PackCurriculum.exercisesFor(...)` so any language can ship guided tracing once native-reviewed.
   - *Verify:* Open a Hindi, Bengali, and Urdu lesson—zero English debug prefixes or Tamil words appear in prompts.
+  - *The lesson screen already replaced them with translated strings, so they were never shown; now removed. Passing stroke guides from a pack file moves to the guided tracing item.*
 
 - [ ] **Stop Tamil-only text & speech helpers from running on all 22 languages** (`feature/readaloud/LetterSoundReviewDialog.kt`, `feature/readaloud/LyricGrading.kt`, `feature/readaloud/ReadAlongUi.kt`, `core/mascot/KiliCoach.kt`, `feature/readaloud/LetterDrillController.kt`, `feature/curriculum/LetterGridScreens.kt`, `core/audio/AppAudioEngine.kt`)
   - *Issue:* Shared code invokes `TamilTextSegmenter`, `TamilSyllableSegmenter`, `TamilTransliteration`, `TamilSpeechText.carrierSyllableFor()`, and `CurriculumRepository.UNIT_AYTHAM.id` regardless of learning language. `AppAudioEngine` defaults to `localeTag = "ta-IN"`, `loneConsonantCarrier = "இ"`, `virama = "\u0BCD"`—so any caller omitting pack parameters silently applies Tamil speech rules to other languages! `LetterGridScreens.kt` checks `TamilTextSegmenter.PULLI` instead of `pack.speechRules.virama`.
@@ -489,20 +490,23 @@ Added 2026-12-31 to align the existing codebase with [language-pack-contract.md]
   - *Fix:* Rename domain types cleanly (`VOWEL / CONSONANT / SYLLABLE / SPECIAL`, `text`, `keyword`, `meaning`, `title`), accept `"title"` (with backward-compatible fallback to `"titleTamil"`) in `ReadingPracticeRepository`, move category icons into pack/theme icon keys, replace `"Grade ${story.grade}"` with `R.string.ui_grade`, and delete unused `ExerciseType` entries once verified unreferenced.
   - *Verify:* All 22 pack tests and UI compilation pass with zero `*Tamil` fields in language-agnostic contracts.
 
-- [ ] **Remove or consolidate dead `groups.json` & `prompts.json` files in `ta`, `hi`, `kn`, `ml`, `te`** (`app/src/main/assets/curriculum/{ta,hi,kn,ml,te}/{groups,prompts}.json`, `docs/language-pack-contract.md`)
+- [x] **Remove or consolidate dead `groups.json` & `prompts.json` files in `ta`, `hi`, `kn`, `ml`, `te`** (`app/src/main/assets/curriculum/{ta,hi,kn,ml,te}/{groups,prompts}.json`, `docs/language-pack-contract.md`)
   - *Issue:* These 10 leftover files from the first 5 languages are **never read by the app**. `ta/prompts.json` is `{}` and `ta/groups.json` / `hi/groups.json` are `[]`; `kn/ml/te` `prompts.json` hold English placeholders (`"Listen"`, `"Choose the letter"`); only `hi/prompts.json` contains translated Hindi draft prompts (`precursor`, `listening`, `reading`, `speech`, `fallback`). Keeping them confuses contributors.
   - *Fix:* Salvage any useful phrasing from `hi/prompts.json` into `values-hi/strings.xml` (or `labels.json`), **delete** the unused `groups.json` and `prompts.json` files from all 5 packs (keeping prompt localization in one source of truth: `strings.xml` for interface language + `labels.json` for learning language), and update `docs/language-pack-contract.md` accordingly.
   - *Verify:* `./gradlew :app:testDebugUnitTest` passes across all 22 packs with zero unused legacy stub files remaining.
+  - *Deleted. Nothing to salvage: values-hi already has its own lesson prompts.*
 
-- [ ] **Eliminate duplicate language lists (`index.json` vs. `SpeechPacks.LANGUAGES` vs. `build.gradle.kts`)** (`core/speech/SpeechPacks.kt`, `app/build.gradle.kts`)
+- [x] **Eliminate duplicate language lists (`index.json` vs. `SpeechPacks.LANGUAGES` vs. `build.gradle.kts`)** (`core/speech/SpeechPacks.kt`, `app/build.gradle.kts`)
   - *Issue:* The list of 22 languages is duplicated in 3 separate places: `assets/curriculum/index.json`, `SpeechPacks.LANGUAGES`, and `speechLanguages` in `app/build.gradle.kts`. Adding a 23rd language requires manual Kotlin & Gradle edits in addition to adding its pack.
   - *Fix:* Make `assets/curriculum/index.json` the **single source of truth**: `SpeechPacks` reads `LanguageRegistry.installed.keys` (or parses `index.json`), and `app/build.gradle.kts` reads `index.json` dynamically inside `checkSpeechPacks`.
   - *Verify:* Adding a dummy entry in a test `index.json` updates `LanguageRegistry`, `SpeechPacks`, and the Gradle check automatically.
+  - *SpeechPacks and the Gradle check now read index.json.*
 
-- [ ] **Move `PackValidator` off production runtime path & add in-memory caching for `LanguageRegistry`** (`core/language/LanguageRegistry.kt`)
+- [x] **Move `PackValidator` off production runtime path & add in-memory caching for `LanguageRegistry`** (`core/language/LanguageRegistry.kt`)
   - *Issue:* `LanguageRegistry.loadPack()` runs full `PackValidator.validate(loaded)` on **every user's phone** whenever a language loads, and `loadMeanings()` re-parses `words.json` / `phrases.json` from disk on every interface-language change with no cache. Also `reading-practice.json` is parsed separately in `LanguageContent.load()` instead of being part of `LoadedPack`.
   - *Fix:* Run `PackValidator` strictly in unit tests / CI / `BuildConfig.DEBUG` (throwing fast in dev, avoiding cold-start CPU cost in release); unify `reading-practice.json` into `LoadedPack`; cache parsed word/meaning maps (small LRU of 2–3 languages).
   - *Verify:* Confirm release startup time improves and switching interface languages twice parses `words.json` only once.
+  - *Validation runs in debug builds and tests only; the last three word and phrase lists are cached. reading-practice.json is still read separately (once per language load). Release start-up time not measured.*
 
 ### B. Contributor-Ready Language Pack Library Structure
 
