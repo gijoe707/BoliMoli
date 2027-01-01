@@ -2,6 +2,8 @@ package com.openpaperlabs.bolimoli.core.progress
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.openpaperlabs.bolimoli.core.language.LanguageIds
+import java.io.File
 import com.openpaperlabs.bolimoli.core.language.VocabularyCategoryIds
 import java.time.LocalDate
 
@@ -42,6 +44,7 @@ data class ProgressState(
 /** Pure functions over [ProgressState] so the rules can be unit tested without Android. */
 object ProgressLogic {
     private const val KEEP_DAYS = 14
+    private const val CLOCK_SLACK_DAYS = 2
 
     /** One lesson visit never counts for more than this, so a lesson left open in the background doesn't inflate the time. */
     const val MAX_LESSON_VISIT_SECONDS = 10 * 60
@@ -73,13 +76,15 @@ object ProgressLogic {
         if (state.lastActiveEpochDay == today) {
             return state.copy(streakDays = maxOf(state.streakDays, 1))
         }
-        val newStreak = if (state.lastActiveEpochDay == ProgressState.NEVER) {
-            1
-        } else if (today - state.lastActiveEpochDay <= 1) {
-            state.streakDays + 1
-        } else {
-            1
+        val sinceLast = today - state.lastActiveEpochDay
+        if (state.lastActiveEpochDay != ProgressState.NEVER && sinceLast < 0) {
+            // The clock moved back (travel, or a wrong date put right): that earns no day and loses none
+            val days = maxOf(state.streakDays, 1)
+            // After a long jump the saved day was the wrong one, and waiting for it would stop the streak
+            return if (sinceLast < -CLOCK_SLACK_DAYS) state.copy(streakDays = days, lastActiveEpochDay = today)
+            else state.copy(streakDays = days)
         }
+        val newStreak = if (state.lastActiveEpochDay != ProgressState.NEVER && sinceLast == 1L) state.streakDays + 1 else 1
         return state.copy(
             streakDays = newStreak,
             lastActiveEpochDay = today
@@ -220,14 +225,18 @@ object ProgressLogic {
             }
             .toMap()
 
+    // ',' and ':' separate entries, so inside an id they are written as %2C and %3A
+    private fun escape(id: String) = id.replace("%", "%25").replace(",", "%2C").replace(":", "%3A")
+    private fun unescape(id: String) = id.replace("%2C", ",").replace("%3A", ":").replace("%25", "%")
+
     fun encodeStars(map: Map<String, Int>): String =
-        map.entries.joinToString(",") { "${it.key}:${it.value}" }
+        map.entries.joinToString(",") { "${escape(it.key)}:${it.value}" }
 
     fun decodeStars(text: String): Map<String, Int> =
         text.split(",")
             .mapNotNull { part ->
                 val pieces = part.split(":")
-                val unitId = pieces.getOrNull(0)?.takeIf { it.isNotBlank() }
+                val unitId = pieces.getOrNull(0)?.takeIf { it.isNotBlank() }?.let(::unescape)
                 val stars = pieces.getOrNull(1)?.toIntOrNull()
                 if (unitId != null && stars != null) unitId to stars.coerceIn(0, 3) else null
             }
@@ -324,14 +333,18 @@ class ProgressStore(context: Context, private val profileId: String, private val
         private const val KEY_SECONDS = "seconds_by_day"
         private const val KEY_GOAL = "daily_goal_minutes"
 
-        private fun prefsFor(context: Context, profileId: String, languageId: String = "ta"): SharedPreferences =
-            context.applicationContext.getSharedPreferences(
-                "${LEGACY_PREFS_NAME}_${profileId}_$languageId",
-                Context.MODE_PRIVATE
-            )
+        private fun fileName(profileId: String, languageId: String) = "${LEGACY_PREFS_NAME}_${profileId}_$languageId"
 
-        private fun languageFiles(context: Context, profileId: String): List<SharedPreferences> =
-            com.openpaperlabs.bolimoli.core.language.LanguageIds.learningOrder.map { prefsFor(context, profileId, it) }
+        private fun prefsFor(context: Context, profileId: String, languageId: String = "ta"): SharedPreferences =
+            context.applicationContext.getSharedPreferences(fileName(profileId, languageId), Context.MODE_PRIVATE)
+
+        /** Only the files that exist: opening one that does not would create it. */
+        private fun languageFiles(context: Context, profileId: String): List<SharedPreferences> {
+            val folder = File(context.applicationContext.dataDir, "shared_prefs")
+            return LanguageIds.learningOrder
+                .filter { File(folder, "${fileName(profileId, it)}.xml").exists() }
+                .map { prefsFor(context, profileId, it) }
+        }
 
         private fun sharedPrefsFor(context: Context, profileId: String): SharedPreferences =
             context.applicationContext.getSharedPreferences(
@@ -341,8 +354,8 @@ class ProgressStore(context: Context, private val profileId: String, private val
 
         /** Erases everything saved for a deleted profile. */
         fun delete(context: Context, profileId: String) {
-            languageFiles(context, profileId).forEach { it.edit().clear().apply() }
-            sharedPrefsFor(context, profileId).edit().clear().apply()
+            val app = context.applicationContext
+            (LanguageIds.learningOrder + "shared").forEach { app.deleteSharedPreferences(fileName(profileId, it)) }
         }
 
         /** The parent's music switch as it was saved before it became a device-wide setting. */
