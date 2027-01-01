@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.feature.mascot.EmptyState
 import com.openpaperlabs.bolimoli.ui.theme.BoliCard
 import com.openpaperlabs.bolimoli.ui.nav.needsInterfaceLine
 import com.openpaperlabs.bolimoli.ui.theme.BoliDanger
@@ -212,13 +213,7 @@ fun WeakSoundsCard(
             Spacer(modifier = Modifier.height(12.dp))
 
             if (weakSounds.isEmpty()) {
-                Text(
-                    stringResource(R.string.ui_all_mastered),
-                    fontSize = 14.sp,
-                    fontFamily = KidsTamil,
-                    color = BoliSuccessInk,
-                    fontWeight = FontWeight.Bold
-                )
+                EmptyState(stringResource(R.string.ui_all_mastered), color = BoliSuccessInk, artHeight = 88.dp)
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     weakSounds.forEach { item ->

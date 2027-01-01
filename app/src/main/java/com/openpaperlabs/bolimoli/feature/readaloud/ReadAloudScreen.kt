@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.feature.mascot.EmptyState
 import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
 import com.openpaperlabs.bolimoli.ui.nav.needsInterfaceLine
 import com.openpaperlabs.bolimoli.R
@@ -161,11 +162,7 @@ fun ReadAloudScreen(
             }
 
             if (filteredStories.isEmpty()) {
-                Text(
-                    text = stringResource(R.string.ui_no_content),
-                    color = BoliTextSecondaryLight,
-                    modifier = Modifier.padding(vertical = 24.dp)
-                )
+                EmptyState(stringResource(R.string.ui_no_content))
             } else {
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(1),

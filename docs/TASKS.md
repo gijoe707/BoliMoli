@@ -466,8 +466,9 @@ Added and deeply expanded 2026-12-31 from an end-to-end audit of existing implem
   - *Fix:* Add 3-plane atmospheric hill perspective fading toward horizon haze, warm radial sun halo, gently drifting clouds (gated by `LocalMotionEnabled.current`), and delicate land-themed foreground foliage/lanterns.
   - *Haze ridge and slow drifting clouds (still when motion is off). Seen on a phone. Foreground foliage and lanterns not done.*
 
-- [ ] **Cohesive bespoke illustrations & icon set**
+- [~] **Cohesive bespoke illustrations & icon set**
   - *Fix:* Replace remaining emojis and mismatched Material icons with a single-style rounded duotone vector family (consistent 2 dp stroke caps and palette). Design warm illustrated empty states (no practice yet, no stories finished, offline download waiting) and custom land emblem badges on `LearningPathScreen`.
+  - *Category tiles, the star chips and empty screens now use one drawn style. Story and word pictures are still emoji; see BACKLOG.md.*
 
 - [~] **Purposeful micro-interactions & tactile audio signature**
   - *Fix:* Add crisp spring-animated transitions between lesson steps, soft tile pop-in on letter grids, animated star fill with gentle sparkle, and optional soft marimba/kalimba SFX (soft tap, warm rising chime on success, gentle woodblock on retry, joyful chord on lesson finish)—routed through one `BoliSoundFx` helper respecting the mute setting.

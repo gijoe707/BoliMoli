@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.ui.theme.CategoryBadge
+import com.openpaperlabs.bolimoli.feature.mascot.EmptyState
 import com.openpaperlabs.bolimoli.core.audio.rememberGuideVoice
 import com.openpaperlabs.bolimoli.core.curriculum.conceptKey
 import com.openpaperlabs.bolimoli.core.language.VocabularyCategoryIds
@@ -297,12 +299,7 @@ fun VocabularySpeechScreen(
                     }
                 }
             } else {
-                Text(
-                    text = stringResource(R.string.ui_no_content),
-                    fontFamily = KidsLatin,
-                    fontSize = 16.sp,
-                    color = BoliTextSecondaryLight
-                )
+                EmptyState(stringResource(R.string.ui_no_content))
             }
         } else if (result != null) {
             KidsStage(modifier = Modifier.fillMaxWidth()) {
@@ -557,7 +554,7 @@ private fun CategoryCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Text(text = category.iconEmoji, fontSize = 40.sp)
+            CategoryBadge(category.id, 64.dp)
             Spacer(modifier = Modifier.height(12.dp))
             LearningDirection {
                 Text(

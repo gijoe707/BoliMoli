@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.feature.mascot.EmptyState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.platform.LocalConfiguration
 import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
@@ -115,12 +116,7 @@ fun ReadingPracticeScreen(
                 Spacer(Modifier.height(8.dp))
             }
             if (groups.isEmpty()) {
-                Text(
-                    text = stringResource(R.string.ui_no_content),
-                    fontFamily = KidsLatin,
-                    fontSize = 16.sp,
-                    color = BoliTextSecondaryLight
-                )
+                EmptyState(stringResource(R.string.ui_no_content))
             }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 pack.sections.forEach { section ->

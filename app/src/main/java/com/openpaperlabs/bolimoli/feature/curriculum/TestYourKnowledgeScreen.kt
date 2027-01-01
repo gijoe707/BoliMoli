@@ -1,5 +1,8 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliMarigold
+import androidx.compose.material.icons.rounded.Star
+import com.openpaperlabs.bolimoli.feature.mascot.EmptyState
 import com.openpaperlabs.bolimoli.core.audio.rememberGuideVoice
 import com.openpaperlabs.bolimoli.ui.nav.LearningDirection
 import com.openpaperlabs.bolimoli.ui.nav.LocalMeanings
@@ -149,13 +152,7 @@ fun TestYourKnowledgeScreen(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(
-                text = stringResource(R.string.ui_no_content),
-                fontFamily = KidsLatin,
-                fontSize = 16.sp,
-                color = BoliTextSecondaryLight,
-                textAlign = TextAlign.Center
-            )
+            EmptyState(stringResource(R.string.ui_no_content))
             Spacer(modifier = Modifier.height(16.dp))
             KidsButton(
                 label = stringResource(R.string.ui_back),
@@ -286,7 +283,8 @@ fun TestYourKnowledgeScreen(
                 }
 
                 KidsChip(
-                    emoji = "★",
+                    emoji = "",
+                    leading = { Icon(Icons.Rounded.Star, contentDescription = null, tint = BoliMarigold, modifier = Modifier.size(18.dp)) },
                     label = "$totalStars",
                     container = BoliStarGold,
                     lip = StarLip,

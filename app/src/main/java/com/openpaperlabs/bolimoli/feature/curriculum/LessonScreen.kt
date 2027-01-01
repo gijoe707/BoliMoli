@@ -1,5 +1,8 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliMarigold
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.rounded.Star
 import com.openpaperlabs.bolimoli.ui.theme.slideInOn
 import com.openpaperlabs.bolimoli.core.audio.BoliSoundFx
 import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
@@ -149,7 +152,8 @@ fun LessonScreen(
             Spacer(modifier = Modifier.width(8.dp))
 
             KidsChip(
-                emoji = "★",
+                emoji = "",
+                leading = { Icon(Icons.Rounded.Star, contentDescription = null, tint = BoliMarigold, modifier = Modifier.size(18.dp)) },
                 label = "${ProgressLogic.starsFor(wrongAnswers, usedSelfCheckInLesson)}",
                 container = BoliStarGold,
                 lip = StarLip,

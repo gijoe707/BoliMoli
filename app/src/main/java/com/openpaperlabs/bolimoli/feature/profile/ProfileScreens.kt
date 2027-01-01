@@ -1,5 +1,9 @@
 package com.openpaperlabs.bolimoli.feature.profile
 
+import com.openpaperlabs.bolimoli.ui.theme.BoliMarigold
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.Icons
 import com.openpaperlabs.bolimoli.ui.theme.BoliDialog
 import com.openpaperlabs.bolimoli.ui.theme.AvatarBadge
 import androidx.compose.foundation.background
@@ -194,7 +198,8 @@ private fun ProfileCard(
                     leading = { FlameIcon(tint = StreakLip, modifier = Modifier.size(16.dp)) }
                 )
                 KidsChip(
-                    emoji = "★",
+                    emoji = "",
+                    leading = { Icon(Icons.Rounded.Star, contentDescription = null, tint = BoliMarigold, modifier = Modifier.size(18.dp)) },
                     label = "$stars",
                     container = BoliStarGold,
                     lip = StarLip,
