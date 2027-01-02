@@ -1,0 +1,3 @@
+# Shell scripts and the checksum list they read break with Windows line endings
+*.sh text eol=lf
+tools/*.sha256 text eol=lf
