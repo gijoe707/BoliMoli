@@ -33,7 +33,7 @@ hard to charge for.
 - Cloud sync and classroom mode: need a server, accounts and a privacy decision.
 - Reading comprehension questions (#9): each story needs questions written per language.
 - Bedtime: a lullaby or tanpura track and calm folktales need to be supplied.
-- Before release: update the privacy policy and Play data safety answers for family cheers and reading keepsakes
-  (voice is recorded, kept on the phone, and sent only when a grown-up shares it).
+- Before release: check the Play data safety answers for family cheers and reading keepsakes (voice is recorded,
+  kept on the phone, and sent only when a grown-up shares it). The privacy policy was updated on 2027-01-02.
 - The new parent page cards are reachable by a child who opens the parent page; check the gate is enough for
   recording and sharing.
