@@ -245,7 +245,7 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 
 ### Settled
 - Every feature works offline. Anything online is optional and off until the user turns it on. No INTERNET permission
-- No PIN and no parental gate. No ads, purchases, analytics, trackers or crash reporting
+- No PIN. No ads, analytics, trackers or crash reporting. The one purchase is BoliMoli Plus, behind a grown-up sum
 - Free jumping to any activity always stays available
 - One app with all languages bundled. Interface language and learning language are independent
 - A child is never told "wrong". "I said it!" always counts as finished, with at most 2 stars
@@ -260,7 +260,7 @@ Counts, doubts and review order are in [language-status.md](language-status.md).
 - [ ] Who records and approves audio and pictures
 - [ ] Target age range (content is written for 5 to 9), and any school standard to follow
 - [ ] How exact tracing must be
-- [ ] Confirm the app stays free
+- [x] Confirm the app stays free. *2027-01-02: what was free stays free; new features are in BoliMoli Plus.*
 
 ## 8. Completed
 

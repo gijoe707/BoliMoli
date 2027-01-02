@@ -163,4 +163,19 @@
     <string name="ui_keep_hint">Record your child reading or singing, up to a minute and a half, and send it to someone you love.</string>
     <string name="ui_keep_card">reading for you</string>
     <string name="ui_gate">Grown-ups: what is %1$d × %2$d?</string>
+    <string name="ui_plus_name" translatable="false">BoliMoli Plus</string>
+    <string name="ui_plus_what">Extra games, practice plans, printable pages, family recordings, bedtime mode and more. Everything that was free stays free.</string>
+    <string name="ui_plus_part">Part of BoliMoli Plus</string>
+    <string name="ui_plus_see">See Plus</string>
+    <string name="ui_plus_active">BoliMoli Plus is on. Thank you!</string>
+    <string name="ui_plus_monthly">%1$s every month</string>
+    <string name="ui_plus_yearly">%1$s every year</string>
+    <string name="ui_plus_once">%1$s once, yours for good</string>
+    <string name="ui_plus_trial">Free for %1$d days, then %2$s</string>
+    <string name="ui_plus_renews">A subscription renews by itself until you cancel it in Google Play.</string>
+    <string name="ui_plus_restore">Restore purchase</string>
+    <string name="ui_plus_manage">Manage subscription</string>
+    <string name="ui_plus_unavailable">Prices could not be loaded from Google Play. Try again later.</string>
+    <string name="ui_plus_pending">Your payment is waiting to be completed.</string>
+    <string name="ui_plus_free_sheet">One free practice page is included.</string>
 </resources>

@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.games
 
+import com.openpaperlabs.bolimoli.core.premium.Premium
+import com.openpaperlabs.bolimoli.feature.premium.PlusGate
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
@@ -36,6 +38,9 @@ private class Game(
     val content: @Composable () -> Unit
 )
 
+/** The party game anyone can play. */
+private const val FREE_GAME = "act"
+
 /** Every game in one place. A game the language has no content for is not listed. */
 @Composable
 fun GamesScreen(content: LanguageContent, modifier: Modifier = Modifier) {
@@ -63,7 +68,9 @@ fun GamesScreen(content: LanguageContent, modifier: Modifier = Modifier) {
         if (content.stories.isNotEmpty()) party("relay", R.string.ui_party_relay) { ReadingRelayGame(content) }
     }
     var open by rememberSaveable { mutableStateOf<String?>(null) }
-    val game = games.firstOrNull { it.id == open }
+    var selling by rememberSaveable { mutableStateOf(false) }
+    fun locked(id: String) = !Premium.isPlus && id != FREE_GAME
+    val game = games.firstOrNull { it.id == open && !locked(it.id) }
     Column(
         modifier = modifier.fillMaxSize().kidsSky().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -74,8 +81,8 @@ fun GamesScreen(content: LanguageContent, modifier: Modifier = Modifier) {
                 Text(stringResource(section), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = BoliTextPrimaryLight)
                 entries.forEach { entry ->
                     KidsButton(
-                        label = stringResource(entry.title),
-                        onClick = { open = entry.id },
+                        label = (if (locked(entry.id)) "\uD83D\uDD12 " else "") + stringResource(entry.title),
+                        onClick = { if (locked(entry.id)) selling = true else open = entry.id },
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -86,4 +93,5 @@ fun GamesScreen(content: LanguageContent, modifier: Modifier = Modifier) {
             KidsButton(label = stringResource(R.string.ui_game_other), onClick = { open = null })
         }
     }
+    if (selling) PlusGate { selling = false }
 }

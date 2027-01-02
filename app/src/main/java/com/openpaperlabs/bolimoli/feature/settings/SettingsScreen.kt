@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.settings
 
+import com.openpaperlabs.bolimoli.core.premium.Premium
 import com.openpaperlabs.bolimoli.ui.theme.BoliDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -79,7 +80,7 @@ fun SettingsScreen(
             Toggle(R.string.ui_animations, AppSettings.animations, AppSettings::chooseAnimations)
             Toggle(R.string.ui_haptics, AppSettings.haptics, AppSettings::chooseHaptics)
             Toggle(R.string.ui_listen_first, AppSettings.listenFirst, AppSettings::chooseListenFirst)
-            Toggle(R.string.ui_sound_hints, AppSettings.soundHints, AppSettings::chooseSoundHints)
+            if (Premium.isPlus) Toggle(R.string.ui_sound_hints, AppSettings.soundHints, AppSettings::chooseSoundHints)
         }
 
         Section {

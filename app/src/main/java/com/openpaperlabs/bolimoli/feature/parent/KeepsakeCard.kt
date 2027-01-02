@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.core.premium.Premium
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -74,7 +75,7 @@ fun KeepsakeCard(profileId: String, childName: String) {
             Text(stringResource(R.string.ui_keep), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = BoliTextPrimaryLight)
             Text(stringResource(R.string.ui_keep_hint), fontSize = 14.sp, color = BoliTextSecondaryLight)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = {
+                if (Premium.isPlus) OutlinedButton(onClick = {
                     if (recording != null) {
                         finish()
                     } else if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==

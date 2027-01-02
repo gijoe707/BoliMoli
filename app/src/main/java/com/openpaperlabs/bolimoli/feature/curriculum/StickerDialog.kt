@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import com.openpaperlabs.bolimoli.core.premium.Premium
 import com.openpaperlabs.bolimoli.ui.theme.BoliDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -110,18 +111,20 @@ fun StickerDialog(
                         }
                     }
                 }
-                Text(stringResource(R.string.ui_sky), style = BoliText.heading)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SkyTheme.entries.forEach { sky ->
-                        val open = stickers.size >= sky.stickers
-                        FilterChip(
-                            selected = AppSettings.sky == sky.id,
-                            enabled = open,
-                            onClick = { AppSettings.chooseSky(sky.id) },
-                            label = {
-                                Text(stringResource(skyName(sky)) + if (open) "" else " (${sky.stickers})")
-                            }
-                        )
+                if (Premium.isPlus) {
+                    Text(stringResource(R.string.ui_sky), style = BoliText.heading)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        SkyTheme.entries.forEach { sky ->
+                            val open = stickers.size >= sky.stickers
+                            FilterChip(
+                                selected = AppSettings.sky == sky.id,
+                                enabled = open,
+                                onClick = { AppSettings.chooseSky(sky.id) },
+                                label = {
+                                    Text(stringResource(skyName(sky)) + if (open) "" else " (${sky.stickers})")
+                                }
+                            )
+                        }
                     }
                 }
                 Text(

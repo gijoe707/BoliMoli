@@ -163,4 +163,18 @@
     <string name="ui_keep_hint">બાળક વાંચે કે ગાય તે રેકોર્ડ કરો (દોઢ મિનિટ સુધી) અને સ્વજનને મોકલો.</string>
     <string name="ui_keep_card">તમારા માટે વાંચ્યું</string>
     <string name="ui_gate">મોટા કહે: %1$d × %2$d કેટલા?</string>
+    <string name="ui_plus_what">વધારાની રમતો, અભ્યાસ યોજના, છાપી શકાય તેવાં પાનાં, પરિવારનાં રેકોર્ડિંગ, સૂવાના સમયનો મોડ અને બીજું ઘણું. જે મફત હતું તે બધું મફત જ રહેશે.</string>
+    <string name="ui_plus_part">BoliMoli Plus નો ભાગ</string>
+    <string name="ui_plus_see">Plus જુઓ</string>
+    <string name="ui_plus_active">BoliMoli Plus ચાલુ છે. આભાર!</string>
+    <string name="ui_plus_monthly">દર મહિને %1$s</string>
+    <string name="ui_plus_yearly">દર વર્ષે %1$s</string>
+    <string name="ui_plus_once">એક વાર %1$s, કાયમ માટે</string>
+    <string name="ui_plus_trial">%1$d દિવસ મફત, પછી %2$s</string>
+    <string name="ui_plus_renews">તમે Google Play માં રદ ન કરો ત્યાં સુધી સબ્સ્ક્રિપ્શન આપમેળે રિન્યૂ થાય છે.</string>
+    <string name="ui_plus_restore">ખરીદી પાછી મેળવો</string>
+    <string name="ui_plus_manage">સબ્સ્ક્રિપ્શન મેનેજ કરો</string>
+    <string name="ui_plus_unavailable">Google Play માંથી કિંમત લાવી શકાઈ નથી. પછી ફરી પ્રયાસ કરો.</string>
+    <string name="ui_plus_pending">તમારી ચુકવણી પૂરી થવાની બાકી છે.</string>
+    <string name="ui_plus_free_sheet">એક મફત અભ્યાસ પાનું મળે છે.</string>
 </resources>

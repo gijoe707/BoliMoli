@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli
 
+import com.openpaperlabs.bolimoli.core.premium.Premium
+import com.openpaperlabs.bolimoli.core.premium.PlayBilling
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.widthIn
@@ -92,6 +94,12 @@ private val SCREENS_WITHOUT_SPEECH =
 class MainActivity : AppCompatActivity() {
     private lateinit var backgroundMusic: BackgroundMusicPlayer
 
+    override fun onResume() {
+        super.onResume()
+        // A purchase can be made, cancelled or finish while the app is away
+        PlayBilling.refresh(this)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         ProfileStore(this).loadInterfaceLanguage().let { tag ->
@@ -105,6 +113,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge(statusBarStyle = lightBars, navigationBarStyle = lightBars)
         backgroundMusic = BackgroundMusicPlayer(this)
         AppSettings.load(this)
+        Premium.load(this)
         setContent {
             BoliMoliTheme {
                 // The list of languages is read from the assets; the sky shows for that moment

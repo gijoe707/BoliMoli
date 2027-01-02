@@ -12,6 +12,9 @@ val speechTest = project.hasProperty("speechTest")
 // -PsideBySide installs next to the app from Play, so a phone can be tried without losing its saved progress
 val sideBySide = project.hasProperty("sideBySide")
 
+// -PunlockPlus opens every Plus feature without a purchase, to try them on a phone. Never for Play.
+val unlockPlus = project.hasProperty("unlockPlus")
+
 // The upload key's passwords and the Play key file are set in ~/.gradle/gradle.properties, never in the repository
 val storePass = providers.gradleProperty("BOLIMOLI_STORE_PASSWORD").orNull?.takeIf { it.isNotBlank() }
 
@@ -38,6 +41,7 @@ android {
             else -> "@string/app_name"
         }
         buildConfigField("boolean", "SAVE_SPEECH", speechTest.toString())
+        buildConfigField("boolean", "UNLOCK_PLUS", unlockPlus.toString())
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -100,6 +104,7 @@ dependencies {
     // Not in the repository: run tools/fetch-speech.sh once
     implementation(files("libs/sherpa-onnx-2.0.4.aar"))
     implementation("com.google.android.play:asset-delivery:2.3.0")
+    implementation("com.android.billingclient:billing:9.2.1")
 
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
@@ -137,3 +142,9 @@ val checkSpeechPacks by tasks.registering {
     }
 }
 tasks.matching { it.name == "bundleRelease" || it.name == "assembleRelease" }.configureEach { dependsOn(checkSpeechPacks) }
+
+// A bundle is what goes to Play, and it must never give Plus away
+tasks.matching { it.name == "bundleRelease" }.configureEach {
+    val unlocked = unlockPlus
+    doFirst { check(!unlocked) { "Do not build a bundle with -PunlockPlus" } }
+}

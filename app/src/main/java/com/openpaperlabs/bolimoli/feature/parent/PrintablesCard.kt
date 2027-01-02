@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.core.premium.Premium
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -40,11 +41,18 @@ fun PrintablesCard(grid: List<LetterMasteryItem>, learned: Int, childName: Strin
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
     val milestone = WorksheetPlan.milestone(learned, grid.size)
+    // The free page can be printed and shared for as long as this screen stays open
+    var freeInUse by remember { mutableStateOf(false) }
+    val sheetsOpen = Premium.isPlus || !Premium.freeSheetUsed || freeInUse
 
     fun make(build: () -> File, then: (File) -> Boolean) {
         busy = true
         scope.launch {
             val done = runCatching { then(withContext(Dispatchers.IO) { build() }) }.getOrDefault(false)
+            if (done && !Premium.isPlus) {
+                freeInUse = true
+                Premium.useFreeSheet()
+            }
             if (!done) Toast.makeText(context, R.string.ui_print_failed, Toast.LENGTH_LONG).show()
             busy = false
         }
@@ -71,12 +79,19 @@ fun PrintablesCard(grid: List<LetterMasteryItem>, learned: Int, childName: Strin
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.ui_printables), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = BoliTextPrimaryLight)
             Text(stringResource(R.string.ui_printables_hint), fontSize = 14.sp, color = BoliTextSecondaryLight)
-            if (grid.isNotEmpty()) {
+            if (!Premium.isPlus) {
+                Text(
+                    stringResource(if (sheetsOpen) R.string.ui_plus_free_sheet else R.string.ui_plus_part),
+                    fontSize = 14.sp, color = BoliTextSecondaryLight
+                )
+            }
+            if (grid.isNotEmpty() && sheetsOpen) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { make(::sheets, print) }, enabled = !busy) { Text(stringResource(R.string.ui_print)) }
                     OutlinedButton(onClick = { make(::sheets, share) }, enabled = !busy) { Text(stringResource(R.string.ui_share)) }
                 }
             }
+            if (!Premium.isPlus) return@Column
             Text(stringResource(R.string.ui_cert_title), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = BoliTextPrimaryLight)
             if (milestone == null) {
                 Text(stringResource(R.string.ui_cert_none), fontSize = 14.sp, color = BoliTextSecondaryLight)

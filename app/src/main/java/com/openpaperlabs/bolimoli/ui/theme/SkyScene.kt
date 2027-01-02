@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.ui.theme
 
+import com.openpaperlabs.bolimoli.core.premium.Premium
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -43,7 +44,7 @@ enum class SkyVariant { Day, Sunrise, Dusk, Quiz, Plain, Parent }
 @Composable
 fun SkyScene(variant: SkyVariant, modifier: Modifier = Modifier) {
     // The chosen sky changes only the everyday one; the others say where the child is
-    val theme = if (variant == SkyVariant.Day) SkyTheme.of(AppSettings.sky) else SkyTheme.CLEAR
+    val theme = if (variant == SkyVariant.Day && Premium.isPlus) SkyTheme.of(AppSettings.sky) else SkyTheme.CLEAR
     val top = when (variant) {
         SkyVariant.Sunrise -> SkySunriseTop
         SkyVariant.Dusk -> SkyDuskTop

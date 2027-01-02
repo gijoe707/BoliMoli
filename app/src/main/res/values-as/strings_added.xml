@@ -163,4 +163,18 @@
     <string name="ui_keep_hint">শিশুৱে পঢ়া বা গোৱা ৰেকৰ্ড কৰক (ডেৰ মিনিটলৈ) আৰু আপোনজনলৈ পঠিয়াওক।</string>
     <string name="ui_keep_card">আপোনাৰ বাবে পঢ়া</string>
     <string name="ui_gate">ডাঙৰে কওক: %1$d × %2$d কিমান?</string>
+    <string name="ui_plus_what">অতিৰিক্ত খেল, অনুশীলনৰ পৰিকল্পনা, ছপাব পৰা পৃষ্ঠা, পৰিয়ালৰ ৰেকৰ্ডিং, শোৱা সময়ৰ ম\'ড আৰু বহুত কিবাকিবি। আগতে বিনামূলীয়া যি আছিল সকলো বিনামূলীয়া হৈয়ে থাকিব।</string>
+    <string name="ui_plus_part">BoliMoli Plus ৰ অংশ</string>
+    <string name="ui_plus_see">Plus চাওক</string>
+    <string name="ui_plus_active">BoliMoli Plus চালু আছে। ধন্যবাদ!</string>
+    <string name="ui_plus_monthly">প্ৰতি মাহে %1$s</string>
+    <string name="ui_plus_yearly">প্ৰতি বছৰে %1$s</string>
+    <string name="ui_plus_once">এবাৰ %1$s, চিৰদিনৰ বাবে</string>
+    <string name="ui_plus_trial">%1$d দিন বিনামূলীয়া, তাৰ পিছত %2$s</string>
+    <string name="ui_plus_renews">Google Play ত বাতিল নকৰালৈকে চাবস্ক্ৰিপচন নিজে নিজে নবীকৰণ হয়।</string>
+    <string name="ui_plus_restore">ক্ৰয় পুনৰুদ্ধাৰ কৰক</string>
+    <string name="ui_plus_manage">চাবস্ক্ৰিপচন পৰিচালনা কৰক</string>
+    <string name="ui_plus_unavailable">Google Play ৰ পৰা মূল্য আনিব পৰা নগ\'ল। পিছত আকৌ চেষ্টা কৰক।</string>
+    <string name="ui_plus_pending">আপোনাৰ পৰিশোধ সম্পূৰ্ণ হ\'বলৈ বাকী আছে।</string>
+    <string name="ui_plus_free_sheet">এখন বিনামূলীয়া অনুশীলন পৃষ্ঠা পোৱা যায়।</string>
 </resources>

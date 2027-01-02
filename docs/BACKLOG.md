@@ -21,9 +21,12 @@ Work carries on around them. The task list is [TASKS.md](TASKS.md).
 - Bengali, Assamese and Odia vowel signs on a dotted circle: needs checking on other phones.
 
 ## Premium features (PREMIUM_FEATURES.md)
-Features are being built without a paywall. Decide before any of them is released: once shipped free they are
-hard to charge for.
-- Billing, prices, parental gate around purchases, and the INTERNET permission they need.
+The paywall is built (2027-01-02) but not tried with a real purchase. Before release, in Play Console:
+- Create the subscription `plus` with a monthly and a yearly base plan, and a 7-day free trial offer on the yearly one.
+- Create the one-time product `plus_lifetime`, and set all the prices.
+- Upload a bundle to internal testing, add licence testers, and buy, cancel and restore from a Play install.
+- Update the privacy policy (purchases through Google Play), the Data safety answers and the store listing
+  ("offers in-app purchases").
 - Content that cannot be made up: tongue twisters, riddles, graded story packs, festival bundles, exam-board
   word lists, studio voices, stroke orders, mouth and tongue pictures.
 - Book About Me: sentence templates need a native writer for each language, because names and animals change

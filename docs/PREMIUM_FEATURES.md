@@ -25,7 +25,12 @@ Each feature notes its **Retention Role** (*Convert* = drives trial signup, *Hab
 
 ## Build status (2027-01-02)
 
-Built without a paywall. New interface text is a draft awaiting native review.
+New interface text is a draft awaiting native review.
+
+Paywall: everything in the "Built" and "Partly" rows needs BoliMoli Plus, except the Act and guess game, one
+practice page, spaced review, stickers, avatar items and streaks. A family that stops paying can still play, share and
+delete its recordings and remove its goals. A build made with `-PunlockPlus` opens everything for testing; a bundle
+cannot be built with it. The app still has no INTERNET permission: Google Play handles the payment.
 
 | State | Features |
 |---|---|

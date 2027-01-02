@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.core.premium.Premium
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -82,7 +83,7 @@ fun FamilyVoiceCard() {
                         fontSize = 14.sp,
                         color = BoliTextPrimaryLight
                     )
-                    OutlinedButton(onClick = {
+                    if (Premium.isPlus) OutlinedButton(onClick = {
                         if (busy) {
                             finish()
                         } else if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==

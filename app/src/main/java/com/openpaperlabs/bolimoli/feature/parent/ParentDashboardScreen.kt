@@ -1,5 +1,8 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import com.openpaperlabs.bolimoli.core.premium.Premium
+import com.openpaperlabs.bolimoli.core.audio.FamilyVoice
+import com.openpaperlabs.bolimoli.feature.premium.PlusCard
 import com.openpaperlabs.bolimoli.ui.theme.KidsButton
 import com.openpaperlabs.bolimoli.ui.nav.LocalCurriculum
 import com.openpaperlabs.bolimoli.ui.nav.needsInterfaceLine
@@ -195,13 +198,15 @@ fun ParentDashboardScreen(
                 val goalPercent = (minutesLearnedToday * 100 / dailyGoalMinutes.coerceAtLeast(1)).coerceAtMost(100)
                 WeeklyPracticeCard(minutesLearnedToday, dailyGoalMinutes, goalPercent, weeklyMinutes)
 
-                InsightsCard(readingPace, weakSounds, missedWords, onOpenLesson)
+                PlusCard()
+
+                if (Premium.isPlus) InsightsCard(readingPace, weakSounds, missedWords, onOpenLesson)
 
                 WeakSoundsCard(weakSounds, onOpenLesson)
 
                 MasteryMapCard(allMasteryGrid, onOpenLesson)
 
-                PlacementCard(placementLetters, completedUnitIds, speech, onOpenLesson)
+                if (Premium.isPlus) PlacementCard(placementLetters, completedUnitIds, speech, onOpenLesson)
 
                 PrintablesCard(
                     grid = allMasteryGrid,
@@ -212,13 +217,19 @@ fun ParentDashboardScreen(
 
                 DailyGoalCard(dailyGoalMinutes, onDailyGoalChange)
 
-                GoalsCard(goals, profiles.size > 1, onLessonGoal, onTogetherGoal)
+                if (Premium.isPlus || goals.lesson != null || goals.togetherTarget > 0) {
+                    GoalsCard(goals, profiles.size > 1, onLessonGoal, onTogetherGoal)
+                }
 
-                FamilyVoiceCard()
+                if (Premium.isPlus || (1..FamilyVoice.SLOTS).any { FamilyVoice.clip(context, it).exists() }) {
+                    FamilyVoiceCard()
+                }
 
-                activeProfileId?.let { KeepsakeCard(it, profileName) }
+                activeProfileId?.let {
+                    if (Premium.isPlus || FamilyVoice.keepsake(context, it).exists()) KeepsakeCard(it, profileName)
+                }
 
-                BedtimeCard()
+                if (Premium.isPlus) BedtimeCard()
 
                 KidsButton(
                     label = stringResource(R.string.ui_settings),

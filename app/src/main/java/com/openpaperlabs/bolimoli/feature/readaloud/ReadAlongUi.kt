@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.core.premium.Premium
 import com.openpaperlabs.bolimoli.ui.nav.InterfaceDirection
 import com.openpaperlabs.bolimoli.ui.nav.LocalMeanings
 import com.openpaperlabs.bolimoli.ui.nav.LocalDictionary
@@ -369,7 +370,7 @@ fun ReadAlongPlayer(
                                                 isDemo = global == controller.demoWord,
                                                 fontSize = wordFontSize,
                                                 onClick = { controller.onWordTapped(global) },
-                                                hint = if (AppSettings.soundHints) hints.of(word) else null
+                                                hint = if (AppSettings.soundHints && Premium.isPlus) hints.of(word) else null
                                             )
                                         }
                                     }
@@ -559,7 +560,7 @@ private fun WordBreakdownDialog(
                     )
                 }
 
-                known?.concept?.let { InterfaceDirection { LanguageBridge(it) } }
+                known?.concept?.takeIf { Premium.isPlus }?.let { InterfaceDirection { LanguageBridge(it) } }
 
                 Spacer(modifier = Modifier.height(12.dp))
 
