@@ -28,15 +28,15 @@ Each feature notes its **Retention Role** (*Convert* = drives trial signup, *Hab
 New interface text is a draft awaiting native review.
 
 Paywall: everything in the "Built" and "Partly" rows needs BoliMoli Plus, except the Act and guess game, one
-practice page, spaced review, stickers, avatar items and streaks. A family that stops paying can still play, share and
+practice page, one photo of a page, spaced review, stickers, avatar items and streaks. A family that stops paying can still play, share and
 delete its recordings and remove its goals. A build made with `-PunlockPlus` opens everything for testing; a bundle
 cannot be built with it. The app still has no INTERNET permission: Google Play handles the payment.
 
 | State | Features |
 |---|---|
-| Built | 3 worksheets, 5 tricky sounds, 6 sound hints, 7 placement check, 10 voice games, 15 bedtime, 16 bilingual bridge, 17 keepsakes, 18 insights and plan, 19 goals and rewards, 21 family cheers, 24–27, 29, 30 party games, Forbidden Word from 31 |
+| Built | 1 Snap & Read (without My Shelf), 3 worksheets, 5 tricky sounds, 6 sound hints, 7 placement check, 10 voice games, 15 bedtime, 16 bilingual bridge, 17 keepsakes, 18 insights and plan, 19 goals and rewards, 21 family cheers, 24–27, 29, 30 party games, Forbidden Word from 31 |
 | Partly | 8 spaced review (existing), 22 sky themes and stickers, 23 shared weekly goal and certificates |
-| Waiting on the owner (see [BACKLOG.md](BACKLOG.md)) | 1, 2, 4, 9, 11–14, 20, 28, 31 riddles, 32, 33 |
+| Waiting on the owner (see [BACKLOG.md](BACKLOG.md)) | 2, 4, 9, 11–14, 20, 28, 31 riddles, 32, 33 |
 
 Differences from the descriptions below: the transliteration fader became hints under story words that fade as letters
 are learned; bedtime has no lullaby or special folktales; keepsakes are not noise-trimmed.

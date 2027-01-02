@@ -177,4 +177,10 @@
     <string name="ui_plus_unavailable">Google Play سے قیمتیں نہیں آ سکیں۔ بعد میں دوبارہ کوشش کریں۔</string>
     <string name="ui_plus_pending">آپ کی ادائیگی مکمل ہونا باقی ہے۔</string>
     <string name="ui_plus_free_sheet">ایک مشق کا صفحہ مفت ہے۔</string>
+    <string name="ui_scan_camera">تصویر لیں</string>
+    <string name="ui_scan_gallery">تصویر منتخب کریں</string>
+    <string name="ui_scan_busy">صفحہ پڑھا جا رہا ہے…</string>
+    <string name="ui_scan_failed">کوئی لفظ نہیں پڑھا جا سکا۔ زیادہ روشنی میں، فون کو صفحے کے اوپر سیدھا پکڑ کر دوبارہ کوشش کریں۔</string>
+    <string name="ui_scan_check">نیچے کے الفاظ جانچ لیں: تصویر سے غلط پڑھا جا سکتا ہے۔</string>
+    <string name="ui_scan_free">ایک صفحے کی تصویر مفت ہے۔</string>
 </resources>

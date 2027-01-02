@@ -62,6 +62,12 @@ val APP_LICENSES: List<LicenseItem> = listOf(
         rawResId = R.raw.music_license
     ),
     LicenseItem(
+        id = "ocr",
+        title = "Tesseract OCR",
+        subtitle = "Apache 2.0 · Leptonica BSD",
+        rawResId = R.raw.ocr_licenses
+    ),
+    LicenseItem(
         id = "nunito",
         title = "Nunito",
         subtitle = "SIL Open Font License",

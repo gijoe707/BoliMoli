@@ -178,6 +178,11 @@ fun CustomTextReaderScreen(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
+                // A photographed page is added after what is already there, so a story can be read page by page
+                ScanText { page -> changeDraft(if (draftText.isBlank()) page else draftText + "\n" + page) }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
                 OutlinedTextField(
                     value = draftText,
                     onValueChange = ::changeDraft,

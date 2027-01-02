@@ -4,6 +4,10 @@
 # sherpa-onnx: the native code reads the fields of the config classes and creates result classes by name
 -keep class com.k2fsa.sherpa.onnx.** { *; }
 
+# Tesseract: the native code reaches back into these classes by name
+-keep class com.googlecode.tesseract.android.** { *; }
+-keep class com.googlecode.leptonica.android.** { *; }
+
 # Line numbers, so a crash report from Play can still be read
 -keepattributes SourceFile,LineNumberTable
 

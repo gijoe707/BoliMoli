@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
     <cache-path name="printables" path="printables/" />
+    <!-- Where the camera puts the photo of a page, until it has been read -->
+    <cache-path name="scans" path="scans/" />
 </paths>

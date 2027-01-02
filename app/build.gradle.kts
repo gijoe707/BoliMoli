@@ -105,6 +105,8 @@ dependencies {
     implementation(files("libs/sherpa-onnx-2.0.4.aar"))
     implementation("com.google.android.play:asset-delivery:2.3.0")
     implementation("com.android.billingclient:billing:9.2.1")
+    // Reads the words in a photographed page on the phone; its models come from tools/fetch-ocr.sh
+    implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
 
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
@@ -148,3 +150,14 @@ tasks.matching { it.name == "bundleRelease" }.configureEach {
     val unlocked = unlockPlus
     doFirst { check(!unlocked) { "Do not build a bundle with -PunlockPlus" } }
 }
+
+// Without the models a photo could not be read
+val checkOcrModels by tasks.registering {
+    val list = rootDir.resolve("tools/ocr-models.sha256")
+    val folder = file("src/main/assets/tessdata")
+    doLast {
+        val missing = list.readLines().map { it.substringAfterLast(' ').removePrefix("*") }.filterNot { folder.resolve(it).isFile }
+        check(missing.isEmpty()) { "Text recognition models missing: $missing. Run: sh tools/fetch-ocr.sh" }
+    }
+}
+tasks.matching { it.name == "bundleRelease" || it.name == "assembleRelease" }.configureEach { dependsOn(checkOcrModels) }

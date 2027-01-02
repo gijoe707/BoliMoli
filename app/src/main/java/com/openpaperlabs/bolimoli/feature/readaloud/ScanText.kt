@@ -1,0 +1,132 @@
+package com.openpaperlabs.bolimoli.feature.readaloud
+
+import android.content.ActivityNotFoundException
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.content.FileProvider
+import com.openpaperlabs.bolimoli.R
+import com.openpaperlabs.bolimoli.core.ocr.OcrText
+import com.openpaperlabs.bolimoli.core.ocr.TextRecognizer
+import com.openpaperlabs.bolimoli.core.premium.Premium
+import com.openpaperlabs.bolimoli.feature.premium.PlusGate
+import com.openpaperlabs.bolimoli.ui.nav.LocalLearningLanguageId
+import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
+import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
+import com.openpaperlabs.bolimoli.ui.theme.KidsButton
+import com.openpaperlabs.bolimoli.ui.theme.StageLip
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+
+/** Buttons that turn a photo of a page into text to read. Not shown for a script the phone cannot recognise. */
+@Composable
+internal fun ScanText(onText: (String) -> Unit) {
+    val model = OcrText.model(LocalLearningLanguageId.current) ?: return
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val found by rememberUpdatedState(onText)
+    var busy by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf<Int?>(null) }
+    var selling by rememberSaveable { mutableStateOf(false) }
+    val photo = remember { File(context.cacheDir, "scans/page.jpg") }
+
+    fun read(picture: Uri) {
+        busy = true
+        message = null
+        scope.launch {
+            val text = withContext(Dispatchers.IO) {
+                TextRecognizer.read(context, picture, model).also { photo.delete() }
+            }
+            busy = false
+            if (text.isNullOrEmpty()) {
+                message = R.string.ui_scan_failed
+            } else {
+                message = R.string.ui_scan_check
+                // Only a page that was read counts as the free one
+                if (!Premium.isPlus) Premium.useFreeScan()
+                found(text)
+            }
+        }
+    }
+
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { taken ->
+        if (taken) read(Uri.fromFile(photo)) else photo.delete()
+    }
+    val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { picked ->
+        picked?.let(::read)
+    }
+
+    fun allowed(action: () -> Unit) {
+        if (!Premium.isPlus && Premium.freeScanUsed) {
+            selling = true
+            return
+        }
+        try {
+            action()
+        } catch (e: ActivityNotFoundException) {
+            message = R.string.ui_scan_failed
+        }
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            KidsButton(
+                label = stringResource(R.string.ui_scan_camera),
+                onClick = {
+                    allowed {
+                        photo.parentFile?.mkdirs()
+                        camera.launch(FileProvider.getUriForFile(context, "${context.packageName}.files", photo))
+                    }
+                },
+                enabled = !busy,
+                modifier = Modifier.weight(1f),
+                container = Color.White,
+                lip = StageLip,
+                contentColor = BoliPurple
+            )
+            KidsButton(
+                label = stringResource(R.string.ui_scan_gallery),
+                onClick = {
+                    allowed { gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                },
+                enabled = !busy,
+                modifier = Modifier.weight(1f),
+                container = Color.White,
+                lip = StageLip,
+                contentColor = BoliPurple
+            )
+        }
+        val note = when {
+            busy -> R.string.ui_scan_busy
+            message != null -> message
+            Premium.isPlus -> null
+            Premium.freeScanUsed -> R.string.ui_plus_part
+            else -> R.string.ui_scan_free
+        }
+        note?.let { Text(stringResource(it), color = BoliTextSecondaryLight, fontSize = 14.sp) }
+    }
+
+    if (selling) PlusGate { selling = false }
+}

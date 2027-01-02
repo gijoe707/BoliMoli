@@ -14,10 +14,15 @@ object Premium {
     private const val CHECKED_AT = "checkedAt"
     private const val SHEET_USED = "freeSheetUsed"
 
+    private const val SCAN_USED = "freeScanUsed"
+
     private var prefs: SharedPreferences? = null
     private var open by mutableStateOf(false)
 
     var freeSheetUsed by mutableStateOf(false)
+        private set
+
+    var freeScanUsed by mutableStateOf(false)
         private set
 
     /** True in a build made with -PunlockPlus, which is only for trying the features. */
@@ -27,6 +32,7 @@ object Premium {
         val stored = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         prefs = stored
         freeSheetUsed = stored.getBoolean(SHEET_USED, false)
+        freeScanUsed = stored.getBoolean(SCAN_USED, false)
         val owned = Entitlement.Owned.entries.firstOrNull { it.name == stored.getString(OWNED, null) }
             ?: Entitlement.Owned.NOTHING
         open = Entitlement.unlocked(owned, stored.getLong(CHECKED_AT, 0), System.currentTimeMillis())
@@ -37,6 +43,11 @@ object Premium {
         val now = System.currentTimeMillis()
         prefs?.edit()?.putString(OWNED, owned.name)?.putLong(CHECKED_AT, now)?.apply()
         open = Entitlement.unlocked(owned, now, now)
+    }
+
+    fun useFreeScan() {
+        prefs?.edit()?.putBoolean(SCAN_USED, true)?.apply()
+        freeScanUsed = true
     }
 
     fun useFreeSheet() {

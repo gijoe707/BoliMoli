@@ -177,4 +177,10 @@
     <string name="ui_plus_unavailable">Google Play ৰ পৰা মূল্য আনিব পৰা নগ\'ল। পিছত আকৌ চেষ্টা কৰক।</string>
     <string name="ui_plus_pending">আপোনাৰ পৰিশোধ সম্পূৰ্ণ হ\'বলৈ বাকী আছে।</string>
     <string name="ui_plus_free_sheet">এখন বিনামূলীয়া অনুশীলন পৃষ্ঠা পোৱা যায়।</string>
+    <string name="ui_scan_camera">ফটো তোলক</string>
+    <string name="ui_scan_gallery">ছবি বাছক</string>
+    <string name="ui_scan_busy">পৃষ্ঠাটো পঢ়ি থকা হৈছে…</string>
+    <string name="ui_scan_failed">কোনো শব্দ পঢ়িব পৰা নগ\'ল। অধিক পোহৰত, ফোনটো পৃষ্ঠাৰ ওপৰত পোনকৈ ধৰি আকৌ চেষ্টা কৰক।</string>
+    <string name="ui_scan_check">তলৰ শব্দবোৰ মিলাই চাওক: ফটো ভুলকৈ পঢ়িব পাৰে।</string>
+    <string name="ui_scan_free">এটা পৃষ্ঠাৰ ফটো বিনামূলীয়া।</string>
 </resources>

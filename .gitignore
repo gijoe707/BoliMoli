@@ -40,3 +40,6 @@ Thumbs.db
 .aider*
 
 .kotlin/
+
+# Text recognition models, fetched by tools/fetch-ocr.sh
+*.traineddata

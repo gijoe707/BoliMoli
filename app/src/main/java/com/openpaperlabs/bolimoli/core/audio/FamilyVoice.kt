@@ -35,7 +35,7 @@ object FamilyVoice {
     fun deleteAll(context: Context) {
         stopPlaying()
         listOf(FOLDER, KEEPSAKES, "speech_test").forEach { File(context.filesDir, it).deleteRecursively() }
-        File(context.cacheDir, "printables").deleteRecursively()
+        listOf("printables", "scans").forEach { File(context.cacheDir, it).deleteRecursively() }
     }
 
     /** A recording under way. The old clip of the slot is replaced only when this one is kept. */

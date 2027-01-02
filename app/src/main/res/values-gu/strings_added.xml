@@ -177,4 +177,10 @@
     <string name="ui_plus_unavailable">Google Play માંથી કિંમત લાવી શકાઈ નથી. પછી ફરી પ્રયાસ કરો.</string>
     <string name="ui_plus_pending">તમારી ચુકવણી પૂરી થવાની બાકી છે.</string>
     <string name="ui_plus_free_sheet">એક મફત અભ્યાસ પાનું મળે છે.</string>
+    <string name="ui_scan_camera">ફોટો પાડો</string>
+    <string name="ui_scan_gallery">ચિત્ર પસંદ કરો</string>
+    <string name="ui_scan_busy">પાનું વંચાઈ રહ્યું છે…</string>
+    <string name="ui_scan_failed">કોઈ શબ્દ વાંચી શકાયો નહીં. વધુ પ્રકાશમાં, ફોનને પાનાની ઉપર સીધો રાખી ફરી પ્રયાસ કરો.</string>
+    <string name="ui_scan_check">નીચેના શબ્દો તપાસો: ફોટામાંથી ભૂલ વંચાઈ શકે.</string>
+    <string name="ui_scan_free">એક પાનાનો ફોટો મફત છે.</string>
 </resources>
