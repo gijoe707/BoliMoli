@@ -1,5 +1,21 @@
 package com.openpaperlabs.bolimoli.feature.games
 
+import androidx.compose.material.icons.rounded.Block
+import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.TheaterComedy
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.Hearing
+import androidx.compose.material.icons.rounded.Extension
+import androidx.compose.material.icons.rounded.RecordVoiceOver
+import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material.icons.rounded.Pets
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.Icons
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.openpaperlabs.bolimoli.ui.theme.KidsSecondaryButton
+import com.openpaperlabs.bolimoli.ui.theme.KidsMenuCard
 import com.openpaperlabs.bolimoli.core.premium.Premium
 import com.openpaperlabs.bolimoli.feature.premium.PlusGate
 import androidx.activity.compose.BackHandler
@@ -27,7 +43,6 @@ import com.openpaperlabs.bolimoli.R
 import com.openpaperlabs.bolimoli.core.speech.VoiceGame
 import com.openpaperlabs.bolimoli.feature.curriculum.LanguageContent
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextPrimaryLight
-import com.openpaperlabs.bolimoli.ui.theme.KidsButton
 import com.openpaperlabs.bolimoli.ui.theme.kidsSky
 
 /** One game on the list. [id] is what is remembered while it is open. */
@@ -40,6 +55,21 @@ private class Game(
 
 /** The party game anyone can play. */
 private const val FREE_GAME = "act"
+
+private fun icon(id: String): ImageVector = when (id) {
+    VoiceGame.WAKE.name -> Icons.Rounded.Pets
+    VoiceGame.HOLD.name -> Icons.Rounded.Timer
+    VoiceGame.ECHO.name -> Icons.Rounded.RecordVoiceOver
+    VoiceGame.JOIN.name -> Icons.Rounded.Extension
+    "tricky" -> Icons.Rounded.Hearing
+    "chain" -> Icons.Rounded.Link
+    "act" -> Icons.Rounded.TheaterComedy
+    "potato" -> Icons.Rounded.LocalFireDepartment
+    "hunt" -> Icons.Rounded.Search
+    "housie" -> Icons.Rounded.GridView
+    "taboo" -> Icons.Rounded.Block
+    else -> Icons.AutoMirrored.Rounded.MenuBook
+}
 
 /** Every game in one place. A game the language has no content for is not listed. */
 @Composable
@@ -80,8 +110,10 @@ fun GamesScreen(content: LanguageContent, modifier: Modifier = Modifier) {
             games.groupBy { it.section }.forEach { (section, entries) ->
                 Text(stringResource(section), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = BoliTextPrimaryLight)
                 entries.forEach { entry ->
-                    KidsButton(
-                        label = (if (locked(entry.id)) "\uD83D\uDD12 " else "") + stringResource(entry.title),
+                    KidsMenuCard(
+                        icon = icon(entry.id),
+                        title = stringResource(entry.title),
+                        locked = locked(entry.id),
                         onClick = { if (locked(entry.id)) selling = true else open = entry.id },
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -90,7 +122,7 @@ fun GamesScreen(content: LanguageContent, modifier: Modifier = Modifier) {
         } else {
             BackHandler { open = null }
             game.content()
-            KidsButton(label = stringResource(R.string.ui_game_other), onClick = { open = null })
+            KidsSecondaryButton(label = stringResource(R.string.ui_game_other), onClick = { open = null })
         }
     }
     if (selling) PlusGate { selling = false }

@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.games
 
+import com.openpaperlabs.bolimoli.ui.theme.KidsSecondaryButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -52,7 +53,7 @@ internal fun TrickySoundsGame(content: LanguageContent) {
     GameCard(stringResource(R.string.ui_game_tricky), stringResource(R.string.ui_game_tricky_hint)) {
         KidsProgressTrack(progress = round / ROUNDS.toFloat(), modifier = Modifier.fillMaxWidth())
         if (round < ROUNDS) {
-            KidsButton(label = stringResource(R.string.ui_tap_to_hear), onClick = { audio.speakText(asked.text) })
+            KidsSecondaryButton(label = stringResource(R.string.ui_tap_to_hear), onClick = { audio.speakText(asked.text) })
             LearningDirection {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),

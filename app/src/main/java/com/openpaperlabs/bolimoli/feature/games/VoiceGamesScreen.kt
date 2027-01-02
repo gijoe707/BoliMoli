@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.games
 
+import com.openpaperlabs.bolimoli.ui.theme.KidsSecondaryButton
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -178,6 +179,6 @@ internal fun VoiceGameView(game: VoiceGame, curriculum: Curriculum, speech: Spee
             }
         )
         // A child is never stuck, with or without a microphone
-        KidsButton(label = stringResource(R.string.ui_i_did_it), onClick = { finish() })
+        KidsSecondaryButton(label = stringResource(R.string.ui_i_did_it), onClick = { finish() })
     }
 }

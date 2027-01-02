@@ -34,7 +34,7 @@ An Android app that teaches children to read and speak the 22 scheduled language
 
 ## Build and run
 
-1. Clone `https://github.com/gijoe707/BoliMoli.git` and open it in a recent Android Studio. Then run `sh tools/fetch-speech.sh` (the speech library) and `sh tools/fetch-ocr.sh` (the models that read photos); Git keeps neither.
+1. Clone `https://github.com/gijoe707/BoliMoli.git` and open it in a recent Android Studio. Then run `sh tools/fetch-speech.sh` (the speech library) and `sh tools/fetch-ocr.sh` (the on-demand packs that read photos); Git keeps neither. Packs reach a phone only from a bundle, through Play or [bundletool local testing](offline-speech/indic-test.md).
 2. Run the app on a device or emulator with Android 13 (API 33) or later.
 3. Allow the microphone. For offline use, install the phone's voice and speech data for the language.
 

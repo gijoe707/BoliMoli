@@ -25,7 +25,7 @@ The paywall is built (2027-01-02) but not tried with a real purchase. Before rel
 - Create the subscription `plus` with a monthly and a yearly base plan, and a 7-day free trial offer on the yearly one.
 - Create the one-time product `plus_lifetime`, and set all the prices.
 - Upload a bundle to internal testing, add licence testers, and buy, cancel and restore from a Play install.
-- Update the privacy policy (purchases through Google Play; photos of pages are read on the phone and deleted), the Data safety answers and the store listing
+- Update the privacy policy (purchases through Google Play; photos of pages are read on the phone and deleted; the words of kept pages stay on the phone and in its backup), the Data safety answers and the store listing
   ("offers in-app purchases").
 - Content that cannot be made up: tongue twisters, riddles, graded story packs, festival bundles, exam-board
   word lists, studio voices, stroke orders, mouth and tongue pictures.
@@ -34,9 +34,8 @@ The paywall is built (2027-01-02) but not tried with a real purchase. Before rel
 - Snap & Read uses Tesseract on the phone (2027-01-02). It read a clean Tamil test image exactly; try real book
   pages in each language with the camera. There is no model for Santali or Manipuri, so they have no photo buttons.
   Sanskrit, Maithili, Bodo and Dogri use the Hindi model, Konkani the Marathi one, Kashmiri the Urdu one.
-- Snap & Read's "My Shelf" of saved pages is not built.
-- The photo models and library add about 45 MB to the APK with every processor type (less from Play). Decide
-  whether that is acceptable or whether they should become on-demand packs.
+- The photo models are on-demand packs (`ocr_<model>`), 0.5 to 5 MB each. Try a download from a Play internal
+  testing install; so far only bundletool's local testing has delivered them. An APK installed with `adb` has no packs.
 - Handwriting photos (#2): needs a way to judge handwriting, which Tesseract does not do.
 - Cloud sync and classroom mode: need a server, accounts and a privacy decision.
 - Reading comprehension questions (#9): each story needs questions written per language.

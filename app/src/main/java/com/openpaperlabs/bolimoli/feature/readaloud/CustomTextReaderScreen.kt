@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.ui.theme.KidsSecondaryButton
 import androidx.compose.ui.text.style.TextDirection
 import com.openpaperlabs.bolimoli.R
 import androidx.compose.ui.res.stringResource
@@ -300,13 +301,11 @@ fun CustomTextReaderScreen(
                 // Pasted or corrected text can be kept too
                 if (draftSentences.isNotEmpty() && !Shelf.holds(pages, language, draftText)) {
                     Spacer(modifier = Modifier.height(8.dp))
-                    KidsButton(
+                    KidsSecondaryButton(
                         label = stringResource(R.string.ui_shelf_keep),
                         onClick = { if (Premium.isPlus) keepOnShelf(draftText) else selling = true },
                         modifier = Modifier.fillMaxWidth(),
-                        container = Color.White,
-                        lip = StageLip,
-                        contentColor = BoliPurple
+                        locked = !Premium.isPlus
                     )
                 }
 

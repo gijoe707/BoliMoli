@@ -1,8 +1,12 @@
 package com.openpaperlabs.bolimoli.feature.curriculum
 
+import androidx.compose.material.icons.rounded.SportsEsports
+import androidx.compose.material.icons.rounded.EmojiEvents
+import androidx.compose.material.icons.rounded.Replay
+import androidx.compose.material.icons.Icons
+import com.openpaperlabs.bolimoli.ui.theme.KidsMenuCard
 import com.openpaperlabs.bolimoli.feature.parent.GoalStatus
 import com.openpaperlabs.bolimoli.feature.parent.goalLines
-import com.openpaperlabs.bolimoli.ui.theme.KidsButton
 import com.openpaperlabs.bolimoli.core.language.PackLabels
 import com.openpaperlabs.bolimoli.ui.nav.LocalPackLabels
 import androidx.compose.foundation.Canvas
@@ -193,26 +197,29 @@ fun LearningPathScreen(
                 modifier = Modifier.testTag("map_today")
             )
             if (reviewCount > 0) {
-                Spacer(Modifier.height(8.dp))
-                KidsButton(
-                    label = stringResource(R.string.ui_review_due, reviewCount),
+                Spacer(Modifier.height(12.dp))
+                KidsMenuCard(
+                    icon = Icons.Rounded.Replay,
+                    title = stringResource(R.string.ui_review_due, reviewCount),
                     onClick = onReview,
                     modifier = Modifier.fillMaxWidth().testTag("map_review")
                 )
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(12.dp))
             var showStickers by rememberSaveable { mutableStateOf(false) }
-            KidsButton(
-                label = stringResource(if (chestReady) R.string.ui_chest_open else R.string.ui_stickers, stickers.size),
+            KidsMenuCard(
+                icon = Icons.Rounded.EmojiEvents,
+                title = stringResource(if (chestReady) R.string.ui_chest_open else R.string.ui_stickers, stickers.size),
                 onClick = { showStickers = true },
                 modifier = Modifier.fillMaxWidth().testTag("map_stickers")
             )
             if (showStickers) {
                 StickerDialog(stickers, chestReady, chestOpened, onOpenChest, onDismiss = { showStickers = false }, avatar, wornItem, onWearItem, goalLines(goals))
             }
-            Spacer(Modifier.height(8.dp))
-            KidsButton(
-                label = stringResource(R.string.ui_menu_games),
+            Spacer(Modifier.height(12.dp))
+            KidsMenuCard(
+                icon = Icons.Rounded.SportsEsports,
+                title = stringResource(R.string.ui_menu_games),
                 onClick = onOpenGames,
                 modifier = Modifier.fillMaxWidth().testTag("map_games")
             )

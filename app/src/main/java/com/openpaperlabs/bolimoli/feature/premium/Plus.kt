@@ -1,5 +1,8 @@
 package com.openpaperlabs.bolimoli.feature.premium
 
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Row
+import com.openpaperlabs.bolimoli.ui.theme.KidsLockIcon
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -49,7 +52,10 @@ fun PlusCard() {
     var asking by remember { mutableStateOf(false) }
     BoliCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.ui_plus_name), style = BoliText.heading, color = BoliTextPrimaryLight)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (!Premium.isPlus) KidsLockIcon()
+                Text(stringResource(R.string.ui_plus_name), style = BoliText.heading, color = BoliTextPrimaryLight)
+            }
             Text(
                 stringResource(if (Premium.isPlus) R.string.ui_plus_active else R.string.ui_plus_what),
                 style = BoliText.caption,

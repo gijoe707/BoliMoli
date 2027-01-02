@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.games
 
+import com.openpaperlabs.bolimoli.ui.theme.KidsSecondaryButton
 import android.content.Context
 import android.hardware.Sensor
 import android.hardware.SensorEvent
@@ -88,11 +89,11 @@ internal fun WordChainGame(content: LanguageContent) {
         round++
         BoliSoundFx.play(BoliSoundFx.Sound.CORRECT)
     })
-    KidsButton(label = stringResource(R.string.ui_party_hint), onClick = {
+    KidsSecondaryButton(label = stringResource(R.string.ui_party_hint), onClick = {
         hint = PartyRules.chainHints(letter, words, used).randomOrNull()
         hint?.let(audio::speakText)
     })
-    KidsButton(label = stringResource(R.string.ui_again), onClick = { game++ })
+    KidsSecondaryButton(label = stringResource(R.string.ui_again), onClick = { game++ })
 }
 
 /** The phone on the forehead: the others act the word, and a tip of the phone takes the next. */
@@ -159,7 +160,7 @@ internal fun ActAndGuessGame(content: LanguageContent) {
     }
     if (running) {
         KidsButton(label = stringResource(R.string.ui_party_got), onClick = { answer(Tilt.GUESSED) })
-        KidsButton(label = stringResource(R.string.ui_party_pass), onClick = { answer(Tilt.PASS) })
+        KidsSecondaryButton(label = stringResource(R.string.ui_party_pass), onClick = { answer(Tilt.PASS) })
     } else {
         KidsButton(label = stringResource(R.string.ui_game_start), onClick = {
             deck = words.shuffled()
@@ -198,8 +199,8 @@ internal fun LetterHousieGame(content: LanguageContent) {
             audio.speakText(order[called - 1])
         }
     )
-    if (called > 0) KidsButton(label = stringResource(R.string.ui_tap_to_hear), onClick = { audio.speakText(order[called - 1]) })
-    KidsButton(label = stringResource(R.string.ui_party_tickets), onClick = {
+    if (called > 0) KidsSecondaryButton(label = stringResource(R.string.ui_tap_to_hear), onClick = { audio.speakText(order[called - 1]) })
+    KidsSecondaryButton(label = stringResource(R.string.ui_party_tickets), onClick = {
         scope.launch {
             runCatching {
                 val file = withContext(Dispatchers.IO) {
@@ -209,7 +210,7 @@ internal fun LetterHousieGame(content: LanguageContent) {
             }.onFailure { Toast.makeText(context, R.string.ui_print_failed, Toast.LENGTH_LONG).show() }
         }
     })
-    KidsButton(label = stringResource(R.string.ui_again), onClick = { game++ })
+    KidsSecondaryButton(label = stringResource(R.string.ui_again), onClick = { game++ })
 }
 
 /** Pass the phone, saying a word, before the beat stops. Nobody is put out. */
@@ -271,7 +272,7 @@ internal fun TreasureHuntGame(content: LanguageContent) {
         TeamScores(scores, turn = -1)
         GameWord(letter, 96)
     }
-    KidsButton(label = stringResource(R.string.ui_tap_to_hear), onClick = { audio.speakText(letter) })
+    KidsSecondaryButton(label = stringResource(R.string.ui_tap_to_hear), onClick = { audio.speakText(letter) })
     // Whichever team found it first takes the star
     repeat(2) { team ->
         KidsButton(label = stringResource(R.string.ui_party_found, team + 1), onClick = {
@@ -280,7 +281,7 @@ internal fun TreasureHuntGame(content: LanguageContent) {
             round++
         })
     }
-    KidsButton(label = stringResource(R.string.ui_party_pass), onClick = { round++ })
+    KidsSecondaryButton(label = stringResource(R.string.ui_party_pass), onClick = { round++ })
 }
 
 /** Describe the word without saying it, or the two others of its kind. */
@@ -308,7 +309,7 @@ internal fun DontSayItGame(content: LanguageContent) {
         turn = 1 - turn
         game++
     })
-    KidsButton(label = stringResource(R.string.ui_party_pass), onClick = { turn = 1 - turn; game++ })
+    KidsSecondaryButton(label = stringResource(R.string.ui_party_pass), onClick = { turn = 1 - turn; game++ })
 }
 
 /** Two teams read a story a line each; the quicker reader is a matter of honour, not of score. */
@@ -353,7 +354,7 @@ internal fun ReadingRelayGame(content: LanguageContent) {
             line++
             BoliSoundFx.play(BoliSoundFx.Sound.CORRECT)
         })
-        KidsButton(label = stringResource(R.string.ui_tap_to_hear), onClick = { audio.speakText(sentence.text) })
+        KidsSecondaryButton(label = stringResource(R.string.ui_tap_to_hear), onClick = { audio.speakText(sentence.text) })
     }
 }
 

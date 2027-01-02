@@ -1,5 +1,6 @@
 package com.openpaperlabs.bolimoli.feature.readaloud
 
+import com.openpaperlabs.bolimoli.ui.theme.KidsSecondaryButton
 import android.content.ActivityNotFoundException
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -20,7 +21,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -34,10 +34,7 @@ import com.openpaperlabs.bolimoli.core.premium.Premium
 import com.openpaperlabs.bolimoli.core.speech.PackState
 import com.openpaperlabs.bolimoli.feature.premium.PlusGate
 import com.openpaperlabs.bolimoli.ui.nav.LocalLearningLanguageId
-import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
 import com.openpaperlabs.bolimoli.ui.theme.BoliTextSecondaryLight
-import com.openpaperlabs.bolimoli.ui.theme.KidsButton
-import com.openpaperlabs.bolimoli.ui.theme.StageLip
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -89,8 +86,10 @@ internal fun ScanText(onText: (String) -> Unit) {
         picked?.let(::read)
     }
 
+    val locked = !Premium.isPlus && Premium.freeScanUsed
+
     fun allowed(action: () -> Unit) {
-        if (!Premium.isPlus && Premium.freeScanUsed) {
+        if (locked) {
             selling = true
             return
         }
@@ -110,7 +109,9 @@ internal fun ScanText(onText: (String) -> Unit) {
                 is PackState.Failed -> R.string.ui_retry to { allowed { packs.download(context, model) } }
                 else -> R.string.ui_scan_download to { allowed { packs.download(context, model) } }
             }
-            button?.let { (label, onClick) -> ScanButton(stringResource(label), onClick, Modifier.fillMaxWidth()) }
+            button?.let { (label, onClick) ->
+                KidsSecondaryButton(stringResource(label), onClick, Modifier.fillMaxWidth(), locked = locked)
+            }
             val about = when (pack) {
                 is PackState.Downloading -> stringResource(R.string.ui_pack_downloading, pack.percent)
                 PackState.NeedsConfirmation -> stringResource(R.string.ui_pack_confirm)
@@ -123,7 +124,7 @@ internal fun ScanText(onText: (String) -> Unit) {
             }
             Text(about, color = BoliTextSecondaryLight, fontSize = 14.sp)
         } else Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            ScanButton(
+            KidsSecondaryButton(
                 label = stringResource(R.string.ui_scan_camera),
                 onClick = {
                     allowed {
@@ -132,14 +133,16 @@ internal fun ScanText(onText: (String) -> Unit) {
                     }
                 },
                 enabled = !busy,
+                locked = locked,
                 modifier = Modifier.weight(1f)
             )
-            ScanButton(
+            KidsSecondaryButton(
                 label = stringResource(R.string.ui_scan_gallery),
                 onClick = {
                     allowed { gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                 },
                 enabled = !busy,
+                locked = locked,
                 modifier = Modifier.weight(1f)
             )
         }
@@ -155,17 +158,4 @@ internal fun ScanText(onText: (String) -> Unit) {
     }
 
     if (selling) PlusGate { selling = false }
-}
-
-@Composable
-private fun ScanButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
-    KidsButton(
-        label = label,
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier,
-        container = Color.White,
-        lip = StageLip,
-        contentColor = BoliPurple
-    )
 }

@@ -1,5 +1,7 @@
 package com.openpaperlabs.bolimoli.feature.parent
 
+import androidx.compose.ui.Alignment
+import com.openpaperlabs.bolimoli.ui.theme.KidsLockIcon
 import com.openpaperlabs.bolimoli.core.premium.Premium
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
@@ -80,10 +82,13 @@ fun PrintablesCard(grid: List<LetterMasteryItem>, learned: Int, childName: Strin
             Text(stringResource(R.string.ui_printables), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = BoliTextPrimaryLight)
             Text(stringResource(R.string.ui_printables_hint), fontSize = 14.sp, color = BoliTextSecondaryLight)
             if (!Premium.isPlus) {
-                Text(
-                    stringResource(if (sheetsOpen) R.string.ui_plus_free_sheet else R.string.ui_plus_part),
-                    fontSize = 14.sp, color = BoliTextSecondaryLight
-                )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (!sheetsOpen) KidsLockIcon()
+                    Text(
+                        stringResource(if (sheetsOpen) R.string.ui_plus_free_sheet else R.string.ui_plus_part),
+                        fontSize = 14.sp, color = BoliTextSecondaryLight
+                    )
+                }
             }
             if (grid.isNotEmpty() && sheetsOpen) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
