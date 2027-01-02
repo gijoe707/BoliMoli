@@ -183,4 +183,13 @@
     <string name="ui_scan_failed">कुनै शब्द पढ्न सकिएन। बढी उज्यालोमा, फोन पानामाथि सीधा समातेर फेरि प्रयास गर्नुहोस्।</string>
     <string name="ui_scan_check">तलका शब्द जाँच्नुहोस्: फोटोबाट गलत पढिन सक्छ।</string>
     <string name="ui_scan_free">एउटा पानाको फोटो निःशुल्क छ।</string>
+    <string name="ui_shelf_title">मेरो दराज</string>
+    <string name="ui_shelf_keep">मेरो दराजमा राख्नुहोस्</string>
+    <string name="ui_shelf_rename">नाम बदल्नुहोस्</string>
+    <string name="ui_shelf_name">नाम</string>
+    <string name="ui_shelf_label">कक्षा वा पाठ</string>
+    <string name="ui_shelf_delete_body">“%1$s” मेरो दराजबाट हटाउने?</string>
+    <string name="ui_scan_download">फोटो पढ्ने सुविधा डाउनलोड गर्नुहोस्</string>
+    <string name="ui_scan_download_note">यो लिपिको फोटो पढ्न Google Play बाट सानो डाउनलोड चाहिन्छ।</string>
+    <string name="ui_scan_unavailable">Google Play ले अहिले डाउनलोड दिन सकेन।</string>
 </resources>

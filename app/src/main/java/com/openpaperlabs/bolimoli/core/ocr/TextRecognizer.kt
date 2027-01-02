@@ -17,11 +17,11 @@ object TextRecognizer {
     private const val LONGEST_SIDE = 2000
 
     /** The text found, empty when there is none, or null when the picture or the model could not be read. Slow. */
-    fun read(context: Context, picture: Uri, model: String): String? = try {
+    fun read(context: Context, picture: Uri, dataDir: File, model: String): String? = try {
         val bitmap = load(context, picture)
         val api = TessBaseAPI()
         try {
-            if (!api.init(ready(context, model).path, model)) {
+            if (!api.init(dataDir.path, model)) {
                 null
             } else {
                 api.setImage(bitmap)
@@ -49,18 +49,4 @@ object TextRecognizer {
             decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
             decoder.isMutableRequired = true
         }.let { it.copy(Bitmap.Config.ARGB_8888, false).also { _ -> it.recycle() } }
-
-    /** Tesseract reads its model from a file, so it is copied out of the app once per version. */
-    private fun ready(context: Context, model: String): File {
-        val root = File(context.noBackupFilesDir, "ocr")
-        val file = File(root, "tessdata/$model.traineddata")
-        val updated = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
-        if (!file.exists() || file.lastModified() < updated) {
-            file.parentFile?.mkdirs()
-            val part = File(file.path + ".tmp")
-            context.assets.open("tessdata/$model.traineddata").use { from -> part.outputStream().use(from::copyTo) }
-            part.renameTo(file)
-        }
-        return root
-    }
 }

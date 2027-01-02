@@ -25,6 +25,7 @@ local.properties
 *.apk
 *.aar
 speech-packs/
+ocr-packs/
 *.onnx
 *.aab
 *.jks

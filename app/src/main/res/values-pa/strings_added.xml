@@ -183,4 +183,13 @@
     <string name="ui_scan_failed">ਕੋਈ ਸ਼ਬਦ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਵੱਧ ਰੋਸ਼ਨੀ ਵਿੱਚ, ਫ਼ੋਨ ਨੂੰ ਪੰਨੇ ਉੱਤੇ ਸਿੱਧਾ ਫੜ ਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="ui_scan_check">ਹੇਠਲੇ ਸ਼ਬਦ ਜਾਂਚੋ: ਫੋਟੋ ਤੋਂ ਗਲਤ ਪੜ੍ਹਿਆ ਜਾ ਸਕਦਾ ਹੈ।</string>
     <string name="ui_scan_free">ਇੱਕ ਪੰਨੇ ਦੀ ਫੋਟੋ ਮੁਫ਼ਤ ਹੈ।</string>
+    <string name="ui_shelf_title">ਮੇਰੀ ਸ਼ੈਲਫ਼</string>
+    <string name="ui_shelf_keep">ਮੇਰੀ ਸ਼ੈਲਫ਼ ਵਿੱਚ ਰੱਖੋ</string>
+    <string name="ui_shelf_rename">ਨਾਮ ਬਦਲੋ</string>
+    <string name="ui_shelf_name">ਨਾਮ</string>
+    <string name="ui_shelf_label">ਜਮਾਤ ਜਾਂ ਪਾਠ</string>
+    <string name="ui_shelf_delete_body">“%1$s” ਨੂੰ ਮੇਰੀ ਸ਼ੈਲਫ਼ ਤੋਂ ਹਟਾਉਣਾ ਹੈ?</string>
+    <string name="ui_scan_download">ਫੋਟੋ ਪੜ੍ਹਨਾ ਡਾਊਨਲੋਡ ਕਰੋ</string>
+    <string name="ui_scan_download_note">ਇਸ ਲਿਪੀ ਦੀਆਂ ਫੋਟੋਆਂ ਪੜ੍ਹਨ ਲਈ Google Play ਤੋਂ ਛੋਟਾ ਡਾਊਨਲੋਡ ਚਾਹੀਦਾ ਹੈ।</string>
+    <string name="ui_scan_unavailable">Google Play ਹੁਣੇ ਡਾਊਨਲੋਡ ਨਹੀਂ ਦੇ ਸਕਿਆ।</string>
 </resources>

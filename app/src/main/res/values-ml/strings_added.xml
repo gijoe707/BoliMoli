@@ -183,4 +183,13 @@
     <string name="ui_scan_failed">വാക്കുകളൊന്നും വായിക്കാനായില്ല. കൂടുതൽ വെളിച്ചത്തിൽ, ഫോൺ പേജിനു മുകളിൽ നേരെ പിടിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="ui_scan_check">താഴെയുള്ള വാക്കുകൾ പരിശോധിക്കുക: ഫോട്ടോയിൽ നിന്ന് തെറ്റായി വായിക്കാം.</string>
     <string name="ui_scan_free">ഒരു പേജിന്റെ ഫോട്ടോ സൗജന്യമാണ്.</string>
+    <string name="ui_shelf_title">എന്റെ ഷെൽഫ്</string>
+    <string name="ui_shelf_keep">എന്റെ ഷെൽഫിൽ വയ്ക്കുക</string>
+    <string name="ui_shelf_rename">പേര് മാറ്റുക</string>
+    <string name="ui_shelf_name">പേര്</string>
+    <string name="ui_shelf_label">ക്ലാസ് അല്ലെങ്കിൽ പാഠം</string>
+    <string name="ui_shelf_delete_body">“%1$s” എന്റെ ഷെൽഫിൽ നിന്ന് നീക്കണോ?</string>
+    <string name="ui_scan_download">ഫോട്ടോ വായന ഡൗൺലോഡ് ചെയ്യുക</string>
+    <string name="ui_scan_download_note">ഈ ലിപിയിലെ ഫോട്ടോ വായിക്കാൻ Google Play-യിൽ നിന്ന് ഒരു ചെറിയ ഡൗൺലോഡ് വേണം.</string>
+    <string name="ui_scan_unavailable">Google Play-ക്ക് ഇപ്പോൾ ഡൗൺലോഡ് നൽകാനായില്ല.</string>
 </resources>

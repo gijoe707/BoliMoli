@@ -183,4 +183,13 @@
     <string name="ui_scan_failed">ఏ పదాలూ చదవలేకపోయాం. ఎక్కువ వెలుతురులో, ఫోన్‌ను పేజీ పైన సమంగా పట్టుకుని మళ్లీ ప్రయత్నించండి.</string>
     <string name="ui_scan_check">కింది పదాలను సరిచూడండి: ఫోటో నుండి తప్పుగా చదవవచ్చు.</string>
     <string name="ui_scan_free">ఒక పేజీ ఫోటో ఉచితం.</string>
+    <string name="ui_shelf_title">నా అర</string>
+    <string name="ui_shelf_keep">నా అరలో ఉంచండి</string>
+    <string name="ui_shelf_rename">పేరు మార్చండి</string>
+    <string name="ui_shelf_name">పేరు</string>
+    <string name="ui_shelf_label">తరగతి లేదా పాఠం</string>
+    <string name="ui_shelf_delete_body">“%1$s” ను నా అర నుండి తీసివేయాలా?</string>
+    <string name="ui_scan_download">ఫోటో చదవడం డౌన్‌లోడ్ చేయండి</string>
+    <string name="ui_scan_download_note">ఈ లిపిలోని ఫోటోలు చదవడానికి Google Play నుండి చిన్న డౌన్‌లోడ్ కావాలి.</string>
+    <string name="ui_scan_unavailable">Google Play ఇప్పుడు డౌన్‌లోడ్ ఇవ్వలేకపోయింది.</string>
 </resources>

@@ -25,8 +25,10 @@ dependencyResolutionManagement {
 rootProject.name = "BoliMoli"
 include(":app")
 
-// Offline speech packs, one folder per language (tools/fetch-speech.sh)
-rootDir.resolve("speech-packs").listFiles().orEmpty().filter { it.isDirectory }.forEach {
-    include(":${it.name}")
-    project(":${it.name}").projectDir = it
+// On-demand packs: offline speech per language (tools/fetch-speech.sh), text recognition (tools/fetch-ocr.sh)
+listOf("speech-packs", "ocr-packs").forEach { folder ->
+    rootDir.resolve(folder).listFiles().orEmpty().filter { it.isDirectory }.forEach {
+        include(":${it.name}")
+        project(":${it.name}").projectDir = it
+    }
 }

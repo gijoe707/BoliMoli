@@ -184,4 +184,13 @@
     <string name="ui_scan_failed">No words could be read. Try again with more light, holding the phone flat above the page.</string>
     <string name="ui_scan_check">Check the words below: a photo can be misread.</string>
     <string name="ui_scan_free">One photo of a page is free.</string>
+    <string name="ui_shelf_title">My Shelf</string>
+    <string name="ui_shelf_keep">Keep on My Shelf</string>
+    <string name="ui_shelf_rename">Change the name</string>
+    <string name="ui_shelf_name">Name</string>
+    <string name="ui_shelf_label">Class or chapter</string>
+    <string name="ui_shelf_delete_body">Remove “%1$s” from My Shelf?</string>
+    <string name="ui_scan_download">Get photo reading</string>
+    <string name="ui_scan_download_note">Reading photos in this script needs a small download from Google Play.</string>
+    <string name="ui_scan_unavailable">Google Play could not offer the download just now.</string>
 </resources>

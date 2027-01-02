@@ -183,4 +183,13 @@
     <string name="ui_scan_failed">কোনো শব্দ পঢ়িব পৰা নগ\'ল। অধিক পোহৰত, ফোনটো পৃষ্ঠাৰ ওপৰত পোনকৈ ধৰি আকৌ চেষ্টা কৰক।</string>
     <string name="ui_scan_check">তলৰ শব্দবোৰ মিলাই চাওক: ফটো ভুলকৈ পঢ়িব পাৰে।</string>
     <string name="ui_scan_free">এটা পৃষ্ঠাৰ ফটো বিনামূলীয়া।</string>
+    <string name="ui_shelf_title">মোৰ থাক</string>
+    <string name="ui_shelf_keep">মোৰ থাকত ৰাখক</string>
+    <string name="ui_shelf_rename">নাম সলনি কৰক</string>
+    <string name="ui_shelf_name">নাম</string>
+    <string name="ui_shelf_label">শ্ৰেণী বা পাঠ</string>
+    <string name="ui_shelf_delete_body">“%1$s” মোৰ থাকৰ পৰা আঁতৰাবনে?</string>
+    <string name="ui_scan_download">ফটো পঢ়া ডাউনল’ড কৰক</string>
+    <string name="ui_scan_download_note">এই লিপিৰ ফটো পঢ়িবলৈ Google Play-ৰ পৰা এটা সৰু ডাউনল’ড লাগিব।</string>
+    <string name="ui_scan_unavailable">Google Play-এ এতিয়া ডাউনল’ডটো দিব পৰা নাই।</string>
 </resources>

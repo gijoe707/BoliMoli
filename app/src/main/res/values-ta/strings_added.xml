@@ -183,4 +183,13 @@
     <string name="ui_scan_failed">எந்தச் சொல்லையும் படிக்க முடியவில்லை. அதிக வெளிச்சத்தில், கைபேசியைப் பக்கத்தின் மேல் நேராகப் பிடித்து மீண்டும் முயலவும்.</string>
     <string name="ui_scan_check">கீழே உள்ள சொற்களைச் சரிபார்க்கவும்: படத்திலிருந்து தவறாகப் படிக்கப்படலாம்.</string>
     <string name="ui_scan_free">ஒரு பக்கத்தின் படம் இலவசம்.</string>
+    <string name="ui_shelf_title">என் அலமாரி</string>
+    <string name="ui_shelf_keep">என் அலமாரியில் வைக்கவும்</string>
+    <string name="ui_shelf_rename">பெயரை மாற்று</string>
+    <string name="ui_shelf_name">பெயர்</string>
+    <string name="ui_shelf_label">வகுப்பு அல்லது பாடம்</string>
+    <string name="ui_shelf_delete_body">“%1$s” ஐ என் அலமாரியிலிருந்து நீக்கவா?</string>
+    <string name="ui_scan_download">புகைப்பட வாசிப்பைப் பதிவிறக்கு</string>
+    <string name="ui_scan_download_note">இந்த எழுத்தில் உள்ள புகைப்படங்களைப் படிக்க Google Play இலிருந்து ஒரு சிறிய பதிவிறக்கம் தேவை.</string>
+    <string name="ui_scan_unavailable">Google Play இப்போது பதிவிறக்கத்தை வழங்க முடியவில்லை.</string>
 </resources>

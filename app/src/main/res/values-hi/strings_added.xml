@@ -183,4 +183,13 @@
     <string name="ui_scan_failed">कोई शब्द पढ़ा नहीं जा सका। ज़्यादा रोशनी में, फ़ोन को पन्ने के ऊपर सीधा पकड़कर फिर कोशिश करें।</string>
     <string name="ui_scan_check">नीचे के शब्द जाँच लें: फ़ोटो से पढ़ने में गलती हो सकती है।</string>
     <string name="ui_scan_free">एक पन्ने की फ़ोटो मुफ़्त है।</string>
+    <string name="ui_shelf_title">मेरी शेल्फ़</string>
+    <string name="ui_shelf_keep">मेरी शेल्फ़ में रखें</string>
+    <string name="ui_shelf_rename">नाम बदलें</string>
+    <string name="ui_shelf_name">नाम</string>
+    <string name="ui_shelf_label">कक्षा या पाठ</string>
+    <string name="ui_shelf_delete_body">“%1$s” को मेरी शेल्फ़ से हटाएँ?</string>
+    <string name="ui_scan_download">फ़ोटो पढ़ना डाउनलोड करें</string>
+    <string name="ui_scan_download_note">इस लिपि की फ़ोटो पढ़ने के लिए Google Play से एक छोटा डाउनलोड चाहिए।</string>
+    <string name="ui_scan_unavailable">Google Play अभी डाउनलोड नहीं दे सका।</string>
 </resources>

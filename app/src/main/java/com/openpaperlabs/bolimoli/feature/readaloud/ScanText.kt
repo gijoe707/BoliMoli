@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,9 +27,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import com.openpaperlabs.bolimoli.R
+import com.openpaperlabs.bolimoli.core.ocr.OcrPacks
 import com.openpaperlabs.bolimoli.core.ocr.OcrText
 import com.openpaperlabs.bolimoli.core.ocr.TextRecognizer
 import com.openpaperlabs.bolimoli.core.premium.Premium
+import com.openpaperlabs.bolimoli.core.speech.PackState
 import com.openpaperlabs.bolimoli.feature.premium.PlusGate
 import com.openpaperlabs.bolimoli.ui.nav.LocalLearningLanguageId
 import com.openpaperlabs.bolimoli.ui.theme.BoliPurple
@@ -45,6 +48,12 @@ import java.io.File
 internal fun ScanText(onText: (String) -> Unit) {
     val model = OcrText.model(LocalLearningLanguageId.current) ?: return
     val context = LocalContext.current
+    val packs = OcrPacks.downloads
+    val pack = packs.state(model)
+    LaunchedEffect(model) { packs.refresh(context, model) }
+    // Asking where a pack is goes through Play, so it is done once for each change of the download
+    val dataDir = remember(model, pack) { OcrPacks.dataDir(context, model) }
+    val confirm = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {}
     val scope = rememberCoroutineScope()
     val found by rememberUpdatedState(onText)
     var busy by remember { mutableStateOf(false) }
@@ -53,11 +62,13 @@ internal fun ScanText(onText: (String) -> Unit) {
     val photo = remember { File(context.cacheDir, "scans/page.jpg") }
 
     fun read(picture: Uri) {
+        // Asked again: the screen may have been remade while the camera was open
+        val models = OcrPacks.dataDir(context, model) ?: return
         busy = true
         message = null
         scope.launch {
             val text = withContext(Dispatchers.IO) {
-                TextRecognizer.read(context, picture, model).also { photo.delete() }
+                TextRecognizer.read(context, picture, models, model).also { photo.delete() }
             }
             busy = false
             if (text.isNullOrEmpty()) {
@@ -91,8 +102,28 @@ internal fun ScanText(onText: (String) -> Unit) {
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            KidsButton(
+        // The model of this script is downloaded the first time it is wanted
+        if (dataDir == null) {
+            val button: Pair<Int, () -> Unit>? = when (pack) {
+                is PackState.Downloading -> R.string.ui_cancel to { packs.cancel(context, model) }
+                PackState.NeedsConfirmation -> R.string.ui_pack_allow to { packs.confirm(context, confirm) }
+                is PackState.Failed -> R.string.ui_retry to { allowed { packs.download(context, model) } }
+                else -> R.string.ui_scan_download to { allowed { packs.download(context, model) } }
+            }
+            button?.let { (label, onClick) -> ScanButton(stringResource(label), onClick, Modifier.fillMaxWidth()) }
+            val about = when (pack) {
+                is PackState.Downloading -> stringResource(R.string.ui_pack_downloading, pack.percent)
+                PackState.NeedsConfirmation -> stringResource(R.string.ui_pack_confirm)
+                is PackState.Failed ->
+                    stringResource(if (pack.noSpace) R.string.ui_pack_no_space else R.string.ui_pack_failed)
+                PackState.Unavailable -> stringResource(R.string.ui_scan_unavailable)
+                else -> stringResource(
+                    if (!Premium.isPlus && Premium.freeScanUsed) R.string.ui_plus_part else R.string.ui_scan_download_note
+                )
+            }
+            Text(about, color = BoliTextSecondaryLight, fontSize = 14.sp)
+        } else Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            ScanButton(
                 label = stringResource(R.string.ui_scan_camera),
                 onClick = {
                     allowed {
@@ -101,24 +132,19 @@ internal fun ScanText(onText: (String) -> Unit) {
                     }
                 },
                 enabled = !busy,
-                modifier = Modifier.weight(1f),
-                container = Color.White,
-                lip = StageLip,
-                contentColor = BoliPurple
+                modifier = Modifier.weight(1f)
             )
-            KidsButton(
+            ScanButton(
                 label = stringResource(R.string.ui_scan_gallery),
                 onClick = {
                     allowed { gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                 },
                 enabled = !busy,
-                modifier = Modifier.weight(1f),
-                container = Color.White,
-                lip = StageLip,
-                contentColor = BoliPurple
+                modifier = Modifier.weight(1f)
             )
         }
         val note = when {
+            dataDir == null -> null
             busy -> R.string.ui_scan_busy
             message != null -> message
             Premium.isPlus -> null
@@ -129,4 +155,17 @@ internal fun ScanText(onText: (String) -> Unit) {
     }
 
     if (selling) PlusGate { selling = false }
+}
+
+@Composable
+private fun ScanButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+    KidsButton(
+        label = label,
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier,
+        container = Color.White,
+        lip = StageLip,
+        contentColor = BoliPurple
+    )
 }

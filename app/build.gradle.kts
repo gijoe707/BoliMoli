@@ -46,8 +46,11 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    // One on-demand pack per language in speech-packs/ (filled by tools/fetch-speech.sh, not in the repository)
-    assetPacks += rootDir.resolve("speech-packs").listFiles().orEmpty().filter { it.isDirectory }.map { ":${it.name}" }
+    // One on-demand pack per language in speech-packs/ and per text recognition model in ocr-packs/ (filled by
+    // tools/fetch-speech.sh and tools/fetch-ocr.sh, not in the repository)
+    assetPacks += listOf("speech-packs", "ocr-packs").flatMap { folder ->
+        rootDir.resolve(folder).listFiles().orEmpty().filter { it.isDirectory }.map { ":${it.name}" }
+    }
 
     // The parent picks the interface language inside the app, so every phone needs all of them. By default Play
     // installs only the phone's own languages, and the app cannot fetch the rest (no INTERNET permission).
@@ -105,7 +108,7 @@ dependencies {
     implementation(files("libs/sherpa-onnx-2.0.4.aar"))
     implementation("com.google.android.play:asset-delivery:2.3.0")
     implementation("com.android.billingclient:billing:9.2.1")
-    // Reads the words in a photographed page on the phone; its models come from tools/fetch-ocr.sh
+    // Reads the words in a photographed page on the phone; its models are on-demand packs
     implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
 
     implementation(libs.androidx.appcompat)
@@ -154,9 +157,10 @@ tasks.matching { it.name == "bundleRelease" }.configureEach {
 // Without the models a photo could not be read
 val checkOcrModels by tasks.registering {
     val list = rootDir.resolve("tools/ocr-models.sha256")
-    val folder = file("src/main/assets/tessdata")
+    val folder = rootDir.resolve("ocr-packs")
     doLast {
-        val missing = list.readLines().map { it.substringAfterLast(' ').removePrefix("*") }.filterNot { folder.resolve(it).isFile }
+        val missing = list.readLines().map { it.substringAfterLast(' ').removePrefix("*").removeSuffix(".traineddata") }
+            .filterNot { folder.resolve("ocr_$it/src/main/assets/tessdata/$it.traineddata").isFile }
         check(missing.isEmpty()) { "Text recognition models missing: $missing. Run: sh tools/fetch-ocr.sh" }
     }
 }

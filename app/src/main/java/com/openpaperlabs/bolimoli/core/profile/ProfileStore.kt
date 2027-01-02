@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import com.openpaperlabs.bolimoli.core.progress.ProgressStore
+import com.openpaperlabs.bolimoli.core.shelf.ShelfStore
 
 /**
  * Saves the list of child profiles and the settings that belong to the whole device
@@ -58,6 +59,7 @@ class ProfileStore(context: Context) {
         prefs.edit().putString(KEY_PROFILES, ProfileLogic.encode(remaining)).apply()
         ProgressStore.delete(appContext, id)
         FamilyVoice.deleteKeepsake(appContext, id)
+        ShelfStore.delete(appContext, id)
     }
 
     /** Parent setting, shared by every profile. Falls back to the pre-profiles setting on first run. */

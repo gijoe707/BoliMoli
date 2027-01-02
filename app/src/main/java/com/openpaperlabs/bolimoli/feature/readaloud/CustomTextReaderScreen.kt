@@ -43,6 +43,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.openpaperlabs.bolimoli.core.premium.Premium
+import com.openpaperlabs.bolimoli.core.shelf.Shelf
+import com.openpaperlabs.bolimoli.core.shelf.ShelfPage
+import com.openpaperlabs.bolimoli.core.shelf.ShelfStore
+import com.openpaperlabs.bolimoli.feature.premium.PlusGate
+import com.openpaperlabs.bolimoli.ui.nav.LocalLearningLanguageId
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -69,6 +76,7 @@ fun CustomTextReaderScreen(
     readingPosition: Int = 0,
     onReadingPositionChange: (Int) -> Unit = {},
     speechLocale: String,
+    profileId: String,
     readingStats: ReadingStats = ReadingStats(),
     onReadingStatsChange: (ReadingStats) -> Unit = {},
     progress: ProgressState = ProgressState(),
@@ -82,6 +90,18 @@ fun CustomTextReaderScreen(
         shortened = text.length > ReadAlongText.MAX_TEXT_CHARS
         onDraftTextChange(ReadAlongText.limit(text))
     }
+
+    val language = LocalLearningLanguageId.current
+    val shelf = remember(profileId) { ShelfStore(context, profileId) }
+    var pages by remember(profileId) { mutableStateOf(shelf.load()) }
+    var selling by rememberSaveable { mutableStateOf(false) }
+    fun keepPages(changed: List<ShelfPage>) {
+        if (changed != pages) {
+            pages = changed
+            shelf.save(changed)
+        }
+    }
+    fun keepOnShelf(text: String) = keepPages(Shelf.add(pages, language, text, System.currentTimeMillis()))
 
     // Splitting a long text on every keystroke would make typing stutter
     var draftSentences by remember { mutableStateOf(emptyList<ReadAloudSentence>()) }
@@ -179,7 +199,11 @@ fun CustomTextReaderScreen(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 // A photographed page is added after what is already there, so a story can be read page by page
-                ScanText { page -> changeDraft(if (draftText.isBlank()) page else draftText + "\n" + page) }
+                ScanText { page ->
+                    changeDraft(if (draftText.isBlank()) page else draftText + "\n" + page)
+                    // Kept as it was read, so the homework page is there again tomorrow
+                    keepOnShelf(ReadAlongText.limit(page))
+                }
 
                 Spacer(modifier = Modifier.height(12.dp))
 
@@ -272,9 +296,34 @@ fun CustomTextReaderScreen(
                     enabled = draftSentences.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth()
                 )
+
+                // Pasted or corrected text can be kept too
+                if (draftSentences.isNotEmpty() && !Shelf.holds(pages, language, draftText)) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    KidsButton(
+                        label = stringResource(R.string.ui_shelf_keep),
+                        onClick = { if (Premium.isPlus) keepOnShelf(draftText) else selling = true },
+                        modifier = Modifier.fillMaxWidth(),
+                        container = Color.White,
+                        lip = StageLip,
+                        contentColor = BoliPurple
+                    )
+                }
+
+                MyShelf(
+                    groups = Shelf.grouped(pages, language),
+                    onRead = { page ->
+                        restartScore()
+                        onReadingTextChange(page.text)
+                    },
+                    onRename = { id, title, label -> keepPages(Shelf.rename(pages, id, title, label)) },
+                    onRemove = { id -> keepPages(Shelf.remove(pages, id)) }
+                )
             }
         }
     }
+
+    if (selling) PlusGate { selling = false }
 
     reviewLetters?.let { distinct ->
         LetterSoundReviewDialog(

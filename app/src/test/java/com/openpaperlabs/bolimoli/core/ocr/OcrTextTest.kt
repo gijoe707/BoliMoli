@@ -18,4 +18,15 @@ class OcrTextTest {
         assertNull(OcrText.model("sat"))
         assertNull(OcrText.model("mni"))
     }
+
+    @Test
+    fun everyModelHasADownload() {
+        val listed = java.io.File("../tools/ocr-models.sha256").readLines()
+            .map { it.substringAfterLast(' ').removePrefix("*").removeSuffix(".traineddata") }
+        val used = listOf(
+            "ta", "hi", "sa", "mai", "brx", "doi", "mr", "kok", "ne", "te", "kn", "ml", "bn", "as", "gu", "pa", "or", "ur",
+            "ks", "sd"
+        ).map { OcrText.model(it) }
+        assertEquals(listed.toSet(), used.toSet())
+    }
 }

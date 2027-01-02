@@ -183,4 +183,13 @@
     <string name="ui_scan_failed">کوئی لفظ نہیں پڑھا جا سکا۔ زیادہ روشنی میں، فون کو صفحے کے اوپر سیدھا پکڑ کر دوبارہ کوشش کریں۔</string>
     <string name="ui_scan_check">نیچے کے الفاظ جانچ لیں: تصویر سے غلط پڑھا جا سکتا ہے۔</string>
     <string name="ui_scan_free">ایک صفحے کی تصویر مفت ہے۔</string>
+    <string name="ui_shelf_title">میری شیلف</string>
+    <string name="ui_shelf_keep">میری شیلف میں رکھیں</string>
+    <string name="ui_shelf_rename">نام بدلیں</string>
+    <string name="ui_shelf_name">نام</string>
+    <string name="ui_shelf_label">جماعت یا سبق</string>
+    <string name="ui_shelf_delete_body">“%1$s” کو میری شیلف سے ہٹائیں؟</string>
+    <string name="ui_scan_download">تصویر پڑھنا ڈاؤن لوڈ کریں</string>
+    <string name="ui_scan_download_note">اس رسم الخط کی تصاویر پڑھنے کے لیے Google Play سے ایک چھوٹا ڈاؤن لوڈ درکار ہے۔</string>
+    <string name="ui_scan_unavailable">Google Play ابھی ڈاؤن لوڈ فراہم نہیں کر سکا۔</string>
 </resources>

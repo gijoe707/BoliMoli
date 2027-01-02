@@ -183,4 +183,13 @@
     <string name="ui_scan_failed">କୌଣସି ଶବ୍ଦ ପଢ଼ାଯାଇପାରିଲା ନାହିଁ। ଅଧିକ ଆଲୋକରେ, ଫୋନକୁ ପୃଷ୍ଠା ଉପରେ ସିଧା ଧରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
     <string name="ui_scan_check">ତଳେ ଥିବା ଶବ୍ଦଗୁଡ଼ିକ ଯାଞ୍ଚ କରନ୍ତୁ: ଫଟୋରୁ ଭୁଲ ପଢ଼ାଯାଇପାରେ।</string>
     <string name="ui_scan_free">ଗୋଟିଏ ପୃଷ୍ଠାର ଫଟୋ ମାଗଣା।</string>
+    <string name="ui_shelf_title">ମୋ ଥାକ</string>
+    <string name="ui_shelf_keep">ମୋ ଥାକରେ ରଖନ୍ତୁ</string>
+    <string name="ui_shelf_rename">ନାମ ବଦଳାନ୍ତୁ</string>
+    <string name="ui_shelf_name">ନାମ</string>
+    <string name="ui_shelf_label">ଶ୍ରେଣୀ କିମ୍ବା ପାଠ</string>
+    <string name="ui_shelf_delete_body">“%1$s” କୁ ମୋ ଥାକରୁ କାଢ଼ିବେ?</string>
+    <string name="ui_scan_download">ଫଟୋ ପଢ଼ା ଡାଉନଲୋଡ କରନ୍ତୁ</string>
+    <string name="ui_scan_download_note">ଏହି ଲିପିର ଫଟୋ ପଢ଼ିବା ପାଇଁ Google Play ରୁ ଏକ ଛୋଟ ଡାଉନଲୋଡ ଦରକାର।</string>
+    <string name="ui_scan_unavailable">Google Play ବର୍ତ୍ତମାନ ଡାଉନଲୋଡ ଦେଇପାରିଲା ନାହିଁ।</string>
 </resources>

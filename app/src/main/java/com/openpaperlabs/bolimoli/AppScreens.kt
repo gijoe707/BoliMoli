@@ -336,6 +336,7 @@ fun AppScreenContent(
                 progress = progress,
                 onTextCompleted = { key, stars -> awardStars(key, stars) },
                 speechLocale = content.pack.speech.sttLocale,
+                profileId = app.activeProfileId.orEmpty(),
                 modifier = Modifier.padding(innerPadding)
             )
         }
