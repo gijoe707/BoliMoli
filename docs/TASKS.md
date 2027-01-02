@@ -7,7 +7,7 @@ The only task list. Statuses were checked against the code on 2026-12-24 (136 un
 
 **First:** the [next update](#next-update): the offline speech download button disappearing, and bringing the other 21 languages up to Tamil's depth.
 
-1. **Play Store:** published. Version code 5 (1.0.2) released to internal testing on 2026-12-29. Still to do: check it and offline speech from that install, then promote to production.
+1. **Play Store:** published. Version code 6 (1.1.0, with BoliMoli Plus, photo reading and My Shelf) released to internal testing on 2027-01-02. Still to do: check it and offline speech from that install, then promote to production.
 2. **Native-speaker review** of the content added on 2026-12-28.
 3. **Features still to build:** settings, word meanings in stories, spaced repetition, tablet layouts, voice games.
 
